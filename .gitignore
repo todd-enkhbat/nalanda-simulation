@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python (harmless if unused)
+__pycache__/
+*.pyc
+.venv/
+
+# Node (harmless if unused)
+node_modules/
+
+# Build output and local env
+dist/
+build/
+.env
