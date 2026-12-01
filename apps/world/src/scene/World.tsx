@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Sky, Html, Environment } from "@react-three/drei";
-import { surfaces, addGrime } from "./textures";
+import { surfaces, addGrime, photo } from "./textures";
 import { Vegetation } from "./Vegetation";
 import { Landscape } from "./Landscape";
 import { People } from "./People";
@@ -45,11 +45,19 @@ function useMaterials() {
     const tex = surfaces();
     const recon = new Map<Kind, THREE.MeshStandardMaterial>();
     for (const [k, s] of Object.entries(KIND_STYLE)) {
+      const ph = photo(k);
+      const rep = (x: THREE.Texture, r: number) => { const c = x.clone(); c.repeat.set(r, r); c.needsUpdate = true; return c; };
+      if (ph) {
+        const r = 1 / ph.size;
+        recon.set(k as Kind, addGrime(new THREE.MeshStandardMaterial({
+          color: ph.tint, map: rep(ph.map, r), normalMap: rep(ph.normal, r), normalScale: new THREE.Vector2(1, 1),
+          roughnessMap: rep(ph.rough, r), roughness: 1,
+        }), 1 / 6));
+        continue;
+      }
       const t = tex[k];
       const scale = k === "brick" || k === "paving" ? 0.5 : 1; // brick textures span 2 m
-      const [map, bump, rough] = [t.map, t.bump, t.rough].map((x) => {
-        const c = x.clone(); c.repeat.set(scale, scale); c.needsUpdate = true; return c;
-      });
+      const [map, bump, rough] = [t.map, t.bump, t.rough].map((x) => rep(x, scale));
       recon.set(k as Kind, addGrime(new THREE.MeshStandardMaterial({
         color: s.tint, map, bumpMap: bump, bumpScale: s.bumpScale, roughnessMap: rough, roughness: 1,
       }), k === "brick" ? 1 / 6 : 1 / 12));

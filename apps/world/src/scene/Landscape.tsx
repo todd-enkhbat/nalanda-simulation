@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import type { Structure } from "../generate/structures";
-import { surfaces, addGrime } from "./textures";
+import { surfaces, addGrime, photo } from "./textures";
 import { PONDS, WATER_Y, terrain, avenue, distToLine, footprints, insideFootprint, pondAt } from "./terrain";
 import { useStore } from "../store";
 
@@ -40,13 +40,14 @@ function Ground({ av }: { av: [number, number][] }) {
     }
     g.setAttribute("color", new THREE.BufferAttribute(col, 3));
     g.computeVertexNormals();
-    const t = surfaces().ground;
-    const rep = S / 4;
-    const [map, bump] = [t.map, t.bump].map((x) => { const c = x.clone(); c.repeat.set(rep, rep); c.needsUpdate = true; return c; });
-    const m = addGrime(new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 1.2, roughness: 1, vertexColors: true }), 1 / 14);
+    const ph = photo("ground")!;
+    const rep = S / ph.size;
+    const [map, normal, rough] = [ph.map, ph.normal, ph.rough].map((x) => { const c = x.clone(); c.repeat.set(rep, rep); c.needsUpdate = true; return c; });
+    const m = addGrime(new THREE.MeshStandardMaterial({ map, normalMap: normal, roughnessMap: rough, roughness: 1, vertexColors: true }), 1 / 30);
     return { geo: g, mat: m };
   }, [av]);
-  mat.color.set(year >= 1235 && year < 1900 ? "#d6e0b8" : "#ffffff");
+  const base = photo("ground")!.tint;
+  mat.color.copy(base).multiply(new THREE.Color(year >= 1235 && year < 1900 ? "#d6e0b8" : "#ffffff"));
   return <mesh geometry={geo} material={mat} receiveShadow />;
 }
 

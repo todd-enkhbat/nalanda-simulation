@@ -265,3 +265,44 @@ export function surfaces() {
   };
   return cache;
 }
+
+/**
+ * Photo-scanned CC0 materials from Poly Haven (polyhaven.com; authors in ATTRIBUTION.md), 1K maps in public/tex.
+ * Each covers ~2 × 2 m, so with metre UVs the repeat is 1/size. The painted textures above remain as fallbacks.
+ */
+const PHOTO: Record<string, { id: string; size: number; tint?: string }> = {
+  brick: { id: "medieval_red_brick", size: 2, tint: "rgb(1.45,1.08,0.86)" },
+  paving: { id: "worn_brick_floor", size: 2, tint: "rgb(1.3,1.05,0.9)" },
+  stucco: { id: "patterned_clay_plaster", size: 2, tint: "#f2e6cc" },
+  floor: { id: "clay_plaster", size: 2, tint: "#e8dcc4" },
+  roof: { id: "clay_plaster", size: 2, tint: "#d8ccb4" },
+  earth: { id: "clay_plaster", size: 2, tint: "#a88a64" },
+  timber: { id: "weathered_brown_planks", size: 1.8, tint: "#8a6a50" },
+  pillar: { id: "weathered_brown_planks", size: 1.8, tint: "#b0442c" },
+  paint: { id: "patterned_clay_plaster", size: 2, tint: "#a8402c" },
+  tile: { id: "clay_roof_tiles_02", size: 2.5 },
+  ground: { id: "leafy_grass", size: 2, tint: "rgb(1.05,1.12,0.88)" },
+};
+const loader = new THREE.TextureLoader();
+const photoCache = new Map<string, { map: THREE.Texture; normal: THREE.Texture; rough: THREE.Texture }>();
+export function photo(kind: string) {
+  const p = PHOTO[kind];
+  if (!p) return null;
+  let t = photoCache.get(p.id);
+  if (!t) {
+    const base = `${import.meta.env.BASE_URL}tex/${p.id}`;
+    const ld = (suf: string, srgb: boolean) => {
+      const x = loader.load(`${base}_${suf}.jpg`);
+      x.wrapS = x.wrapT = THREE.RepeatWrapping;
+      x.anisotropy = 8;
+      if (srgb) x.colorSpace = THREE.SRGBColorSpace;
+      return x;
+    };
+    t = { map: ld("diff", true), normal: ld("nor", false), rough: ld("rough", false) };
+    photoCache.set(p.id, t);
+  }
+  // tints may exceed 1 (brightening in linear space): parse "rgb(r,g,b)" with raw floats
+  const m = /^rgb\(([\d.]+),([\d.]+),([\d.]+)\)$/.exec(p.tint ?? "");
+  const tint = m ? new THREE.Color(+m[1], +m[2], +m[3]) : new THREE.Color(p.tint ?? "#ffffff");
+  return { ...t, size: p.size, tint };
+}

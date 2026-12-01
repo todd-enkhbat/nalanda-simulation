@@ -13,3 +13,16 @@ Every fact in `content/` cites its source in `content/sources/`. Archaeological 
 reports and plates (1915–1938) and the 19th-century translations of Xuanzang, Huili and Yijing are
 public domain (ASI volumes after 1926: public domain in India; US status unverified). Scans of
 copyrighted works are kept out of this repository.
+
+## Photo-scanned materials (CC0)
+
+From Poly Haven (polyhaven.com), CC0 — no attribution required, credited with thanks:
+medieval_red_brick (Rob Tuytel); worn_brick_floor, patterned_clay_plaster, clay_plaster, clay_roof_tiles_02
+(Amal Kumar); leafy_grass (Charlotte Baglioni); weathered_brown_planks (Dimitrios Savva, Rico Cilliers).
+Files: apps/world/public/tex/*.jpg (1K maps).
+
+## Elevation
+
+AWS Terrain Tiles (Mapzen terrarium encoding; open data on the Registry of Open Data on AWS), derived from SRTM
+and other public DEMs. Tiles z13 x6039–6041 y3504–3505 in apps/world/public/geo. Used only for the land outside the
+precinct; SRTM records today's surface.

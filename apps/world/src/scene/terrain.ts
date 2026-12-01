@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { Structure } from "../generate/structures";
+import { demAt, DEM_REF } from "./dem";
 
 /**
  * The land around the precinct: a flat built area, gently undulating fields beyond it, the tanks (ponds),
@@ -50,7 +51,9 @@ export function terrain(x: number, z: number) {
   const ox = Math.max(SITE.x0 - x, 0, x - SITE.x1), oz = Math.max(SITE.z0 - z, 0, z - SITE.z1);
   const out = Math.hypot(ox, oz);
   const fade = THREE.MathUtils.smoothstep(out, 0, 60);
-  let h = fade * (1.6 * (vnoise(x / 90, z / 90) - 0.5) + 0.5 * (vnoise(x / 23, z / 23) - 0.5));
+  // real relief from SRTM outside the precinct (clamped: villages and tree canopy read as bumps), plus fine noise
+  const real = THREE.MathUtils.clamp(demAt(x, z) - DEM_REF, -4, 6);
+  let h = fade * (real * 0.9 + 0.5 * (vnoise(x / 23, z / 23) - 0.5));
   // tanks: stepped banks (ghats) 3 m wide down to the floor
   for (const p of PONDS) {
     const d = pondDist(p, x, z);
