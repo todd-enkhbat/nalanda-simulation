@@ -28,6 +28,8 @@ const KIND_STYLE: Record<Kind, { tint: string; bumpScale: number }> = {
   stucco: { tint: "#ffffff", bumpScale: 0.6 },
   paving: { tint: "#ffffff", bumpScale: 1.6 },
   pillar: { tint: "#ffffff", bumpScale: 0.5 },
+  tile: { tint: "#ffffff", bumpScale: 1.2 },
+  paint: { tint: "#ffffff", bumpScale: 0.4 },
 };
 
 function useMaterials() {

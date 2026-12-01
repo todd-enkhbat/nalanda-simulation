@@ -50,9 +50,55 @@ function Ground({ av }: { av: [number, number][] }) {
   return <mesh geometry={geo} material={mat} receiveShadow />;
 }
 
+/* ── water: tileable ripple normal map, drifting in two directions, reflecting the sky ── */
+function rippleNormals(size = 512) {
+  // height field = sum of a few tileable sine waves + value noise, converted to a normal map
+  const h = new Float32Array(size * size);
+  const waves = Array.from({ length: 9 }, (_, i) => ({ kx: Math.round(Math.cos(i * 1.7) * (3 + i)), ky: Math.round(Math.sin(i * 2.3) * (3 + i)), a: 1 / (1 + i * 0.6), p: i * 1.3 }));
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      let v = 0;
+      for (const w of waves) v += w.a * Math.sin((2 * Math.PI * (w.kx * x + w.ky * y)) / size + w.p);
+      h[y * size + x] = v;
+    }
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const ctx = c.getContext("2d")!, img = ctx.createImageData(size, size);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const dx = h[y * size + ((x + 1) % size)] - h[y * size + ((x - 1 + size) % size)];
+      const dy = h[((y + 1) % size) * size + x] - h[((y - 1 + size) % size) * size + x];
+      const n = new THREE.Vector3(-dx * 0.6, -dy * 0.6, 1).normalize();
+      const k = (y * size + x) * 4;
+      img.data[k] = (n.x * 0.5 + 0.5) * 255; img.data[k + 1] = (n.y * 0.5 + 0.5) * 255; img.data[k + 2] = (n.z * 0.5 + 0.5) * 255; img.data[k + 3] = 255;
+    }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+let waterMat: THREE.MeshPhysicalMaterial | null = null;
+function useWater() {
+  if (!waterMat) {
+    const nm = rippleNormals();
+    nm.repeat.set(10, 10);
+    waterMat = new THREE.MeshPhysicalMaterial({
+      color: "#24423a", roughness: 0.04, metalness: 0, transmission: 0, transparent: true, opacity: 0.9,
+      normalMap: nm, normalScale: new THREE.Vector2(0.35, 0.35), clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6,
+    });
+  }
+  useFrame((_, dt) => {
+    const nm = waterMat!.normalMap!;
+    nm.offset.x += dt * 0.012;
+    nm.offset.y += dt * 0.007;
+  });
+  return waterMat;
+}
+
 /* ── a tank: water, brick ghat edging, blue lotus ── */
 function Pond({ i }: { i: number }) {
   const p = PONDS[i];
+  const water = useWater();
   const lotus = useRef<THREE.InstancedMesh>(null!);
   const pads = useMemo(() => {
     const out: [number, number, number][] = [];
@@ -82,9 +128,8 @@ function Pond({ i }: { i: number }) {
   }, []);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[p.x, WATER_Y, p.z]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[p.x, WATER_Y, p.z]} material={water}>
         <planeGeometry args={[p.w - 1, p.d - 1]} />
-        <meshStandardMaterial color="#2f4a3e" roughness={0.08} metalness={0.1} transparent opacity={0.88} envMapIntensity={1.4} />
       </mesh>
       {/* brick coping round the rim */}
       {[[0, -p.d / 2, p.w + 1, 0.8], [0, p.d / 2, p.w + 1, 0.8], [-p.w / 2, 0, 0.8, p.d + 1], [p.w / 2, 0, 0.8, p.d + 1]].map(([dx, dz, w, d], k) => (
@@ -116,8 +161,8 @@ function Blooms({ pads }: { pads: [number, number, number][] }) {
   }, [some]);
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, some.length]}>
-      <coneGeometry args={[0.18, 0.3, 7, 1, true]} />
-      <meshStandardMaterial color="#7d8fd8" roughness={0.5} side={THREE.DoubleSide} emissive="#1a2250" />
+      <latheGeometry args={[[0, 0.02, 0.12, 0.2, 0.24, 0.2].map((r, k) => new THREE.Vector2(r, k * 0.05)), 8]} />
+      <meshStandardMaterial color="#8c9be0" roughness={0.45} side={THREE.DoubleSide} emissive="#141c46" flatShading />
     </instancedMesh>
   );
 }

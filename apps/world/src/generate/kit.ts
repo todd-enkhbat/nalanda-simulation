@@ -6,7 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
  * Each piece is a list of (surface kind, geometry) in the piece's own frame:
  * metres, base at y = 0, centred on x, façade pieces project from a wall at z = 0 toward +z.
  */
-export type KitKind = "brick" | "stucco" | "timber" | "stone";
+export type KitKind = "brick" | "stucco" | "timber" | "stone" | "tile" | "paint";
 export type KitPiece = { kind: KitKind; geo: THREE.BufferGeometry }[];
 
 const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}kit/nalanda-kit.glb`);

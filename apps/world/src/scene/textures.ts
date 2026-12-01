@@ -254,6 +254,9 @@ export function surfaces() {
     paving: paving(),
     // lacquered timber, "pearl-red" pillars (Xuanzang; inferred)
     pillar: plain([138, 44, 30], 0.3, 59, 512, [2, 64, 256]),
+    // terracotta roof tiles and painted woodwork ("eaves coloured", Xuanzang; inferred)
+    tile: plain([150, 70, 44], 0.35, 73, 512, [16, 32, 128]),
+    paint: plain([120, 36, 28], 0.25, 79, 512, [4, 64, 256]),
     stone: plain([150, 144, 132], 0.3, 41),
     earth: plain([138, 112, 78], 0.35, 43),
     timber: plain([96, 64, 40], 0.4, 47, 512, [2, 64, 256]),

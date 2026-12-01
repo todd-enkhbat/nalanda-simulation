@@ -31,9 +31,14 @@ EVIDENCE = {
     "votive": "About fifty votive stupas on the south and west of Temple 3; square moulded base, drum and dome — upper parts conjecture.",
     "towertop": "Corner towers: 'square for most of its height and topped by a circular drum (dome missing)' — dome and finial conjecture.",
     "shikhara": "Curved tower roof inferred by the excavator for Temple 13; profile and ribs by analogy (e.g. Mahabodhi).",
+    "eave": "Xuanzang/Huili: 'soaring eaves', 'eaves coloured', 'roofs covered with tiles that reflect the light' (pilgrim rhetoric, inferred); form by analogy.",
+    "balustrade": "Xuanzang/Huili: 'balustrades richly adorned' (inferred); turned-baluster form by analogy with Gupta-period reliefs.",
+    "turret": "Xuanzang/Huili: 'richly adorned towers and turrets like pointed hill-tops' (rhetoric; conjecture for form and position).",
+    "votiveround": "Votive stupas on round bases are drawn on the plan of the Main Stupa (EC 1919-20 Pl. II).",
 }
 
-MATS = {"brick": (0.55, 0.27, 0.17), "stucco": (0.88, 0.84, 0.76), "timber": (0.35, 0.22, 0.13), "stone": (0.6, 0.58, 0.54)}
+MATS = {"brick": (0.55, 0.27, 0.17), "stucco": (0.88, 0.84, 0.76), "timber": (0.35, 0.22, 0.13), "stone": (0.6, 0.58, 0.54),
+        "tile": (0.55, 0.25, 0.15), "paint": (0.55, 0.12, 0.08)}
 
 
 def reset():
@@ -279,9 +284,107 @@ def shikhara():
     return p.finish()
 
 
+def quad_prism(p, pts, kind):
+    """Solid from 8 corner points (bottom 4 then top 4, counter-clockwise) — for sloped and battered shapes."""
+    vs = [p.bm.verts.new(c) for c in pts]
+    b, t = vs[:4], vs[4:]
+    faces = [p.bm.faces.new(list(reversed(b))), p.bm.faces.new(t)]
+    for i in range(4):
+        j = (i + 1) % 4
+        faces.append(p.bm.faces.new((b[i], b[j], t[j], t[i])))
+    p._tag(faces, kind)
+
+
+def eave():
+    """4 m run of a sloping tiled pent roof with rafters and a painted fascia, hung from a wall at y=0 down
+    toward -Y (the court). Top at z=1.0 against the wall, eave edge 2.2 m out at z=0.2."""
+    p = Piece("eave_4m")
+    L, out, top, low = 2.0, 2.2, 1.0, 0.2
+    # tiled surface as overlapping courses (each a thin sloped slab)
+    n = 7
+    for i in range(n):
+        y0, y1 = -out * i / n, -out * (i + 1.15) / n
+        z0, z1 = top - (top - low) * i / n, top - (top - low) * (i + 1.15) / n
+        quad_prism(p, [(-L, y0, z0), (L, y0, z0), (L, y1, z1), (-L, y1, z1),
+                       (-L, y0, z0 + 0.06), (L, y0, z0 + 0.06), (L, y1, z1 + 0.06), (-L, y1, z1 + 0.06)], "tile")
+        # tile ribs (rounded cover tiles) every 0.25 m
+    for k in range(16):
+        x = -L + 0.125 + k * 0.25
+        quad_prism(p, [(x - 0.04, 0, top + 0.06), (x + 0.04, 0, top + 0.06), (x + 0.04, -out, low + 0.06), (x - 0.04, -out, low + 0.06),
+                       (x - 0.04, 0, top + 0.12), (x + 0.04, 0, top + 0.12), (x + 0.04, -out, low + 0.12), (x - 0.04, -out, low + 0.12)], "tile")
+    # rafters under the tiles
+    for k in range(9):
+        x = -L + 0.25 + k * 0.4375
+        quad_prism(p, [(x - 0.05, 0, top - 0.12), (x + 0.05, 0, top - 0.12), (x + 0.05, -out - 0.1, low - 0.14), (x - 0.05, -out - 0.1, low - 0.14),
+                       (x - 0.05, 0, top), (x + 0.05, 0, top), (x + 0.05, -out - 0.1, low - 0.02), (x - 0.05, -out - 0.1, low - 0.02)], "timber")
+    # painted fascia board along the edge, with a scalloped valance
+    p.box(-L, L, -out - 0.14, -out - 0.06, low - 0.30, low + 0.02, "paint")
+    for k in range(20):
+        x = -L + 0.1 + k * 0.2
+        p.box(x - 0.07, x + 0.07, -out - 0.13, -out - 0.07, low - 0.42, low - 0.30, "paint")
+    # wall plate
+    p.box(-L, L, -0.16, 0, top - 0.25, top - 0.05, "timber")
+    return p.finish()
+
+
+def balustrade():
+    """4 m run of carved balustrade 0.9 m high: rail, plinth and turned balusters (lathed)."""
+    p = Piece("balustrade_4m")
+    L = 2.0
+    p.box(-L, L, -0.12, 0.12, 0.0, 0.12, "paint")
+    p.box(-L, L, -0.14, 0.14, 0.80, 0.92, "paint")
+    for k in range(17):
+        x = -L + 0.12 + k * 0.235
+        p.lathe([(0.035, 0.12), (0.06, 0.18), (0.035, 0.26), (0.03, 0.42), (0.065, 0.52), (0.03, 0.62), (0.035, 0.74), (0.055, 0.80)],
+                seg=8, x=x, y=0, kind="timber")
+    for x in (-L + 0.04, 0.0, L - 0.04):
+        p.box(x - 0.07, x + 0.07, -0.08, 0.08, 0.0, 1.02, "paint")
+        p.dome(0.07, 1.02, x=x, kind="paint", seg=8)
+    return p.finish()
+
+
+def turret():
+    """Roof turret ~4 m: open pavilion of four posts on a moulded base, curved pyramidal roof with finial."""
+    p = Piece("turret")
+    s = 1.4
+    p.box(-s - 0.15, s + 0.15, -s - 0.15, s + 0.15, 0, 0.25, "brick")
+    p.box(-s, s, -s, s, 0.25, 0.4, "stucco")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            p.cyl(0.14, 0.14, 0.4, 2.3, x=sx * (s - 0.2), y=sy * (s - 0.2), seg=8, kind="stucco")
+    p.box(-s - 0.1, s + 0.1, -s - 0.1, s + 0.1, 2.3, 2.45, "timber")
+    # Indian pavilion roof (phamsana-like): convex tiers stepping in, each with a projecting eave course
+    n = 4
+    for i in range(n):
+        t0, t1 = i / n, (i + 1) / n
+        w0 = (s + 0.35) * (1 - t0) ** 0.7 + 0.2
+        w1 = (s + 0.35) * (1 - t1) ** 0.7 + 0.2
+        z0, z1 = 2.45 + 1.5 * t0, 2.45 + 1.5 * t1
+        quad_prism(p, [(-w0, -w0, z0), (w0, -w0, z0), (w0, w0, z0), (-w0, w0, z0),
+                       (-w1, -w1, z1 - 0.12), (w1, -w1, z1 - 0.12), (w1, w1, z1 - 0.12), (-w1, w1, z1 - 0.12)], "stucco")
+        p.box(-w1 - 0.12, w1 + 0.12, -w1 - 0.12, w1 + 0.12, z1 - 0.12, z1, "brick")
+    p.lathe([(0.25, 3.95), (0.42, 4.02), (0.45, 4.12), (0.42, 4.22), (0.25, 4.28)], seg=16, kind="stucco")  # amalaka
+    p.lathe([(0.1, 4.28), (0.18, 4.4), (0.1, 4.55), (0.03, 4.75)], seg=10, kind="stucco")
+    return p.finish()
+
+
+def votive_round():
+    """Votive stupa on a round moulded base (~2 m dia), drum, dome, harmika, chattra (~3.8 m)."""
+    p = Piece("votiveround")
+    p.lathe([(1.05, 0.0), (1.05, 0.22), (0.98, 0.28), (0.98, 0.55), (1.08, 0.62), (0.92, 0.72), (0.92, 1.05), (0.98, 1.12), (0.82, 1.2)], seg=24, kind="stucco")
+    p.dome(0.8, 1.2, squash=1.0, kind="stucco", seg=20)
+    p.box(-0.24, 0.24, -0.24, 0.24, 1.95, 2.25, "stucco")
+    p.box(-0.3, 0.3, -0.3, 0.3, 2.25, 2.32, "stucco")
+    p.cyl(0.05, 0.05, 2.32, 3.3, seg=6, kind="stucco")
+    for i, r in enumerate((0.48, 0.38, 0.28)):
+        z = 2.5 + i * 0.26
+        p.cyl(r, r * 0.7, z, z + 0.07, seg=14, kind="stucco")
+    return p.finish()
+
+
 def main():
     reset()
-    for f in (plinth, cornice, pilaster, niche, door, column, votive, towertop, shikhara):
+    for f in (plinth, cornice, pilaster, niche, door, column, votive, towertop, shikhara, eave, balustrade, turret, votive_round):
         ob = f()
         print(f"{ob.name:12} {len(ob.data.polygons):5} faces  mats={[m.name for m in ob.data.materials]}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
