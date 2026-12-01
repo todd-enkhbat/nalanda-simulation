@@ -113,7 +113,7 @@ function Walker() {
       r.far = Infinity;
       r.setFromCamera(new THREE.Vector2(0, 0), camera);
       const hits = r.intersectObjects(scene.children, true);
-      const ph = hits.find((h) => h.object.userData.people && h.instanceId !== undefined && h.distance < 60);
+      const ph = hits.find((h) => h.object.userData.people && (h.instanceId !== undefined || h.object.userData.agent !== undefined) && h.distance < 60);
       const hit = hits.find((h) => {
         let o: THREE.Object3D | null = h.object;
         while (o && !o.userData.entityId) o = o.parent;
@@ -121,7 +121,7 @@ function Walker() {
       });
       if (ph && (!hit || ph.distance < hit.distance)) {
         r.firstHitOnly = true;
-        useStore.getState().setPerson(ph.instanceId!);
+        useStore.getState().setPerson(ph.object.userData.agent ?? ph.instanceId!);
         select(null);
         return;
       }

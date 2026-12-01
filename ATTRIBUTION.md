@@ -26,3 +26,9 @@ Files: apps/world/public/tex/*.jpg (1K maps).
 AWS Terrain Tiles (Mapzen terrarium encoding; open data on the Registry of Open Data on AWS), derived from SRTM
 and other public DEMs. Tiles z13 x6039–6041 y3504–3505 in apps/world/public/geo. Used only for the land outside the
 precinct; SRTM records today's surface.
+
+## People
+- Rigged mannequin and walk/idle/talk/interact animations: **Universal Animation Library** by Quaternius,
+  CC0 1.0 (https://quaternius.com/packs/universalanimationlibrary.html, via OpenGameArt). Dressed in robes, given a
+  face, and extended with seated (cross-legged, low stool), teaching and añjali poses by
+  `tools/blender/build_people.py` → `apps/world/public/people/people.glb`.

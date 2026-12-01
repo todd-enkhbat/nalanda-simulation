@@ -58,13 +58,17 @@ export function Chatter() {
   if (!show) return null;
   return (
     <>
-      {said.map((s, k) => (
-        <group key={`${s.i}-${s.line.text}`} ref={(g) => { groups.current[k] = g; }}>
-          <Html center zIndexRange={[6, 0]} style={{ pointerEvents: "none" }}>
-            <div className="bubble" title={s.line.src}>{s.line.text}</div>
-          </Html>
-        </group>
-      ))}
+      {/* fixed slots so the HTML overlays are not remounted as speakers change */}
+      {Array.from({ length: MAX }, (_, k) => {
+        const s = said[k];
+        return (
+          <group key={k} ref={(g) => { groups.current[k] = g; }} visible={!!s}>
+            <Html center zIndexRange={[6, 0]} style={{ pointerEvents: "none", display: s ? "block" : "none" }}>
+              <div className="bubble" key={s?.line.text} title={s?.line.src}>{s?.line.text}</div>
+            </Html>
+          </group>
+        );
+      })}
     </>
   );
 }

@@ -15,6 +15,7 @@ import { weatherAt } from "../sim/weather";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Distant } from "./Distant";
 import { Chatter } from "./Chatter";
+import { Crowd } from "./Crowd";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
 import { buildStructures, stateAt, type Kind, type Structure } from "../generate/structures";
@@ -183,6 +184,7 @@ export function World() {
       {/* ground: dry-season fields around the precinct (1 texture tile = 1 m, shown at 6 m to avoid visible repeats up close) */}
       <Landscape structures={structures} />
       <People />
+      <Crowd />
       <Clock />
       <Labels />
       <Chatter />

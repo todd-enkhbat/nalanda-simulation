@@ -20,6 +20,10 @@ forecourt → the precentor's chanting round hall to hall with children carrying
 by lamplight → sleep. Water-clock hours are sounded by drum and conch.
 
 ## People as NPCs
+The ~40 people nearest you are rigged, animated characters (walking, standing, talking, greeting with joined
+palms, sitting cross-legged at lectures and in meditation, on low stools at the meal); everyone further off is a
+lighter figure. Build the characters with
+`Blender -b --factory-startup -P tools/blender/build_people.py -- <UAL Godot .glb> apps/world/public/people/people.glb`.
 People keep to the schedule above, and react to you: they turn their heads when you come within ~8 m, greet you
 with joined palms and *svāgatam* ("welcome", the greeting Yijing records), step aside instead of being walked
 through, face one another when standing together, and gesture while talking. Speech bubbles over the nearest

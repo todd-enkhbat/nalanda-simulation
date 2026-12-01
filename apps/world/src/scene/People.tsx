@@ -69,6 +69,15 @@ const CHAIR = new THREE.CylinderGeometry(0.2, 0.17, 0.18, 10).translate(0, 0.09,
 const PULPIT = new THREE.BoxGeometry(1.4, 0.45, 1.2).translate(0, 0.225, 0);
 const POT = new THREE.LatheGeometry([[0, 0], [0.1, 0.01], [0.15, 0.1], [0.13, 0.19], [0.06, 0.24], [0.06, 0.29], [0.075, 0.3]].map(([r, y]) => new THREE.Vector2(r, y)), 12);
 
+/**
+ * What the behaviour layer decided this frame, per agent, shared with the detailed (rigged) figures in Crowd.tsx:
+ * the nearest people are drawn as animated characters and hidden here.
+ */
+export const LIVE = {
+  n: 0, x: new Float32Array(0), y: new Float32Array(0), z: new Float32Array(0), heading: new Float32Array(0), headYaw: new Float32Array(0),
+  pose: [] as string[], act: [] as string[], greeting: new Uint8Array(0), talking: new Uint8Array(0), detailed: new Set<number>(),
+};
+
 /* behaviour tuning */
 const LOOK = 8; // a person notices you within this distance (m)
 const GREET = 2.6; // and greets you within this
@@ -154,9 +163,11 @@ export function People() {
         }
       }
     }
+    if (LIVE.n !== n) Object.assign(LIVE, { n, x: new Float32Array(n), y: new Float32Array(n), z: new Float32Array(n), heading: new Float32Array(n), headYaw: new Float32Array(n), pose: new Array(n), act: new Array(n), greeting: new Uint8Array(n), talking: new Uint8Array(n) });
     for (let i = 0; i < n; i++) {
       const a = world.agents[i];
       sample(a, hour, s);
+      LIVE.pose[i] = s.pose; LIVE.act[i] = s.act;
       if (s.pose === "hidden") {
         for (const kk of K) refs[kk].current.setMatrixAt(i, ZERO);
         st.near[i] = 0;
@@ -189,6 +200,13 @@ export function People() {
       const talking = !walk && ((pj >= 0 && Math.floor((t + i * 1.3) / 4) % 2 === 0) || s.act === "debate" || (a.role === "upadhyaya" && sit));
       const nod = talking ? 0.08 * Math.sin(t * 2.3 + i) : 0;
 
+      LIVE.x[i] = s.pos.x; LIVE.y[i] = s.pos.y; LIVE.z[i] = s.pos.z; LIVE.heading[i] = heading; LIVE.headYaw[i] = st.headYaw[i];
+      LIVE.greeting[i] = greeting ? 1 : 0; LIVE.talking[i] = talking ? 1 : 0;
+      if (LIVE.detailed.has(i)) {
+        for (const kk of K) if (kk !== "chair") refs[kk].current.setMatrixAt(i, ZERO);
+        refs.chair.current.setMatrixAt(i, s.act === "meal" && sit ? m.compose(v.set(s.pos.x, s.pos.y, s.pos.z), q.setFromAxisAngle(Y, heading), sc.set(1, 1, 1)) : ZERO);
+        continue;
+      }
       const swing = walk ? Math.sin(s.walkPhase * 2.1) : 0;
       const breathe = Math.sin(t * 1.3 + i) * 0.006;
       const bow = greeting ? 0.22 * Math.sin(Math.min(1, (t - st.greetAt[i]) / 2.6) * Math.PI) : 0;

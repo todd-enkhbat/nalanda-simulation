@@ -1,0 +1,137 @@
+import { useEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { useFrame } from "@react-three/fiber";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
+import { LIVE } from "./People";
+import { useStore } from "../store";
+
+/**
+ * The people near you, as rigged and animated characters (CC0 Quaternius Universal Animation Library mannequin,
+ * dressed and given seated/greeting poses by tools/blender/build_people.py). Everyone further away stays a light
+ * instanced figure (People.tsx). Positions, headings, gaze and greetings come from the shared behaviour layer.
+ */
+const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}people/people.glb`);
+const SLOTS = 40, RANGE = 45;
+const MODEL_H = 1.83; // the mannequin's height; people are scaled to their own height (~1.62 m)
+
+type Clip = "Idle_Loop" | "Idle_Talking_Loop" | "Walk_Loop" | "Walk_Formal_Loop" | "Interact" | "SitCross" | "SitTalk" | "SitLow" | "Anjali";
+
+interface Slot {
+  root: THREE.Object3D; mixer: THREE.AnimationMixer; actions: Map<string, THREE.AnimationAction>; current: string;
+  agent: number; head: THREE.Bone | null; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
+  last: THREE.Vector3;
+}
+
+function makeSlot(): Slot {
+  const root = SkeletonUtils.clone(gltf.scene);
+  const mats: Record<string, THREE.MeshStandardMaterial> = {};
+  const sash: THREE.Object3D[] = [];
+  let head: THREE.Bone | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.Bone).isBone && o.name.replace(/[^a-z]/gi, "").toLowerCase() === "defhead") head = o as THREE.Bone;
+    const m = o as THREE.SkinnedMesh;
+    if (!m.isMesh) return;
+    m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+    m.userData.people = true;
+    const list = Array.isArray(m.material) ? m.material : [m.material];
+    const cloned = list.map((mm) => {
+      const name = mm.name;
+      const c = (mats[name] ??= (mm as THREE.MeshStandardMaterial).clone());
+      if (name === "Robe" || name === "Sash") c.roughness = 0.95;
+      return c;
+    });
+    m.material = Array.isArray(m.material) ? cloned : cloned[0];
+    if (list.some((mm) => mm.name === "Sash")) sash.push(m);
+  });
+  const mixer = new THREE.AnimationMixer(root);
+  const actions = new Map(gltf.animations.map((c) => [c.name, mixer.clipAction(c)]));
+  root.visible = false;
+  return { root, mixer, actions, current: "", agent: -1, head, mats, sash, last: new THREE.Vector3() };
+}
+
+export function Crowd() {
+  const mode = useStore((s) => s.mode);
+  const slots = useMemo(() => Array.from({ length: SLOTS }, makeSlot), []);
+  const group = useRef<THREE.Group>(null!);
+  const lastAssign = useRef(0);
+  const yaw = useMemo(() => new THREE.Quaternion(), []);
+  const Y = useMemo(() => new THREE.Vector3(0, 1, 0), []);
+  useEffect(() => {
+    for (const s of slots) group.current.add(s.root);
+    return () => { LIVE.detailed.clear(); };
+  }, [slots]);
+
+  const colour = (s: Slot, i: number) => {
+    const a = (window as any).__people?.agents?.[i];
+    if (!a) return;
+    s.mats.Robe?.color.copy(a.robe);
+    s.mats.Sash?.color.copy(a.lay ? a.robe : a.robe.clone().multiplyScalar(0.82));
+    s.mats.Skin?.color.copy(a.skin).multiplyScalar(1.15);
+    for (const m of s.sash) m.visible = a.role !== "pureMan";
+    s.root.scale.setScalar((a.height * 1.62) / MODEL_H);
+    s.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.userData.agent = i; });
+  };
+
+  useFrame(({ camera, clock }, dt) => {
+    const n = LIVE.n;
+    if (!n || mode === "plan") { for (const s of slots) s.root.visible = false; LIVE.detailed.clear(); return; }
+    const t = clock.elapsedTime;
+    // re-pick the nearest visible people a few times a second, keeping current assignments where possible
+    if (t - lastAssign.current > 0.3) {
+      lastAssign.current = t;
+      const near: [number, number][] = [];
+      for (let i = 0; i < n; i++) {
+        if (LIVE.pose[i] === "hidden") continue;
+        const d = Math.hypot(LIVE.x[i] - camera.position.x, LIVE.z[i] - camera.position.z);
+        if (d < RANGE && Math.abs(LIVE.y[i] - camera.position.y) < 12) near.push([d, i]);
+      }
+      near.sort((p, q) => p[0] - q[0]);
+      const want = new Set(near.slice(0, SLOTS).map(([, i]) => i));
+      const free: Slot[] = [];
+      for (const s of slots) if (s.agent < 0 || !want.has(s.agent)) { s.agent = -1; s.root.visible = false; free.push(s); } else want.delete(s.agent);
+      for (const i of want) {
+        const s = free.pop();
+        if (!s) break;
+        s.agent = i; s.current = ""; colour(s, i);
+        s.last.set(LIVE.x[i], LIVE.y[i], LIVE.z[i]);
+      }
+      LIVE.detailed = new Set(slots.filter((s) => s.agent >= 0).map((s) => s.agent));
+    }
+    const agents = (window as any).__people?.agents;
+    for (const s of slots) {
+      const i = s.agent;
+      if (i < 0) continue;
+      const pose = LIVE.pose[i], act = LIVE.act[i];
+      if (pose === "hidden") { s.root.visible = false; continue; }
+      s.root.visible = true;
+      s.root.position.set(LIVE.x[i], LIVE.y[i], LIVE.z[i]);
+      s.root.rotation.set(0, LIVE.heading[i], 0);
+      // real ground speed this frame (the clock may run fast) sets the walk cadence
+      const v = s.last.distanceTo(s.root.position) / Math.max(dt, 1e-3);
+      s.last.copy(s.root.position);
+      const lay = agents?.[i]?.lay;
+      let clip: Clip;
+      if (pose === "walk") clip = lay ? "Walk_Loop" : "Walk_Formal_Loop";
+      else if (pose === "sit") clip = act === "meal" ? "SitLow" : LIVE.talking[i] && agents?.[i]?.role === "upadhyaya" ? "SitTalk" : "SitCross";
+      else if (LIVE.greeting[i]) clip = "Anjali";
+      else if (act === "imageBathing") clip = "Interact";
+      else clip = LIVE.talking[i] ? "Idle_Talking_Loop" : "Idle_Loop";
+      if (clip !== s.current) {
+        const next = s.actions.get(clip)!;
+        const prev = s.current ? s.actions.get(s.current) : undefined;
+        next.reset().setEffectiveWeight(1).play();
+        if (prev) prev.crossFadeTo(next, s.current === "" ? 0 : 0.35, false);
+        // desynchronise people doing the same thing
+        if (!prev) next.time = (i * 0.737) % next.getClip().duration;
+        s.current = clip;
+      }
+      const cur = s.actions.get(s.current)!;
+      cur.timeScale = pose === "walk" ? THREE.MathUtils.clamp(v / 1.25, 0.6, 3) : 1;
+      s.mixer.update(dt);
+      // gaze: turn the head toward the visitor on top of the animation
+      if (s.head) s.head.quaternion.multiply(yaw.setFromAxisAngle(Y, LIVE.headYaw[i] * 0.8));
+    }
+  });
+  return <group ref={group} />;
+}

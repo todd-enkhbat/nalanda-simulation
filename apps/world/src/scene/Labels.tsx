@@ -53,12 +53,12 @@ export function Labels() {
     <>
       {structures.map((s) => {
         const st = stateAt(s, year).state;
-        if (st === "absent" || !near.has(s.id)) return null;
+        const hide = st === "absent" || !near.has(s.id); // kept mounted (hidden) so overlays are not remounted
         const r = placeRole(s.id);
         const live = now[s.id];
         const standing = st === "standing" || st === "rising";
         return (
-          <Html key={s.id} position={[s.x, 18, s.z]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
+          <Html key={s.id} position={[s.x, 18, s.z]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none", display: hide ? "none" : "block" }}>
             <div className="plabel">
               <b>{s.name}</b>
               <span>{standing ? r.title : st === "mound" ? "Buried mound" : "Ruin"}</span>
