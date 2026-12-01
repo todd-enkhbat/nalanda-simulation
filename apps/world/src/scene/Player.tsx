@@ -29,14 +29,17 @@ function Walker() {
   const ray = useRef(new THREE.Raycaster());
 
   const flyTo = useStore((s) => s.flyTo);
+  const started = useRef(false);
   useEffect(() => {
     if (flyTo) {
       // stand on the passage side, slightly raised, looking at the structure
       camera.position.set(flyTo.x - 70, 22, flyTo.z + 45);
       camera.lookAt(flyTo.x, 4, flyTo.z);
-    } else if (camera.position.y > 50) {
-      camera.position.set(8, EYE, -45); // south end of the passage, just north of Monastery 1A
-      camera.lookAt(30, EYE, -250);
+    } else if (!started.current || camera.position.y > 50) {
+      started.current = true;
+      // establishing view from above the south-west corner, looking up the monastery row (press C to descend)
+      camera.position.set(-70, 28, 30);
+      camera.lookAt(40, 0, -220);
     }
   }, [camera, flyTo]);
 

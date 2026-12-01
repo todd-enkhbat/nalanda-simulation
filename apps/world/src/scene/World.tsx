@@ -1,6 +1,8 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Sky, Html } from "@react-three/drei";
+import { Sky, Html, Environment } from "@react-three/drei";
+import { surfaces, addGrime } from "./textures";
+import { Vegetation } from "./Vegetation";
 import { useThree } from "@react-three/fiber";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
@@ -15,20 +17,30 @@ export const CERT_COLOURS: Record<Certainty, string> = {
   conjecture: "#c25bd6",
 };
 
-const KIND_STYLE: Record<Kind, { color: string; roughness: number }> = {
-  brick: { color: "#b0603a", roughness: 0.92 },
-  floor: { color: "#d8c9a8", roughness: 0.95 },
-  timber: { color: "#5a3a22", roughness: 0.8 },
-  roof: { color: "#a89a86", roughness: 0.9 },
-  stone: { color: "#9c968b", roughness: 0.85 },
-  earth: { color: "#8a7350", roughness: 1 },
-  stucco: { color: "#e6dcc8", roughness: 0.75 },
+const KIND_STYLE: Record<Kind, { tint: string; bumpScale: number }> = {
+  brick: { tint: "#ffffff", bumpScale: 2.2 },
+  floor: { tint: "#ffffff", bumpScale: 1 },
+  timber: { tint: "#ffffff", bumpScale: 1 },
+  roof: { tint: "#ffffff", bumpScale: 1 },
+  stone: { tint: "#ffffff", bumpScale: 1.5 },
+  earth: { tint: "#ffffff", bumpScale: 2 },
+  stucco: { tint: "#ffffff", bumpScale: 0.6 },
 };
 
 function useMaterials() {
   return useMemo(() => {
+    const tex = surfaces();
     const recon = new Map<Kind, THREE.MeshStandardMaterial>();
-    for (const [k, s] of Object.entries(KIND_STYLE)) recon.set(k as Kind, new THREE.MeshStandardMaterial(s));
+    for (const [k, s] of Object.entries(KIND_STYLE)) {
+      const t = tex[k];
+      const scale = k === "brick" ? 0.5 : 1; // brick texture spans 2 m
+      const [map, bump, rough] = [t.map, t.bump, t.rough].map((x) => {
+        const c = x.clone(); c.repeat.set(scale, scale); c.needsUpdate = true; return c;
+      });
+      recon.set(k as Kind, addGrime(new THREE.MeshStandardMaterial({
+        color: s.tint, map, bumpMap: bump, bumpScale: s.bumpScale, roughnessMap: rough, roughness: 1,
+      }), k === "brick" ? 1 / 6 : 1 / 12));
+    }
     const evidence = new Map<Certainty, THREE.MeshStandardMaterial>();
     for (const [c, color] of Object.entries(CERT_COLOURS)) {
       const conj = c === "conjecture";
@@ -84,14 +96,14 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
 export function World() {
   const structures = useMemo(() => buildStructures(), []);
   const mats = useMaterials();
-  const { dayOfYear, hour, year } = useStore();
+  const { dayOfYear, hour } = useStore();
   const sun = sunVector(dayOfYear, hour);
   const up = Math.max(sun.y, -0.2);
   const day = THREE.MathUtils.smoothstep(up, -0.08, 0.25);
   const sunPos: [number, number, number] = [sun.x * 1000, sun.y * 1000, sun.z * 1000];
   const target = useRef<THREE.Object3D>(new THREE.Object3D());
   const scene = useThree((s) => s.scene);
-  scene.fog = useMemo(() => new THREE.Fog("#cfc6b4", 500, 2600), []);
+  scene.fog = useMemo(() => new THREE.Fog("#cfc6b4", 700, 3200), []);
   (scene.fog as THREE.Fog).color.setRGB(0.12 + 0.69 * day, 0.13 + 0.65 * day, 0.18 + 0.53 * day);
   const centre: [number, number, number] = [40, 0, -260];
   target.current.position.set(...centre);
@@ -99,14 +111,14 @@ export function World() {
   return (
     <>
       <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2 + (1 - day) * 2} mieCoefficient={0.006} mieDirectionalG={0.85} />
-      <hemisphereLight args={["#dfe8ff", "#6b5a3e", 0.25 + 0.45 * day]} />
+      <hemisphereLight args={["#dfe8ff", "#7a6446", 0.08 + 0.15 * day]} />
       <ambientLight intensity={0.06 + 0.04 * (1 - day)} color="#8090c0" />
       <primitive object={target.current} />
       <directionalLight
         castShadow
         position={[centre[0] + sun.x * 500, Math.max(sun.y, 0.02) * 500, centre[2] + sun.z * 500]}
         target={target.current}
-        intensity={3.2 * day}
+        intensity={2.6 * day}
         color={new THREE.Color().setHSL(0.09, 0.6, 0.55 + 0.4 * THREE.MathUtils.smoothstep(up, 0, 0.5))}
         shadow-mapSize={[4096, 4096]}
         shadow-bias={-0.0004}
@@ -118,24 +130,34 @@ export function World() {
         shadow-camera-near={1}
         shadow-camera-far={1400}
       />
-      {/* ground: dry-season fields around the precinct */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[40, -0.02, -260]} receiveShadow>
-        <planeGeometry args={[4000, 4000]} />
-        <meshStandardMaterial color={year < 1235 || year > 1900 ? "#8c8a5c" : "#7d8a52"} roughness={1} />
-      </mesh>
-      {/* the ~30 m north–south passage between the temple row and the monastery row,
-          turned with the site's ~7.5° rotation */}
-      <group position={[18, 0.01, -300]} rotation={[0, (-7.5 * Math.PI) / 180, 0]}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <planeGeometry args={[30, 500]} />
-          <meshStandardMaterial color="#b8a888" roughness={1} />
-        </mesh>
-      </group>
+      {/* ground: dry-season fields around the precinct (1 texture tile = 1 m, shown at 6 m to avoid visible repeats up close) */}
+      <Ground />
+      <Environment key={`${Math.round(hour * 2)}-${Math.round(dayOfYear / 15)}`} frames={1} resolution={128} environmentIntensity={0.55 * (0.25 + 0.75 * day)}>
+        <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
+      </Environment>
+      <Vegetation structures={structures} />
       <Footprints />
       {structures.map((s) => (
         <StructureView key={s.id} s={s} mats={mats} />
       ))}
     </>
+  );
+}
+
+function Ground() {
+  const year = useStore((s) => s.year);
+  const mat = useMemo(() => {
+    const t = surfaces().ground;
+    const rep = 4000 / 6;
+    const tex = [t.map, t.bump].map((x) => { const c = x.clone(); c.repeat.set(rep, rep); c.needsUpdate = true; return c; });
+    return addGrime(new THREE.MeshStandardMaterial({ map: tex[0], bumpMap: tex[1], bumpScale: 1.5, roughness: 1 }), 1 / 9);
+  }, []);
+  // greener after the monastery is abandoned (ruin mounds overgrown) — atmospheric only
+  mat.color.set(year >= 1235 && year < 1900 ? "#c8d8b0" : "#ffffff");
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[40, -0.02, -260]} receiveShadow material={mat}>
+      <planeGeometry args={[4000, 4000]} />
+    </mesh>
   );
 }
 
@@ -159,3 +181,4 @@ function Footprints() {
     </>
   );
 }
+

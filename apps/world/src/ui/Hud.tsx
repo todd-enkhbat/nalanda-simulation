@@ -39,14 +39,17 @@ export function Hud() {
         </div>
       </header>
 
-      <div className="warning">
+      <details className="warning">
+        <summary>About this model</summary>
         Early build. <b>Dimensions</b> from the ASI excavation reports; <b>positions</b> from mapped ruin outlines (© OpenStreetMap
-        contributors, ODbL) — which ruin is which number is inferred. One site-wide chronology for now.
-      </div>
+        contributors, ODbL) — which ruin is which number is inferred. One site-wide chronology for now. Textures, trees and lighting are atmosphere, not evidence — switch to
+        Evidence view to see what is attested.
+      </details>
 
       {mode !== "plan" && !locked && (
         <button id="walk" className="walk">
-          Click to walk · WASD move · Shift run · Space/C up/down · Click or E to inspect · Esc for cursor
+          <b>Click to walk</b>
+          <span>WASD move · Shift run · Space/C up/down · click or E to inspect · Esc for cursor</span>
         </button>
       )}
       {mode !== "plan" && locked && <div className="crosshair">+</div>}

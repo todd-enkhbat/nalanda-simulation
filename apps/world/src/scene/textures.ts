@@ -1,0 +1,197 @@
+import * as THREE from "three";
+
+/**
+ * Procedurally painted surface textures (no downloaded assets).
+ * Every texture covers 1 × 1 m of surface; geometry carries metre-scale UVs (see generate/uv.ts).
+ *
+ * Brick: Nālandā's fired bricks are large and thin (roughly 30–40 × 20–25 × 5–6 cm in the ASI reports),
+ * laid in thin mud/lime joints. Painted as 16 courses and 3 bricks per metre, running bond; the brick tile spans 2 × 2 m.
+ */
+
+function rng(seed: number) {
+  let s = seed >>> 0;
+  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+}
+
+/** Tileable value noise sampled on a w×h canvas grid (period = cells). */
+function noiseField(size: number, cells: number, seed: number) {
+  const r = rng(seed);
+  const g = Array.from({ length: cells * cells }, r);
+  const at = (i: number, j: number) => g[((j + cells) % cells) * cells + ((i + cells) % cells)];
+  const out = new Float32Array(size * size);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const fx = (x / size) * cells, fy = (y / size) * cells;
+      const i = Math.floor(fx), j = Math.floor(fy);
+      const u = fx - i, v = fy - j;
+      const su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
+      out[y * size + x] =
+        (at(i, j) * (1 - su) + at(i + 1, j) * su) * (1 - sv) + (at(i, j + 1) * (1 - su) + at(i + 1, j + 1) * su) * sv;
+    }
+  return out;
+}
+
+function fbm(size: number, seed: number, octaves = [4, 8, 16, 64, 128]) {
+  const out = new Float32Array(size * size);
+  let amp = 1, tot = 0;
+  for (const c of octaves) {
+    const n = noiseField(size, c, seed + c);
+    for (let k = 0; k < out.length; k++) out[k] += n[k] * amp;
+    tot += amp;
+    amp *= 0.55;
+  }
+  for (let k = 0; k < out.length; k++) out[k] /= tot;
+  return out;
+}
+
+function canvasTex(size: number, paint: (img: ImageData) => void, srgb: boolean) {
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const ctx = c.getContext("2d")!;
+  const img = ctx.createImageData(size, size);
+  paint(img);
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+export interface Surface { map: THREE.Texture; bump: THREE.Texture; rough: THREE.Texture }
+
+function brick(size = 2048): Surface {
+  // texture spans 2 × 2 m
+  const courses = 32, perRow = 6;
+  const ch = size / courses, bw = size / perRow, joint = 3;
+  const n = fbm(size, 11), grain = fbm(size, 29, [64, 128, 256]);
+  const r = rng(7);
+  const tint = Array.from({ length: courses * perRow }, () => [r(), r(), r()]);
+  const col = new Uint8ClampedArray(size * size * 4), bump = new Uint8ClampedArray(size * size * 4);
+  const rough = new Uint8ClampedArray(size * size * 4);
+  for (let y = 0; y < size; y++) {
+    const row = Math.floor(y / ch), yy = y - row * ch;
+    const off = row % 2 ? bw / 2 : 0;
+    for (let x = 0; x < size; x++) {
+      const xs = (x + off) % size, b = Math.floor(xs / bw), xx = xs - b * bw;
+      const edge = Math.min(yy, ch - yy, xx, bw - xx);
+      const k = (y * size + x) * 4, nn = n[y * size + x], gg = grain[y * size + x];
+      const [t0, t1, t2] = tint[row * perRow + (b % perRow)];
+      let R, G, B, h, ro;
+      if (edge < joint) {
+        // mud/lime joint, recessed
+        const m = 120 + 35 * nn;
+        R = m; G = m * 0.9; B = m * 0.75; h = 40 + 30 * nn; ro = 250;
+      } else {
+        // fired brick: orange-red to dark purple-brown, with burnt patches and grain
+        const burn = t1 > 0.82 ? 0.55 : 1;
+        R = (138 + 50 * t0 + 30 * nn) * burn;
+        G = (78 + 30 * t0 + 20 * nn) * burn * (0.92 + 0.12 * t2);
+        B = (56 + 20 * t2 + 14 * nn) * burn;
+        const s = 0.78 + 0.32 * gg;
+        R *= s; G *= s; B *= s;
+        const rounded = Math.min(1, (edge - joint) / (joint * 1.5));
+        h = 150 + 80 * rounded + 25 * gg; ro = 200 + 40 * gg;
+      }
+      // overall weathering: dust and lichen-dark streaks
+      const w = 0.85 + 0.25 * nn;
+      col[k] = R * w; col[k + 1] = G * w; col[k + 2] = B * w; col[k + 3] = 255;
+      bump[k] = bump[k + 1] = bump[k + 2] = h; bump[k + 3] = 255;
+      rough[k] = rough[k + 1] = rough[k + 2] = ro; rough[k + 3] = 255;
+    }
+  }
+  return {
+    map: canvasTex(size, (img) => img.data.set(col), true),
+    bump: canvasTex(size, (img) => img.data.set(bump), false),
+    rough: canvasTex(size, (img) => img.data.set(rough), false),
+  };
+}
+
+function plain(base: [number, number, number], vary: number, seed: number, size = 512, octaves?: number[]): Surface {
+  const n = fbm(size, seed, octaves);
+  const fine = fbm(size, seed + 1, [128, 256]);
+  const col = new Uint8ClampedArray(size * size * 4), bump = new Uint8ClampedArray(size * size * 4);
+  const rough = new Uint8ClampedArray(size * size * 4);
+  for (let k = 0; k < size * size; k++) {
+    const s = 1 - vary / 2 + vary * n[k] + 0.08 * (fine[k] - 0.5);
+    col[k * 4] = base[0] * s; col[k * 4 + 1] = base[1] * s; col[k * 4 + 2] = base[2] * s; col[k * 4 + 3] = 255;
+    const h = 128 + 90 * (n[k] - 0.5) + 60 * (fine[k] - 0.5);
+    bump[k * 4] = bump[k * 4 + 1] = bump[k * 4 + 2] = h; bump[k * 4 + 3] = 255;
+    rough[k * 4] = rough[k * 4 + 1] = rough[k * 4 + 2] = 225 + 25 * fine[k]; rough[k * 4 + 3] = 255;
+  }
+  return {
+    map: canvasTex(size, (img) => img.data.set(col), true),
+    bump: canvasTex(size, (img) => img.data.set(bump), false),
+    rough: canvasTex(size, (img) => img.data.set(rough), false),
+  };
+}
+
+/** Dry-season ground: packed earth with patchy grass, one tile = 1 m (repeated by the ground mesh). */
+function ground(size = 1024): Surface {
+  const patch = fbm(size, 101, [3, 6, 12]);
+  const n = fbm(size, 103, [16, 32, 64, 128, 256]);
+  const blades = fbm(size, 107, [256, 512]);
+  const col = new Uint8ClampedArray(size * size * 4), bump = new Uint8ClampedArray(size * size * 4);
+  const rough = new Uint8ClampedArray(size * size * 4);
+  for (let k = 0; k < size * size; k++) {
+    const g = 0.55 * THREE.MathUtils.smoothstep(patch[k] + 0.25 * (n[k] - 0.5), 0.35, 0.7); // grass amount
+    const earth = [150 + 40 * n[k], 118 + 30 * n[k], 80 + 22 * n[k]];
+    const grass = [92 + 60 * blades[k], 104 + 55 * blades[k], 48 + 25 * blades[k]];
+    for (let c = 0; c < 3; c++) col[k * 4 + c] = earth[c] * (1 - g) + grass[c] * g;
+    col[k * 4 + 3] = 255;
+    const h = 110 + 60 * n[k] + 70 * g * blades[k];
+    bump[k * 4] = bump[k * 4 + 1] = bump[k * 4 + 2] = h; bump[k * 4 + 3] = 255;
+    rough[k * 4] = rough[k * 4 + 1] = rough[k * 4 + 2] = 245; rough[k * 4 + 3] = 255;
+  }
+  return {
+    map: canvasTex(size, (img) => img.data.set(col), true),
+    bump: canvasTex(size, (img) => img.data.set(bump), false),
+    rough: canvasTex(size, (img) => img.data.set(rough), false),
+  };
+}
+
+/** Large-scale grime/weathering, sampled at ~1/12 of the surface UVs so brick tiling is broken up. */
+let grimeTex: THREE.Texture | null = null;
+export function grime() {
+  if (grimeTex) return grimeTex;
+  const size = 512, n = fbm(size, 211, [2, 4, 8, 16, 32]), streak = fbm(size, 223, [64, 2]);
+  grimeTex = canvasTex(size, (img) => {
+    for (let k = 0; k < size * size; k++) {
+      const v = 255 * Math.min(1, 0.62 + 0.55 * n[k] - 0.18 * streak[k]);
+      img.data[k * 4] = v; img.data[k * 4 + 1] = v * 0.99; img.data[k * 4 + 2] = v * 0.96; img.data[k * 4 + 3] = 255;
+    }
+  }, false);
+  return grimeTex;
+}
+
+/** Multiply a material's albedo by the large-scale grime map (world-ish scale via the metre UVs). */
+export function addGrime(m: THREE.MeshStandardMaterial, scale = 1 / 12) {
+  const g = grime();
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.grimeMap = { value: g };
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform sampler2D grimeMap;")
+      .replace(
+        "#include <map_fragment>",
+        `#include <map_fragment>\n#ifdef USE_MAP\n diffuseColor.rgb *= texture2D(grimeMap, vMapUv * ${scale.toFixed(4)}).rgb;\n#endif`,
+      );
+  };
+  m.customProgramCacheKey = () => "grime" + scale;
+  return m;
+}
+
+let cache: Record<string, Surface> | null = null;
+export function surfaces() {
+  if (cache) return cache;
+  cache = {
+    brick: brick(),
+    stucco: plain([226, 214, 190], 0.22, 31),
+    floor: plain([196, 172, 136], 0.3, 37, 512, [8, 16, 32, 64]),
+    stone: plain([150, 144, 132], 0.3, 41),
+    earth: plain([138, 112, 78], 0.35, 43),
+    timber: plain([96, 64, 40], 0.4, 47, 512, [2, 64, 256]),
+    roof: plain([170, 156, 136], 0.3, 53),
+    ground: ground(),
+  };
+  return cache;
+}

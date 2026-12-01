@@ -99,8 +99,23 @@ function mergeParts(parts: Part[]): Mesh[] {
   return [...groups.values()].map((g) => ({
     kind: g[0].kind,
     certainty: g[0].certainty,
-    geometry: mergeGeometries(g.map((p) => p.geo.index ? p.geo : p.geo), false)!,
+    geometry: metreUVs(mergeGeometries(g.map((p) => p.geo), false)!),
   }));
+}
+
+/** Box-project UVs in metres (1 texture tile = 1 m), so brick courses keep their real size on every wall. */
+function metreUVs(geo: THREE.BufferGeometry) {
+  const pos = geo.attributes.position, nor = geo.attributes.normal;
+  const uv = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    const ax = Math.abs(nor.getX(i)), ay = Math.abs(nor.getY(i)), az = Math.abs(nor.getZ(i));
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    if (ay >= ax && ay >= az) { uv[i * 2] = x; uv[i * 2 + 1] = z; }
+    else if (ax >= az) { uv[i * 2] = z; uv[i * 2 + 1] = y; }
+    else { uv[i * 2] = x; uv[i * 2 + 1] = y; }
+  }
+  geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  return geo;
 }
 
 /* ───────────── monastery ───────────── */

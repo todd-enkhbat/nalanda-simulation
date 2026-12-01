@@ -2,6 +2,8 @@ import { StrictMode, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
+import { EffectComposer, N8AO, Bloom, Vignette, ToneMapping } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
 import { World } from "./scene/World";
 import { Player } from "./scene/Player";
 import { Hud } from "./ui/Hud";
@@ -16,11 +18,18 @@ function App() {
     <>
       <Canvas
         shadows
-        camera={{ fov: 70, near: 0.1, far: 5000, position: [8, 1.6, -45] }}
-        gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.9 }}
+        camera={{ fov: 70, near: 0.1, far: 5000, position: [-70, 28, 30] }}
+        gl={{ antialias: true, toneMapping: THREE.NoToneMapping }}
+        dpr={[1, 2]}
       >
         <World />
         <Player />
+        <EffectComposer multisampling={4}>
+          <N8AO aoRadius={3} intensity={3} distanceFalloff={1} halfRes />
+          <Bloom intensity={0.25} luminanceThreshold={0.9} mipmapBlur />
+          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          <Vignette offset={0.3} darkness={0.55} />
+        </EffectComposer>
       </Canvas>
       <Hud />
       <Card usedClaims={used} />
