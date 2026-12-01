@@ -125,9 +125,9 @@ export function World() {
       </mesh>
       {/* the ~30 m north–south passage between the temple row and the monastery row,
           turned with the site's ~7.5° rotation */}
-      <group position={[14, 0.01, -270]} rotation={[0, (-7.5 * Math.PI) / 180, 0]}>
+      <group position={[18, 0.01, -300]} rotation={[0, (-7.5 * Math.PI) / 180, 0]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <planeGeometry args={[30, 600]} />
+          <planeGeometry args={[30, 500]} />
           <meshStandardMaterial color="#b8a888" roughness={1} />
         </mesh>
       </group>

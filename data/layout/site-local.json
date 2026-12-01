@@ -3,10 +3,7 @@
   "origin": {
     "lat": 25.134835,
     "lon": 85.442666,
-    "what": "centroid of OSM way/76585091 (Temple 3 candidate)"
-  },
-  "omitted": {
-    "place:monastery-1a": "Not separately identifiable in OSM; omitted until traced from AR 1922-23 Pl. XVIII."
+    "what": "centre of OSM way/76585091 (Monastery 1A)"
   },
   "structures": [
     {
@@ -175,33 +172,33 @@
       }
     },
     {
-      "id": "place:temple-3",
+      "id": "place:monastery-1a",
       "x": 0.0,
       "z": -0.0,
-      "rot": -1.0,
+      "rot": -91.0,
       "footprint": {
         "osm": "way/76585091",
         "length": 51.1,
         "width": 45.6
       },
       "identification": {
-        "certainty": "conjecture",
-        "reasoning": "Large near-square outline (51 x 46 m) elongated N-S, south-west of Monastery 1; shape resembles the Temple 3 terrace on EC 1919-20 Pl. II. Could instead be Monastery 1A — unresolved."
+        "certainty": "inferred",
+        "reasoning": "Overlay of AR 1922-23 Pl. XVIII: Monastery 1A is drawn south-west of Monastery 1, its long axis north-south (plan ~500 x 613 px) with its entrance on the north; this outline is 46 x 51 m, long axis north-south, in the same position. 1A and 1B are the only monasteries not facing west (Wikipedia). See research_notes/overlay_1922-23.md."
       }
     },
     {
       "id": "place:monastery-1b",
       "x": -28.0,
       "z": -12.7,
-      "rot": -1.0,
+      "rot": -91.0,
       "footprint": {
         "osm": "way/76585094",
         "length": 32.0,
         "width": 20.2
       },
       "identification": {
-        "certainty": "conjecture",
-        "reasoning": "Small outline (32 x 20 m) south-west of Monastery 1, consistent with 1B's position on AR 1922-23 Pl. XVIII and its small courtyard (26 x 15 ft). Unresolved."
+        "certainty": "inferred",
+        "reasoning": "Overlay of AR 1922-23 Pl. XVIII: Monastery 1B is drawn immediately west of 1A and slightly north of it, long axis north-south (~281 x 425 px); this outline (20 x 32 m) sits west-north-west of the 1A outline. Entrance stair on its north side."
       }
     },
     {
@@ -232,6 +229,16 @@
       "identification": {
         "certainty": "conjecture",
         "reasoning": "Not in OSM. 'To the east', outside the enclosure (Wikipedia); placed east of Monastery 7 — conjecture."
+      }
+    },
+    {
+      "id": "place:temple-3",
+      "x": -77.3,
+      "z": -4.7,
+      "rot": -4.9,
+      "identification": {
+        "certainty": "conjecture",
+        "reasoning": "Not in OSM. Two independent estimates agree within ~4 m: (a) AR 1922-23 Pl. XVIII draws the 'main stupa line' west of Monastery 1B, putting the main stupa ~45 m west of 1B's centre; (b) extending the mapped west row of temples (12, 13, 14) south to this latitude gives x ~ -78 m. Position is an estimate; the terrace itself is not mapped."
       }
     }
   ]

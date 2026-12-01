@@ -35,8 +35,8 @@ function Walker() {
       camera.position.set(flyTo.x - 70, 22, flyTo.z + 45);
       camera.lookAt(flyTo.x, 4, flyTo.z);
     } else if (camera.position.y > 50) {
-      camera.position.set(-5, EYE, 70); // south of the site, at the foot of the passage
-      camera.lookAt(10, EYE, -100);
+      camera.position.set(8, EYE, -45); // south end of the passage, just north of Monastery 1A
+      camera.lookAt(30, EYE, -250);
     }
   }, [camera, flyTo]);
 
