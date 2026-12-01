@@ -25,6 +25,7 @@ function sashGeo() {
 }
 const ARM = new THREE.CapsuleGeometry(0.042, 0.5, 3, 6).translate(0, -0.29, 0); // pivot at the shoulder
 const LEG = new THREE.CapsuleGeometry(0.05, 0.5, 3, 6).translate(0, -0.3, 0); // pivot at the hip
+const CHAIR = new THREE.CylinderGeometry(0.2, 0.17, 0.18, 10).translate(0, 0.09, 0);
 const PULPIT = new THREE.BoxGeometry(1.4, 0.45, 1.2).translate(0, 0.225, 0);
 const HEAD = new THREE.SphereGeometry(0.1, 12, 10).scale(0.92, 1.08, 1);
 
@@ -35,7 +36,7 @@ export function People() {
   const world = useMemo(() => buildWorld(buildStructures(), year), [Math.round(year / 5)]); // eslint-disable-line
   const n = world.agents.length;
   const refs = {
-    robe: useRef<THREE.InstancedMesh>(null!), sash: useRef<THREE.InstancedMesh>(null!), head: useRef<THREE.InstancedMesh>(null!),
+    chair: useRef<THREE.InstancedMesh>(null!), robe: useRef<THREE.InstancedMesh>(null!), sash: useRef<THREE.InstancedMesh>(null!), head: useRef<THREE.InstancedMesh>(null!),
     armL: useRef<THREE.InstancedMesh>(null!), armR: useRef<THREE.InstancedMesh>(null!), legL: useRef<THREE.InstancedMesh>(null!), legR: useRef<THREE.InstancedMesh>(null!),
   };
   const geos = useMemo(() => ({ robe: robeGeo(), sash: sashGeo() }), []);
@@ -51,6 +52,7 @@ export function People() {
     world.agents.forEach((a, i) => {
       refs.robe.current.setColorAt(i, a.robe);
       refs.sash.current.setColorAt(i, a.lay ? a.robe : darker.copy(a.robe).multiplyScalar(0.82));
+      refs.chair.current.setColorAt(i, new THREE.Color("#a07a44"));
       for (const k of ["head", "armL", "armR", "legL", "legR"] as const) refs[k].current.setColorAt(i, a.lay && (k === "armL" || k === "armR") ? a.skin : a.skin);
     });
     for (const k of Object.keys(refs) as (keyof typeof refs)[]) if (refs[k].current.instanceColor) refs[k].current.instanceColor!.needsUpdate = true;
@@ -84,7 +86,10 @@ export function People() {
       // body frame
       q.setFromEuler(e.set(0, s.heading, 0));
       const bob = walk ? Math.abs(Math.cos(s.walkPhase * 2.1)) * 0.025 : 0;
-      const baseY = s.pos.y + bob;
+      // the meal is taken on individual low rattan chairs ~7 in high (Yijing)
+      const chair = s.act === "meal" && sit;
+      refs.chair.current.setMatrixAt(i, chair ? p.compose(v.set(s.pos.x, s.pos.y, s.pos.z), q, sc.set(1, 1, 1)) : ZERO);
+      const baseY = s.pos.y + bob + (chair ? 0.18 : 0);
       m.compose(v.set(s.pos.x, baseY, s.pos.z), q, sc.set(h * (sit ? 1.3 : 1), h * (sit ? 0.62 : 1) + breathe, h * (sit ? 1.35 : 1)));
       refs.robe.current.setMatrixAt(i, m);
       refs.sash.current.setMatrixAt(i, a.role === "pureMan" ? ZERO : m);
@@ -126,6 +131,7 @@ export function People() {
     <group>
       {/* preaching seats: low brick-and-timber platforms with a cushion (form by analogy) */}
       <instancedMesh ref={pulpit} args={[PULPIT, mats.seat, Math.max(1, world.pulpits.length)]} castShadow receiveShadow />
+      <instancedMesh ref={refs.chair} args={[CHAIR, mats.cloth, n]} {...common} />
       <instancedMesh ref={refs.robe} args={[geos.robe, mats.cloth, n]} {...common} />
       <instancedMesh ref={refs.sash} args={[geos.sash, mats.cloth, n]} {...common} />
       <instancedMesh ref={refs.head} args={[HEAD, mats.skin, n]} {...common} />

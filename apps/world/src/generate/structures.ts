@@ -44,7 +44,9 @@ export interface MonasteryPlan {
   front: number;
   /** shrine image position (east) */
   shrineX: number;
-  doors: { x: number; z: number; nx: number; nz: number }[];
+  doors: { x: number; z: number; nx: number; nz: number; w: number }[];
+  /** floor levels of the cell storeys, cell depth, hearth positions */
+  floors: number[]; cellDepth: number; hearths: { x: number; z: number }[];
 }
 
 /* ───────────── helpers ───────────── */
@@ -395,7 +397,7 @@ function monastery(id: string, mapped?: [number, number]) {
       }
       // door frame with timber lintel and corbelling (kit), and the wall above it, on every floor
       const dx = s.axis === "x" ? c : lineAt + nrm[0] * 0.45, dz = s.axis === "x" ? lineAt + nrm[1] * 0.45 : c;
-      doors.push({ x: dx + nrm[0] * 0.6, z: dz + nrm[1] * 0.6, nx: nrm[0], nz: nrm[1] });
+      doors.push({ x: dx + nrm[0] * 0.6, z: dz + nrm[1] * 0.6, nx: nrm[0], nz: nrm[1], w: w - pt });
       for (let f = 0; f < n; f++) {
         put(standing, "door", cellCert, mat4(dx, lvl(f), dz, facing(nrm[0], nrm[1])));
         const y = lvl(f) + 2.66, top = sh.value - 2.66;
@@ -621,6 +623,8 @@ function monastery(id: string, mapped?: [number, number]) {
     hx, hz, L0, COURT,
     ring: { x: (inner.x + court.x + PW) / 2, z: (inner.z + court.z + PW) / 2 },
     court, front: -hx - 5.5 - 2.2 - 1.5, shrineX: small ? court.x : hx + 2.5, doors,
+    floors: Array.from({ length: n }, (_, f) => lvl(f)), cellDepth: depth,
+    hearths: Array.from({ length: Math.min(ovens, 4) }, (_, i) => ({ x: court.x * 0.35, z: -3 + i * 2.2 })),
   };
   return { used, standing, ruin, mound: moundParts, plan };
 }
