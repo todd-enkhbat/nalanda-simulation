@@ -32,3 +32,8 @@ precinct; SRTM records today's surface.
   CC0 1.0 (https://quaternius.com/packs/universalanimationlibrary.html, via OpenGameArt). Dressed in robes, given a
   face, and extended with seated (cross-legged, low stool), teaching and añjali poses by
   `tools/blender/build_people.py` → `apps/world/public/people/people.glb`.
+
+## Gaussian splats
+- Splat rendering: **Spark** (`@sparkjsdev/spark`, MIT, World Labs). Tree and palm canopies near the precinct are
+  generated as splats in code (atmosphere, not capture). A captured splat of today's ruins can be dropped into
+  `apps/world/public/splats/` (see `scene/Splats.tsx`); none ships, as no openly licensed Nālandā capture exists.

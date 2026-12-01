@@ -46,7 +46,15 @@ Clouds are drawn from the weather model; their shapes are atmosphere.
   by building.
 - Weather, trees, ponds other than the one west of Temple 3, grass, sounds: atmosphere.
 
-## Why not Gaussian splats or AI world models
+## Gaussian splats in the app
+Tree and palm canopies within ~480 m of the precinct are Gaussian splats (Spark renderer), generated from the same
+layout as the polygon trees, which remain as shadow casters and as the distant trees. For the "ruins today" end of
+the timeline, put a capture (Scaniverse/Polycam/Luma phone scan, drone photogrammetry, or a World Labs Marble scene
+made from your own site photos) at `apps/world/public/splats/ruins-today.spz` with
+`ruins-today.json` = `{ "url": "splats/ruins-today.spz", "position": [x, y, z], "rotationY": 0, "scale": 1 }`;
+it appears once the year is past the excavations.
+
+## Why the reconstruction itself is not splats or a world model
 Splats capture what exists today (the ruins) and need on-site photography; world models invent plausible detail with
 no link to evidence. Both are useful for the **ruins today** end of the slider (a future step: a phone or drone capture
 of the site), but the reconstruction itself has to stay traceable to sources, so it is generated from the claims.

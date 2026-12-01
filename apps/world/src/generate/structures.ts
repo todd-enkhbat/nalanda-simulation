@@ -11,6 +11,7 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { kit, RUN } from "./kit";
 import { BUILT, DEFAULT_BUILT, type Built } from "./chronology";
 import type { Certainty } from "@nalanda/schema";
@@ -52,8 +53,15 @@ export interface MonasteryPlan {
 /* ───────────── helpers ───────────── */
 
 const FT = 0.3048;
-const box = (w: number, h: number, d: number, x: number, y: number, z: number) =>
-  new THREE.BoxGeometry(Math.max(w, 0.01), Math.max(h, 0.01), Math.max(d, 0.01)).translate(x, y + h / 2, z);
+/**
+ * A block with chamfered (slightly rounded) arrises: brick and plaster edges are never razor-sharp, and the
+ * narrow bevel catches the light the way worn masonry does.
+ */
+const box = (w: number, h: number, d: number, x: number, y: number, z: number) => {
+  w = Math.max(w, 0.01); h = Math.max(h, 0.01); d = Math.max(d, 0.01);
+  const r = Math.min(0.045, Math.min(w, h, d) * 0.2);
+  return (r < 0.008 ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, 1, r)).translate(x, y + h / 2, z);
+};
 const cyl = (rTop: number, rBot: number, h: number, x: number, y: number, z: number, seg = 12) =>
   new THREE.CylinderGeometry(rTop, rBot, h, seg).translate(x, y + h / 2, z);
 const dome = (r: number, x: number, y: number, z: number) =>

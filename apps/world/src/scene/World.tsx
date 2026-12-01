@@ -16,6 +16,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Distant } from "./Distant";
 import { Chatter } from "./Chatter";
 import { Crowd } from "./Crowd";
+import { SparkLayer, RuinsCapture } from "./Splats";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
 import { buildStructures, stateAt, type Kind, type Structure } from "../generate/structures";
@@ -120,7 +121,33 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
 export function World() {
   const structures = useMemo(() => buildStructures(), []);
   const mats = useMaterials();
-  const { dayOfYear, hour, weather: wkind } = useStore();
+  // only the atmosphere follows the clock every frame; everything else re-renders on its own state
+  return (
+    <>
+      <Atmosphere mats={mats} />
+      <Landscape structures={structures} />
+      <SparkLayer />
+      <RuinsCapture />
+      <People />
+      <Crowd />
+      <Clock />
+      <Labels />
+      <Chatter />
+      <Vegetation structures={structures} />
+      <WeatherFx />
+      <Lamps />
+      <Soundscape />
+      <Interiors />
+      <Footprints />
+      {structures.map((s) => (
+        <StructureView key={s.id} s={s} mats={mats} />
+      ))}
+    </>
+  );
+}
+
+function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
+  const dayOfYear = useStore((s) => s.dayOfYear), hour = useStore((s) => s.hour), wkind = useStore((s) => s.weather);
   const w = weatherAt(dayOfYear, hour, wkind);
   const sun = sunVector(dayOfYear, hour);
   (window as any).__sun = sun;
@@ -161,9 +188,9 @@ export function World() {
       <Sky distance={40000} sunPosition={sunPos} turbidity={2 + 5 * w.haze + 3 * w.cloud} rayleigh={1.7 + (1 - day) * 1.5} mieCoefficient={0.004 + 0.006 * w.haze} mieDirectionalG={0.86} />
       <Distant />
       <hemisphereLight args={["#dfe8ff", "#7a6446", 0.1 + 0.3 * day + 0.35 * day * (1 - sunDim)]} />
-      <ambientLight intensity={0.06 + 0.04 * (1 - day)} color="#8090c0" />
+      <ambientLight intensity={0.06 + 0.12 * (1 - day)} color="#8090c0" />
       {/* moonlight when the sun is down */}
-      <directionalLight position={[centre[0] - 300, 400, centre[2] + 200]} intensity={0.35 * (1 - day) * (1 - w.cloud * 0.7)} color="#9fb3e0" />
+      <directionalLight position={[centre[0] - 300, 400, centre[2] + 200]} intensity={0.55 * (1 - day) * (1 - w.cloud * 0.7)} color="#9fb3e0" />
       <primitive object={target.current} />
       <directionalLight
         ref={sunLight}
@@ -181,25 +208,9 @@ export function World() {
         shadow-camera-near={1}
         shadow-camera-far={1400}
       />
-      {/* ground: dry-season fields around the precinct (1 texture tile = 1 m, shown at 6 m to avoid visible repeats up close) */}
-      <Landscape structures={structures} />
-      <People />
-      <Crowd />
-      <Clock />
-      <Labels />
-      <Chatter />
-      <Environment key={`${Math.round(hour * 2)}-${Math.round(dayOfYear / 15)}`} frames={1} resolution={128} environmentIntensity={0.55 * (0.25 + 0.75 * day)}>
+      <Environment key={`${Math.round(hour * 6)}-${Math.round(dayOfYear / 15)}`} frames={1} resolution={128} environmentIntensity={0.55 * (0.25 + 0.75 * day)}>
         <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
       </Environment>
-      <Vegetation structures={structures} />
-      <WeatherFx />
-      <Lamps />
-      <Soundscape />
-      <Interiors />
-      <Footprints />
-      {structures.map((s) => (
-        <StructureView key={s.id} s={s} mats={mats} />
-      ))}
     </>
   );
 }

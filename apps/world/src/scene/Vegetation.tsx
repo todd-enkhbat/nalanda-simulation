@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { Structure } from "../generate/structures";
 import { terrain, pondAt, avenue, distToLine } from "./terrain";
+import { SplatCrowns } from "./Splats";
 
 /**
  * Scattered trees around (not inside) the precinct. Purely atmospheric — not evidence:
@@ -135,7 +136,10 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
     const rr = rng(77);
     const shrubs = all.flatMap((t) => (rr() < 0.6 ? [{ x: t.x + (rr() - 0.5) * 12, z: t.z + (rr() - 0.5) * 12, s: 0.6 + rr() * 0.9, r: rr() * 6 }] : []))
       .filter((q) => !pondAt(q.x, q.z));
-    return { kinds, groups, p, palms, shrub: shrub(9), shrubs };
+    // near the precinct the canopies are Gaussian splats; the polygon crowns there only cast shadows
+    const near = (t: Spot) => Math.hypot(t.x - 40, t.z + 260) < 480;
+    const crowns = groups.flatMap((g, k) => g.filter(near).map((t) => ({ ...t, kind: k })));
+    return { kinds, groups, p, palms, shrub: shrub(9), shrubs, crowns, nearG: groups.map((g) => g.filter(near)), nearPalms: palms.filter(near).map((t) => ({ ...t, kind: 0 })), farPalms: palms.filter((t) => !near(t)), farG: groups.map((g) => g.filter((t) => !near(t))) };
   }, [structures]);
   const mats = useMemo(
     () => ({
@@ -145,6 +149,7 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
         new THREE.MeshStandardMaterial({ color: "#4a6c2e", roughness: 0.9, vertexColors: true }),
         new THREE.MeshStandardMaterial({ color: "#33522a", roughness: 0.9, vertexColors: true }),
       ],
+      shadowOnly: new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }),
       frond: new THREE.MeshStandardMaterial({ color: "#5a7034", roughness: 0.85, flatShading: true, side: THREE.DoubleSide }),
     }),
     [],
@@ -154,11 +159,13 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
       {data.kinds.map((k, i) => (
         <group key={i}>
           <Instanced geo={k.trunk} mat={mats.bark} spots={data.groups[i]} />
-          <Instanced geo={k.crown} mat={mats.leaf[i]} spots={data.groups[i]} />
+          <Instanced geo={k.crown} mat={mats.leaf[i]} spots={data.farG[i]} />
+          <Instanced geo={k.crown} mat={mats.shadowOnly} spots={data.nearG[i]} />
         </group>
       ))}
+      <SplatCrowns crowns={data.crowns} palms={data.nearPalms} />
       <Instanced geo={data.p.trunk} mat={mats.bark} spots={data.palms} />
-      <Instanced geo={data.p.crown} mat={mats.frond} spots={data.palms} />
+      <Instanced geo={data.p.crown} mat={mats.frond} spots={data.farPalms} />
       <Instanced geo={data.shrub} mat={mats.leaf[1]} spots={data.shrubs} />
     </>
   );

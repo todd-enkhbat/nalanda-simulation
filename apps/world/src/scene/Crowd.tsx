@@ -20,12 +20,13 @@ type Clip = "Idle_Loop" | "Idle_Talking_Loop" | "Walk_Loop" | "Walk_Formal_Loop"
 interface Slot {
   root: THREE.Object3D; mixer: THREE.AnimationMixer; actions: Map<string, THREE.AnimationAction>; current: string;
   agent: number; head: THREE.Bone | null; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
-  last: THREE.Vector3;
+  last: THREE.Vector3; sway: { uSway: { value: number }; uPhase: { value: number } };
 }
 
 function makeSlot(): Slot {
   const root = SkeletonUtils.clone(gltf.scene);
   const mats: Record<string, THREE.MeshStandardMaterial> = {};
+  const sway = { uSway: { value: 0 }, uPhase: { value: 0 } };
   const sash: THREE.Object3D[] = [];
   let head: THREE.Bone | null = null;
   root.traverse((o) => {
@@ -39,6 +40,21 @@ function makeSlot(): Slot {
       const name = mm.name;
       const c = (mats[name] ??= (mm as THREE.MeshStandardMaterial).clone());
       if (name === "Robe" || name === "Sash") c.roughness = 0.95;
+      if (name === "Robe" && !c.userData.sway) {
+        // the lower robe swings at the hem with each step (bind-pose offset, carried by the skinning)
+        c.userData.sway = true;
+        c.onBeforeCompile = (sh) => {
+          sh.uniforms.uSway = sway.uSway; sh.uniforms.uPhase = sway.uPhase;
+          sh.vertexShader = sh.vertexShader
+            .replace("#include <common>", "#include <common>\nuniform float uSway, uPhase;")
+            .replace("#include <skinning_vertex>", `
+              float hem = clamp((0.8 - position.y) / 0.6, 0.0, 1.0);
+              hem *= hem;
+              transformed.z += uSway * 0.055 * hem * sin(uPhase * 2.0 + position.x * 5.0);
+              transformed.x += uSway * 0.03 * hem * sin(uPhase * 2.0 + 1.57);
+              #include <skinning_vertex>`);
+        };
+      }
       return c;
     });
     m.material = Array.isArray(m.material) ? cloned : cloned[0];
@@ -47,7 +63,7 @@ function makeSlot(): Slot {
   const mixer = new THREE.AnimationMixer(root);
   const actions = new Map(gltf.animations.map((c) => [c.name, mixer.clipAction(c)]));
   root.visible = false;
-  return { root, mixer, actions, current: "", agent: -1, head, mats, sash, last: new THREE.Vector3() };
+  return { root, mixer, actions, current: "", agent: -1, head, mats, sash, last: new THREE.Vector3(), sway };
 }
 
 export function Crowd() {
@@ -121,7 +137,8 @@ export function Crowd() {
         const next = s.actions.get(clip)!;
         const prev = s.current ? s.actions.get(s.current) : undefined;
         next.reset().setEffectiveWeight(1).play();
-        if (prev) prev.crossFadeTo(next, s.current === "" ? 0 : 0.35, false);
+        const slow = clip.startsWith("Sit") || s.current.startsWith("Sit");
+        if (prev) prev.crossFadeTo(next, s.current === "" ? 0 : slow ? 0.7 : 0.35, false);
         // desynchronise people doing the same thing
         if (!prev) next.time = (i * 0.737) % next.getClip().duration;
         s.current = clip;
@@ -129,6 +146,10 @@ export function Crowd() {
       const cur = s.actions.get(s.current)!;
       cur.timeScale = pose === "walk" ? THREE.MathUtils.clamp(v / 1.25, 0.6, 3) : 1;
       s.mixer.update(dt);
+      // hem swing follows the gait; a faint stir in the breeze otherwise
+      const walking = pose === "walk";
+      s.sway.uSway.value += ((walking ? 1 : 0.12) - s.sway.uSway.value) * Math.min(1, dt * 3);
+      s.sway.uPhase.value = walking ? (cur.time / cur.getClip().duration) * Math.PI * 2 : t * 0.8 + i;
       // gaze: turn the head toward the visitor on top of the animation
       if (s.head) s.head.quaternion.multiply(yaw.setFromAxisAngle(Y, LIVE.headYaw[i] * 0.8));
     }

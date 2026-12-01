@@ -2,7 +2,7 @@ import { StrictMode, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
-import { EffectComposer, N8AO, Bloom, Vignette, ToneMapping } from "@react-three/postprocessing";
+import { EffectComposer, N8AO, Bloom, Vignette, ToneMapping, SMAA, HueSaturation, BrightnessContrast } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import { World } from "./scene/World";
 import { Player } from "./scene/Player";
@@ -27,10 +27,13 @@ function App() {
         <World />
         <Player />
         <EffectComposer multisampling={4}>
-          <N8AO aoRadius={3} intensity={3} distanceFalloff={1} halfRes />
+          <N8AO aoRadius={2.2} intensity={2.4} distanceFalloff={1} quality="medium" />
           <Bloom intensity={0.25} luminanceThreshold={0.9} mipmapBlur />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-          <Vignette offset={0.3} darkness={0.55} />
+          <HueSaturation saturation={0.08} />
+          <BrightnessContrast contrast={0.06} />
+          <Vignette offset={0.3} darkness={0.45} />
+          <SMAA />
         </EffectComposer>
       </Canvas>
       <Hud />
