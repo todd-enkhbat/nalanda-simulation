@@ -90,3 +90,4 @@ canvas { display: block; }
 .evidence blockquote { margin: 6px 0 4px 10px; padding-left: 10px; border-left: 2px solid var(--accent); color: var(--ink); font-style: italic; }
 .evidence a { color: var(--accent); }
 .empty { color: var(--muted); }
+.flying { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); padding: 4px 12px; border-radius: 999px; background: var(--panel); font: 12px ui-sans-serif, system-ui, sans-serif; color: var(--muted); }

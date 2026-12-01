@@ -293,8 +293,11 @@ function monastery(id: string, mapped?: [number, number]) {
   for (const [si, s] of sides.entries()) {
     const k = Math.max(1, Math.round((total * s.len) / perimeter));
     const w = s.len / k;
+    // the entrance (west) and shrine (east) ranges keep a clear passage through their centre
+    const inPassage = (a: number, b: number) => si >= 2 && b > -gate / 2 && a < gate / 2;
     for (let i = 0; i <= k; i++) {
       const p = -s.len / 2 + i * w;
+      if (inPassage(p - 0.4, p + 0.4)) continue;
       const part = (h: number) =>
         s.axis === "x" ? box(0.8, h, depth, p, 0, s.fixed) : box(depth, h, 0.8, s.fixed, 0, p);
       standing.push({ kind: "brick", certainty: cellCert, geo: part(cellH) });
@@ -303,8 +306,7 @@ function monastery(id: string, mapped?: [number, number]) {
     // Inner cell wall with a door per cell (skip the entrance cell on the west, shrine cell on the east)
     for (let i = 0; i < k; i++) {
       const c = -s.len / 2 + (i + 0.5) * w;
-      const isMiddle = i === Math.floor(k / 2);
-      if (isMiddle && si >= 2) continue; // passage through east/west ranges
+      if (inPassage(c - w / 2, c + w / 2)) continue; // passage through east/west ranges
       const door = 1.1;
       const seg = (w - door) / 2;
       for (const off of [-(door / 2 + seg / 2), door / 2 + seg / 2]) {
@@ -349,7 +351,11 @@ function monastery(id: string, mapped?: [number, number]) {
   const ring: [number, number][] = [];
   const nx = posts(2 * court.x), nz = posts(2 * court.z);
   for (let i = 0; i <= nx; i++) { const x = -court.x + (i * 2 * court.x) / nx; ring.push([x, -court.z], [x, court.z]); }
-  for (let i = 1; i < nz; i++) { const z = -court.z + (i * 2 * court.z) / nz; ring.push([-court.x, z], [court.x, z]); }
+  for (let i = 1; i < nz; i++) {
+    const z = -court.z + (i * 2 * court.z) / nz;
+    if (Math.abs(z) < gate / 2 + 0.4) continue; // open bay in line with the entrance and the shrine
+    ring.push([-court.x, z], [court.x, z]);
+  }
   for (const [x, z] of ring) {
     standing.push({ kind: "stone", certainty: postCert, geo: box(0.6, 0.45, 0.6, x, 0, z) });
     ruin.push({ kind: "stone", certainty: postCert, geo: box(0.6, 0.45, 0.6, x, 0, z) });
@@ -394,9 +400,12 @@ function monastery(id: string, mapped?: [number, number]) {
 
   // SW corner stair block (attested type across monasteries)
   const stairCert: Certainty = /sw|south-west|southwest/.test(text(id, "stairLocation")) ? "attested" : "analogy";
-  for (let i = 0; i < 8; i++) {
-    const h = ((i + 1) / 8) * sh.value * Math.min(n, 2);
-    standing.push({ kind: "brick", certainty: stairCert, geo: box(2.2, h, 1.0, -court.x + 1.5, 0, court.z - 1.2 - i * 1.0) });
+  {
+    const top = sh.value * Math.min(n, 2), ns = Math.ceil(top / 0.25), tread = Math.min(0.3, (court.z - 3) / ns);
+    for (let i = 0; i < ns; i++) {
+      const h = ((i + 1) / ns) * top;
+      standing.push({ kind: "brick", certainty: stairCert, geo: box(2.2, h, tread, -court.x + 1.5, 0, court.z - 1.2 - i * tread) });
+    }
   }
 
   // Well (attested position where stated)
@@ -478,9 +487,11 @@ function temple3() {
   standing.push({ kind: "brick", certainty: "conjecture", geo: cyl(0.6, 3.4, 7, 0, y + 5, 0, 4).rotateY(Math.PI / 4) });
   // great north stair (attested for the 5th and 6th stupas)
   const run = 22, rise = y - tiers[3].h * scale;
-  for (let i = 0; i < 14; i++) {
-    const h = ((i + 1) / 14) * rise;
-    const g = box(7, h, run / 14, 0, 0, -tiers[0].s / 2 - run + (i + 0.5) * (run / 14));
+  const nSteps = Math.ceil(rise / 0.25); // walkable risers; the attested stair's riser height is not recorded
+  const runLen = Math.max(run, nSteps * 0.3);
+  for (let i = 0; i < nSteps; i++) {
+    const h = ((i + 1) / nSteps) * rise;
+    const g = box(7, h, runLen / nSteps, 0, 0, -tiers[0].s / 2 - runLen + (i + 0.5) * (runLen / nSteps));
     standing.push({ kind: "brick", certainty: "attested", geo: g });
     ruin.push({ kind: "brick", certainty: "attested", geo: g.clone() });
   }
@@ -531,8 +542,9 @@ function shrineTemple(id: string, opts: { platform: number; height: number; corn
     }
   }
   // east stair (attested for Temples 12 and 13)
-  for (let i = 0; i < 10; i++) {
-    const g = box(14 / 10, ((i + 1) / 10) * h, 7, side / 2 + 14 - (i + 0.5) * (14 / 10), 0, 0);
+  const ns = Math.ceil(h / 0.22);
+  for (let i = 0; i < ns; i++) {
+    const g = box(14 / ns, ((i + 1) / ns) * h, 7, side / 2 + 14 - (i + 0.5) * (14 / ns), 0, 0);
     standing.push({ kind: "brick", certainty: "attested", geo: g });
     ruin.push({ kind: "brick", certainty: "attested", geo: g.clone() });
   }

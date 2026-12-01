@@ -2,11 +2,23 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { PointerLockControls, OrbitControls } from "@react-three/drei";
+import { computeBoundsTree, acceleratedRaycast } from "three-mesh-bvh";
 import { useStore } from "../store";
 
-const EYE = 1.6;
+// BVH-accelerated raycasts: the merged building meshes are large, and we cast several rays per frame.
+(THREE.BufferGeometry.prototype as any).computeBoundsTree = computeBoundsTree;
+THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
-/** First-person walk (pointer lock + WASD) or top-down plan view. */
+const EYE = 1.6; // eye height above the feet
+const STEP = 0.45; // highest ledge you can step onto without jumping
+const RADIUS = 0.35; // body radius for wall collision
+const GRAVITY = 22;
+const JUMP = 5.5;
+
+/** Ground-level start: west of Monastery 1, facing its entrance stair. */
+export const START = { pos: new THREE.Vector3(-8, EYE, -41.5), look: new THREE.Vector3(18.1, 2.4, -44.9) };
+
+/** First-person walk (pointer lock + WASD, gravity, solid walls) or top-down plan view. */
 export function Player() {
   const mode = useStore((s) => s.mode);
   return mode === "plan" ? <PlanCamera /> : <Walker />;
@@ -21,44 +33,74 @@ function PlanCamera() {
   return <OrbitControls target={[40, 0, -260]} maxPolarAngle={Math.PI / 2.2} />;
 }
 
+/** Every building mesh currently in the scene (they swap with the year), with a BVH built on first use. */
+function colliders(scene: THREE.Scene) {
+  const out: THREE.Mesh[] = [];
+  scene.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !m.userData.entityId || !m.visible) return;
+    const g = m.geometry as any;
+    if (!g.boundsTree) g.computeBoundsTree();
+    out.push(m);
+  });
+  return out;
+}
+
 function Walker() {
   const { camera, scene } = useThree();
   const keys = useRef<Record<string, boolean>>({});
   const setLocked = useStore((s) => s.setLocked);
   const select = useStore((s) => s.select);
-  const ray = useRef(new THREE.Raycaster());
+  const flying = useStore((s) => s.flying);
+  const setFlying = useStore((s) => s.setFlying);
+  const ray = useRef(Object.assign(new THREE.Raycaster(), { firstHitOnly: true }));
+  const vy = useRef(0);
+  const grounded = useRef(false);
+  const solids = useRef<THREE.Mesh[]>([]);
+  const frame = useRef(0);
+
+  if (import.meta.env.DEV) (window as any).__camera = camera; // for scripted checks in development
 
   const flyTo = useStore((s) => s.flyTo);
   const started = useRef(false);
   useEffect(() => {
     if (flyTo) {
-      // stand on the passage side, slightly raised, looking at the structure
+      // jump to a viewpoint above the passage side of the structure, hovering until F
+      setFlying(true);
       camera.position.set(flyTo.x - 70, 22, flyTo.z + 45);
       camera.lookAt(flyTo.x, 4, flyTo.z);
     } else if (!started.current || camera.position.y > 50) {
       started.current = true;
-      // establishing view from above the south-west corner, looking up the monastery row (press C to descend)
-      camera.position.set(-70, 28, 30);
-      camera.lookAt(40, 0, -220);
+      camera.position.copy(START.pos);
+      camera.lookAt(START.look);
     }
-  }, [camera, flyTo]);
+  }, [camera, flyTo, setFlying]);
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       keys.current[e.code] = true;
       if (e.code === "KeyE") inspect();
+      if (e.code === "KeyF") {
+        setFlying(!useStore.getState().flying);
+        vy.current = 0;
+      }
+      if (e.code === "Space" && !useStore.getState().flying && grounded.current) vy.current = JUMP;
     };
     const up = (e: KeyboardEvent) => (keys.current[e.code] = false);
     const click = () => {
       if (document.pointerLockElement) inspect();
     };
     const inspect = () => {
-      ray.current.setFromCamera(new THREE.Vector2(0, 0), camera);
-      const hit = ray.current.intersectObjects(scene.children, true).find((h) => {
+      const r = ray.current;
+      r.firstHitOnly = false;
+      r.far = Infinity;
+      r.setFromCamera(new THREE.Vector2(0, 0), camera);
+      const hit = r.intersectObjects(scene.children, true).find((h) => {
         let o: THREE.Object3D | null = h.object;
         while (o && !o.userData.entityId) o = o.parent;
         return !!o;
       });
+      r.firstHitOnly = true;
       let o: THREE.Object3D | null = hit?.object ?? null;
       while (o && !o.userData.entityId) o = o.parent;
       select(o ? o.userData.entityId : null);
@@ -71,31 +113,86 @@ function Walker() {
       window.removeEventListener("keyup", up);
       window.removeEventListener("mousedown", click);
     };
-  }, [camera, scene, select]);
+  }, [camera, scene, select, setFlying]);
 
-  useFrame((_, dt) => {
+  const tmp = useRef({ fwd: new THREE.Vector3(), right: new THREE.Vector3(), move: new THREE.Vector3(), o: new THREE.Vector3(), d: new THREE.Vector3() });
+
+  /** Highest surface under (x, z) that is no higher than `maxY`; 0 if none (the open ground). */
+  const groundAt = (x: number, z: number, maxY: number) => {
+    const r = ray.current;
+    r.set(tmp.current.o.set(x, maxY, z), tmp.current.d.set(0, -1, 0));
+    r.far = maxY + 1;
+    const h = r.intersectObjects(solids.current, false)[0];
+    return Math.max(0, h ? h.point.y : 0);
+  };
+
+  /** Slide the horizontal move along any wall it would push into (rays at knee, waist and eye height). */
+  const collide = (feet: THREE.Vector3, move: THREE.Vector3) => {
+    const r = ray.current;
+    for (let pass = 0; pass < 2; pass++) {
+      const len = move.length();
+      if (len < 1e-6) return;
+      const dir = tmp.current.d.copy(move).divideScalar(len);
+      let blocked: THREE.Intersection | undefined;
+      for (const hgt of [STEP + 0.1, 1.2, EYE]) {
+        r.set(tmp.current.o.set(feet.x, feet.y + hgt, feet.z), dir);
+        r.far = len + RADIUS;
+        const h = r.intersectObjects(solids.current, false)[0];
+        if (h && h.face && (!blocked || h.distance < blocked.distance)) blocked = h;
+      }
+      if (!blocked) return;
+      const n = blocked.face!.normal.clone().transformDirection(blocked.object.matrixWorld);
+      n.y = 0;
+      if (n.lengthSq() < 1e-6) return;
+      n.normalize();
+      const into = move.dot(n);
+      if (into < 0) move.addScaledVector(n, -into); // keep only the sliding component
+      const gap = blocked.distance - RADIUS;
+      if (gap < 0) move.addScaledVector(n, -gap * 0.5); // push back out if already too close
+    }
+  };
+
+  if (import.meta.env.DEV) (window as any).__walk = { groundAt, solids, scene };
+
+  useFrame((_, dtRaw) => {
+    const dt = Math.min(dtRaw, 0.05);
+    if (frame.current++ % 20 === 0) solids.current = colliders(scene);
     const k = keys.current;
-    const speed = (k.ShiftLeft || k.ShiftRight ? 18 : 5) * Math.min(dt, 0.1);
-    const fwd = new THREE.Vector3();
+    const { fwd, right, move } = tmp.current;
+    const speed = (k.ShiftLeft || k.ShiftRight ? (flying ? 30 : 9) : flying ? 8 : 4.2) * dt;
     camera.getWorldDirection(fwd);
     fwd.y = 0;
     fwd.normalize();
-    const right = new THREE.Vector3().crossVectors(fwd, camera.up).normalize();
-    const move = new THREE.Vector3();
+    right.crossVectors(fwd, camera.up).normalize();
+    move.set(0, 0, 0);
     if (k.KeyW || k.ArrowUp) move.add(fwd);
     if (k.KeyS || k.ArrowDown) move.sub(fwd);
     if (k.KeyD || k.ArrowRight) move.add(right);
     if (k.KeyA || k.ArrowLeft) move.sub(right);
-    if (move.lengthSq()) camera.position.addScaledVector(move.normalize(), speed);
-    if (k.Space) camera.position.y += speed;
-    if (k.KeyC) camera.position.y = Math.max(EYE, camera.position.y - speed);
+    if (move.lengthSq()) move.normalize().multiplyScalar(speed);
+
+    if (flying) {
+      camera.position.add(move);
+      if (k.Space) camera.position.y += speed;
+      if (k.KeyC) camera.position.y = Math.max(EYE, camera.position.y - speed);
+      return;
+    }
+
+    const feet = camera.position.clone();
+    feet.y -= EYE;
+    collide(feet, move);
+    feet.add(move);
+    // gravity, landing, and stepping onto stairs/ledges up to STEP high
+    const ground = groundAt(feet.x, feet.z, feet.y + STEP);
+    vy.current -= GRAVITY * dt;
+    feet.y += vy.current * dt;
+    if (feet.y <= ground) {
+      feet.y = ground;
+      vy.current = 0;
+      grounded.current = true;
+    } else grounded.current = feet.y - ground < 0.05;
+    camera.position.set(feet.x, feet.y + EYE, feet.z);
   });
 
-  return (
-    <PointerLockControls
-      selector="#walk"
-      onLock={() => setLocked(true)}
-      onUnlock={() => setLocked(false)}
-    />
-  );
+  return <PointerLockControls selector="#walk" onLock={() => setLocked(true)} onUnlock={() => setLocked(false)} />;
 }

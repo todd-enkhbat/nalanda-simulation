@@ -1,11 +1,14 @@
 import * as THREE from "three";
+import { resolve } from "@nalanda/timeline";
+import { db } from "../content";
 
 /**
  * Procedurally painted surface textures (no downloaded assets).
  * Every texture covers 1 × 1 m of surface; geometry carries metre-scale UVs (see generate/uv.ts).
  *
  * Brick: Nālandā's fired bricks are large and thin (roughly 30–40 × 20–25 × 5–6 cm in the ASI reports),
- * laid in thin mud/lime joints. Painted as 16 courses and 3 bricks per metre, running bond; the brick tile spans 2 × 2 m.
+ * laid in thin mud joints. Brick size comes from the site-wide brickSize claim (15 × 9 × 3 in, attested);
+ * stretcher faces in running bond; the texture tile spans 2 × 2 m.
  */
 
 function rng(seed: number) {
@@ -60,10 +63,23 @@ function canvasTex(size: number, paint: (img: ImageData) => void, srgb: boolean)
 
 export interface Surface { map: THREE.Texture; bump: THREE.Texture; rough: THREE.Texture }
 
+/** Brick length and thickness in metres from the best-ranked site claim (fallback 15 × 3 in). */
+export function brickSize(): { length: number; thickness: number; claim?: string } {
+  const IN = 0.0254;
+  const r = resolve(db.claimIndex, "place:nalanda-site", "brickSize");
+  for (const c of r ? [r.claim, ...r.others] : []) {
+    const v = c.value as { l_in?: number; t_in?: number };
+    if (v && typeof v.l_in === "number" && typeof v.t_in === "number") return { length: v.l_in * IN, thickness: v.t_in * IN, claim: c.id };
+  }
+  return { length: 15 * IN, thickness: 3 * IN };
+}
+
 function brick(size = 2048): Surface {
-  // texture spans 2 × 2 m
-  const courses = 32, perRow = 6;
-  const ch = size / courses, bw = size / perRow, joint = 3;
+  // texture spans 2 × 2 m; mud joints ~8 mm
+  const TILE = 2, J = 0.008;
+  const b = brickSize();
+  const courses = Math.round(TILE / (b.thickness + J)), perRow = Math.round(TILE / (b.length + J));
+  const ch = size / courses, bw = size / perRow, joint = Math.max(2, Math.round((J / TILE) * size));
   const n = fbm(size, 11), grain = fbm(size, 29, [64, 128, 256]);
   const r = rng(7);
   const tint = Array.from({ length: courses * perRow }, () => [r(), r(), r()]);

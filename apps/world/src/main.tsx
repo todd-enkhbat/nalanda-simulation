@@ -18,7 +18,7 @@ function App() {
     <>
       <Canvas
         shadows
-        camera={{ fov: 70, near: 0.1, far: 5000, position: [-70, 28, 30] }}
+        camera={{ fov: 70, near: 0.1, far: 5000, position: [-8, 1.6, -41.5] }}
         gl={{ antialias: true, toneMapping: THREE.NoToneMapping }}
         dpr={[1, 2]}
       >

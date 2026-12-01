@@ -9,6 +9,9 @@ interface State {
   mode: Mode;
   selected: string | null;
   locked: boolean;
+  /** Free flight (no gravity/collision) vs walking on the ground. */
+  flying: boolean;
+  setFlying: (f: boolean) => void;
   /** One-shot camera jump request (world x,z of a structure). */
   flyTo: { x: number; z: number; n: number } | null;
   goTo: (x: number, z: number) => void;
@@ -27,6 +30,8 @@ export const useStore = create<State>((set) => ({
   mode: "reconstruction",
   selected: null,
   locked: false,
+  flying: false,
+  setFlying: (flying) => set({ flying }),
   flyTo: null,
   goTo: (x, z) => set((s) => ({ flyTo: { x, z, n: (s.flyTo?.n ?? 0) + 1 }, mode: s.mode === "plan" ? "reconstruction" : s.mode })),
   setYear: (year) => set({ year }),

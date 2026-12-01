@@ -24,7 +24,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const month = (d: number) => MONTHS[Math.min(11, Math.floor(((d - 1) / 365) * 12))];
 
 export function Hud() {
-  const { year, hour, dayOfYear, mode, locked, setYear, setHour, setDay, setMode } = useStore();
+  const { year, hour, dayOfYear, mode, locked, flying, setYear, setHour, setDay, setMode } = useStore();
   const modes: [Mode, string][] = [
     ["reconstruction", "Reconstruction"],
     ["evidence", "Evidence"],
@@ -49,10 +49,11 @@ export function Hud() {
       {mode !== "plan" && !locked && (
         <button id="walk" className="walk">
           <b>Click to walk</b>
-          <span>WASD move · Shift run · Space/C up/down · click or E to inspect · Esc for cursor</span>
+          <span>WASD move · Shift run · Space jump · F fly (Space/C up/down) · click or E to inspect · Esc for cursor</span>
         </button>
       )}
       {mode !== "plan" && locked && <div className="crosshair">+</div>}
+      {mode !== "plan" && flying && <div className="flying">Flying · press F to land</div>}
 
       {mode === "evidence" && (
         <div className="legend">
