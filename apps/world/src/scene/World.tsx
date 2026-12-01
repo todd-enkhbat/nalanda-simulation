@@ -7,6 +7,9 @@ import { Landscape } from "./Landscape";
 import { People } from "./People";
 import { Clock } from "./Clock";
 import { Labels } from "./Labels";
+import { WeatherFx } from "./Weather";
+import { Lamps } from "./Lamps";
+import { weatherAt } from "../sim/weather";
 import { useThree } from "@react-three/fiber";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
@@ -104,29 +107,42 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
 export function World() {
   const structures = useMemo(() => buildStructures(), []);
   const mats = useMaterials();
-  const { dayOfYear, hour } = useStore();
+  const { dayOfYear, hour, weather: wkind } = useStore();
+  const w = weatherAt(dayOfYear, hour, wkind);
   const sun = sunVector(dayOfYear, hour);
+  (window as any).__sun = sun;
   const up = Math.max(sun.y, -0.2);
   const day = THREE.MathUtils.smoothstep(up, -0.08, 0.25);
   const sunPos: [number, number, number] = [sun.x * 1000, sun.y * 1000, sun.z * 1000];
   const target = useRef<THREE.Object3D>(new THREE.Object3D());
   const scene = useThree((s) => s.scene);
   scene.fog = useMemo(() => new THREE.Fog("#cfc6b4", 700, 3200), []);
-  (scene.fog as THREE.Fog).color.setRGB(0.12 + 0.69 * day, 0.13 + 0.65 * day, 0.18 + 0.53 * day);
+  const murk = Math.max(w.fog, w.rain * 0.7, w.haze * 0.5);
+  const fogC = new THREE.Color().setRGB(0.12 + 0.69 * day, 0.13 + 0.65 * day, 0.18 + 0.53 * day)
+    .lerp(new THREE.Color(0.62 * day + 0.08, 0.64 * day + 0.08, 0.66 * day + 0.1), Math.min(1, w.rain + w.fog * 0.6))
+    .lerp(new THREE.Color(0.85 * day, 0.74 * day, 0.58 * day), w.haze * 0.35 * (1 - w.rain));
+  (scene.fog as THREE.Fog).color.copy(fogC);
+  (scene.fog as THREE.Fog).near = THREE.MathUtils.lerp(700, 25, murk);
+  (scene.fog as THREE.Fog).far = THREE.MathUtils.lerp(3200, 420, murk);
+  const sunDim = 1 - 0.85 * Math.min(1, w.cloud * 1.1 - 0.15) * (w.cloud > 0.35 ? 1 : 0.3);
+  // wet surfaces after rain
+  for (const [k, m] of mats.recon) if (k !== "pillar" && k !== "paint") m.roughness = 1 - 0.45 * w.rain;
   const centre: [number, number, number] = [40, 0, -260];
   target.current.position.set(...centre);
 
   return (
     <>
       <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2 + (1 - day) * 2} mieCoefficient={0.006} mieDirectionalG={0.85} />
-      <hemisphereLight args={["#dfe8ff", "#7a6446", 0.08 + 0.15 * day]} />
+      <hemisphereLight args={["#dfe8ff", "#7a6446", 0.08 + 0.15 * day + 0.35 * day * (1 - sunDim)]} />
       <ambientLight intensity={0.06 + 0.04 * (1 - day)} color="#8090c0" />
+      {/* moonlight when the sun is down */}
+      <directionalLight position={[centre[0] - 300, 400, centre[2] + 200]} intensity={0.35 * (1 - day) * (1 - w.cloud * 0.7)} color="#9fb3e0" />
       <primitive object={target.current} />
       <directionalLight
         castShadow
         position={[centre[0] + sun.x * 500, Math.max(sun.y, 0.02) * 500, centre[2] + sun.z * 500]}
         target={target.current}
-        intensity={2.6 * day}
+        intensity={2.6 * day * Math.max(0.12, sunDim)}
         color={new THREE.Color().setHSL(0.09, 0.6, 0.55 + 0.4 * THREE.MathUtils.smoothstep(up, 0, 0.5))}
         shadow-mapSize={[4096, 4096]}
         shadow-bias={-0.0004}
@@ -147,6 +163,8 @@ export function World() {
         <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
       </Environment>
       <Vegetation structures={structures} />
+      <WeatherFx />
+      <Lamps />
       <Footprints />
       {structures.map((s) => (
         <StructureView key={s.id} s={s} mats={mats} />

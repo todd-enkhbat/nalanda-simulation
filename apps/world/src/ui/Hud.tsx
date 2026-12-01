@@ -1,6 +1,7 @@
 import { useStore, type Mode } from "../store";
 import { counts } from "../content";
 import { CERT_COLOURS } from "../scene/World";
+import { weatherAt, type WeatherKind } from "../sim/weather";
 
 /** Draft periods (docs/ARCHITECTURE.md §4.1) — to be replaced by sourced period claims. */
 const PERIODS = [
@@ -84,6 +85,14 @@ export function Hud() {
           <input type="range" min={4} max={20} step={0.05} value={hour} onChange={(e) => setHour(+e.target.value)} />
           <label>Season {month(dayOfYear)}</label>
           <input type="range" min={1} max={365} step={1} value={dayOfYear} onChange={(e) => setDay(+e.target.value)} />
+          <select className="speed" value={useStore.getState().weather} onChange={(e) => useStore.getState().setWeather(e.target.value as WeatherKind)} aria-label="Weather">
+            <option value="auto">Weather: {weatherAt(dayOfYear, hour).label}</option>
+            <option value="clear">Clear</option>
+            <option value="mist">Morning mist</option>
+            <option value="overcast">Overcast</option>
+            <option value="rain">Monsoon rain</option>
+            <option value="storm">Storm</option>
+          </select>
           <div className="modes">
             <button className={useStore.getState().labels ? "on" : ""} onClick={() => useStore.getState().setLabels(!useStore.getState().labels)}>Labels</button>
             <button className={useStore.getState().guide ? "on" : ""} onClick={() => useStore.getState().setGuide(!useStore.getState().guide)}>Guide</button>
