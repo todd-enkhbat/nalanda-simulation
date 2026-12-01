@@ -1,0 +1,23 @@
+{
+  "id": "source:asi-ar-1926-27-pl-vi",
+  "type": "image",
+  "citation": {
+    "title": "Plate VI: Nalanda, Stupa Site 3 — S.-E. corner tower of the 5th stupa (a, b) and north stairs to the berms of the 5th and 6th stupas (c, d)",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "year": "1926-27 report",
+    "url": "https://archive.org/details/dli.ministry.09385/page/n291"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "PD in India; US status unverified for post-1926 volumes. Local scan kept in library/private/plates (git-ignored)."
+  },
+  "access": {
+    "online": "https://archive.org/download/dli.ministry.09385/page/n291.jpg",
+    "status": "in-hand"
+  },
+  "notes": "Photographs. Basis for the corner-tower form (square shaft, central offsets, stacked registers of niches, moulded bands, crowning stage) and the long north flight between stepped side walls. Local file: library/private/plates/ar-1926-27_n291.jpg. Part of source:asi-ar-1926-27."
+}

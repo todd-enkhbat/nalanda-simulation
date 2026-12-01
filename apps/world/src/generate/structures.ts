@@ -160,14 +160,14 @@ function put(out: Part[], piece: string, certainty: Certainty, m: THREE.Matrix4,
 const facing = (nx: number, nz: number) => Math.atan2(nx, nz);
 
 /** Repeat a 4 m run piece along a straight wall face from a to b (y = base height, sy = vertical stretch). */
-function runAlong(out: Part[], piece: string, certainty: Certainty, a: [number, number], b: [number, number], n: [number, number], y: number, sy = 1) {
+function runAlong(out: Part[], piece: string, certainty: Certainty, a: [number, number], b: [number, number], n: [number, number], y: number, sy = 1, kind?: Kind) {
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
   if (len < 0.5) return;
   const k = Math.max(1, Math.round(len / RUN));
   const ry = facing(n[0], n[1]);
   for (let i = 0; i < k; i++) {
     const t = (i + 0.5) / k;
-    put(out, piece, certainty, mat4(a[0] + (b[0] - a[0]) * t, y, a[1] + (b[1] - a[1]) * t, ry, len / k / RUN, sy, 1));
+    put(out, piece, certainty, mat4(a[0] + (b[0] - a[0]) * t, y, a[1] + (b[1] - a[1]) * t, ry, len / k / RUN, sy, 1), kind);
   }
 }
 
@@ -521,6 +521,12 @@ function monastery(id: string, mapped?: [number, number]) {
     standing.push({ kind: "brick", certainty: porchCert, geo: g });
     ruin.push({ kind: "brick", certainty: porchCert, geo: g.clone() });
   }
+  // massive flat-topped side walls flanking the external stair (AR 1926-27 Pl. VII c–d, Monastery 1 main entrance)
+  for (const sz of [-1, 1]) {
+    const len = nPs * 0.32 + 0.6, zc = sz * ((doorW + 2.4) / 2 + 0.6);
+    for (const out of [standing, ruin]) out.push({ kind: "brick", certainty: "attested", geo: box(len, L0 + 0.75, 1.2, hx0 - len / 2 + 0.6, 0, zc) });
+    runAlong(standing, "cornice_4m", "analogy", [hx0 - len + 0.6, zc + sz * 0.6], [hx0 + 0.6, zc + sz * 0.6], [0, sz], L0 + 0.4, 0.35);
+  }
 
   // ── shrine chamber in the bay projecting from the east wall (shrine on the east: attested type) ──
   const shrineCert: Certainty = has(id, "shrineLocation") ? "attested" : "analogy";
@@ -664,20 +670,43 @@ function temple3() {
   for (const [j, r] of [2.4, 1.9, 1.4].entries())
     standing.push({ kind: "stucco", certainty: "conjecture", geo: cyl(r, r * 0.75, 0.22, 0, dy + R + 2.4 + j * 0.9, 0, 20) });
 
-  // corner towers at the corners of the 2nd terrace: square shafts with tiers of image niches, round drum crown
+  // corner towers at the corners of the 2nd terrace (AR 1926-27 Pl. VI b, VII a): a square shaft with a projecting
+  // central offset on each face, stacked registers of pilastered image niches between heavy moulded bands, a smaller
+  // crowning stage, then the circular drum ("square for most of its height and topped by a circular drum": attested)
   const t2 = T[1], tw = 12 * FT;
   for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
     const cx = sx * (t2.w / 2 - tw / 2), cz = sz * (t2.d / 2 - tw / 2);
-    const y0 = tops[0], shaft = t2.h + 4.2;
-    standing.push({ kind: "stucco", certainty: "attested", geo: frustum(tw, tw, shaft, 0.12, cx, y0, cz) });
-    ruin.push({ kind: "stucco", certainty: "attested", geo: frustum(tw, tw, t2.h + 1.2, 0.05, cx, y0, cz) });
-    for (const f of faces(tw / 2, tw / 2, cx, cz)) {
-      runAlong(standing, "plinth_4m", "analogy", f.a, f.b, f.n, y0, 0.6);
-      runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, y0 + shaft - 0.45, 0.45);
-      if (f.n[0] === sx || f.n[1] === sz)
-        for (const ty of [0.65, 2.7, 4.75]) spaced(standing, "niche", "attested", f.a, f.b, f.n, y0 + ty, 3.6, [0.75, 0.85, 0.75]);
+    const y0 = tops[0], reg = 2.0, nReg = 4, shaft = nReg * reg + 0.5;
+    standing.push({ kind: "stucco", certainty: "attested", geo: box(tw, shaft, tw, cx, y0, cz) });
+    ruin.push({ kind: "stucco", certainty: "attested", geo: box(tw, t2.h + 1.4, tw, cx, y0, cz) });
+    // projecting central offsets (ratha) on all four faces
+    const off = tw * 0.46, pr = 0.28;
+    standing.push({ kind: "stucco", certainty: "attested", geo: box(off, shaft, tw + 2 * pr, cx, y0, cz) });
+    standing.push({ kind: "stucco", certainty: "attested", geo: box(tw + 2 * pr, shaft, off, cx, y0, cz) });
+    const ext = tw / 2 + pr;
+    for (const f of faces(tw / 2, tw / 2, cx, cz)) runAlong(standing, "plinth_4m", "analogy", f.a, f.b, f.n, y0, 0.55, "stucco");
+    for (let r = 0; r < nReg; r++) {
+      const yb = y0 + 0.5 + r * reg;
+      // moulded band at the top of each register, wrapping the offsets
+      for (const f of faces(ext, ext, cx, cz)) runAlong(standing, "cornice_4m", "attested", f.a, f.b, f.n, yb + reg - 0.38, 0.38, "stucco");
+      for (const f of faces(ext, ext, cx, cz)) {
+        if (!(f.n[0] === sx || f.n[1] === sz)) continue; // the outward faces carry the images
+        const mid: [number, number] = [(f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2];
+        put(standing, r % 2 ? "niche" : "standing", "attested", mat4(mid[0], yb, mid[1], facing(f.n[0], f.n[1]), 0.55, (reg - 0.45) / (r % 2 ? 2.1 : 2.7), 0.55));
+        // pilasters at the corners of the recessed faces
+        const ux = f.b[0] - f.a[0], uz = f.b[1] - f.a[1], L = Math.hypot(ux, uz);
+        for (const t of [0.12, 0.88]) {
+          const px = f.a[0] + ux * t - f.n[0] * pr, pz = f.a[1] + uz * t - f.n[1] * pr;
+          put(standing, "pilaster", "attested", mat4(px, yb, pz, facing(f.n[0], f.n[1]), 0.6, reg - 0.4, 1), "stucco");
+          void L;
+        }
+      }
     }
-    put(standing, "towertop", "inferred", mat4(cx, y0 + shaft, cz, 0, 1.15, 1.15, 1.15));
+    // smaller crowning stage, then the drum crown
+    const yt = y0 + shaft;
+    standing.push({ kind: "stucco", certainty: "inferred", geo: box(tw * 0.78, 1.1, tw * 0.78, cx, yt, cz) });
+    for (const f of faces(tw * 0.39, tw * 0.39, cx, cz)) runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, yt + 0.7, 0.4, "stucco");
+    put(standing, "towertop", "inferred", mat4(cx, yt + 1.1, cz, 0, 0.8, 0.8, 0.8));
   }
 
   // the great stair on the north, from the forecourt to the top of the 2nd terrace, between stepped side walls
@@ -689,15 +718,25 @@ function temple3() {
     ruin.push({ kind: "brick", certainty: "attested", geo: g.clone() });
   }
   for (const sx of [-1, 1]) {
-    // side wall: top follows the flight 1.1 m above the treads, stepping down in three stages
-    const x = sx * (sw / 2 + 0.6);
-    const g = slopeWall(x, 1.2, zBot - 0.4, zTop, 1.1, rise + 1.1);
-    standing.push({ kind: "brick", certainty: "attested", geo: g });
-    ruin.push({ kind: "brick", certainty: "attested", geo: g.clone() });
-    // "flanked by stepped walls with tiers of stucco Buddhas and Bodhisattvas" — niches along the outer face
-    for (let j = 0; j < 4; j++) {
-      const zz = zBot + (j + 0.6) * (run / 4.2), hh = ((zz - zBot) / run) * rise;
-      put(standing, "niche", "attested", mat4(x + sx * 0.6, Math.max(0, hh - 1.2), zz, facing(sx, 0), 0.55, 0.6, 0.55));
+    // stepped side wall (AR 1926-27 Pl. VI c–d, VII b): stages stepping down the flight; on the outer face a lower
+    // register of standing Buddhas and Bodhisattvas in pilastered niches, a dentilled cornice, seated Buddhas above
+    const x = sx * (sw / 2 + 0.7), th = 1.4, stages = 4;
+    for (let j = 0; j < stages; j++) {
+      const z0 = zBot - 0.4 + (j * (run + 0.4)) / stages, z1 = zBot - 0.4 + ((j + 1) * (run + 0.4)) / stages;
+      const top = ((z1 - zBot) / run) * rise + 1.2;
+      const g = box(th, top, z1 - z0, x, 0, (z0 + z1) / 2);
+      standing.push({ kind: "brick", certainty: "attested", geo: g });
+      ruin.push({ kind: "brick", certainty: "attested", geo: box(th, Math.min(top, 1.2 + j * 0.9), z1 - z0, x, 0, (z0 + z1) / 2) });
+      const face: [number, number] = [sx, 0], xf = x + sx * th / 2;
+      runAlong(standing, "plinth_4m", "analogy", [xf, z0], [xf, z1], face, 0, 0.7);
+      runAlong(standing, "cornice_4m", "attested", [xf, z0], [xf, z1], face, top - 0.45, 0.45);
+      // registers of images where the stage is tall enough
+      const nFig = Math.max(1, Math.floor((z1 - z0) / 1.75));
+      if (top > 3.6) {
+        spaced(standing, "standing", "attested", [xf, z0], [xf, z1], face, top - 3.6, (z1 - z0) / nFig, [0.62, 0.78, 0.62]);
+        runAlong(standing, "cornice_4m", "attested", [xf, z0], [xf, z1], face, top - 1.45, 0.3);
+      }
+      if (top > 1.9) spaced(standing, "niche", "attested", [xf, z0], [xf, z1], face, top - 1.2, (z1 - z0) / nFig, [0.42, 0.33, 0.42]);
     }
   }
 

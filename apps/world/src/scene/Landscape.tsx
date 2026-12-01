@@ -215,6 +215,7 @@ function Grass({ av, fp }: { av: [number, number][]; fp: ReturnType<typeof footp
     return { geo: bladeGeometry(), mat: m, uniforms };
   }, []);
 
+  const fpWide = useMemo(() => fp.map((f) => ({ ...f, margin: 14 })), [fp]);
   const rebuild = (cx: number, cz: number) => {
     const im = ref.current;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
@@ -230,7 +231,9 @@ function Grass({ av, fp }: { av: [number, number][]; fp: ReturnType<typeof footp
       const dAv = distToLine(av, x, z);
       if (dAv < 5 && keep > 0.01) continue; // worn avenue: bare earth
       if (dAv < 9 && keep > 0.35) continue;
-      const h = (0.18 + r() * r() * 0.55) * (dAv < 10 ? 0.6 : 1);
+      // trodden short between the avenue and the building fronts, longer out in the fields
+      const nearBuilding = insideFootprint(fpWide, x, z);
+      const h = (0.18 + r() * r() * 0.55) * (dAv < 22 || nearBuilding ? 0.38 : 1);
       e.set((r() - 0.5) * 0.4, r() * Math.PI, (r() - 0.5) * 0.4);
       m.compose(new THREE.Vector3(x, terrain(x, z), z), q.setFromEuler(e), new THREE.Vector3(0.7 + r() * 0.8, h, 1));
       im.setMatrixAt(n, m);

@@ -34,6 +34,7 @@ EVIDENCE = {
     "eave": "Xuanzang/Huili: 'soaring eaves', 'eaves coloured', 'roofs covered with tiles that reflect the light' (pilgrim rhetoric, inferred); form by analogy.",
     "balustrade": "Xuanzang/Huili: 'balustrades richly adorned' (inferred); turned-baluster form by analogy with Gupta-period reliefs.",
     "turret": "Xuanzang/Huili: 'richly adorned towers and turrets like pointed hill-tops' (rhetoric; conjecture for form and position).",
+    "standing": "AR 1926-27 Pl. VII(b): stair of the 5th stupa, Temple 3 — deep pilastered niches with standing Buddha and Bodhisattva figures under trefoil heads, below a dentilled cornice.",
     "votiveround": "Votive stupas on round bases are drawn on the plan of the Main Stupa (EC 1919-20 Pl. II).",
 }
 
@@ -382,9 +383,44 @@ def votive_round():
     return p.finish()
 
 
+def niche_standing():
+    """Tall image niche 1.5 m wide × 2.7 m (AR 1926-27 Pl. VII b): heavy pilasters with base and capital blocks,
+    deep recess with a trefoil head, standing Buddha on a lotus pedestal with an oval halo."""
+    p = Piece("standing")
+    W, H = 0.75, 2.7
+    for sx in (-1, 1):
+        a, b = (W - 0.26, W) if sx > 0 else (-W, -W + 0.26)
+        p.box(a - 0.03, b + 0.03, -0.30, 0, 0.0, 0.18, "stucco")      # pilaster base
+        p.box(a, b, -0.24, 0, 0.18, 2.25, "stucco")                    # shaft
+        p.box(a + 0.06, b - 0.06, -0.27, 0, 0.5, 1.9, "stucco")        # fluted face
+        p.box(a - 0.04, b + 0.04, -0.30, 0, 2.25, 2.42, "stucco")      # capital
+    p.box(-W - 0.05, W + 0.05, -0.34, 0, 2.42, 2.56, "stucco")         # lintel
+    p.box(-W - 0.1, W + 0.1, -0.40, 0, 2.56, 2.7, "stucco")            # cornice
+    for k in range(9):                                                 # dentils under the cornice
+        x = -W + 0.08 + k * 0.17
+        p.box(x - 0.04, x + 0.04, -0.38, -0.30, 2.48, 2.56, "stucco")
+    # trefoil head of the recess: corbelled lobes
+    for (gap, z0, z1) in [(0.49, 1.95, 2.05), (0.40, 2.05, 2.15), (0.30, 2.15, 2.25), (0.15, 2.25, 2.35), (0.0, 2.35, 2.42)]:
+        p.box(gap, W - 0.26, -0.18, 0, z0, z1, "stucco")
+        p.box(-W + 0.26, -gap, -0.18, 0, z0, z1, "stucco")
+    p.box(-W + 0.26, W - 0.26, 0.0, 0.12, 0.0, 2.42, "stucco")        # back of the recess (deep)
+    p.box(-W + 0.26, W - 0.26, -0.24, 0.0, 0.0, 0.12, "stucco")       # sill
+    # standing figure: lotus pedestal, robe (tapering), torso, arms, head with usnisa, halo
+    p.cyl(0.24, 0.3, 0.12, 0.28, y=-0.06, seg=16, kind="stucco")
+    p.cyl(0.24, 0.17, 0.28, 1.15, y=-0.06, seg=14, kind="stucco")
+    p.cyl(0.17, 0.2, 1.15, 1.62, y=-0.06, seg=12, kind="stucco")
+    p.box(-0.26, -0.18, -0.14, 0.0, 1.05, 1.58, "stucco")
+    p.box(0.18, 0.26, -0.18, 0.0, 1.2, 1.58, "stucco")
+    p.box(0.12, 0.26, -0.26, -0.12, 1.18, 1.26, "stucco")              # forearm raised (abhaya)
+    p.dome(0.12, 1.66, y=-0.06, squash=1.9, kind="stucco")
+    p.dome(0.06, 1.86, y=-0.06, squash=1.2, kind="stucco")
+    p.cyl(0.33, 0.33, 1.55, 1.6, y=0.1, seg=20, kind="stucco")          # halo rim behind head
+    return p.finish()
+
+
 def main():
     reset()
-    for f in (plinth, cornice, pilaster, niche, door, column, votive, towertop, shikhara, eave, balustrade, turret, votive_round):
+    for f in (plinth, cornice, pilaster, niche, door, column, votive, towertop, shikhara, eave, balustrade, turret, votive_round, niche_standing):
         ob = f()
         print(f"{ob.name:12} {len(ob.data.polygons):5} faces  mats={[m.name for m in ob.data.materials]}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
