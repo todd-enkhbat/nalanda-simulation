@@ -1,0 +1,87 @@
+import { useStore, type Mode } from "../store";
+import { counts } from "../content";
+import { CERT_COLOURS } from "../scene/World";
+
+/** Draft periods (docs/ARCHITECTURE.md §4.1) — to be replaced by sourced period claims. */
+const PERIODS = [
+  { from: -Infinity, to: 415, label: "Before the monastery" },
+  { from: 415, to: 455, label: "Gupta foundation (c. 427)" },
+  { from: 455, to: 600, label: "Gupta–post-Gupta growth" },
+  { from: 600, to: 700, label: "Age of Xuanzang and Yijing" },
+  { from: 700, to: 750, label: "8th century" },
+  { from: 750, to: 1190, label: "Pāla flourishing" },
+  { from: 1190, to: 1235, label: "Destruction and decline" },
+  { from: 1235, to: 1812, label: "Abandoned mounds" },
+  { from: 1812, to: 1915, label: "Rediscovery" },
+  { from: 1915, to: 1938, label: "ASI excavations" },
+  { from: 1938, to: Infinity, label: "Ruins today" },
+];
+
+const era = (y: number) => PERIODS.find((p) => y >= p.from && y < p.to)?.label ?? "";
+const fmtYear = (y: number) => (y < 0 ? `${-y} BCE` : `${y} CE`);
+const fmtHour = (h: number) => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const month = (d: number) => MONTHS[Math.min(11, Math.floor(((d - 1) / 365) * 12))];
+
+export function Hud() {
+  const { year, hour, dayOfYear, mode, locked, setYear, setHour, setDay, setMode } = useStore();
+  const modes: [Mode, string][] = [
+    ["reconstruction", "Reconstruction"],
+    ["evidence", "Evidence"],
+    ["plan", "Plan"],
+  ];
+  return (
+    <>
+      <header className="title">
+        <h1>Walk Nālandā</h1>
+        <div className="sub">
+          Unofficial student project · {counts.claims} claims · {counts.excerpts} excerpts · {counts.sources} sources
+        </div>
+      </header>
+
+      <div className="warning">
+        Early build. Building <b>dimensions</b> come from the excavation reports; building <b>positions</b> are placeholders until the ASI
+        plans are traced. One site-wide chronology for now.
+      </div>
+
+      {mode !== "plan" && !locked && (
+        <button id="walk" className="walk">
+          Click to walk · WASD move · Shift run · Space/C up/down · Click or E to inspect · Esc for cursor
+        </button>
+      )}
+      {mode !== "plan" && locked && <div className="crosshair">+</div>}
+
+      {mode === "evidence" && (
+        <div className="legend">
+          {Object.entries(CERT_COLOURS).map(([k, c]) => (
+            <span key={k}>
+              <i style={{ background: c }} /> {k}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <footer className="controls">
+        <div className="row">
+          <label>
+            <span className="big">{fmtYear(year)}</span> <span className="era">{era(year)}</span>
+          </label>
+          <input type="range" min={380} max={2026} step={1} value={year} onChange={(e) => setYear(+e.target.value)} />
+        </div>
+        <div className="row small">
+          <label>Time {fmtHour(hour)}</label>
+          <input type="range" min={4} max={20} step={0.05} value={hour} onChange={(e) => setHour(+e.target.value)} />
+          <label>Season {month(dayOfYear)}</label>
+          <input type="range" min={1} max={365} step={1} value={dayOfYear} onChange={(e) => setDay(+e.target.value)} />
+          <div className="modes">
+            {modes.map(([m, l]) => (
+              <button key={m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}

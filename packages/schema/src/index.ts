@@ -260,7 +260,8 @@ export const Schedule = z.object({
   id: idOf("schedule"),
   role: idOf("role"),
   valid: TimeSpan,
-  /** Minutes after local sunrise, so it follows the season automatically. */
+  /** Minutes after local sunrise, so it follows the season automatically.
+   *  May be empty while the routine exists only as claims (subject = this schedule). */
   entries: z.array(
     z.object({
       startMin: z.number().int(),

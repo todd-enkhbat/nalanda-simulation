@@ -1,0 +1,22 @@
+{
+  "_note": "PLACEHOLDER LAYOUT. Positions in local metres (origin = centre of Temple 3; +x east, +z south, rotation in degrees about the vertical axis). These are NOT traced from the excavation plans yet: they reproduce only the attested arrangement (a north–south row of west-facing monasteries east of a passage, temples on the west, Temple 3 at the south end). Every position is certainty 'conjecture' until replaced by footprints georeferenced from ASI AR 1922-23 Pl. XVIII and AR 1930-34 Pl. LXXI.",
+  "certainty": "conjecture",
+  "structures": [
+    { "id": "place:temple-3", "x": 0, "z": 0, "rot": 0 },
+    { "id": "place:monastery-1", "x": 115, "z": 10, "rot": 0 },
+    { "id": "place:monastery-1a", "x": 185, "z": -15, "rot": 0, "fallbackSize": [28, 22] },
+    { "id": "place:monastery-1b", "x": 185, "z": 25, "rot": 0, "fallbackSize": [26, 20] },
+    { "id": "place:monastery-4", "x": 115, "z": -52, "rot": 0 },
+    { "id": "place:monastery-5", "x": 115, "z": -100, "rot": 0, "fallbackSize": [40, 30] },
+    { "id": "place:monastery-6", "x": 115, "z": -150, "rot": 0 },
+    { "id": "place:monastery-7", "x": 115, "z": -210, "rot": 0 },
+    { "id": "place:monastery-8", "x": 115, "z": -270, "rot": 0 },
+    { "id": "place:monastery-9", "x": 115, "z": -330, "rot": 0 },
+    { "id": "place:monastery-10", "x": 115, "z": -390, "rot": 0 },
+    { "id": "place:monastery-11", "x": 115, "z": -450, "rot": 0 },
+    { "id": "place:monastery-12", "x": 115, "z": -510, "rot": 0 },
+    { "id": "place:temple-12", "x": 5, "z": -160, "rot": 0 },
+    { "id": "place:temple-13", "x": 5, "z": -265, "rot": 0 },
+    { "id": "place:temple-2", "x": 205, "z": -170, "rot": 0 }
+  ]
+}

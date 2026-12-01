@@ -1,0 +1,10 @@
+{
+  "id": "schedule:daily-routine-c690",
+  "role": "role:bhiksu",
+  "valid": {
+    "start": { "earliest": 671, "latest": 680 },
+    "end": { "earliest": 685, "latest": 695 },
+    "note": "Yijing's residence at Nālandā"
+  },
+  "entries": []
+}

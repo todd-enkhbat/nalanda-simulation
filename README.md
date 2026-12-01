@@ -6,7 +6,16 @@ Unofficial student project.
 
 ## Status
 
-Foundation stage: architecture and data schema drafted, nothing built yet.
+First playable build: a walkable site generated from the evidence database, with a year slider (380 CE → today), real sun position, Reconstruction / Evidence / Plan views and a source card for every structure. Building dimensions come from the excavation reports; building **positions are placeholders** until the ASI plans are traced.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://127.0.0.1:5199
+npm run validate   # check content/ against the schema
+npm test           # unit tests
+```
 
 ## Docs
 

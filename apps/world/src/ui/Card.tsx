@@ -1,0 +1,93 @@
+import { useMemo } from "react";
+import type { Claim } from "@nalanda/schema";
+import { claimsAbout } from "@nalanda/timeline";
+import { db, cite } from "../content";
+import { useStore } from "../store";
+import { CERT_COLOURS } from "../scene/World";
+
+const pretty = (v: unknown): string => {
+  if (typeof v === "string") return v;
+  if (typeof v === "number") return String(v);
+  if (v && typeof v === "object" && "ft" in (v as any)) {
+    const o = v as any;
+    return `${o.ft}′${o.in ? ` ${o.in}″` : ""}`;
+  }
+  return JSON.stringify(v, null, 0).replace(/[{}"]/g, "").replace(/,/g, ", ").replace(/:/g, ": ");
+};
+
+const label = (p: string) => p.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+
+function ClaimRow({ c, used }: { c: Claim; used: boolean }) {
+  return (
+    <div className="claim">
+      <div className="claim-head">
+        <span className="badge" style={{ background: CERT_COLOURS[c.certainty] }}>{c.certainty}</span>
+        {c.status !== "accepted" && <span className={`badge status-${c.status}`}>{c.status}</span>}
+        {used && <span className="badge used" title="This value shapes the 3D model">in model</span>}
+        <span className="value">
+          {pretty(c.value)}
+          {c.unit && !/cells|wells|storeys|levels|structures/.test(c.unit) ? ` ${c.unit}` : ""}
+        </span>
+      </div>
+      {c.note && <div className="note">{c.note}</div>}
+      {c.evidence.map((ev) => {
+        const ci = cite(ev);
+        return (
+          <details key={ev} className="evidence">
+            <summary>{ci.label}</summary>
+            {ci.text && <blockquote>{ci.text}</blockquote>}
+            {ci.url && <a href={ci.url} target="_blank" rel="noreferrer">open source ↗</a>}
+          </details>
+        );
+      })}
+      {c.alternatives.length > 0 && (
+        <div className="alts">
+          Alternatives:{" "}
+          {c.alternatives.map((a, i) => (
+            <span key={i}>
+              {pretty(a.value)} <em>({a.certainty})</em>
+              {i < c.alternatives.length - 1 ? "; " : ""}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Card({ usedClaims }: { usedClaims: Map<string, string[]> }) {
+  const selected = useStore((s) => s.selected);
+  const select = useStore((s) => s.select);
+  const goTo = useStore((s) => s.goTo);
+  const claims = useMemo(() => (selected ? claimsAbout(db.claimIndex, selected) : []), [selected]);
+  if (!selected) return null;
+  const place = db.places.get(selected);
+  const used = new Set(usedClaims.get(selected) ?? []);
+  const groups = new Map<string, Claim[]>();
+  for (const c of claims) (groups.get(c.property) ?? groups.set(c.property, []).get(c.property)!).push(c);
+  return (
+    <aside className="card">
+      <button className="close" onClick={() => select(null)} aria-label="Close">×</button>
+      <h2>{place?.names?.en ?? selected}</h2>
+      {(() => {
+        const s = db.layout.structures.find((x) => x.id === selected);
+        return s ? (
+          <button className="goto" onClick={() => goTo(s.x, s.z)}>Go there</button>
+        ) : null;
+      })()}
+      <div className="sub">
+        {claims.length} claims from {new Set(claims.flatMap((c) => c.evidence.map((e) => db.excerpts.get(e)?.source ?? e))).size} sources
+        · position on the map is a placeholder
+      </div>
+      {claims.length === 0 && <p className="empty">No claims yet for this structure — everything shown is by analogy with the measured monasteries.</p>}
+      {[...groups.entries()].map(([prop, list]) => (
+        <section key={prop}>
+          <h3>{label(prop)}</h3>
+          {list.map((c) => (
+            <ClaimRow key={c.id} c={c} used={used.has(c.id)} />
+          ))}
+        </section>
+      ))}
+    </aside>
+  );
+}

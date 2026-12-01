@@ -1,0 +1,20 @@
+{
+  "name": "nalanda-simulation",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "validate": "tsx tools/validate-content.ts",
+    "test": "vitest run",
+    "dev": "npm run dev -w @nalanda/world",
+    "build": "npm run validate && npm run build -w @nalanda/world"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
