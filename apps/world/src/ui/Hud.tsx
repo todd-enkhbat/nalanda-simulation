@@ -40,8 +40,8 @@ export function Hud() {
       </header>
 
       <div className="warning">
-        Early build. Building <b>dimensions</b> come from the excavation reports; building <b>positions</b> are placeholders until the ASI
-        plans are traced. One site-wide chronology for now.
+        Early build. <b>Dimensions</b> from the ASI excavation reports; <b>positions</b> from mapped ruin outlines (© OpenStreetMap
+        contributors, ODbL) — which ruin is which number is inferred. One site-wide chronology for now.
       </div>
 
       {mode !== "plan" && !locked && (

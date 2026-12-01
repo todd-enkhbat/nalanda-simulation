@@ -15,10 +15,10 @@ export function Player() {
 function PlanCamera() {
   const camera = useThree((s) => s.camera);
   useEffect(() => {
-    camera.position.set(90, 650, -200);
-    camera.lookAt(90, 0, -220);
+    camera.position.set(40, 700, -250);
+    camera.lookAt(40, 0, -260);
   }, [camera]);
-  return <OrbitControls target={[90, 0, -220]} maxPolarAngle={Math.PI / 2.2} />;
+  return <OrbitControls target={[40, 0, -260]} maxPolarAngle={Math.PI / 2.2} />;
 }
 
 function Walker() {
@@ -35,8 +35,8 @@ function Walker() {
       camera.position.set(flyTo.x - 70, 22, flyTo.z + 45);
       camera.lookAt(flyTo.x, 4, flyTo.z);
     } else if (camera.position.y > 50) {
-      camera.position.set(45, EYE, 70); // the road in from the south, at the end of the passage
-      camera.lookAt(60, EYE, -100);
+      camera.position.set(-5, EYE, 70); // south of the site, at the foot of the passage
+      camera.lookAt(10, EYE, -100);
     }
   }, [camera, flyTo]);
 

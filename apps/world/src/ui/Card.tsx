@@ -77,8 +77,22 @@ export function Card({ usedClaims }: { usedClaims: Map<string, string[]> }) {
       })()}
       <div className="sub">
         {claims.length} claims from {new Set(claims.flatMap((c) => c.evidence.map((e) => db.excerpts.get(e)?.source ?? e))).size} sources
-        · position on the map is a placeholder
       </div>
+      {(() => {
+        const s = db.layout.structures.find((x) => x.id === selected);
+        if (!s) return null;
+        return (
+          <details className="evidence position">
+            <summary>
+              Position: {s.footprint ? `mapped outline (OpenStreetMap ${s.footprint.osm})` : "not mapped — estimated"} · identification{" "}
+              <span className="badge" style={{ background: CERT_COLOURS[s.identification.certainty as keyof typeof CERT_COLOURS] }}>
+                {s.identification.certainty}
+              </span>
+            </summary>
+            <blockquote>{s.identification.reasoning}</blockquote>
+          </details>
+        );
+      })()}
       {claims.length === 0 && <p className="empty">No claims yet for this structure — everything shown is by analogy with the measured monasteries.</p>}
       {[...groups.entries()].map(([prop, list]) => (
         <section key={prop}>

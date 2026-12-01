@@ -16,7 +16,7 @@ function App() {
     <>
       <Canvas
         shadows
-        camera={{ fov: 70, near: 0.1, far: 5000, position: [45, 1.6, 70] }}
+        camera={{ fov: 70, near: 0.1, far: 5000, position: [-5, 1.6, 70] }}
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.9 }}
       >
         <World />

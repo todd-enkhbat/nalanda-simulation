@@ -108,13 +108,15 @@ function mergeParts(parts: Part[]): Mesh[] {
 /** Template from the measured monasteries (Monasteries 1, 7, 9, 10, 11 ≈ 61–65 × 51–54 m). */
 const TEMPLATE = { length: 63, width: 52, wall: 2.3, cellDepth: 3.0, verandah: 3.2, storeyHeight: 3.35 };
 
-function monastery(id: string, fallbackSize?: [number, number]) {
+function monastery(id: string, mapped?: [number, number]) {
   const used: string[] = [];
   const read = makeReader(id, used);
   const an = (value: number): Dim => ({ value, certainty: "analogy" });
+  // No measured size in the reports: use the mapped outline (inferred) before the template (analogy).
+  const size = (i: 0 | 1, t: number): Dim => (mapped ? { value: mapped[i], certainty: "inferred" } : an(t));
 
-  const L = read("footprintLength", metres, an(fallbackSize?.[0] ?? TEMPLATE.length));
-  const W = read("footprintWidth", metres, an(fallbackSize?.[1] ?? TEMPLATE.width));
+  const L = read("footprintLength", metres, size(0, TEMPLATE.length));
+  const W = read("footprintWidth", metres, size(1, TEMPLATE.width));
   const t = read("wallThickness", metres, an(TEMPLATE.wall));
   const cd = read("cellLength", metres, an(TEMPLATE.cellDepth));
   const vw = read("verandahWidth", metres, an(TEMPLATE.verandah));
@@ -420,8 +422,16 @@ export function buildStructures(): Structure[] {
     if (s.id === "place:temple-3") g = temple3();
     else if (s.id === "place:temple-12") g = shrineTemple(s.id, { platform: 30, height: 4.6, corner: true });
     else if (s.id === "place:temple-13") g = shrineTemple(s.id, { platform: 26, height: 5.5, corner: false, forecourt: [27, 55] });
+    else if (s.id === "place:temple-14") g = shrineTemple(s.id, { platform: 26, height: 5, corner: false });
     else if (s.id === "place:temple-2") g = temple2();
-    else g = monastery(s.id, s.fallbackSize);
+    else {
+      // OSM outlines over 70 m include the ~11.6 m west stair; strip it to get the quadrangle.
+      const fp = s.footprint;
+      const mapped: [number, number] | undefined = fp
+        ? [fp.length > 70 ? fp.length - 11.6 : fp.length, fp.width]
+        : s.fallbackSize;
+      g = monastery(s.id, mapped);
+    }
     const unexcavated = s.id === "place:monastery-12";
     return {
       id: s.id,

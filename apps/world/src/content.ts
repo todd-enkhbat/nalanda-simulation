@@ -4,7 +4,8 @@
  */
 import type { Claim } from "@nalanda/schema";
 import { indexClaims } from "@nalanda/timeline";
-import layoutJson from "../../../data/layout/placeholder-local.json";
+import layoutJson from "../../../data/layout/site-local.json";
+import osmJson from "../../../data/geo/osm-nalanda-ruins.geojson?raw";
 
 type Json = Record<string, any>;
 const load = (mods: Record<string, unknown>) => Object.values(mods).map((m: any) => (m.default ?? m) as Json);
@@ -21,10 +22,32 @@ export const db = {
   sources: new Map(sources.map((s) => [s.id as string, s])),
   places: new Map(places.map((p) => [p.id as string, p])),
   layout: layoutJson as {
-    certainty: string;
-    structures: { id: string; x: number; z: number; rot: number; fallbackSize?: [number, number] }[];
+    origin: { lat: number; lon: number };
+    structures: {
+      id: string;
+      x: number;
+      z: number;
+      rot: number;
+      fallbackSize?: [number, number];
+      footprint?: { osm: string; length: number; width: number };
+      identification: { certainty: string; reasoning: string };
+    }[];
   },
+  /** OSM ruin outlines in local metres (x east, z south), for comparison overlays. */
+  footprints: toLocal(JSON.parse(osmJson), layoutJson.origin),
 };
+
+function toLocal(gj: any, origin: { lat: number; lon: number }) {
+  const ky = 111320, kx = 111320 * Math.cos((origin.lat * Math.PI) / 180);
+  return (gj.features as any[])
+    .filter((f) => f.properties.historic === "ruins")
+    .map((f) => ({
+      osm: f.properties.osm_id as string,
+      points: (f.geometry.coordinates[0] as [number, number][]).map(
+        ([lon, lat]) => [(lon - origin.lon) * kx, -(lat - origin.lat) * ky] as [number, number],
+      ),
+    }));
+}
 
 export const counts = {
   claims: claims.length,

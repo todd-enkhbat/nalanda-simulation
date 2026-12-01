@@ -8,9 +8,9 @@ Nothing here is installed yet; this is the list to confirm before the build star
 |---|---|---|---|
 | Node.js | Runs the dev server and tooling | ✅ v26.5.0 | — |
 | Git | Version control | ✅ 2.50.1 | — |
-| pnpm | Monorepo package manager | ❌ missing | `npm install -g pnpm` |
-| Blender (latest stable) | Modelling + headless bpy generator | ❌ missing | `brew install --cask blender` or blender.org |
-| QGIS (LTR) | Georeference ASI plans, trace footprints → GeoJSON | ❌ missing | `brew install --cask qgis` or qgis.org |
+| npm workspaces | Monorepo (used instead of pnpm, so nothing global is needed) | ✅ | — |
+| Blender | Modelling + headless bpy generator | ✅ 5.3.0 (2026-12-01) | `brew install --cask blender`; CLI: `blender -b -P script.py` |
+| QGIS | Georeference ASI plans, trace footprints → GeoJSON | ✅ 4.4.0 (2026-12-01) | `brew install --cask qgis`; CLI: `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/qgis_process` (prints a harmless `proj.db` warning outside the app) |
 | Cloudflare account + `wrangler` | Hosting, R2 storage, LLM proxy | later | `pnpm add -D wrangler` in `apps/edge` |
 | Anthropic API key | Named characters | later (Stage 4) | console.anthropic.com; stored only as a Worker secret |
 

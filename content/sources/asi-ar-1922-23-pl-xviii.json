@@ -1,0 +1,23 @@
+{
+  "id": "source:asi-ar-1922-23-pl-xviii",
+  "type": "map-or-plan",
+  "citation": {
+    "title": "Plate XVIII: Excavations at Nalanda 1922-23 (site plan of Monasteries 1, 1A, 1B and 4, with section of Monastery 1B)",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "year": "1922-23 report",
+    "url": "https://archive.org/details/in.ernet.dli.2015.35512/page/n335"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "PD in India; US status unverified for post-1926 volumes. Local scan kept in library/private/plates (git-ignored)."
+  },
+  "access": {
+    "online": "https://archive.org/download/in.ernet.dli.2015.35512/page/n335.jpg",
+    "status": "in-hand"
+  },
+  "notes": "J. A. Page. North arrow and scale bar. Shows 1A and 1B south-west of Monastery 1 and the 'main stupa line' to the west — corrects the placeholder layout. Part of source:asi-ar-1922-23. Local file: library/private/plates/ar-1922-23_p336.jpg."
+}

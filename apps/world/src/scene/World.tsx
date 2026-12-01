@@ -6,6 +6,7 @@ import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
 import { buildStructures, stateAt, type Kind, type Structure } from "../generate/structures";
 import { useStore } from "../store";
+import { db } from "../content";
 
 export const CERT_COLOURS: Record<Certainty, string> = {
   attested: "#3fa34d",
@@ -92,7 +93,7 @@ export function World() {
   const scene = useThree((s) => s.scene);
   scene.fog = useMemo(() => new THREE.Fog("#cfc6b4", 500, 2600), []);
   (scene.fog as THREE.Fog).color.setRGB(0.12 + 0.69 * day, 0.13 + 0.65 * day, 0.18 + 0.53 * day);
-  const centre: [number, number, number] = [80, 0, -220];
+  const centre: [number, number, number] = [40, 0, -260];
   target.current.position.set(...centre);
 
   return (
@@ -118,15 +119,19 @@ export function World() {
         shadow-camera-far={1400}
       />
       {/* ground: dry-season fields around the precinct */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[80, -0.02, -220]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[40, -0.02, -260]} receiveShadow>
         <planeGeometry args={[4000, 4000]} />
         <meshStandardMaterial color={year < 1235 || year > 1900 ? "#8c8a5c" : "#7d8a52"} roughness={1} />
       </mesh>
-      {/* the north–south passage between the temple row and the monastery row */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[58, 0.01, -255]} receiveShadow>
-        <planeGeometry args={[30, 560]} />
-        <meshStandardMaterial color="#b8a888" roughness={1} />
-      </mesh>
+      {/* the ~30 m north–south passage between the temple row and the monastery row,
+          turned with the site's ~7.5° rotation */}
+      <group position={[14, 0.01, -270]} rotation={[0, (-7.5 * Math.PI) / 180, 0]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <planeGeometry args={[30, 600]} />
+          <meshStandardMaterial color="#b8a888" roughness={1} />
+        </mesh>
+      </group>
+      <Footprints />
       {structures.map((s) => (
         <StructureView key={s.id} s={s} mats={mats} />
       ))}
@@ -134,4 +139,23 @@ export function World() {
   );
 }
 
-export { buildStructures };
+/** OpenStreetMap ruin outlines (ODbL), drawn in Plan and Evidence views for comparison. */
+function Footprints() {
+  const mode = useStore((s) => s.mode);
+  const lines = useMemo(
+    () =>
+      db.footprints.map((f) => {
+        const g = new THREE.BufferGeometry().setFromPoints(f.points.map(([x, z]) => new THREE.Vector3(x, 0.4, z)));
+        return new THREE.LineLoop(g, new THREE.LineBasicMaterial({ color: "#ffffff" }));
+      }),
+    [],
+  );
+  if (mode === "reconstruction") return null;
+  return (
+    <>
+      {lines.map((l, i) => (
+        <primitive key={i} object={l} />
+      ))}
+    </>
+  );
+}
