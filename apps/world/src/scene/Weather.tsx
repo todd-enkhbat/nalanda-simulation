@@ -17,7 +17,8 @@ export function WeatherFx() {
       <CloudDome cover={w.cloud} dark={w.rain} />
       {w.rain > 0.02 && <Rain amount={w.rain} />}
       {w.storm && <Lightning />}
-      {night && w.cloud < 0.7 && <Stars radius={1800} depth={200} count={4000} factor={18} saturation={0} fade speed={0.2} />}
+      {night && w.cloud < 0.7 && <Stars radius={1800} depth={200} count={9000} factor={22} saturation={0.15} fade speed={0.2} />}
+      <MilkyWay cover={w.cloud} />
     </>
   );
 }
@@ -138,4 +139,57 @@ function Lightning() {
     light.current.intensity = since < 0.08 || (since > 0.14 && since < 0.2) ? 2.5 : 0;
   });
   return <ambientLight ref={light} color="#cfd8ff" intensity={0} />;
+}
+
+/**
+ * The Milky Way, as a sky without artificial light shows it: a band of unresolved stars with dark dust lanes, turning
+ * about the celestial pole (25° up in the north at Nālandā) with the hour and the season. Approximate orientation.
+ */
+function MilkyWay({ cover }: { cover: number }) {
+  const camera = useThree((s) => s.camera);
+  const ref = useRef<THREE.Mesh>(null!);
+  const mat = useMemo(() => new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.BackSide, fog: false, blending: THREE.AdditiveBlending,
+    uniforms: { uRot: { value: new THREE.Matrix3() }, uNight: { value: 0 }, uCover: { value: 0 } },
+    vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+    fragmentShader: `
+      uniform mat3 uRot; uniform float uNight, uCover; varying vec3 vDir;
+      float h(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
+      float n(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+        return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+                   mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+      float fbm(vec3 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*n(p); p*=2.07; a*=.5; } return v; }
+      void main(){
+        if (vDir.y < 0.0) discard;
+        vec3 g = uRot * vDir;            // galactic frame: band in the g.xz plane, core toward +x
+        float lat = g.y;
+        float band = exp(-lat*lat*70.0) + 0.25 * exp(-lat*lat*12.0);
+        float core = exp(-dot(g - vec3(1.0,0.0,0.0), g - vec3(1.0,0.0,0.0)) * 2.2);
+        float stars = pow(fbm(g * 9.0) * 0.7 + fbm(g * 26.0) * 0.3, 2.2) * 2.2;
+        float speck = smoothstep(0.82, 0.95, n(g * 420.0)) * band;
+        float dust = smoothstep(0.42, 0.7, fbm(g * 6.0 + 3.1)) * exp(-lat*lat*120.0);
+        float I = band * (0.3 + 1.1 * core) * stars * (1.0 - 0.9 * dust) + speck * 0.8;
+        vec3 col = mix(vec3(0.55,0.6,0.8), vec3(0.95,0.82,0.65), core) * I;
+        float hor = smoothstep(0.0, 0.25, vDir.y);
+        gl_FragColor = vec4(col * 0.3 * uNight * (1.0 - uCover) * hor, 1.0);
+      }`,
+  }), []);
+  useFrame(() => {
+    ref.current.position.copy(camera.position);
+    const st = useStore.getState();
+    const sun = (window as any).__sun as THREE.Vector3 | undefined;
+    mat.uniforms.uNight.value = sun ? 1 - THREE.MathUtils.smoothstep(sun.y, -0.25, -0.05) : 0;
+    mat.uniforms.uCover.value = Math.min(1, cover * 1.2);
+    // sidereal rotation about the pole (north = -z, elevated 25°), then a fixed tilt of the galactic plane
+    const lat = (25.1 * Math.PI) / 180;
+    const pole = new THREE.Vector3(0, Math.sin(lat), -Math.cos(lat));
+    const ang = ((st.hour / 24) + (st.dayOfYear / 365.25)) * Math.PI * 2;
+    const m4 = new THREE.Matrix4().makeRotationAxis(pole, -ang).multiply(new THREE.Matrix4().makeRotationX(1.05)).multiply(new THREE.Matrix4().makeRotationZ(0.5));
+    mat.uniforms.uRot.value.setFromMatrix4(m4.invert());
+  });
+  return (
+    <mesh ref={ref} material={mat} renderOrder={-2}>
+      <sphereGeometry args={[1700, 48, 24]} />
+    </mesh>
+  );
 }

@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Sky, Html, Environment } from "@react-three/drei";
 import { surfaces, addGrime, addWeathering, photo } from "./textures";
@@ -163,6 +163,20 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
   const sunPos: [number, number, number] = [sun.x * 1000, sun.y * 1000, sun.z * 1000];
   const target = useRef<THREE.Object3D>(new THREE.Object3D());
   const sunLight = useRef<THREE.DirectionalLight>(null!);
+  // the analytic sky stays faintly grey after dusk; dim it toward a true night sky (stars and the Milky Way show)
+  const skyRef = useRef<THREE.Mesh>(null!);
+  const skyDim = useRef({ value: 1 });
+  useEffect(() => {
+    const m = skyRef.current?.material as THREE.ShaderMaterial | undefined;
+    if (!m || m.userData.dim) return;
+    m.userData.dim = true;
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uDim = skyDim.current;
+      sh.fragmentShader = sh.fragmentShader.replace("void main() {", "uniform float uDim;\nvoid main() {").replace(/}\s*$/, "  gl_FragColor.rgb *= uDim;\n}");
+    };
+    m.needsUpdate = true;
+  }, []);
+  skyDim.current.value = 0.035 + 0.965 * THREE.MathUtils.smoothstep(sun.y, -0.24, -0.03);
   const sunDir = useRef(new THREE.Vector3());
   sunDir.current.set(sun.x, Math.max(sun.y, 0.02), sun.z).normalize();
   // the shadow frustum follows the walker (snapped to texels) so shadows stay crisp close up
@@ -191,7 +205,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
 
   return (
     <>
-      <Sky distance={40000} sunPosition={sunPos} turbidity={2 + 5 * w.haze + 3 * w.cloud} rayleigh={1.7 + (1 - day) * 1.5} mieCoefficient={0.004 + 0.006 * w.haze} mieDirectionalG={0.86} />
+      <Sky ref={skyRef as any} distance={40000} sunPosition={sunPos} turbidity={2 + 5 * w.haze + 3 * w.cloud} rayleigh={1.7 - (1 - day) * 1.2} mieCoefficient={0.004 + 0.006 * w.haze} mieDirectionalG={0.86} />
       <Distant />
       <hemisphereLight args={["#dfe8ff", "#7a6446", 0.1 + 0.3 * day + 0.35 * day * (1 - sunDim)]} />
       <ambientLight intensity={0.06 + 0.12 * (1 - day)} color="#8090c0" />
