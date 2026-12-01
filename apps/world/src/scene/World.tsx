@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Sky, Html, Environment } from "@react-three/drei";
-import { surfaces, addGrime, photo } from "./textures";
+import { surfaces, addGrime, addWeathering, photo } from "./textures";
 import { Vegetation } from "./Vegetation";
 import { Landscape } from "./Landscape";
 import { People } from "./People";
@@ -65,6 +65,10 @@ function useMaterials() {
       recon.set(k as Kind, addGrime(new THREE.MeshStandardMaterial({
         color: s.tint, map, bumpMap: bump, bumpScale: s.bumpScale, roughnessMap: rough, roughness: 1,
       }), k === "brick" ? 1 / 6 : 1 / 12));
+    }
+    for (const k of ["brick", "stucco", "earth"] as Kind[]) {
+      const m = recon.get(k);
+      if (m) addWeathering(m, k === "brick" ? 1 : 0.6);
     }
     const evidence = new Map<Certainty, THREE.MeshStandardMaterial>();
     for (const [c, color] of Object.entries(CERT_COLOURS)) {

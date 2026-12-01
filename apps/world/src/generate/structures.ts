@@ -219,6 +219,61 @@ function faces(hx: number, hz: number, cx = 0, cz = 0) {
   ];
 }
 
+/** A plain (unbevelled) block, for small repeated details where bevels would cost too many vertices. */
+const blk = (w: number, h: number, d: number, x: number, y: number, z: number) => new THREE.BoxGeometry(w, h, d).translate(x, y + h / 2, z);
+
+/**
+ * Relief on a long outer wall face from a to b (normal n): shallow offsets (projecting piers) at the ends and at
+ * regular intervals, and a dentil course under the crowning cornice. Brick walls of the period are articulated this
+ * way (offsets: Monastery 1 entrance, AR 1926-27 Pl. VII e; dentilled cornice: Temple 3 stair, Pl. VII b) — applied
+ * to the monastery outer walls by analogy.
+ */
+function wallRelief(out: Part[], a: [number, number], b: [number, number], n: [number, number], wallH: number, avoid?: [number, number]) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (len < 3) return;
+  const tx = (b[0] - a[0]) / len, tz = (b[1] - a[1]) / len;
+  const at = (u: number, out_: number): [number, number] => [a[0] + tx * u + n[0] * out_, a[1] + tz * u + n[1] * out_];
+  const along = Math.abs(tx) > 0.5; // face runs along x
+  const pier = (u: number, w: number, p: number, cert: Certainty) => {
+    const [x, z] = at(u, p / 2);
+    if (avoid && Math.hypot(x - avoid[0], z - avoid[1]) < w / 2 + 1.2) return; // keep the stair window clear
+    const h = wallH - 0.75;
+    out.push({ kind: "brick", certainty: cert, geo: along ? box(w, h, p, x, 0.6, z) : box(p, h, w, x, 0.6, z) });
+  };
+  pier(0.8, 1.6, 0.18, "analogy"); pier(len - 0.8, 1.6, 0.18, "analogy");
+  const k = Math.max(1, Math.round(len / 8.5));
+  for (let i = 1; i < k; i++) pier((i / k) * len, 1.0, 0.11, "analogy");
+  // dentils under the crowning cornice
+  const y = wallH - 0.72, step = 0.3;
+  for (let u = 0.25; u < len - 0.2; u += step) {
+    const [x, z] = at(u, 0.07);
+    out.push({ kind: "brick", certainty: "analogy", geo: along ? blk(0.14, 0.12, 0.14, x, y, z) : blk(0.14, 0.12, 0.14, x, y, z) });
+  }
+}
+
+/**
+ * A framed, recessed panel with a dentil band beneath it, as on the wall beside Monastery 1's west entrance
+ * (AR 1926-27 Pl. VII e). Centred at u along the face, bottom at y.
+ */
+function panel(out: Part[], a: [number, number], b: [number, number], n: [number, number], u: number, y: number, w: number, h: number, cert: Certainty) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const tx = (b[0] - a[0]) / len, tz = (b[1] - a[1]) / len, along = Math.abs(tx) > 0.5;
+  const P = (uu: number, o: number): [number, number] => [a[0] + tx * uu + n[0] * o, a[1] + tz * uu + n[1] * o];
+  const fw = 0.16, fp = 0.09;
+  const piece = (uu: number, yy: number, ww: number, hh: number, pp: number) => {
+    const [x, z] = P(uu, pp / 2);
+    out.push({ kind: "brick", certainty: cert, geo: along ? box(ww, hh, pp, x, yy, z) : box(pp, hh, ww, x, yy, z) });
+  };
+  piece(u, y, w, fw, fp); piece(u, y + h - fw, w, fw, fp); // top and bottom rails
+  piece(u - w / 2 + fw / 2, y, fw, h, fp); piece(u + w / 2 - fw / 2, y, fw, h, fp); // stiles
+  // dentil band below
+  for (let uu = u - w / 2 + 0.1; uu < u + w / 2 - 0.05; uu += 0.26) {
+    const [x, z] = P(uu, 0.06);
+    out.push({ kind: "brick", certainty: cert, geo: blk(0.12, 0.11, 0.12, x, y - 0.2, z) });
+  }
+  piece(u, y - 0.32, w + 0.2, 0.1, 0.12); // a projecting course under the dentils
+}
+
 /** Deterministic pseudo-random for ruin edges. */
 function rand(seed: number) {
   let s = seed >>> 0 || 1;
@@ -328,13 +383,31 @@ function monastery(id: string, mapped?: [number, number]) {
   ruin.push({ kind: "paving", certainty: "inferred", geo: courtFloor.clone() });
 
   // ── outer walls: west wall has the entrance, east wall opens into the shrine ──
+  // the corner stair's window: "3' 7" wide, in the west wall", its sill "steeply inclined" up through the wall to an
+  // opening high in the outer facade (attested, Monasteries 4, 9, 11); cells themselves have no windows (Monastery 9)
+  const winCert: Certainty = /monastery-(4|9|11)$/.test(id) ? "attested" : "analogy";
+  const winW = 3.58 * FT, winZ = Math.min(inner.z + depth / 2, hz - T - 0.8), winY0 = L0 + 2.3, winY1 = Math.min(winY0 + 1.5, wallH - 1.2);
   const outer = (h: number, out: Part[]) => {
     out.push({ kind: "brick", certainty: dimCert, geo: box(L.value, h, T, 0, 0, -hz + T / 2) });
     out.push({ kind: "brick", certainty: dimCert, geo: box(L.value, h, T, 0, 0, hz - T / 2) });
     const seg = (W.value - gate) / 2;
     for (const sx of [-1, 1]) {
       out.push({ kind: "brick", certainty: dimCert, geo: box(T, h, seg, sx * (hx - T / 2), 0, -hz + seg / 2) });
-      out.push({ kind: "brick", certainty: dimCert, geo: box(T, h, seg, sx * (hx - T / 2), 0, hz - seg / 2) });
+      if (sx === -1 && h > winY1 + 0.5) {
+        // south-west segment, opened for the stair window
+        const z0 = gate / 2, z1 = hz, w0 = winZ - winW / 2, w1 = winZ + winW / 2, x = -(hx - T / 2);
+        out.push({ kind: "brick", certainty: dimCert, geo: box(T, h, w0 - z0, x, 0, (z0 + w0) / 2) });
+        out.push({ kind: "brick", certainty: dimCert, geo: box(T, h, z1 - w1, x, 0, (w1 + z1) / 2) });
+        out.push({ kind: "brick", certainty: dimCert, geo: box(T, winY0, winW, x, 0, winZ) });
+        out.push({ kind: "brick", certainty: dimCert, geo: box(T, h - winY1, winW, x, winY1, winZ) });
+        // the inclined sill, rising from the stair landing inside to the outer opening
+        out.push({ kind: "stone", certainty: winCert, geo: hexa([
+          [-hx, winY0, winZ - winW / 2], [-hx + T, winY0 - 1.1, winZ - winW / 2], [-hx + T, winY0 - 1.1, winZ + winW / 2], [-hx, winY0, winZ + winW / 2],
+          [-hx, winY0 + 0.08, winZ - winW / 2], [-hx + T, winY0 - 1.02, winZ - winW / 2], [-hx + T, winY0 - 1.02, winZ + winW / 2], [-hx, winY0 + 0.08, winZ + winW / 2],
+        ].map(([a, b, c]) => [a, b, c] as [number, number, number])) });
+        // a timber lintel over the opening
+        out.push({ kind: "timber", certainty: "conjecture", geo: box(0.3, 0.22, winW + 0.6, -hx + 0.15, winY1, winZ) });
+      } else out.push({ kind: "brick", certainty: dimCert, geo: box(T, h, seg, sx * (hx - T / 2), 0, hz - seg / 2) });
     }
     // over the two openings, the wall continues above the door head
     for (const sx of [-1, 1]) out.push({ kind: "brick", certainty: dimCert, geo: box(T, h - (L0 + 3.0), gate, sx * (hx - T / 2), L0 + 3.0, 0) });
@@ -360,6 +433,7 @@ function monastery(id: string, mapped?: [number, number]) {
       runAlong(ruin, "plinth_4m", "analogy", a, b, f.n, 0);
       runAlong(standing, "cornice_4m", "analogy", a, b, f.n, wallH - 0.5);
       for (let fl = 1; fl < n; fl++) runAlong(standing, "cornice_4m", "conjecture", a, b, f.n, lvl(fl) + 0.3, 0.35);
+      wallRelief(standing, a, b, f.n, wallH, f.n[0] === -1 ? [-hx, winZ] : undefined);
     }
   }
 
@@ -530,6 +604,12 @@ function monastery(id: string, mapped?: [number, number]) {
       runAlong(standing, "cornice_4m", "analogy", a2, b2, f.n, wallH - 0.5);
       for (let fl = 1; fl < n; fl++) runAlong(standing, "cornice_4m", "conjecture", a2, b2, f.n, lvl(fl) + 0.3, 0.35);
     }
+  }
+  // framed panels with dentil bands on the side faces of the entrance bay (Pl. VII e: Monastery 1)
+  const panelCert: Certainty = id === "place:monastery-1" ? "attested" : "analogy";
+  for (const sz of [-1, 1]) {
+    const a: [number, number] = [hx0, sz * hallW / 2], b: [number, number] = [-hx, sz * hallW / 2];
+    for (let fl = 0; fl < n; fl++) panel(standing, a, b, [0, sz], hallD / 2, lvl(fl) + 0.9, Math.min(3.4, hallD - 1.4), Math.min(2.0, sh.value - 1.6), panelCert);
   }
   for (const sz of [-1, 1]) {
     put(standing, "niche", "inferred", mat4(hx0, L0 + 0.2, sz * (doorW / 2 + 1.6), facing(-1, 0), 0.9, 1.0, 0.9));

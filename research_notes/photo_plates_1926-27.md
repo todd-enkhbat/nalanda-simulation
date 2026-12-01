@@ -12,3 +12,15 @@ Local scans: `library/private/plates/ar-1926-27_n289..n295.jpg` (git-ignored).
 | VII (c, d) | Monastery 1 main entrance, external stair before/after reconstruction | Flat-topped massive side walls flanking the monastery entrance stairs (the stepped side wall in (c) is noted as an incorrect PWD repair) |
 
 Not yet used: AR 1927-28 Pl. VII (Temple 3 east front façade) and AR 1925-26 Pl. VII (Monastery 4 west-front cornice) — next candidates.
+
+## Outer walls (applied Dec 2026)
+- **Stair window (attested)**: Monastery 9 cells "have one door and apparently no windows, but the staircase at the
+  south-west corner has a window, 3' 7" wide, in the west wall"; sill bevelled/"steeply inclined" up through the
+  wall to an opening high in the facade (AR 1930-34 p. 135; Monastery 4, AR 1925-26; Monastery 11, AR 1930-34).
+  Modelled as a real opening in the west wall at the south-west corner; attested for 4, 9, 11, analogy elsewhere.
+  No other windows on the outer walls.
+- **Framed recessed panel with a dentil band (attested, Monastery 1)**: AR 1926-27 Pl. VII e, beside the main west
+  entrance at the Devapāla level. Used on the side faces of each entrance bay (analogy outside Monastery 1).
+- **Offsets and dentil course (analogy)**: shallow projecting piers at the ends of each face and every ~8.5 m, and a
+  dentil course under the crowning cornice, after the offsets at the Monastery 1 entrance (Pl. VII e) and the
+  dentilled cornices of the Temple 3 stair walls (Pl. VII b).
