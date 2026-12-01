@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-8.shrine-location-subsidiary.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "shrineLocation",
+  "value": "Large subsidiary shrine in east half of courtyard about 10 ft from east-verandah parapet; plinth with squat pilasters and brackets.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.05"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

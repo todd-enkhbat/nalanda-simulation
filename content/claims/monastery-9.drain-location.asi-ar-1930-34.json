@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-9.drain-location.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "drainLocation",
+  "value": "NE corner of courtyard, through east verandah and 2nd cell from north in east row, out to rear; stone-slab covered; later extended into court.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.14",
+    "excerpt:asi-ar-1930-34.18"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

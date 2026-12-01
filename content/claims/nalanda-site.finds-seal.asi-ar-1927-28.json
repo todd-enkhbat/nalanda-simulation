@@ -1,0 +1,20 @@
+{
+  "id": "claim:nalanda-site.finds-seal.asi-ar-1927-28",
+  "subject": "place:nalanda-site",
+  "property": "findsSeal",
+  "value": [
+    "terracotta seal of Sarvavarman Maukhari",
+    "terracotta seal of Harsha of Thanesar",
+    "seal 'Magadha-bhuktau Kumaramatyadhikaranasya' (5th-c. Gupta script)"
+  ],
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.26"
+  ],
+  "alternatives": [],
+  "note": "Find-spots not stated in the epigraphy notice.",
+  "review": {
+    "state": "draft"
+  }
+}

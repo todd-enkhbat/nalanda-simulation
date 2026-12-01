@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-13.ritual-deposit.asi-ar-1937-38",
+  "subject": "place:temple-13",
+  "property": "ritualDeposit",
+  "value": "Human skull deliberately immured in core of back wall of a niche at NE corner adjoining the staircase.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1937-38.04"
+  ],
+  "alternatives": [],
+  "note": "Find attested; deliberateness is Ghosh's inference. New property ritualDeposit.",
+  "review": {
+    "state": "draft"
+  }
+}

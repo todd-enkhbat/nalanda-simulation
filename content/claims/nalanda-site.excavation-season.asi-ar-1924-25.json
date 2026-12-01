@@ -1,0 +1,33 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ar-1924-25",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1924-25",
+    "work": "Site 5; Monastery 1 chaitya sectioned and NE court excavated; Monastery 4 shrine sounding",
+    "excavationAllotmentRs": 2200
+  },
+  "valid": {
+    "start": {
+      "earliest": 1924,
+      "latest": 1924
+    },
+    "end": {
+      "earliest": 1925,
+      "latest": 1925
+    },
+    "note": "excavation season 1924-25"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.13",
+    "excerpt:asi-ar-1924-25.14",
+    "excerpt:asi-ar-1924-25.17",
+    "excerpt:asi-ar-1924-25.22"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

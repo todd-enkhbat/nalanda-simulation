@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.well-count-pattern.asi-ar-1926-27",
+  "subject": "place:nalanda-site",
+  "property": "wellCount",
+  "value": "Each of the larger monasteries excavated so far has a well in a corner of its court.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.30"
+  ],
+  "alternatives": [],
+  "note": "Contrast Monastery 4, whose well the 1923-24 report places 'about the centre of the courtyard'.",
+  "review": {
+    "state": "draft"
+  }
+}

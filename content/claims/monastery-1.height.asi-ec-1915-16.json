@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.height.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "height",
+  "value": 24.6,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.12"
+  ],
+  "alternatives": [],
+  "note": "Extant masonry of west facade: 24 ft 7 in (7.49 m), all buried before excavation. Later shown to be the lofty plinth of monastery B over the buried ruin of A, not a two-storey wall.",
+  "review": {
+    "state": "draft"
+  }
+}

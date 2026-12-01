@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.site-designation.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "Cunningham's Quadrangle No. 2 ('southern monastery', 'monastery No. 2 on the plan')",
+    "laterASI": "Site No. 1 (from 1916-17); Monastery No. 1 (from 1920s)"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.06",
+    "excerpt:asi-ec-1915-16.08"
+  ],
+  "alternatives": [],
+  "note": "Mapping confirmed by asi-ec-1916-17 p. 46 ('Site No. 1 ... (Cunningham's Quadrangle No. 2)') and dimensions 203 x 168 ft.",
+  "review": {
+    "state": "draft"
+  }
+}

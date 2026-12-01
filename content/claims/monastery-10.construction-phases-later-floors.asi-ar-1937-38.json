@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-10.construction-phases-later-floors.asi-ar-1937-38",
+  "subject": "place:monastery-10",
+  "property": "constructionPhases",
+  "value": "Later cell floors on solid foundations of descending offsets (2-3 sides); earlier cell doorways blocked before the offsets were built.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1937-38.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

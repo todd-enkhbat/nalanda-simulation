@@ -1,0 +1,19 @@
+{
+  "id": "claim:nalanda-site.finds-seal.asi-ec-1915-16",
+  "subject": "place:nalanda-site",
+  "property": "findsSeal",
+  "value": {
+    "count": 603,
+    "findspot": "just east of Cunningham's quadrangle No. 4 (near the stone temple, Site 2)",
+    "content": "Buddhist creed, medieval script"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

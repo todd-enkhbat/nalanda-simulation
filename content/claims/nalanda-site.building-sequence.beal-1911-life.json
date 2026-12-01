@@ -1,0 +1,57 @@
+{
+  "id": "claim:nalanda-site.building-sequence.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "buildingSequence",
+  "value": [
+    {
+      "order": 1,
+      "builder": "Sakraditya"
+    },
+    {
+      "order": 2,
+      "builder": "Buddhagupta",
+      "built": "south"
+    },
+    {
+      "order": 3,
+      "builder": "Tathagata(gupta)",
+      "built": "east"
+    },
+    {
+      "order": 4,
+      "builder": "Baladitya",
+      "built": "north-east"
+    },
+    {
+      "order": 5,
+      "builder": "Vajra",
+      "built": "north"
+    },
+    {
+      "order": 6,
+      "builder": "a king of Mid-India",
+      "built": "beside the last"
+    }
+  ],
+  "certainty": "conjecture",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1911-life.09"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "difference": "Vajra builds on the WEST side; the Mid-India king builds north and adds the wall"
+      },
+      "certainty": "conjecture",
+      "evidence": [
+        "excerpt:beal-1884-siyuki-vol2.06"
+      ],
+      "note": "Si-yu-ki p. 170."
+    }
+  ],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Hearsay history. Beal notes the term for 'son' may mean 'direct descendant'.",
+  "review": {
+    "state": "draft"
+  }
+}

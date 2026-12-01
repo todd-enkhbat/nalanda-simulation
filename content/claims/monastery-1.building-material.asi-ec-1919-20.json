@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.building-material.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "buildingMaterial",
+  "value": {
+    "verandahFloors": "strong concrete and surkhi (brick-dust lime)",
+    "courtyard": "brick paving (below B)"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.12"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

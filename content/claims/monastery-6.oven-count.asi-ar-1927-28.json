@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-6.oven-count.asi-ar-1927-28",
+  "subject": "place:monastery-6",
+  "property": "ovenCount",
+  "value": {
+    "count": 2,
+    "type": "long rectangular cooking chulhas set into the court pavement towards the middle"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

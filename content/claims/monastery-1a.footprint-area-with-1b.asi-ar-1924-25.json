@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1a.footprint-area-with-1b.asi-ar-1924-25",
+  "subject": "place:monastery-1a",
+  "property": "footprintArea",
+  "value": 21000,
+  "unit": "sq ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.10"
+  ],
+  "alternatives": [],
+  "note": "1A and 1B together ~21,000 sq ft (≈ 1,950 m²).",
+  "review": {
+    "state": "draft"
+  }
+}

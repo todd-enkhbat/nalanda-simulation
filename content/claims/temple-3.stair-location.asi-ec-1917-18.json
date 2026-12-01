@@ -1,0 +1,19 @@
+{
+  "id": "claim:temple-3.stair-location.asi-ec-1917-18",
+  "subject": "place:temple-3",
+  "property": "stairLocation",
+  "value": {
+    "position": "north face, with a landing",
+    "riserDetail": "upper third of each riser recessed behind the lower two courses"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.05"
+  ],
+  "alternatives": [],
+  "note": "Recess depth OCR '13\"' - probably 1½ in (3.8 cm); verify on scan.",
+  "review": {
+    "state": "draft"
+  }
+}

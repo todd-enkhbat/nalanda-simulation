@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-10.finds-coin.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "findsCoin",
+  "value": "Hoard of 54 billon coins attributed to the Hun dynasty, from a cell.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.38"
+  ],
+  "alternatives": [],
+  "note": "New property findsCoin.",
+  "review": {
+    "state": "draft"
+  }
+}

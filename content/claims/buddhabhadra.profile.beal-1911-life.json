@@ -1,0 +1,33 @@
+{
+  "id": "claim:buddhabhadra.profile.beal-1911-life",
+  "subject": "person:buddhabhadra",
+  "property": "profile",
+  "value": {
+    "relation": "nephew and disciple of Silabhadra",
+    "age": "upwards of seventy",
+    "learning": "versed in sutras and sastras, excellent in discourse",
+    "dwelling": "four-storey dwelling (or fourth storey) in the college of Baladitya"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.04",
+    "excerpt:beal-1911-life.05"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong).",
+  "review": {
+    "state": "draft"
+  }
+}

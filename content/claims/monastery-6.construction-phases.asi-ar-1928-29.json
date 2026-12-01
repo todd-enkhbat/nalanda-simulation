@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-6.construction-phases.asi-ar-1928-29",
+  "subject": "place:monastery-6",
+  "property": "constructionPhases",
+  "value": 2,
+  "unit": "levels",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.08",
+    "excerpt:asi-ar-1928-29.14"
+  ],
+  "alternatives": [],
+  "note": "Upper = Deva-Pāla; lower = pre-Deva-Pāla.",
+  "review": {
+    "state": "draft"
+  }
+}

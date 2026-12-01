@@ -1,0 +1,27 @@
+{
+  "id": "claim:monastery-7.phase-level-height-top-below-surface.asi-ar-1927-28",
+  "subject": "place:monastery-7",
+  "property": "phaseLevelHeight",
+  "value": {
+    "ft": 2,
+    "in": 0
+  },
+  "unit": "ft-in",
+  "valid": {
+    "start": {
+      "earliest": 1927,
+      "latest": 1927
+    },
+    "note": "condition observed at excavation, not an ancient state"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.23"
+  ],
+  "alternatives": [],
+  "note": "Topmost level only ~2' 0\" below the surface (≈ 0.6 m); brick-robbed.",
+  "review": {
+    "state": "draft"
+  }
+}

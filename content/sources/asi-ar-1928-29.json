@@ -1,0 +1,25 @@
+{
+  "id": "source:asi-ar-1928-29",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India for the year 1928-29",
+    "authors": [
+      "Page, J. A.",
+      "Kuraishi, M. H."
+    ],
+    "year": "1928-29",
+    "container": "Annual Report of the Archaeological Survey of India",
+    "url": "https://archive.org/details/dli.ministry.09390"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "short-quotes",
+    "notes": "PD in India; US status unverified"
+  },
+  "access": {
+    "online": "https://archive.org/details/dli.ministry.09390",
+    "status": "extracted"
+  },
+  "notes": "Authors listed = authors of the Nālandā sections only (volume Director-General/editor not recorded). Year = report year, not publication year. Nālandā: Conservation (Kuraishi, Bihar & Orissa) pp. 31-35; 'Excavations at Nalanda' by J. A. Page pp. 55-57; summary p. 3. Pl. X a,b (Stupa Site 3 conservation), Pl. XXXIV (plan Monastery 7 topmost level), Pl. XXXV. OCR file 15284.21769_djvu.txt. Printed page numbers read from OCR running heads (some garbled)."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.drain-location-three-levels.asi-ar-1927-28",
+  "subject": "place:monastery-1",
+  "property": "drainLocation",
+  "value": "Courtyard drains at three levels (three periods), all leaving from the NE corner of the court and passing through the second cell from the north on the east front.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.11"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-7.shrine-location-courtyard-shrines.asi-ar-1936-37",
+  "subject": "place:monastery-7",
+  "property": "shrineLocation",
+  "value": "Three shrines built one over another in the courtyard; brick shrine in courtyard of the lowest monastery with staircase facing west; lowest shrine identified only by concreted pradakshiṇā passage.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

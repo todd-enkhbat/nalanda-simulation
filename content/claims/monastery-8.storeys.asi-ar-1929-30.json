@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-8.storeys.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "storeys",
+  "value": 2,
+  "unit": "storeys",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.07"
+  ],
+  "alternatives": [],
+  "note": "'presumably two storeys high'; cell walls stand to roof level.",
+  "review": {
+    "state": "draft"
+  }
+}

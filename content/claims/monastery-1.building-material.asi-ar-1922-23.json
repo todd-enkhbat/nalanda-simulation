@@ -1,0 +1,21 @@
+{
+  "id": "claim:monastery-1.building-material.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "buildingMaterial",
+  "value": {
+    "surviving": "almost wholly brick",
+    "original": "much timber in roofs and columns",
+    "repairBricks": "special large-size 'Gupta' bricks made on site"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.01",
+    "excerpt:asi-ar-1922-23.16"
+  ],
+  "alternatives": [],
+  "note": "No brick dimensions given in any of these reports.",
+  "review": {
+    "state": "draft"
+  }
+}

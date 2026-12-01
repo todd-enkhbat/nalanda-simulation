@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.courtyard-structure.asi-ar-1916-17",
+  "subject": "place:monastery-1",
+  "property": "courtyardStructure",
+  "value": {
+    "interpretation": "second monastery kept the original courtyard level; vaulted two-chamber brick structure built in it"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1916-17.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

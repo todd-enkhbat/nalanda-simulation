@@ -1,0 +1,21 @@
+{
+  "id": "claim:temple-13.offering-pit.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "offeringPit",
+  "value": {
+    "plan": "3 ft x 3 ft",
+    "survivingHeight": "over 6 ft",
+    "originalHeight": "over 20 ft (inferred)",
+    "position": "against south face of SW corner projection"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.09"
+  ],
+  "alternatives": [],
+  "note": "New property offeringPit; function is Nazim's conjecture.",
+  "review": {
+    "state": "draft"
+  }
+}

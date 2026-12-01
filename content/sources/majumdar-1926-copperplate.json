@@ -1,0 +1,24 @@
+{
+  "id": "source:majumdar-1926-copperplate",
+  "type": "book",
+  "citation": {
+    "title": "Nālandā copper-plate of Devapāladeva",
+    "authors": [
+      "Majumdar, Nani Gopal"
+    ],
+    "year": "1926",
+    "publisher": "Varendra Research Society",
+    "place": "Rajshahi"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Verify"
+  },
+  "access": {
+    "online": "http://hdl.handle.net/2027/mdp.39015011347922",
+    "status": "to-find"
+  },
+  "notes": "Pāla-period grant (Devapāla, 9th c.) — endowment evidence. HathiTrust blocked automated access."
+}

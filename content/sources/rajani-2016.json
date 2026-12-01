@@ -1,0 +1,23 @@
+{
+  "id": "source:rajani-2016",
+  "type": "article",
+  "citation": {
+    "title": "The Expanse of Archaeological Remains at Nalanda: A Study Using Remote Sensing and GIS",
+    "authors": [
+      "Rajani, M. B."
+    ],
+    "year": "2016",
+    "container": "Archives of Asian Art",
+    "volume": "66(1)",
+    "pages": "1-23"
+  },
+  "reliability": "secondary-scholarly",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "to-find"
+  },
+  "notes": "JSTOR via Columbia. Extent of the site beyond the excavated core; GIS footprints."
+}

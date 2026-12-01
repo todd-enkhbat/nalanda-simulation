@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1.phase-level-height.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": {
+    "verandahToCourt_4thLevel": 15
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.04"
+  ],
+  "alternatives": [],
+  "note": "15 ft = 4.57 m drop from the 4th-level verandah to the court.",
+  "review": {
+    "state": "draft"
+  }
+}

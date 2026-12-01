@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-6.excavation-season-position.asi-ar-1927-28",
+  "subject": "place:monastery-6",
+  "property": "excavationSeason",
+  "value": "Fourth monastery from the south in the eastern range.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claim:nalanda-site.excavation-season-began.asi-ar-1925-26",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": 1916,
+  "unit": "year",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.07"
+  ],
+  "alternatives": [],
+  "note": "'The excavations have been proceeding since 1916'.",
+  "review": {
+    "state": "draft"
+  }
+}

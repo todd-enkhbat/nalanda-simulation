@@ -1,0 +1,33 @@
+{
+  "id": "claim:daily-routine-c690.walking-time.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "walkingTime",
+  "value": {
+    "times": [
+      "forenoon (before 11 o'clock)",
+      "late afternoon"
+    ],
+    "where": "away from the monastery or along the corridors; cankrama walks"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.19"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing eyewitness, but describing Indian monasteries generally or another monastery; applied to Nalanda by analogy.",
+  "review": {
+    "state": "draft"
+  }
+}

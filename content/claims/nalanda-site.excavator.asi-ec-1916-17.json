@@ -1,0 +1,29 @@
+{
+  "id": "claim:nalanda-site.excavator.asi-ec-1916-17",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "director": "D. B. Spooner",
+    "assistants": [
+      "Hari Das Dutta",
+      "B. L. Ghose (overseer)"
+    ]
+  },
+  "valid": {
+    "start": {
+      "earliest": 1916,
+      "latest": 1917
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.02",
+    "excerpt:asi-ec-1916-17.08",
+    "excerpt:asi-ec-1916-17.20"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

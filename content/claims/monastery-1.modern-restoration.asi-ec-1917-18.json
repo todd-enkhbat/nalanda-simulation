@@ -1,0 +1,26 @@
+{
+  "id": "claim:monastery-1.modern-restoration.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "modernRestoration",
+  "value": {
+    "1918": [
+      "vaulted roofs of both courtyard 'caves' completely restored from c. half surviving; flat watertight top",
+      "corbelled door heads of the caves completed",
+      "west main wall rebuilt to highest existing point (2 ft above floor of top-level cells)",
+      "top-level cell walls rebuilt to 3 ft in brick-in-mud",
+      "east and south walls of B reset in lime"
+    ]
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.02",
+    "excerpt:asi-ec-1917-18.03",
+    "excerpt:asi-ec-1917-18.04"
+  ],
+  "alternatives": [],
+  "note": "Important for the 3D model: these surfaces are 1918 reconstructions.",
+  "review": {
+    "state": "draft"
+  }
+}

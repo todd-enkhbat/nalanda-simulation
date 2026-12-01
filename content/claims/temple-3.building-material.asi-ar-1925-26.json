@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-3.building-material.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "buildingMaterial",
+  "value": "Solid laid brick-in-mud hearting; stucco modelled on a clay base for figures and facades.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.09",
+    "excerpt:asi-ar-1925-26.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

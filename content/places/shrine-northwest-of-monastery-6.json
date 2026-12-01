@@ -1,0 +1,9 @@
+{
+  "id": "place:shrine-northwest-of-monastery-6",
+  "type": "temple",
+  "names": {
+    "en": "Shrine north-west of Monastery 6"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

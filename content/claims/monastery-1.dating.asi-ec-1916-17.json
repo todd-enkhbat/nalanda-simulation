@@ -1,0 +1,26 @@
+{
+  "id": "claim:monastery-1.dating.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "dating",
+  "value": {
+    "level": "middle of the three upper levels",
+    "suggested": "12th century (not proved)",
+    "evidence": "gold coin of Govindachandra of Kanauj (c. 1112-1160) just above it"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1112,
+      "latest": 1160
+    }
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.05"
+  ],
+  "alternatives": [],
+  "note": "Spooner's own caveat: 'suggested (not proved)'.",
+  "review": {
+    "state": "draft"
+  }
+}

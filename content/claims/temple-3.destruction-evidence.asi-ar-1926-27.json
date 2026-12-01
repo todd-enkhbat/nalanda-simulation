@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.destruction-evidence.asi-ar-1926-27",
+  "subject": "place:temple-3",
+  "property": "destructionEvidence",
+  "value": "All four large stupas are most damaged mid-east-front and least at the ends; comprehensive collapse, not piecemeal demolition; bricks reused in the 7th stupa.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.24"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-10.cell-width.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "cellWidth",
+  "value": {
+    "ft": 10,
+    "in": 0
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.23"
+  ],
+  "alternatives": [],
+  "note": "≈ 3.05 m.",
+  "review": {
+    "state": "draft"
+  }
+}

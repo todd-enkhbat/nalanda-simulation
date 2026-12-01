@@ -1,0 +1,27 @@
+{
+  "id": "claim:monastery-8.dating.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "dating",
+  "value": "Devapāla period",
+  "valid": {
+    "start": {
+      "earliest": 800,
+      "latest": 860
+    },
+    "end": {
+      "earliest": 840,
+      "latest": 900
+    },
+    "note": "'Devapāla level/period' per excavator; Devapāla c. 815-854 (H. C. Ray, cited by the 1930-34 Editor), possibly longer."
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.07"
+  ],
+  "alternatives": [],
+  "note": "From style of images and courtyard level.",
+  "review": {
+    "state": "draft"
+  }
+}

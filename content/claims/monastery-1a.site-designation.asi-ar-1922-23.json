@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1a.site-designation.asi-ar-1922-23",
+  "subject": "place:monastery-1a",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "Monastery No. I-A",
+    "modern": "Monastery 1A"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.16",
+    "excerpt:asi-ar-1922-23.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

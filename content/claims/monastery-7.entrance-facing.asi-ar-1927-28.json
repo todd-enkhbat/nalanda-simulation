@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-7.entrance-facing.asi-ar-1927-28",
+  "subject": "place:monastery-7",
+  "property": "entranceFacing",
+  "value": "west",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.23"
+  ],
+  "alternatives": [],
+  "note": "Standard plan; sanctum centrally east; as large as Monastery 6; fifth from the south in the eastern range.",
+  "review": {
+    "state": "draft"
+  }
+}

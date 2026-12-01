@@ -1,0 +1,36 @@
+{
+  "id": "claim:karmadana.duties.takakusu-1896-yijing",
+  "subject": "role:karmadana",
+  "property": "duties",
+  "value": {
+    "timekeeping": "announces the end of the first night hour by striking the drum in a loft; strikes the ghanta at night (not the servants)",
+    "services": "strikes the ghanta to announce services/ceremonies (e.g. forenoon image-bathing)",
+    "food": "superintends the preparation of food",
+    "privilege": "may keep a small clepsydra bowl in his own apartment",
+    "title": "'sub-director' (Chinese weina; Yijing: 'giver of actions')"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.23",
+    "excerpt:takakusu-1896-yijing.24",
+    "excerpt:takakusu-1896-yijing.25",
+    "excerpt:takakusu-1896-yijing.26"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Night drum duty is stated for Nalanda specifically (p. 145); the rest is for Indian monasteries generally.",
+  "review": {
+    "state": "draft"
+  }
+}

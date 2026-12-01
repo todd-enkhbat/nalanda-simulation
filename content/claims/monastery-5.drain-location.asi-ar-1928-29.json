@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-5.drain-location.asi-ar-1928-29",
+  "subject": "place:monastery-5",
+  "property": "drainLocation",
+  "value": "Two original parallel drains running west to east across the site, each in turn draining Monastery 4; discharge outside east facade.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

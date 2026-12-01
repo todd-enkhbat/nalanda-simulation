@@ -1,0 +1,25 @@
+{
+  "id": "claim:monastery-1.finds-seal.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "findsSeal",
+  "value": {
+    "items": [
+      "mass of canoe-shaped terracotta sealings (east verandah, B level)",
+      "Harsha plaque (NW verandah)",
+      "Maukhari seals incl. Isanavarman",
+      "Pushkaravarman seal (early 8th c. script)",
+      "Vishnu-Garuda royal plaque"
+    ]
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.10",
+    "excerpt:asi-ec-1917-18.16",
+    "excerpt:asi-ec-1917-18.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.shrine-location-summit.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "shrineLocation",
+  "value": "Temple-like chamber on the top of the mound: sanctum to the south, vestibule to the north, large image pedestal against the back wall.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

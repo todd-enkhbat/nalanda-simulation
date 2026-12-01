@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-11.entrance-facing.asi-ar-1934-35",
+  "subject": "place:monastery-11",
+  "property": "entranceFacing",
+  "value": "west",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.02"
+  ],
+  "alternatives": [],
+  "note": "Centre of the portico; stone doorway.",
+  "review": {
+    "state": "draft"
+  }
+}

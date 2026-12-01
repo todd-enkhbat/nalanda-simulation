@@ -1,0 +1,42 @@
+{
+  "id": "claim:daily-routine-c690.timekeeping.beal-1911-life",
+  "subject": "schedule:daily-routine-c690",
+  "property": "timekeeping",
+  "value": {
+    "device": "water-clock",
+    "authority": "kept 'by imperial order'",
+    "claim": "the only temple with one"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1911-life.25"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "claim": "clepsydrae common in great Indian monasteries"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:takakusu-1896-yijing.21"
+      ],
+      "note": "Yijing, Record."
+    }
+  ],
+  "note": "Testimony: Yijing (eyewitness), but known here only through Beal's 1888 English abstract of Yijing's Memoirs (Datang Xiyu qiufa gaoseng zhuan); check Chavannes 1894 / Lahiri 1986. 'Only temple' conflicts with the Record (p. 144: clepsydrae 'much used in great monasteries'; Mahabodhi and Kusinagara have them) - probably Beal's paraphrase.",
+  "review": {
+    "state": "draft"
+  }
+}

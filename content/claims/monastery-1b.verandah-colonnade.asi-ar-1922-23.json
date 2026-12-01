@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1b.verandah-colonnade.asi-ar-1922-23",
+  "subject": "place:monastery-1b",
+  "property": "verandahColonnade",
+  "value": "colonnaded verandah; pillar bases in situ on the usual low rounded parapet",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

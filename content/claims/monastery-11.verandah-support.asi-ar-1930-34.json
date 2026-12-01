@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-11.verandah-support.asi-ar-1930-34",
+  "subject": "place:monastery-11",
+  "property": "verandahSupport",
+  "value": "Stone pillars on stone bases (many in situ, broken).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.27"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

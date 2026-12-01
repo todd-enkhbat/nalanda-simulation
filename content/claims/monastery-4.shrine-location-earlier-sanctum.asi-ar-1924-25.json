@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-4.shrine-location-earlier-sanctum.asi-ar-1924-25",
+  "subject": "place:monastery-4",
+  "property": "shrineLocation",
+  "value": {
+    "width_ns_ft": 17,
+    "depth_ew_ft": 11,
+    "pedestal": "along back (east) wall",
+    "ambulatory": "corbelled passage on N, E, S, floor ~4 ft below sanctum, entered from cell to the north"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.22"
+  ],
+  "alternatives": [],
+  "note": "17 x 11 ft ≈ 5.2 x 3.4 m. Passage arrangement unique at Nalanda.",
+  "review": {
+    "state": "draft"
+  }
+}

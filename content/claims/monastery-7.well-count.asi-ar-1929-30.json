@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-7.well-count.asi-ar-1929-30",
+  "subject": "place:monastery-7",
+  "property": "wellCount",
+  "value": 0,
+  "unit": "wells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.02"
+  ],
+  "alternatives": [],
+  "note": "'no well has yet been found in the courtyard' (as of 1929-30).",
+  "review": {
+    "state": "draft"
+  }
+}

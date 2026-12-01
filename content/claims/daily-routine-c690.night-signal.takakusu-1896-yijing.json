@@ -1,0 +1,32 @@
+{
+  "id": "claim:daily-routine-c690.night-signal.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "nightSignal",
+  "value": {
+    "time": "end of the first night hour",
+    "signal": "drum in a loft of the monastery",
+    "by": "role:karmadana",
+    "note": "from sunset to dawn only the Karmadana strikes the ghanta"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.23"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Nalanda-specific.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-9.building-material.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "buildingMaterial",
+  "value": "Courtyard paved with near-square brick tiles on concrete in compartments of brick-on-edge partitions; cell door sills of wooden planks.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.17",
+    "excerpt:asi-ar-1930-34.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

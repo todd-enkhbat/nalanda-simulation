@@ -1,0 +1,36 @@
+{
+  "id": "claim:buddha-cankrama.base-dimensions.takakusu-1896-yijing",
+  "subject": "place:buddha-cankrama",
+  "property": "baseDimensions",
+  "value": {
+    "width": "about 2 cubits",
+    "length": "14 or 15",
+    "height": "more than 2",
+    "material": "rows of brick",
+    "lotuses": "14 or 15 lotus flowers modelled in lime left white, about 2 cubits high and over 1 foot wide, marking the Buddha's footsteps",
+    "position": "from the east of the altar to the corner of the hall; a small caitya at the centre"
+  },
+  "unit": "cubits",
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.20",
+    "excerpt:takakusu-1896-yijing.19"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing (Memoirs), via Chavannes's French quoted in Takakusu's additional note. Contradicts Beal's 'carved out of the stone, a foot high' (lime, ~2 cubits).",
+  "review": {
+    "state": "draft"
+  }
+}

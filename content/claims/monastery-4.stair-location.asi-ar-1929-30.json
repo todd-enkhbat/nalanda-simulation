@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.stair-location.asi-ar-1929-30",
+  "subject": "place:monastery-4",
+  "property": "stairLocation",
+  "value": "Two stairs of different periods in the SW corner.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.11"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

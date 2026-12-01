@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1a.finds-sculpture.asi-ec-1919-20",
+  "subject": "place:monastery-1a",
+  "property": "findsSculpture",
+  "value": {
+    "metal": 7,
+    "stone": 12,
+    "subjects": "Tara 5, Buddha 5, Jambhala 1, Avalokitesvara 7, paduka slab, naga-canopied vajra-holder"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.18"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

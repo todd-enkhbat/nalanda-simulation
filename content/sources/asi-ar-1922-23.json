@@ -1,0 +1,27 @@
+{
+  "id": "source:asi-ar-1922-23",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, 1922-23",
+    "authors": [
+      "Marshall, John",
+      "Page, J. A."
+    ],
+    "year": "1922-23 (report year; publication year not verified)",
+    "publisher": "Government of India",
+    "place": "Calcutta",
+    "url": "https://archive.org/details/in.ernet.dli.2015.35512",
+    "container": "Archaeological Survey of India, Annual Reports"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Government of India publication, pre-1927; public domain in the US. OCR from archive.org."
+  },
+  "access": {
+    "online": "https://archive.org/details/in.ernet.dli.2015.35512",
+    "status": "extracted"
+  },
+  "notes": "IMPORTANT: archive.org item in.ernet.dli.2015.35512 is catalogued as 'Annual Report ... 1920-21' but its text is the report for 1922-23 (every year reference is 1922-23; Mohenjo-daro appears; Nalanda is under the Central Circle, J. A. Page). It was assigned to this sprint under the slug asi-ar-1920-21; that slug would be wrong, so this record uses asi-ar-1922-23. The genuine AR 1920-21 was not found on archive.org; AR 1921-22 exists as dli.ministry.09382 / in.ernet.dli.2015.35494 (not read). Nalanda: conservation pp. 28-30; exploration pp. 104-107; museum p. 150; drawings p. 195; Appendix C list of antiquities pp. 276-278. Plates: XV(d) Devapala copper-plate seal from Monastery 1; XVIII 'Excavations at Nalanda 1922-23' site plan (PDF page 336 of the archive.org PDF); XIX-XX conservation photographs of Monasteries 1 and 1-A."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1a.well-count.asi-ar-1922-23",
+  "subject": "place:monastery-1a",
+  "property": "wellCount",
+  "value": {
+    "count": 1,
+    "position": "in courtyard (Pl. XVIII)"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.19"
+  ],
+  "alternatives": [],
+  "note": "From plate label only.",
+  "review": {
+    "state": "draft"
+  }
+}

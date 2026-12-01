@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-4.burn-layer.asi-ar-1926-27",
+  "subject": "place:monastery-4",
+  "property": "burnLayer",
+  "value": "Debris under the later verandah walls largely vitrified masses of roof concrete.",
+  "valid": {
+    "start": {
+      "earliest": 800,
+      "latest": 900
+    },
+    "note": "Devapala stratum (3rd of 9 levels from the bottom in Monastery 1). Reports date Devapala to c. 844-92 (1924-25) / 'latter half of the 9th century' (1926-27); modern chronology differs, so the window is kept wide."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.10"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

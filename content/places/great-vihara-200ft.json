@@ -1,0 +1,9 @@
+{
+  "id": "place:great-vihara-200ft",
+  "type": "temple",
+  "names": {
+    "en": "The 200 ft vihāra (textual)"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

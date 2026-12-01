@@ -1,0 +1,31 @@
+{
+  "id": "claim:nalanda-site.founders-hall-offering.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "foundersHallOffering",
+  "value": {
+    "hall": "hall of the monarch who first began the sangharama",
+    "contents": "a figure of Buddha",
+    "royalFeeding": "40 priests fed every day"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.06"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). Reported as a king's vow; whether still observed in Xuanzang's day is implied, not stated.",
+  "review": {
+    "state": "draft"
+  }
+}

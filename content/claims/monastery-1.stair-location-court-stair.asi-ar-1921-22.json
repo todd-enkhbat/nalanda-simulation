@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.stair-location-court-stair.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "stairLocation",
+  "value": "Original brick stair descending from the lowest of the three upper pavements into the courtyard; the stair in the south inner verandah is modern.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

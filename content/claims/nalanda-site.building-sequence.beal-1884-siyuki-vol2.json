@@ -1,0 +1,60 @@
+{
+  "id": "claim:nalanda-site.building-sequence.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "buildingSequence",
+  "value": [
+    {
+      "order": 1,
+      "builder": "Sakraditya",
+      "built": "the first sangharama"
+    },
+    {
+      "order": 2,
+      "builder": "Buddhagupta (his son)",
+      "built": "a sangharama to the south"
+    },
+    {
+      "order": 3,
+      "builder": "Tathagatagupta",
+      "built": "a sangharama to the east"
+    },
+    {
+      "order": 4,
+      "builder": "Baladitya",
+      "built": "a sangharama to the north-east; then became a monk"
+    },
+    {
+      "order": 5,
+      "builder": "Vajra (Baladitya's son)",
+      "built": "a sangharama on the west side"
+    },
+    {
+      "order": 6,
+      "builder": "a king of Central India",
+      "built": "a great sangharama to the north, and a high wall with one gate round all"
+    }
+  ],
+  "certainty": "conjecture",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.03",
+    "excerpt:beal-1884-siyuki-vol2.04",
+    "excerpt:beal-1884-siyuki-vol2.06"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "difference": "Vajra builds to the NORTH (not west); the king of Mid-India builds 'by the side of this'; 'six kings in connected succession'"
+      },
+      "certainty": "conjecture",
+      "evidence": [
+        "excerpt:beal-1911-life.09"
+      ],
+      "note": "Huili's Life, pp. 110-111."
+    }
+  ],
+  "note": "Testimony: hearsay / local tradition reported by the pilgrim, not observed. Dynastic tradition told to Xuanzang. Architecturally it implies a core monastery with later monasteries added on compass bearings; do not map directions onto excavated Monasteries 1-11 without archaeological support.",
+  "review": {
+    "state": "draft"
+  }
+}

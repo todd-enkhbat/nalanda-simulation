@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-6.footprint-width.asi-ar-1927-28",
+  "subject": "place:monastery-6",
+  "property": "footprintWidth",
+  "value": 120,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.13"
+  ],
+  "alternatives": [],
+  "note": "≈ 36.6 m; see footprintLength.",
+  "review": {
+    "state": "draft"
+  }
+}

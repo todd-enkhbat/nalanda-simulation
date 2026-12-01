@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-2.dating.asi-ar-1934-35",
+  "subject": "place:temple-2",
+  "property": "dating",
+  "value": "Plinth built with reused materials of an earlier late-Gupta temple",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.07"
+  ],
+  "alternatives": [],
+  "note": "Garbhagṛha outlined; antarāla, maṇḍapa, porch unexamined (1934-35).",
+  "review": {
+    "state": "draft"
+  }
+}

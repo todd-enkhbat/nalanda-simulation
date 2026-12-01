@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-3.modern-restoration.asi-ar-1934-35",
+  "subject": "place:temple-3",
+  "property": "modernRestoration",
+  "value": "1934-35: south half of east wall of 5th-level stupa rebuilt (niches, pilasters); cut east facade of 5th-level stupa rebuilt in lime masonry over 40 ft high; top shrine made good.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.11",
+    "excerpt:asi-ar-1934-35.12"
+  ],
+  "alternatives": [],
+  "note": "Visible east face of Temple 3 is substantially a 1934-35 rebuild.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-13.relative-position.asi-ar-1935-36",
+  "subject": "place:temple-13",
+  "property": "relativePosition",
+  "value": "Small mound just north of Chaitya Site 12.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1935-36.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

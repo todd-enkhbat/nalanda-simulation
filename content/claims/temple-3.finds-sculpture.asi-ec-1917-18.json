@@ -1,0 +1,22 @@
+{
+  "id": "claim:temple-3.finds-sculpture.asi-ec-1917-18",
+  "subject": "place:temple-3",
+  "property": "findsSculpture",
+  "value": {
+    "items": [
+      "Padmapani in detached shrine NE of stupa",
+      "inscribed stone stupa base naming Sridharagupta",
+      "goddess trampling Ganesa (No. 61)"
+    ]
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.13",
+    "excerpt:asi-ec-1917-18.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

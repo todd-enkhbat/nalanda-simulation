@@ -1,0 +1,32 @@
+{
+  "id": "claim:yijing.teachers-at-nalanda.takakusu-1896-yijing",
+  "subject": "person:yijing",
+  "property": "teachersAtNalanda",
+  "value": {
+    "named": [
+      "person:ratnasimha"
+    ],
+    "manner": "conversed intimately and received instruction personally"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.33"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "claim:nalanda-site.founder.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "founder",
+  "value": {
+    "king": "Sakraditya (Sri-Sakraditya)",
+    "when": "after the Nirvana",
+    "builtFor": "a Bhikshu of North India called Raja-Bhaja (Yijing, Memoir abstract)",
+    "completedBy": "his descendants, after obstructions (Yijing)"
+  },
+  "certainty": "conjecture",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1911-life.09",
+    "excerpt:beal-1911-life.24"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "king": "Sakraditya = Kumaragupta I",
+        "when": "5th century CE"
+      },
+      "certainty": "inferred",
+      "evidence": [],
+      "note": "Modern identification; add secondary source."
+    }
+  ],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Plus Yijing's Memoir via Beal's abstract. Same founder as the Si-yu-ki.",
+  "review": {
+    "state": "draft"
+  }
+}

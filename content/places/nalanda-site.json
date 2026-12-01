@@ -1,0 +1,11 @@
+{
+  "id": "place:nalanda-site",
+  "type": "site",
+  "names": {
+    "en": "Nālandā Mahāvihāra",
+    "iast": "Nālandā Mahāvihāra",
+    "alt": ["Nalanda", "Archaeological Site of Nalanda Mahavihara"]
+  },
+  "wikidata": "Q216243",
+  "phases": []
+}

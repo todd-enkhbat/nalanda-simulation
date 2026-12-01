@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1a.verandah-colonnade.asi-ec-1919-20",
+  "subject": "place:monastery-1a",
+  "property": "verandahColonnade",
+  "value": {
+    "feature": "pavilion west of the steps with stone pillar bases in situ"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

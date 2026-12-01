@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-3.construction-phases.asi-ec-1917-18",
+  "subject": "place:temple-3",
+  "property": "constructionPhases",
+  "value": {
+    "min": 3,
+    "outer": "terraced latest integument",
+    "inner": "stucco-faced",
+    "smallStupas": "3-4 vertical strata on west side; late pavement over upper small stupas"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.12"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

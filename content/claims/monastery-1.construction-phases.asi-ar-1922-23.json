@@ -1,0 +1,21 @@
+{
+  "id": "claim:monastery-1.construction-phases.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "constructionPhases",
+  "value": {
+    "count": 9,
+    "detail": "7 main strata + 2 subsidiary levels in the central chaitya; numbered from the top; caves = 4th; chabutra = 7th (5th in older count); new wall = 8th; court brick paving = 9th",
+    "virginSoil": "c. 14 ft below 9th level, clayey"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.05",
+    "excerpt:asi-ar-1922-23.06",
+    "excerpt:asi-ar-1922-23.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-5.function-interpretation.asi-ar-1923-24",
+  "subject": "place:monastery-5",
+  "property": "functionInterpretation",
+  "value": "Possibly an annex housing monks or visiting pilgrims; no sanctuary or chaitya found.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.stair-location-external-west.asi-ar-1926-27",
+  "subject": "place:monastery-1",
+  "property": "stairLocation",
+  "value": "Wide external stair built over the earlier west entrance hall, giving access to the higher levels from the ground outside.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

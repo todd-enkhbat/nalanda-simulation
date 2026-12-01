@@ -1,0 +1,42 @@
+{
+  "id": "claim:pure-man.duties.takakusu-1896-yijing",
+  "subject": "role:pure-man",
+  "property": "duties",
+  "value": {
+    "definition": "monastic lay servant (jingren), not a monk; perhaps a professed upasaka",
+    "tasks": [
+      "beats the time-drum and the sunset/dawn drum outside the gate (with porters)",
+      "carries incense and flowers for the precentor",
+      "carries chairs and utensils",
+      "removes leftover food",
+      "cultivates fields",
+      "serves learned monks"
+    ],
+    "forbidden": "may not strike the ghanta announcing services or the night signals"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.23",
+    "excerpt:takakusu-1896-yijing.28",
+    "excerpt:takakusu-1896-yijing.30",
+    "excerpt:beal-1911-life.07",
+    "excerpt:beal-1911-life.23"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Gate/time-drum duty is Nalanda-specific; other tasks are Takakusu's synthesis from the whole Record. Huili shows one acting for Xuanzang.",
+  "review": {
+    "state": "draft"
+  }
+}

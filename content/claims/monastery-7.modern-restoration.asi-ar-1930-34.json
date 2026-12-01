@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-7.modern-restoration.asi-ar-1930-34",
+  "subject": "place:monastery-7",
+  "property": "modernRestoration",
+  "value": "1931-32: verandah parapet of topmost level reconstructed from foundations found ~6 ft down; height from concrete traces; column-base positions unknown.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.33"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

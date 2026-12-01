@@ -1,0 +1,23 @@
+{
+  "id": "claim:monastery-1.finds-inscription-copper-plates-1927.asi-ar-1927-28",
+  "subject": "place:monastery-1",
+  "property": "findsInscription",
+  "value": "Two copper plates (spurious Samudragupta yr 5; genuine Dharmapaladeva with Dharmachakra seal) in the north verandah at the Devapala level among burnt debris.",
+  "valid": {
+    "start": {
+      "earliest": 800,
+      "latest": 900
+    },
+    "note": "Devapala stratum (3rd of 9 levels from the bottom in Monastery 1). Reports date Devapala to c. 844-92 (1924-25) / 'latter half of the 9th century' (1926-27); modern chronology differs, so the window is kept wide."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.26",
+    "excerpt:asi-ar-1927-28.27"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

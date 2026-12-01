@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-12.detached-shrines.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "detachedShrines",
+  "value": "Detached shrine west of the SE votive stupas (south of main shrine), on higher level, steps from east, in a large compound, with colossal stucco seated Buddha 6 ft 7 in high (red paint); similar detached shrine north of main shrine with colossal stucco Buddha; smaller shrine SW of the north one with stone Avalokiteśvara.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.05",
+    "excerpt:asi-ar-1930-34.11"
+  ],
+  "alternatives": [],
+  "note": "6 ft 7 in ≈ 2.01 m. New property detachedShrines.",
+  "review": {
+    "state": "draft"
+  }
+}

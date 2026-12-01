@@ -1,0 +1,31 @@
+{
+  "id": "claim:nalanda-site.founder.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "founder",
+  "value": {
+    "king": "Sakraditya",
+    "when": "'not long after the Nirvana of Buddha' (per text)",
+    "siteChosenBy": "augury",
+    "prophecy": "a Nirgrantha soothsayer foretold 1,000 years of fame, and 'many will spit blood' because the Naga was wounded in digging"
+  },
+  "certainty": "conjecture",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.03"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "king": "Sakraditya = Kumaragupta I (Gupta, r. c. 415-455 CE)",
+        "when": "5th century CE"
+      },
+      "certainty": "inferred",
+      "evidence": [],
+      "note": "Usual modern identification (e.g. via Mahendraditya/Sakraditya titles); not from these texts. Needs a secondary source record."
+    }
+  ],
+  "note": "Testimony: hearsay / local tradition reported by the pilgrim, not observed. The king's name is probably historical; the date 'soon after the Nirvana' and the prophecy are legend.",
+  "review": {
+    "state": "draft"
+  }
+}

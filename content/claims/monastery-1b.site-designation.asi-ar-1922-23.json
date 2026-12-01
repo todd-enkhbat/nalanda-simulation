@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1b.site-designation.asi-ar-1922-23",
+  "subject": "place:monastery-1b",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "Monastery No. I-B (Ib)",
+    "location": "east of stupa site 3, west of and attached to I-A"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.08",
+    "excerpt:asi-ar-1922-23.18"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

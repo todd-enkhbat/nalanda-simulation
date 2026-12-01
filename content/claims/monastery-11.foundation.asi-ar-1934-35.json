@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-11.foundation.asi-ar-1934-35",
+  "subject": "place:monastery-11",
+  "property": "foundation",
+  "value": "Sand packing 3-6 ft thick under brick masonry.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "claim:nalanda-site.monastery-count-eastern-range.asi-ar-1925-26",
+  "subject": "place:nalanda-site",
+  "property": "monasteryCount",
+  "value": 7,
+  "unit": "monasteries",
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.23"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "count": 10,
+        "plus": "an 11th cut by the northern limit of the acquired area"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:asi-ar-1926-27.31"
+      ],
+      "note": "1926-27 western-frontage trench."
+    }
+  ],
+  "note": "From the east-frontage trench (shrine bays) and the ground surface.",
+  "review": {
+    "state": "draft"
+  }
+}

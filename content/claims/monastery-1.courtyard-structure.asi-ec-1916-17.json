@@ -1,0 +1,23 @@
+{
+  "id": "claim:monastery-1.courtyard-structure.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "courtyardStructure",
+  "value": {
+    "name": "brick 'caves'",
+    "count": 2,
+    "position": "north side of court, built out from the plinth of the second monastery",
+    "roof": "true brick vaults, bricks laid as slanted stretchers, no keystone",
+    "front": "small verandah/platform along their south fronts with a niche between doors"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.14",
+    "excerpt:asi-ec-1916-17.15"
+  ],
+  "alternatives": [],
+  "note": "Spooner: 'among the first examples yet found in India of a true arch' pre-Islamic. Roofs largely restored in 1918 (see asi-ec-1917-18).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "claim:nalanda-site.advanced-study-duration.takakusu-1896-yijing",
+  "subject": "place:nalanda-site",
+  "property": "advancedStudyDuration",
+  "value": {
+    "min": 2,
+    "max": 3,
+    "unit": "years",
+    "where": "Nalanda or Valabhi",
+    "after": "grammar, logic and Abhidharma training",
+    "then": "debate; some go on to royal courts"
+  },
+  "unit": "years",
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.32"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing).",
+  "review": {
+    "state": "draft"
+  }
+}

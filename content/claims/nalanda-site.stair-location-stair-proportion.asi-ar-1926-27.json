@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.stair-location-stair-proportion.asi-ar-1926-27",
+  "subject": "place:nalanda-site",
+  "property": "stairLocation",
+  "value": "Stepped side-walls of stairs: each offset equals the rise and tread of three steps.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.05"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

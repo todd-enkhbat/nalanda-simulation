@@ -1,0 +1,25 @@
+{
+  "id": "source:asi-ar-1930-34",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India for the years 1930-31, 1931-32, 1932-33 and 1933-34",
+    "authors": [
+      "Kuraishi, M. H.",
+      "Chandra, G. C."
+    ],
+    "year": "1930-34",
+    "container": "Annual Report of the Archaeological Survey of India",
+    "url": "https://archive.org/details/dli.ministry.09391"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "short-quotes",
+    "notes": "PD in India; US status unverified"
+  },
+  "access": {
+    "online": "https://archive.org/details/dli.ministry.09391",
+    "status": "extracted"
+  },
+  "notes": "Authors listed = authors of the Nālandā sections only (volume Director-General/editor not recorded). Year = report year, not publication year. Part I: Conservation pp. 27-30; 'Excavations at Nalanda' by M. H. Kuraishi and G. C. Chandra pp. 130-140 (reports 'considerably altered and abbreviated' by the volume Editor). Part II: Nalanda Museum pp. 272-280; Archaeological Chemist on the Main Stupa p. 297 (per index). Plates IX, X (conservation), LXV-LXXV (excavation incl. LXIX site-plan of Chaitya Site 12, LXXI survey plan of site up to 1932, LXXII plan & section Monastery 10). OCR files 15296.21777 (Part I) and 15296.21780 (Part II). pp. 28, 131, 132, 135 checked against page images."
+}

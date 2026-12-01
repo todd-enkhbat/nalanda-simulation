@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-8.finds-sculpture.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "findsSculpture",
+  "value": {
+    "stone": "Avalokiteśvara, 3 ft 9 in high, near centre of main shrine",
+    "bronzes": "6 Buddhas/Bodhisattvas from later NW-corner cell"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.04",
+    "excerpt:asi-ar-1929-30.06"
+  ],
+  "alternatives": [],
+  "note": "3 ft 9 in ≈ 1.14 m. Internal discrepancy: p. 137 says 'all the 8 bronze objects' lay in one room.",
+  "review": {
+    "state": "draft"
+  }
+}

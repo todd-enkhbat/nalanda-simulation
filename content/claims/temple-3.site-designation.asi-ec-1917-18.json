@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-3.site-designation.asi-ec-1917-18",
+  "subject": "place:temple-3",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "Site III, 'the tall stupa mound west and a little south of the monastery'",
+    "modern": "Temple Site 3"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.12"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

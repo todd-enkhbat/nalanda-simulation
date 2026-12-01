@@ -1,0 +1,41 @@
+{
+  "id": "claim:nalanda-site.curriculum.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "curriculum",
+  "value": {
+    "core": [
+      "Mahayana",
+      "the eighteen (Nikaya) schools"
+    ],
+    "secular": [
+      "Vedas",
+      "hetuvidya (logic)",
+      "sabdavidya (grammar)",
+      "cikitsavidya (medicine)",
+      "Atharvaveda (magic)",
+      "Sankhya",
+      "'miscellaneous' works"
+    ]
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.13"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong).",
+  "review": {
+    "state": "draft"
+  }
+}

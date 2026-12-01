@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-2.construction-phases.asi-ec-1919-20",
+  "subject": "place:temple-2",
+  "property": "constructionPhases",
+  "value": {
+    "min": 2,
+    "description": "panelled building later than a fine high brick wall (N-S) found to its west; later buildings inside"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.20"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

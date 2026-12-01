@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-8.shrine-location.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "shrineLocation",
+  "value": "Main shrine in middle of east side; no platform or pedestal.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.03",
+    "excerpt:asi-ar-1929-30.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "claim:xuanzang.arrival-at-nalanda.beal-1911-life",
+  "subject": "person:xuanzang",
+  "property": "arrivalAtNalanda",
+  "value": {
+    "escort": "four distinguished monks, then 200 monks and 'some thousand' lay patrons with standards, umbrellas, flowers and perfumes",
+    "route": "from Bodh Gaya via the temple's farm-house at Maudgalyayana's birthplace (Kulika)",
+    "reception": "whole community assembled; seat placed beside the Sthavira; Karmadana sounds the ghanta and proclaims his rights; 20 middle-aged monks conduct him to Silabhadra"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.01",
+    "excerpt:beal-1911-life.02",
+    "excerpt:beal-1911-life.03"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Ceremonial reception script usable for a 'distinguished guest arrives' event.",
+  "review": {
+    "state": "draft"
+  }
+}

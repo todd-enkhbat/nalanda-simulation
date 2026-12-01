@@ -1,0 +1,25 @@
+{
+  "id": "claim:monastery-1.modern-restoration.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "modernRestoration",
+  "value": {
+    "1922-23": [
+      "SE and SW external corners rebuilt",
+      "west-front rounded string-course reconstructed from a fragment",
+      "cell walls raised above old upper terrace on W, S, E fronts",
+      "central chaitya latest integument held up on RC lintels and iron cantilevers",
+      "4th-level internal stair rebuilt in brick",
+      "SW stratigraphic mound capped with concrete"
+    ]
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.02",
+    "excerpt:asi-ar-1922-23.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

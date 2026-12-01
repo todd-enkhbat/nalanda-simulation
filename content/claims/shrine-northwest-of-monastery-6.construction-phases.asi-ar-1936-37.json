@@ -1,0 +1,19 @@
+{
+  "id": "claim:shrine-northwest-of-monastery-6.construction-phases.asi-ar-1936-37",
+  "subject": "place:shrine-northwest-of-monastery-6",
+  "property": "constructionPhases",
+  "value": {
+    "floorings": 3,
+    "entrances": 2,
+    "detail": "Earlier entrance ~12 ft wide, 20 in below later entrance; later entrance at ~9 ft 9 in above lowest concrete flooring."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

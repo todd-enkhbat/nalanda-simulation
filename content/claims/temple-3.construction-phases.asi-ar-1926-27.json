@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-3.construction-phases.asi-ar-1926-27",
+  "subject": "place:temple-3",
+  "property": "constructionPhases",
+  "value": 7,
+  "unit": "structures",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.20",
+    "excerpt:asi-ar-1926-27.21"
+  ],
+  "alternatives": [],
+  "note": "Structures 1-3 small (nucleus); 4-7 large stupas; 4th and 5th shown on the east side, 6th and 7th on the west.",
+  "review": {
+    "state": "draft"
+  }
+}

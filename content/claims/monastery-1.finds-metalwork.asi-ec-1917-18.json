@@ -1,0 +1,23 @@
+{
+  "id": "claim:monastery-1.finds-metalwork.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "findsMetalwork",
+  "value": {
+    "items": [
+      "many metal images on stands (some inscribed)",
+      "2-3 masses of apparent chain mail",
+      "repousse copper/bronze bandolier",
+      "decorative scabbard"
+    ],
+    "findspot": "north verandah, level B"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.11"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

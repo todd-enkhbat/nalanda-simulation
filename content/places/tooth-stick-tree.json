@@ -1,0 +1,9 @@
+{
+  "id": "place:tooth-stick-tree",
+  "type": "site",
+  "names": {
+    "en": "Tooth-stick tree (textual)"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

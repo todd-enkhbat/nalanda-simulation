@@ -1,0 +1,27 @@
+{
+  "id": "claim:monastery-1.phase-level-height-earliest-parapet.asi-ar-1924-25",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": {
+    "ft": 2,
+    "in": 10
+  },
+  "unit": "ft-in",
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "note": "earliest level; reports assign it to the 6th-7th century"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.19"
+  ],
+  "alternatives": [],
+  "note": "Earliest courtyard parapet rose ~2' 10\" above the first brick paving (≈ 0.86 m).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-4.construction-phases-shrine-infill.asi-ar-1924-25",
+  "subject": "place:monastery-4",
+  "property": "constructionPhases",
+  "value": "Solid brick core over 30 ft across, raised over 9 ft over the ruined passage as the base of the next shrine.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.23"
+  ],
+  "alternatives": [],
+  "note": "≈ 9 m across, 2.7 m high.",
+  "review": {
+    "state": "draft"
+  }
+}

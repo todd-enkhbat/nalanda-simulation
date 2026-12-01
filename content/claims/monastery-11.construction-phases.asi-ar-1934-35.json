@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-11.construction-phases.asi-ar-1934-35",
+  "subject": "place:monastery-11",
+  "property": "constructionPhases",
+  "value": 1,
+  "unit": "periods",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.04"
+  ],
+  "alternatives": [],
+  "note": "'does not seem to have undergone reconstruction'.",
+  "review": {
+    "state": "draft"
+  }
+}

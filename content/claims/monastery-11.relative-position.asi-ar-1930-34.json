@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-11.relative-position.asi-ar-1930-34",
+  "subject": "place:monastery-11",
+  "property": "relativePosition",
+  "value": "Entrance gate faces the colossal stone seated Buddha known locally as 'Bhairab' (Bhairo-sthan).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.27"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

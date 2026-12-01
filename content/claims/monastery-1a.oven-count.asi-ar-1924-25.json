@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1a.oven-count.asi-ar-1924-25",
+  "subject": "place:monastery-1a",
+  "property": "ovenCount",
+  "value": {
+    "count": "lines",
+    "type": "cooking chulas in the centre of the courtyard"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "claim:siladitya-brass-vihara.building-material.beal-1911-life",
+  "subject": "place:siladitya-brass-vihara",
+  "property": "buildingMaterial",
+  "value": {
+    "value": "covered with brass plates",
+    "builder": "Siladitya (Harsha)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Under construction during Xuanzang's stay; described as built c. 643 (Harsha's Kongoda/Orissa campaign)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.21",
+    "excerpt:beal-1884-siyuki-vol2.14"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Beal (Si-yu-ki n. 103) explains yu-shi as brass sheeting over walls.",
+  "review": {
+    "state": "draft"
+  }
+}

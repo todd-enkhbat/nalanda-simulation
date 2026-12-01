@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-6.footprint-length.asi-ar-1927-28",
+  "subject": "place:monastery-6",
+  "property": "footprintLength",
+  "value": 150,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.13"
+  ],
+  "alternatives": [],
+  "note": "'some 150' x 120' along the cell walls' (≈ 45.7 m); orientation of each figure not stated.",
+  "review": {
+    "state": "draft"
+  }
+}

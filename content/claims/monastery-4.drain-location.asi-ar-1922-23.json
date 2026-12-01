@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-4.drain-location.asi-ar-1922-23",
+  "subject": "place:monastery-4",
+  "property": "drainLocation",
+  "value": {
+    "position": "through the eastern wall",
+    "construction": "corbelled, with heavy stone parnala (spout) at the outlet"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

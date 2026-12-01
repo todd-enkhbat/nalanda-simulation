@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1b.entrance-facing.asi-ar-1922-23",
+  "subject": "place:monastery-1b",
+  "property": "entranceFacing",
+  "value": "north (main entrance opposite the sanctum)",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

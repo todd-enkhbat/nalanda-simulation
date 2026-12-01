@@ -1,0 +1,32 @@
+{
+  "id": "claim:silabhadra.origin.beal-1884-siyuki-vol2",
+  "subject": "person:silabhadra",
+  "property": "origin",
+  "value": {
+    "family": "royal family of Samatata",
+    "caste": "Brahman",
+    "teacher": "person:dharmapala, met at Nalanda",
+    "foundation": "built a convent (Silabhadra sangharama, near Gaya) from a village grant after a debate victory"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.18"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Xuanzang, reporting his teacher's biography (second-hand but close).",
+  "review": {
+    "state": "draft"
+  }
+}

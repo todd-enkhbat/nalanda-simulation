@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-4.phase-level-height.asi-ar-1922-23",
+  "subject": "place:monastery-4",
+  "property": "phaseLevelHeight",
+  "value": {
+    "earlyPavingBelowUpperPaving": 11.5,
+    "upperPavingBelowColumnBases": 3.5
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.13"
+  ],
+  "alternatives": [],
+  "note": "11 ft 6 in = 3.51 m; 3 ft 6 in = 1.07 m.",
+  "review": {
+    "state": "draft"
+  }
+}

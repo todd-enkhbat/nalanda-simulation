@@ -1,0 +1,24 @@
+{
+  "id": "claim:monastery-5.phase-level-height-top-below-surface.asi-ar-1923-24",
+  "subject": "place:monastery-5",
+  "property": "phaseLevelHeight",
+  "value": 8,
+  "unit": "ft",
+  "valid": {
+    "start": {
+      "earliest": 1923,
+      "latest": 1923
+    },
+    "note": "condition observed at excavation, not an ancient state"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.19"
+  ],
+  "alternatives": [],
+  "note": "Uppermost remains ~8 ft below the surface (≈ 2.4 m).",
+  "review": {
+    "state": "draft"
+  }
+}

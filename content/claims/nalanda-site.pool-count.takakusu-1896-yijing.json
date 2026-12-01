@@ -1,0 +1,32 @@
+{
+  "id": "claim:nalanda-site.pool-count.takakusu-1896-yijing",
+  "subject": "place:nalanda-site",
+  "property": "poolCount",
+  "value": {
+    "min": 10,
+    "qualifier": "more than",
+    "kind": "great pools near the monastery, used for daily bathing"
+  },
+  "unit": "pools",
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.16"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Pools in this region are 1-5 mou (Yijing p. 108: 1 mou ~ 733 sq. yd ~ 613 m2) and ringed by sala trees 40-50 ft high (general description).",
+  "review": {
+    "state": "draft"
+  }
+}

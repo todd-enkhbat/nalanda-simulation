@@ -1,19 +1,21 @@
-# Nalanda Simulation
+# Walk Nālandā (nalanda-simulation)
 
-A simulation project for Nalanda.
+A time-scrubbable, walkable, populated reconstruction of Nālandā Mahāvihāra in the browser, where every wall, person and line of dialogue is generated from a single evidence database and shows how certain it is.
 
-## Layout
-
-- `src/`   – simulation source code
-- `tests/` – automated tests
-- `docs/`  – design notes, assumptions, and references
+Unofficial student project.
 
 ## Status
 
-Project scaffolded. Language, stack, and scope still to be decided.
+Foundation stage: architecture and data schema drafted, nothing built yet.
 
-## Next steps
+## Docs
 
-1. Decide what the simulation models (agents, environment, time steps, outputs).
-2. Choose a language/stack and add its config file (e.g. `pyproject.toml`, `package.json`).
-3. Add a first runnable example in `src/` and a test in `tests/`.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — the system design: evidence model, time system, rendering, NPCs, pipeline, shipping
+- [docs/EVIDENCE_LIBRARY.md](docs/EVIDENCE_LIBRARY.md) — how sources become claims; reading list for CLIO
+- [docs/STACK.md](docs/STACK.md) — what to install and download
+- [packages/schema/src/index.ts](packages/schema/src/index.ts) — the content schema (Zod)
+- [reports/](reports/) — strategy research
+
+## Layout
+
+See [docs/ARCHITECTURE.md §8](docs/ARCHITECTURE.md#8-repository-layout).

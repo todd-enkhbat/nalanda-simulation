@@ -1,0 +1,24 @@
+{
+  "id": "claim:temple-3.height-spout-drop.asi-ar-1927-28",
+  "subject": "place:temple-3",
+  "property": "height",
+  "value": 50,
+  "unit": "ft",
+  "valid": {
+    "start": {
+      "earliest": 1927,
+      "latest": 1927
+    },
+    "note": "condition observed at excavation, not an ancient state"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.01"
+  ],
+  "alternatives": [],
+  "note": "Water from the top 'falls on the ground some 50 feet below' (≈ 15 m); approximate height above surrounding ground.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-6.stair-location.asi-ar-1928-29",
+  "subject": "place:monastery-6",
+  "property": "stairLocation",
+  "value": "SE corner, dog-legged stair to upper storeys (Deva-Pāla level).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

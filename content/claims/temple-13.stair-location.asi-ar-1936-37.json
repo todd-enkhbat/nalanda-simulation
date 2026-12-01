@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-13.stair-location.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "stairLocation",
+  "value": "Middle of east fore-court, built against east external wall of main chaitya; portico 36 x 30 ft east of it with central flight of steps.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.07"
+  ],
+  "alternatives": [],
+  "note": "Portico ≈ 10.97 x 9.14 m.",
+  "review": {
+    "state": "draft"
+  }
+}

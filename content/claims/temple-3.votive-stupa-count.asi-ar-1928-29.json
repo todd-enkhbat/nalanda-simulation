@@ -1,0 +1,21 @@
+{
+  "id": "claim:temple-3.votive-stupa-count.asi-ar-1928-29",
+  "subject": "place:temple-3",
+  "property": "votiveStupaCount",
+  "value": {
+    "approx": 50,
+    "location": "south and west fronts of the mound",
+    "periods": "more than one"
+  },
+  "unit": "votive stupas",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.04"
+  ],
+  "alternatives": [],
+  "note": "New property votiveStupaCount. Count is of those repaired, not necessarily total.",
+  "review": {
+    "state": "draft"
+  }
+}

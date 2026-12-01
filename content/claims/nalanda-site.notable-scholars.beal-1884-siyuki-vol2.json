@@ -1,0 +1,37 @@
+{
+  "id": "claim:nalanda-site.notable-scholars.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "notableScholars",
+  "value": [
+    "person:dharmapala",
+    "person:chandrapala",
+    "person:gunamati",
+    "person:sthiramati",
+    "person:prabhamitra",
+    "person:jinamitra",
+    "person:jnanachandra",
+    "person:sighrabuddha",
+    "person:silabhadra"
+  ],
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.09"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). Listed as the college's celebrated succession; most were dead by Xuanzang's visit (only Silabhadra certainly alive). 'Sigrabuddha' is Beal's tentative restoration of Ming-min.",
+  "review": {
+    "state": "draft"
+  }
+}

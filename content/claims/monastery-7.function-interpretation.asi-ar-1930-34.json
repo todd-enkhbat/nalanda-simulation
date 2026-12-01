@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-7.function-interpretation.asi-ar-1930-34",
+  "subject": "place:monastery-7",
+  "property": "functionInterpretation",
+  "value": "Long pits ('ovens'/chūlhās) in earliest court possibly for dyeing monks' robes rather than cooking (Kuraishi).",
+  "certainty": "conjecture",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.34"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

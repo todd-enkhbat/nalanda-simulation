@@ -1,0 +1,35 @@
+{
+  "id": "claim:daily-routine-c690.bathing-time.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "bathingTime",
+  "value": {
+    "time": "morning, at the ghanti signal",
+    "beforeMeal": true,
+    "where": "the 10+ great pools near the monastery (or an enclosed spot inside with poured water)",
+    "groupSize": "100 to 1,000 monks leave together, dispersing to the pools",
+    "dress": "bathing-sheet"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.16",
+    "excerpt:takakusu-1896-yijing.17",
+    "excerpt:takakusu-1896-yijing.18"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). 'Bathing should always take place when one is hungry' - i.e. before the meal.",
+  "review": {
+    "state": "draft"
+  }
+}

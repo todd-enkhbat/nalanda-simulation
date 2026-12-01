@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-7.modern-restoration.asi-ar-1928-29",
+  "subject": "place:monastery-7",
+  "property": "modernRestoration",
+  "value": "1928-30: 30 cell walls and enclosing walls of uppermost level built up breast-high/approx. cell-wall height and capped.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.09"
+  ],
+  "alternatives": [],
+  "note": "New property modernRestoration — heights seen today are partly 1920s-30s rebuilds.",
+  "review": {
+    "state": "draft"
+  }
+}

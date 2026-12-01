@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-10.construction-phases.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "constructionPhases",
+  "value": "Earliest (Devapāla) monastery; later alterations (raised floors, walls on verandah parapet, blocked doors, courtyard shrine); then a fresh monastery of cubicles with concrete floors over NE, NW, SW corners.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.23",
+    "excerpt:asi-ar-1930-34.24",
+    "excerpt:asi-ar-1930-34.25"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

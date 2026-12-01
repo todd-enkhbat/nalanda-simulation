@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-12.construction-phases-south-shrine.asi-ar-1934-35",
+  "subject": "place:temple-12",
+  "property": "constructionPhases",
+  "value": "Earlier shrine wall beneath the later (south) colossal-Buddha shrine; plinth of a still earlier building below the later carved wall.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

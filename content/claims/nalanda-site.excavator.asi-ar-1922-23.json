@@ -1,0 +1,23 @@
+{
+  "id": "claim:nalanda-site.excavator.asi-ar-1922-23",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "director": "J. A. Page (Superintendent, Central Circle)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1922,
+      "latest": 1923
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.20"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

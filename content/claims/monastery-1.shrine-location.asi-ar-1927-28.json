@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.shrine-location.asi-ar-1927-28",
+  "subject": "place:monastery-1",
+  "property": "shrineLocation",
+  "value": "Sanctum in the centre of the east side, with a wide doorway at both the Devapala and the later level.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.09"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.phase-level-height-total-stack.asi-ar-1925-26",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": 25,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.02"
+  ],
+  "alternatives": [],
+  "note": "9 levels 'within a total height of 25 feet' (≈ 7.6 m).",
+  "review": {
+    "state": "draft"
+  }
+}

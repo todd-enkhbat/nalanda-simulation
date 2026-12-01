@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-3.modern-restoration.asi-ec-1917-18",
+  "subject": "place:temple-3",
+  "property": "modernRestoration",
+  "value": {
+    "bodhisattvaShrine": "walls found to 2 ft; rebuilt to 6 ft 6 in vertical then corbelled to close at the 10th course; door corbelled above 5 ft 6 in"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.06"
+  ],
+  "alternatives": [],
+  "note": "2 ft = 0.61 m; 6 ft 6 in = 1.98 m; 5 ft 6 in = 1.68 m. Reconstruction, not original evidence for roof form.",
+  "review": {
+    "state": "draft"
+  }
+}

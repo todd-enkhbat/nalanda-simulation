@@ -1,0 +1,20 @@
+{
+  "id": "claim:nalanda-site.excavator.asi-ar-1928-29",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "season": "1928-29",
+    "excavation": "J. A. Page",
+    "conservation": "J. A. Page (as Archaeological Superintendent); section written by M. H. Kuraishi"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.18",
+    "excerpt:asi-ar-1928-29.11"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

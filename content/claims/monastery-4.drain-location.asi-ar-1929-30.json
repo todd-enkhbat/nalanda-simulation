@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.drain-location.asi-ar-1929-30",
+  "subject": "place:monastery-4",
+  "property": "drainLocation",
+  "value": "Old drain in the parapet of the east verandah, NW corner of upper-level courtyard.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.11"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

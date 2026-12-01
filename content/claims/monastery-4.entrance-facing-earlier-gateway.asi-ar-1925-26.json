@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.entrance-facing-earlier-gateway.asi-ar-1925-26",
+  "subject": "place:monastery-4",
+  "property": "entranceFacing",
+  "value": "Earlier west gateway beneath the upper one, with a monolithic vestibule pillar standing in situ.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

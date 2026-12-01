@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-8.modern-restoration.asi-ar-1930-34",
+  "subject": "place:monastery-8",
+  "property": "modernRestoration",
+  "value": "1930-32: cell walls rebuilt to a uniform height of about 8-10 ft; main entrance and exterior wall restored.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.30"
+  ],
+  "alternatives": [],
+  "note": "Uniform wall height is modern, not evidence of ancient height.",
+  "review": {
+    "state": "draft"
+  }
+}

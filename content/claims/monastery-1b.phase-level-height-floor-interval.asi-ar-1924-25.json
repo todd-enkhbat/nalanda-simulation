@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1b.phase-level-height-floor-interval.asi-ar-1924-25",
+  "subject": "place:monastery-1b",
+  "property": "phaseLevelHeight",
+  "value": 7,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.09"
+  ],
+  "alternatives": [],
+  "note": "'Interval of some seven feet' between earlier and later floors at the north entrance (≈ 2.1 m).",
+  "review": {
+    "state": "draft"
+  }
+}

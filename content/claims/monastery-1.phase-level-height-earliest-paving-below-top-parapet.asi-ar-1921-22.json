@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.phase-level-height-earliest-paving-below-top-parapet.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": {
+    "ft": 22,
+    "in": 0
+  },
+  "unit": "ft-in",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.09"
+  ],
+  "alternatives": [],
+  "note": "Earliest courtyard brick paving is 22' 0\" below the topmost parapet (≈ 6.7 m).",
+  "review": {
+    "state": "draft"
+  }
+}

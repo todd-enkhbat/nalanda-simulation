@@ -1,0 +1,25 @@
+{
+  "id": "source:asher-2015",
+  "type": "book",
+  "citation": {
+    "title": "Nalanda: Situating the Great Monastery",
+    "authors": [
+      "Asher, Frederick M."
+    ],
+    "year": "2015",
+    "publisher": "Marg Foundation",
+    "place": "Mumbai"
+  },
+  "reliability": "secondary-scholarly",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "clio": {
+      "callNumber": "N8193.I4 A84 2015g",
+      "location": "Offsite (Fine Arts, non-circulating: request for delivery)"
+    },
+    "status": "to-find"
+  }
+}

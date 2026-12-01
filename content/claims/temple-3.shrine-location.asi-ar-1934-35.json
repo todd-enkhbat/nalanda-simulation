@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.shrine-location.asi-ar-1934-35",
+  "subject": "place:temple-3",
+  "property": "shrineLocation",
+  "value": "Shrine at the top of the stupa mound (damaged 1934).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.12"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

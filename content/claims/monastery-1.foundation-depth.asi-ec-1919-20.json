@@ -1,0 +1,21 @@
+{
+  "id": "claim:monastery-1.foundation-depth.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "foundationDepth",
+  "value": {
+    "lowestWall": "on virgin soil",
+    "belowExtantBasement": 24,
+    "belowPresentGround": 19
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.14"
+  ],
+  "alternatives": [],
+  "note": "24 ft = 7.32 m; 19 ft = 5.79 m. Measured outside (east of) the chapel.",
+  "review": {
+    "state": "draft"
+  }
+}

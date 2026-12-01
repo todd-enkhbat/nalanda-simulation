@@ -1,0 +1,25 @@
+{
+  "id": "source:kumar-p-2018",
+  "type": "book",
+  "citation": {
+    "title": "Buddhist Learning in South Asia: Education, Religion, and Culture at the Ancient Śrī Nālandā Mahāvihāra",
+    "authors": [
+      "Kumar, Pintu"
+    ],
+    "year": "2018",
+    "publisher": "Lexington Books",
+    "place": "Lanham"
+  },
+  "reliability": "secondary-scholarly",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "clio": {
+      "location": "Online: EBSCO eBook Academic Comprehensive Collection"
+    },
+    "status": "to-find"
+  },
+  "notes": "E-book via Columbia login. Curriculum, education, daily life."
+}

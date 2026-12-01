@@ -1,0 +1,21 @@
+{
+  "id": "claim:temple-2.site-designation.asi-ec-1915-16",
+  "subject": "place:temple-2",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "large stone temple just west of the seal find-spot east of Cunningham's quadrangle No. 4",
+    "laterASI": "Site No. 2 (1916-17); 'Patharghati' (1919-20)",
+    "modern": "Temple Site 2"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.13",
+    "excerpt:asi-ec-1915-16.14"
+  ],
+  "alternatives": [],
+  "note": "Identification as modern Temple 2 rests on the 211-panel stone plinth, which is diagnostic.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-3.finds-sculpture.asi-ar-1916-17",
+  "subject": "place:temple-3",
+  "property": "findsSculpture",
+  "value": {
+    "item": "colossal black-stone Bodhisattva in situ in detached shrine at NE corner; no counterpart at NW"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1916-17.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

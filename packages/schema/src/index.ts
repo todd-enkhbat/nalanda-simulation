@@ -1,0 +1,305 @@
+/**
+ * Walk Nālandā — evidence schema.
+ *
+ * This file is the contract between research (content/) and every subsystem
+ * (geometry, timeline, simulation, UI, LLM edge). See docs/ARCHITECTURE.md §3.
+ *
+ * Rule: entities hold identity and structure; every historical FACT is a Claim.
+ */
+import { z } from "zod";
+
+/* ───────────────────────── identifiers ───────────────────────── */
+
+export const ENTITY_KINDS = [
+  "source", "excerpt", "claim",
+  "place", "phase", "person", "text", "event", "period", "role", "schedule", "persona",
+] as const;
+export type EntityKind = (typeof ENTITY_KINDS)[number];
+
+/** `kind:slug`, e.g. `place:monastery-1`, `person:xuanzang`, `phase:temple-3.p5`. */
+export const Id = z
+  .string()
+  .regex(/^[a-z]+:[a-z0-9][a-z0-9.\-]*$/, "id must look like kind:slug");
+
+export const idOf = (kind: EntityKind) =>
+  Id.refine((s) => s.startsWith(`${kind}:`), `expected a ${kind}: id`);
+
+/* ───────────────────────── fuzzy time ───────────────────────── */
+
+/** A year (CE; negative = BCE) known only within a window. */
+export const YearBound = z
+  .object({ earliest: z.number().int(), latest: z.number().int() })
+  .refine((b) => b.earliest <= b.latest, "earliest must be <= latest");
+
+/** A span whose start and end are each fuzzy. `end` omitted = still standing / ongoing. */
+export const TimeSpan = z.object({
+  start: YearBound,
+  end: YearBound.optional(),
+  note: z.string().optional(),
+});
+export type TimeSpan = z.infer<typeof TimeSpan>;
+
+/* ───────────────────────── certainty ───────────────────────── */
+
+/** How directly the evidence supports a value. Drives the Evidence render mode. */
+export const Certainty = z.enum([
+  "attested",   // excavated, measured, or directly observed by a reliable witness
+  "inferred",   // follows from excavated evidence by reasoning
+  "analogy",    // borrowed from comparable sites or periods
+  "conjecture", // our best guess; shown as such
+]);
+export type Certainty = z.infer<typeof Certainty>;
+
+/** Scholarly standing of the claim as a whole. */
+export const ClaimStatus = z.enum([
+  "accepted", // mainstream scholarly view
+  "disputed", // scholars disagree; alternatives[] must be non-empty
+  "legend",   // tradition without supporting evidence; always labelled in the UI
+]);
+
+/* ───────────────────────── sources ───────────────────────── */
+
+export const Reliability = z.enum([
+  "primary-archaeological", // excavation reports, site measurements
+  "primary-textual",        // eyewitness or near-contemporary texts (Xuanzang, Yijing)
+  "later-tradition",        // later histories and hagiography (Tāranātha)
+  "secondary-scholarly",    // peer-reviewed scholarship
+  "tertiary",               // encyclopedias, guidebooks, signboards
+  "popular",                // blogs, journalism
+]);
+
+export const License = z.object({
+  status: z.enum([
+    "public-domain", "cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-nd",
+    "copyrighted", "unknown",
+  ]),
+  /** What the repo may contain from this source. */
+  allowed: z.enum(["full-text", "short-quotes", "citation-and-paraphrase-only", "link-only"]),
+  notes: z.string().optional(),
+});
+
+export const Source = z.object({
+  id: idOf("source"),
+  type: z.enum([
+    "book", "chapter", "article", "report", "excavation-report", "translation", "manuscript",
+    "dissertation", "map-or-plan", "signboard", "website", "dataset", "image", "audio",
+  ]),
+  /** CSL-JSON-like minimal citation. */
+  citation: z.object({
+    title: z.string(),
+    authors: z.array(z.string()).default([]),
+    editors: z.array(z.string()).optional(),
+    translators: z.array(z.string()).optional(),
+    year: z.string(), // string to allow "1884" or "1915–1937"
+    publisher: z.string().optional(),
+    place: z.string().optional(),
+    container: z.string().optional(), // journal / series
+    volume: z.string().optional(),
+    pages: z.string().optional(),
+    url: z.string().url().optional(),
+  }),
+  reliability: Reliability,
+  license: License,
+  access: z.object({
+    clio: z
+      .object({ bibId: z.string().optional(), callNumber: z.string().optional(), location: z.string().optional(), url: z.string().url().optional() })
+      .optional(),
+    online: z.string().url().optional(),
+    status: z.enum(["to-find", "requested", "in-hand", "read", "extracted"]),
+  }),
+  notes: z.string().optional(),
+});
+export type Source = z.infer<typeof Source>;
+
+/** A page-located piece of a source. Copyrighted sources: paraphrase or short quote only. */
+export const Excerpt = z.object({
+  id: idOf("excerpt"),
+  source: idOf("source"),
+  locator: z.string(), // "vol. II p. 170", "pl. XII", "fol. 23a"
+  kind: z.enum(["quote", "paraphrase", "measurement", "figure-description"]),
+  text: z.string(),
+  language: z.string().default("en"),
+  addedBy: z.string().optional(),
+});
+
+/* ───────────────────────── claims ───────────────────────── */
+
+export const Alternative = z.object({
+  value: z.unknown(),
+  certainty: Certainty,
+  evidence: z.array(Id).default([]), // excerpt or source ids
+  note: z.string().optional(),
+});
+
+export const Claim = z
+  .object({
+    id: idOf("claim"),
+    subject: Id,           // any entity id
+    property: z.string(),  // camelCase, from the property vocabulary in content/vocab.json
+    value: z.unknown(),
+    unit: z.string().optional(), // "m", "cells", "people", "storeys"
+    valid: TimeSpan.optional(),  // when the value holds; omitted = for the subject's whole life
+    certainty: Certainty,
+    status: ClaimStatus,
+    evidence: z.array(Id).min(1, "every claim needs at least one excerpt or source"),
+    alternatives: z.array(Alternative).default([]),
+    note: z.string().optional(),
+    review: z.object({
+      state: z.enum(["draft", "checked", "expert-reviewed"]),
+      by: z.string().optional(),
+      date: z.string().optional(),
+    }),
+  })
+  .refine((c) => c.status !== "disputed" || c.alternatives.length > 0, {
+    message: "disputed claims must list alternatives",
+  });
+export type Claim = z.infer<typeof Claim>;
+
+/* ───────────────────────── entities ───────────────────────── */
+
+export const Names = z.object({
+  en: z.string(),
+  iast: z.string().optional(),
+  zh: z.string().optional(),
+  bo: z.string().optional(),
+  alt: z.array(z.string()).default([]),
+});
+
+export const Place = z.object({
+  id: idOf("place"),
+  type: z.enum([
+    "site", "monastery", "temple", "stupa", "library", "gate", "wall", "passage",
+    "well", "tank", "mound", "village", "road", "terrain",
+  ]),
+  names: Names,
+  /** ASI numbering, e.g. "Monastery 1", "Temple 3". */
+  asiDesignation: z.string().optional(),
+  wikidata: z.string().regex(/^Q\d+$/).optional(),
+  partOf: idOf("place").optional(),
+  /** Feature id inside data/geo/*.geojson. */
+  footprint: z.string().optional(),
+  phases: z.array(idOf("phase")).default([]),
+});
+
+export const Phase = z.object({
+  id: idOf("phase"),
+  place: idOf("place"),
+  ordinal: z.number().int(), // 1 = earliest
+  label: z.string(),
+  span: TimeSpan,
+  /** Generated or hand-made model for this phase. */
+  model: z.object({ asset: z.string(), node: z.string().optional() }).optional(),
+  /** Generator parameters come from claims; listed here for traceability. */
+  claims: z.array(idOf("claim")).default([]),
+});
+
+export const VoicePolicy = z.enum([
+  "named-agent",   // may hold live, source-grounded conversation
+  "scripted-only", // pre-written, reviewed lines only
+  "revered-author",// appears in texts/lectures, never speaks
+  "never-voiced",  // e.g. the Buddha
+]);
+
+export const Person = z.object({
+  id: idOf("person"),
+  names: Names,
+  wikidata: z.string().regex(/^Q\d+$/).optional(),
+  bdrc: z.string().optional(),
+  roles: z.array(idOf("role")).default([]),
+  floruit: TimeSpan.optional(),
+  /** Spans when this person was physically at Nālandā. Empty = never present (e.g. Nāgārjuna). */
+  presence: z.array(z.object({ place: idOf("place"), span: TimeSpan, claims: z.array(idOf("claim")).default([]) })).default([]),
+  voice: VoicePolicy,
+  persona: idOf("persona").optional(),
+});
+
+export const Text = z.object({
+  id: idOf("text"),
+  titles: Names,
+  authors: z.array(idOf("person")).default([]),
+  tengyur: z.object({ toh: z.string().optional(), section: z.string().optional() }).optional(),
+  links: z
+    .object({
+      "84000": z.string().url().optional(),
+      aibs: z.string().url().optional(),
+      sourceLibrary: z.string().url().optional(),
+      bdrc: z.string().url().optional(),
+      suttaCentral: z.string().url().optional(),
+    })
+    .default({}),
+});
+
+export const Event = z.object({
+  id: idOf("event"),
+  label: z.string(),
+  span: TimeSpan,
+  places: z.array(idOf("place")).default([]),
+  people: z.array(idOf("person")).default([]),
+  claims: z.array(idOf("claim")).default([]),
+  /** Sensitive events (destruction) get sober presentation rules. */
+  sensitive: z.boolean().default(false),
+});
+
+export const Period = z.object({
+  id: idOf("period"),
+  label: z.string(),
+  span: TimeSpan,
+  summary: z.string(),
+  defaultYear: z.number().int().optional(),
+  claims: z.array(idOf("claim")).default([]),
+});
+
+export const Role = z.object({
+  id: idOf("role"),
+  label: z.string(),       // "upādhyāya (preceptor)"
+  description: z.string(),
+  claims: z.array(idOf("claim")).default([]),
+});
+
+export const Schedule = z.object({
+  id: idOf("schedule"),
+  role: idOf("role"),
+  valid: TimeSpan,
+  /** Minutes after local sunrise, so it follows the season automatically. */
+  entries: z.array(
+    z.object({
+      startMin: z.number().int(),
+      endMin: z.number().int(),
+      activity: z.string(),        // "bathing", "chanting", "lecture", "meal", "debate"
+      place: idOf("place").optional(),
+      signal: z.string().optional(), // "bell", "drum", "water-clock"
+      claims: z.array(idOf("claim")).default([]),
+    }),
+  ),
+});
+
+export const Persona = z.object({
+  id: idOf("persona"),
+  person: idOf("person"),
+  /** Year the conversation is set; knowledge after this is forbidden. */
+  knowledgeHorizon: z.number().int(),
+  attestedFacts: z.array(idOf("claim")),
+  school: z.string().optional(),
+  speechStyle: z.string(),
+  forbidden: z.array(z.string()).default([]), // anachronisms and taboo topics
+  retrievalScope: z.array(idOf("source")),    // only these sources may be retrieved
+  fallbackLines: z.array(z.string()).min(1),
+  review: z.object({ state: z.enum(["draft", "checked", "expert-reviewed"]), by: z.string().optional() }),
+});
+
+/* ───────────────────────── registry ───────────────────────── */
+
+export const schemaByKind = {
+  source: Source,
+  excerpt: Excerpt,
+  claim: Claim,
+  place: Place,
+  phase: Phase,
+  person: Person,
+  text: Text,
+  event: Event,
+  period: Period,
+  role: Role,
+  schedule: Schedule,
+  persona: Persona,
+} as const;

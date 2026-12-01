@@ -1,0 +1,30 @@
+{
+  "id": "claim:clepsydra-boy.duties.takakusu-1896-yijing",
+  "subject": "role:clepsydra-boy",
+  "property": "duties",
+  "value": {
+    "task": "watch the clepsydra and announce hours",
+    "provenance": "given, with the clepsydrae, by kings of many generations"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.21"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing eyewitness, but describing Indian monasteries generally or another monastery; applied to Nalanda by analogy. Stated for great Indian monasteries; Nalanda's clepsydra is described immediately after.",
+  "review": {
+    "state": "draft"
+  }
+}

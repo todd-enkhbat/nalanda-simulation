@@ -1,0 +1,31 @@
+{
+  "id": "claim:nalanda-site.distance-from-rajagriha.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "distanceFromRajagriha",
+  "value": {
+    "value": 30,
+    "direction": "Rajagriha lies south of the temple"
+  },
+  "unit": "li",
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.27"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing (eyewitness), but known here only through Beal's 1888 English abstract of Yijing's Memoirs (Datang Xiyu qiufa gaoseng zhuan); check Chavannes 1894 / Lahiri 1986. Agrees with Xuanzang's 30 li.",
+  "review": {
+    "state": "draft"
+  }
+}

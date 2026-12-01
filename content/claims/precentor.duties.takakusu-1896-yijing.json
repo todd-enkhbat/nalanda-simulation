@@ -1,0 +1,34 @@
+{
+  "id": "claim:precentor.duties.takakusu-1896-yijing",
+  "subject": "role:precentor",
+  "property": "duties",
+  "value": {
+    "daily": "goes round the halls chanting three or five slokas in a high tone in each",
+    "escort": "monastic lay servants and children carrying incense and flowers",
+    "ends": "at twilight",
+    "reward": "special gift from the monastery",
+    "reason": ">3,000 monks cannot assemble in one place"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.28",
+    "excerpt:takakusu-1896-yijing.29"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Nalanda-specific.",
+  "review": {
+    "state": "draft"
+  }
+}

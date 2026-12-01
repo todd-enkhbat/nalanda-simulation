@@ -1,0 +1,30 @@
+{
+  "id": "claim:ratnasimha.presence.takakusu-1896-yijing",
+  "subject": "person:ratnasimha",
+  "property": "presence",
+  "value": {
+    "place": "place:nalanda-site",
+    "status": "one of the most distinguished living teachers c. 690"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.33"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Also teacher of Xuanzhao c. 649 (Takakusu's table, p. lviii, citing Chavannes) - not separately excerpted.",
+  "review": {
+    "state": "draft"
+  }
+}

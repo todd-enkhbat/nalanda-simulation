@@ -1,0 +1,17 @@
+{
+  "id": "claim:nalanda-site.footprint-width.asi-ar-1922-23",
+  "subject": "place:nalanda-site",
+  "property": "footprintWidth",
+  "value": 800,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.10"
+  ],
+  "alternatives": [],
+  "note": "E-W: 800 ft = 244 m.",
+  "review": {
+    "state": "draft"
+  }
+}

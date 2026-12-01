@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-2.building-material.asi-ec-1916-17",
+  "subject": "place:temple-2",
+  "property": "buildingMaterial",
+  "value": {
+    "interior": "solid basement of stone construction, mass of fallen stones"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.21"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

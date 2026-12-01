@@ -1,0 +1,30 @@
+{
+  "id": "claim:temple-13.foundation.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "foundation",
+  "value": {
+    "excavatedBelowGround": {
+      "ft": 12,
+      "in": 0
+    },
+    "sandBed": {
+      "ft": 5,
+      "in": 0
+    },
+    "courses": "23 brick courses in sand + 83 courses in mud mortar",
+    "shrineFloorAboveGround": {
+      "ft": 18,
+      "in": 0
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.05"
+  ],
+  "alternatives": [],
+  "note": "≈ 3.66 m deep; 1.52 m sand; shrine floor ≈ 5.49 m above ancient ground.",
+  "review": {
+    "state": "draft"
+  }
+}

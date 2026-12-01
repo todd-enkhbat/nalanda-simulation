@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-13.drain-location.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "drainLocation",
+  "value": "Old drain with stone drip through east wall of portico, north of its steps.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

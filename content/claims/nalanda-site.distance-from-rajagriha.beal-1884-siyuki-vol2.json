@@ -1,0 +1,33 @@
+{
+  "id": "claim:nalanda-site.distance-from-rajagriha.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "distanceFromRajagriha",
+  "value": {
+    "value": 30,
+    "qualifier": "or so",
+    "direction": "north",
+    "from": "stupa outside the south gate of (new) Rajagriha"
+  },
+  "unit": "li",
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.01"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). 1 li (Tang) ~ 0.3-0.55 km, so ~9-16 km; Beal (n. 76) follows Cunningham in identifying the site with Baragaon, ~7 miles (11 km) north of Rajgir.",
+  "review": {
+    "state": "draft"
+  }
+}

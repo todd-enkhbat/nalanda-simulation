@@ -1,0 +1,34 @@
+{
+  "id": "claim:nalanda-site.lectures-per-day.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "lecturesPerDay",
+  "value": {
+    "min": 100,
+    "max": 100,
+    "qualifier": "about",
+    "what": "pulpits (preaching seats) arranged every day",
+    "attendance": "students attend without fail"
+  },
+  "unit": "lecture seats",
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.14"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Round figure. Suggests many simultaneous lectures distributed across halls rather than one assembly.",
+  "review": {
+    "state": "draft"
+  }
+}

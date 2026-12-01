@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-4.phase-level-height-sanctum-floor.asi-ar-1924-25",
+  "subject": "place:monastery-4",
+  "property": "phaseLevelHeight",
+  "value": 9,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.22"
+  ],
+  "alternatives": [],
+  "note": "Earlier sanctum floor ~9 ft below the lowest of four later shrine pavements, which lie within 3' 6\" (≈ 2.7 m; 1.07 m).",
+  "review": {
+    "state": "draft"
+  }
+}

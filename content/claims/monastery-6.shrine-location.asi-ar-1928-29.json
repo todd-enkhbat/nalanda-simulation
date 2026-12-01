@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-6.shrine-location.asi-ar-1928-29",
+  "subject": "place:monastery-6",
+  "property": "shrineLocation",
+  "value": "Main sanctum at centre of east side with pilastered chabutra and moonstone in front (earlier level); subsidiary shrine in middle of north half backing on north parapet (both levels).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.14"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

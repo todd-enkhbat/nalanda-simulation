@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-9.entrance-facing.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "entranceFacing",
+  "value": "west",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.13"
+  ],
+  "alternatives": [],
+  "note": "Stone doorway; two doorless store rooms beside entrance.",
+  "review": {
+    "state": "draft"
+  }
+}

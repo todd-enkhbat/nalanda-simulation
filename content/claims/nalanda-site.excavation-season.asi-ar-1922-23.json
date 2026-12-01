@@ -1,0 +1,28 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ar-1922-23",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1922-23",
+    "spending": {
+      "excavation": "Rs. 4,750",
+      "conservation": "Rs. 5,095"
+    }
+  },
+  "valid": {
+    "start": {
+      "earliest": 1922,
+      "latest": 1923
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.20",
+    "excerpt:asi-ar-1922-23.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "claim:monastery-1.construction-phases.asi-ar-1917-18",
+  "subject": "place:monastery-1",
+  "property": "constructionPhases",
+  "value": {
+    "min": 5
+  },
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1917-18.02"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "count": 9
+      },
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:asi-ar-1922-23.05"
+      ]
+    }
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

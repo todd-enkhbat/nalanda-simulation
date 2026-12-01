@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-3.corner-towers.asi-ar-1934-35",
+  "subject": "place:temple-3",
+  "property": "cornerTowers",
+  "value": "Tower at SE corner of the 4th-level stupa.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.11",
+    "excerpt:asi-ar-1934-35.12"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

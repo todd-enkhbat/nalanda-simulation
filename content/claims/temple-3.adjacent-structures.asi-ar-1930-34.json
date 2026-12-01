@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-3.adjacent-structures.asi-ar-1930-34",
+  "subject": "place:temple-3",
+  "property": "adjacentStructures",
+  "value": "About 15 ft north of the mound: south wall of a structure with central projecting stair, square end projections, stucco pilasters/panels/images, and a narrow stair at its west end.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.06"
+  ],
+  "alternatives": [],
+  "note": "New property adjacentStructures.",
+  "review": {
+    "state": "draft"
+  }
+}

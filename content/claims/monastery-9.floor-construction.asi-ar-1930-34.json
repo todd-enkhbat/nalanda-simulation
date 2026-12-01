@@ -1,0 +1,27 @@
+{
+  "id": "claim:monastery-9.floor-construction.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "floorConstruction",
+  "value": {
+    "elements": [
+      "beams",
+      "bargās",
+      "long bricks",
+      "concrete layer"
+    ],
+    "concreteThickness": {
+      "ft": 0,
+      "in": 10
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.17"
+  ],
+  "alternatives": [],
+  "note": "New property floorConstruction. 10 in ≈ 0.25 m average.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.shrine-location.asi-ar-1929-30",
+  "subject": "place:temple-3",
+  "property": "shrineLocation",
+  "value": "Small image-chabutra (image platform) on top of the stupa mound, with plaster traces on its south side.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.10"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

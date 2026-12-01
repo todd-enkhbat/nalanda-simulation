@@ -1,0 +1,18 @@
+{
+  "id": "claim:nalanda-site.excavator.asi-ar-1929-30",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "season": "1929-30",
+    "excavation": "M. H. Kuraishi"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

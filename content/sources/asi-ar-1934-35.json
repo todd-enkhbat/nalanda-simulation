@@ -1,0 +1,24 @@
+{
+  "id": "source:asi-ar-1934-35",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India for the year 1934-35",
+    "authors": [
+      "Chandra, G. C."
+    ],
+    "year": "1934-35",
+    "container": "Annual Report of the Archaeological Survey of India",
+    "url": "https://archive.org/details/dli.ministry.09392"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "short-quotes",
+    "notes": "PD in India; US status unverified"
+  },
+  "access": {
+    "online": "https://archive.org/details/dli.ministry.09392",
+    "status": "extracted"
+  },
+  "notes": "Authors listed = authors of the Nālandā sections only (volume Director-General/editor not recorded). Year = report year, not publication year. Nālandā: Conservation (Bihar & Orissa, G. C. Chandra) pp. 16-17; 'Excavations at Nalanda' by G. C. Chandra pp. 38-40. Pl. II a,b (Stupa Site 3 after earthquake repair), Pl. XVI a-d, XVII (finds). Plate list not captured in OCR."
+}

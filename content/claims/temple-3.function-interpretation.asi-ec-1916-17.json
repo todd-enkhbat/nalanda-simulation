@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.function-interpretation.asi-ec-1916-17",
+  "subject": "place:temple-3",
+  "property": "functionInterpretation",
+  "value": "stupa (not vihara): internal cellular walls distribute core pressure",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

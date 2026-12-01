@@ -1,0 +1,32 @@
+{
+  "id": "claim:nalanda-site.surface-treatment.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "surfaceTreatment",
+  "value": {
+    "eaves": "coloured, with dragon-projections",
+    "pillars": "pearl-red, carved and ornamented",
+    "balustrades": "richly adorned",
+    "roofs": "covered with tiles that reflect the light"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.12"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Possibly partly a Chinese literary formula (dragon eaves, red pillars). Check against excavated evidence for timber pillars, terracotta, tiles and painted plaster. Tiled porch eaves are independently mentioned by Yijing (Memoir abstract, p. xxxvi).",
+  "review": {
+    "state": "draft"
+  }
+}

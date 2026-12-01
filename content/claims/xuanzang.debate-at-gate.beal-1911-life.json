@@ -1,0 +1,30 @@
+{
+  "id": "claim:xuanzang.debate-at-gate.beal-1911-life",
+  "subject": "person:xuanzang",
+  "property": "debateAtGate",
+  "value": {
+    "event": "a Lokayata disputant hangs 40 theses on the temple gate, staking his head",
+    "response": "Xuanzang sends a 'pure man' to tear them down, then debates before Silabhadra with all monks as witnesses"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.23"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Shows the gate as a public notice-board / debate challenge point.",
+  "review": {
+    "state": "draft"
+  }
+}

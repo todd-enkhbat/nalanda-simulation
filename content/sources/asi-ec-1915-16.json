@@ -1,0 +1,26 @@
+{
+  "id": "source:asi-ec-1915-16",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, Eastern Circle, for 1915-16",
+    "authors": [
+      "Spooner, D. B."
+    ],
+    "year": "1916",
+    "publisher": "Bengal Secretariat Press",
+    "place": "Calcutta",
+    "url": "https://archive.org/details/india.history.resource.112360",
+    "container": "Archaeological Survey of India, Eastern Circle, Annual Reports"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Government of India publication, pre-1927; public domain in the US. OCR from archive.org."
+  },
+  "access": {
+    "online": "https://archive.org/details/india.history.resource.112360",
+    "status": "extracted"
+  },
+  "notes": "archive.org id india.history.resource.112360 (OCR 112360_djvu.txt). Nalanda: Part I pp. 2-4 (staff, tour, RAS funds); Part II pp. 33-38 'The Royal Asiatic Society's Excavations at Nalanda' (Spooner). First season, work began end of March 1916. No plates; drawings 128-130 (Nalanda plans) listed in appendix only. A second scan exists as in.ernet.dli.2015.98368."
+}

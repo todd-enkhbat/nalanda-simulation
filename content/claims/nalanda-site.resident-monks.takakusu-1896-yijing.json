@@ -1,0 +1,69 @@
+{
+  "id": "claim:nalanda-site.resident-monks.takakusu-1896-yijing",
+  "subject": "place:nalanda-site",
+  "property": "residentMonks",
+  "value": {
+    "min": 3000,
+    "qualifier": "more than"
+  },
+  "unit": "people",
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.09",
+    "excerpt:takakusu-1896-yijing.28",
+    "excerpt:takakusu-1896-yijing.10"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "min": 3500,
+        "max": 3500,
+        "qualifier": "about"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:beal-1911-life.27",
+        "excerpt:takakusu-1896-yijing.10"
+      ],
+      "note": "Yijing's Memoirs."
+    },
+    {
+      "value": {
+        "min": 5000,
+        "qualifier": "more than"
+      },
+      "certainty": "conjecture",
+      "evidence": [
+        "excerpt:takakusu-1896-yijing.10"
+      ],
+      "note": "Variant reading in most Chinese editions, rejected by Takakusu."
+    },
+    {
+      "value": {
+        "min": 10000,
+        "max": 10000
+      },
+      "certainty": "conjecture",
+      "evidence": [
+        "excerpt:beal-1911-life.13"
+      ],
+      "note": "Huili; rhetorical."
+    }
+  ],
+  "note": "Testimony: eyewitness (Yijing). Stated twice (pp. 65, 154). Most Chinese editions read 5,000 at p. 154; Takakusu prefers the Japanese reading 3,000. Population c. 690, not c. 650.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.phase-level-height-south-verandah-wall-offset.asi-ar-1925-26",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": 12,
+  "unit": "in",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.04"
+  ],
+  "alternatives": [],
+  "note": "Later south-verandah wall stands ~12 in outside the earlier wall below it (≈ 0.3 m); repeated in 1926-27.",
+  "review": {
+    "state": "draft"
+  }
+}

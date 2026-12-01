@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.phase-level-height-external-stair-base.asi-ar-1926-27",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": 10,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.04"
+  ],
+  "alternatives": [],
+  "note": "Foot of the later wide external stair is ~10 ft above the earliest pavement outside the monasteries (≈ 3 m).",
+  "review": {
+    "state": "draft"
+  }
+}

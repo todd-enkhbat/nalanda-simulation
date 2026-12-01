@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-12.circumambulation-width-upper.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "circumambulationWidth",
+  "value": {
+    "ft": 10,
+    "in": 8
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.10"
+  ],
+  "alternatives": [],
+  "note": "≈ 3.25 m. Upper (second-storey) concreted pradakshina found in collapse debris.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "claim:temple-2.dating.asi-ec-1915-16",
+  "subject": "place:temple-2",
+  "property": "dating",
+  "value": {
+    "panels": "6th-7th century CE (Gupta style)",
+    "building": "possibly later, reusing older panels"
+  },
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "note": "panels"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.16"
+  ],
+  "alternatives": [],
+  "note": "Spooner, with Marshall's agreement, dates the panels stylistically; he doubts the structure is that early.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-10.well-count.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "wellCount",
+  "value": 0,
+  "unit": "wells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.25"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "claim:wu-xing.presence.takakusu-1896-yijing",
+  "subject": "person:wu-xing",
+  "property": "presence",
+  "value": {
+    "place": "place:nalanda-site",
+    "role": "dhyana master; Yijing's companion",
+    "partedFromYijing": "685, six yojanas east of Nalanda"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.05",
+    "excerpt:takakusu-1896-yijing.01"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing).",
+  "review": {
+    "state": "draft"
+  }
+}

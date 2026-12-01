@@ -1,0 +1,21 @@
+{
+  "id": "claim:temple-3.dating-fifth-stupa-towers.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "dating",
+  "value": "7th-8th century, from style of the stucco figures and paving level matching paving outside the earliest monasteries (c. 7th c.).",
+  "valid": {
+    "start": {
+      "earliest": 600,
+      "latest": 800
+    }
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

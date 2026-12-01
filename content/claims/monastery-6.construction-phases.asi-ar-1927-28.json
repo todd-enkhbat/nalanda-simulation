@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-6.construction-phases.asi-ar-1927-28",
+  "subject": "place:monastery-6",
+  "property": "constructionPhases",
+  "value": {
+    "min": 2,
+    "topLevel": "contemporary with the Devapala monastery at Site 1"
+  },
+  "unit": "levels",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.18"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

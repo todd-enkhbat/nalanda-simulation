@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-5.modern-alteration.asi-ar-1929-30",
+  "subject": "place:monastery-5",
+  "property": "modernAlteration",
+  "value": "1929-30: doorway 7 ft x 4 ft cut through east wall of Monastery 5 at junction with north wall of Monastery 1 to link passage to approach road.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.09"
+  ],
+  "alternatives": [],
+  "note": "New property modernAlteration — not ancient; exclude from reconstruction. ≈ 2.13 x 1.22 m.",
+  "review": {
+    "state": "draft"
+  }
+}

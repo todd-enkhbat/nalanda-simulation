@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-8.excavator.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "excavator",
+  "value": "M. H. Kuraishi",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-1.stair-location-upper-storey-stair.asi-ar-1927-28",
+  "subject": "place:monastery-1",
+  "property": "stairLocation",
+  "value": "SE corner: original stair at the Devapala level giving access to the upper storeys.",
+  "valid": {
+    "start": {
+      "earliest": 800,
+      "latest": 900
+    },
+    "note": "Devapala stratum (3rd of 9 levels from the bottom in Monastery 1). Reports date Devapala to c. 844-92 (1924-25) / 'latter half of the 9th century' (1926-27); modern chronology differs, so the window is kept wide."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.11"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

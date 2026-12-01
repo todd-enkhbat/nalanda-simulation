@@ -1,0 +1,26 @@
+{
+  "id": "claim:monastery-1.construction-phases.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "constructionPhases",
+  "value": 8,
+  "unit": "levels",
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.04"
+  ],
+  "alternatives": [
+    {
+      "value": 9,
+      "certainty": "attested",
+      "evidence": [
+        "source:asi-ar-1922-23"
+      ],
+      "note": "Ninth level found in 1922-23 (counting 2 sub-levels in the central chaitya)."
+    }
+  ],
+  "note": "Eight levels and distinct periods, as counted in 1921-22.",
+  "review": {
+    "state": "draft"
+  }
+}

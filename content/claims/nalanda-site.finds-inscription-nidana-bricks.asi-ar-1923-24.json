@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.finds-inscription-nidana-bricks.asi-ar-1923-24",
+  "subject": "place:nalanda-site",
+  "property": "findsInscription",
+  "value": "Bricks inscribed in Gupta-type characters with the Pratityasamutpada (Nidana-sutras) and a Sanskrit exposition.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.21"
+  ],
+  "alternatives": [],
+  "note": "Probably those from the votive stupas S of Stupa Site 3 (1923-24 p. 74); not stated explicitly.",
+  "review": {
+    "state": "draft"
+  }
+}

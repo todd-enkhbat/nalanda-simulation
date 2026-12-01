@@ -1,0 +1,33 @@
+{
+  "id": "claim:mulagandhakuti.height.beal-1911-life",
+  "subject": "place:mulagandhakuti",
+  "property": "height",
+  "value": {
+    "value": 100,
+    "qualifier": "about",
+    "position": "about 20 paces from the (west) gate of the great temple",
+    "tradition": "where the Buddha kept the rains retreat for three months"
+  },
+  "unit": "ft (Chinese chi?)",
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.26"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing (eyewitness), but known here only through Beal's 1888 English abstract of Yijing's Memoirs (Datang Xiyu qiufa gaoseng zhuan); check Chavannes 1894 / Lahiri 1986. Yijing first worshipped the 'Root Temple (Mulagandhakuti)' on arrival (Takakusu p. xxxii). Tentatively identified by some with the Temple 3 complex; do NOT map without archaeological argument.",
+  "review": {
+    "state": "draft"
+  }
+}

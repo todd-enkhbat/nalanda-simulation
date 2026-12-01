@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.construction-phases-latest.asi-ar-1936-37",
+  "subject": "place:temple-3",
+  "property": "constructionPhases",
+  "value": "Reference to 'the stūpa of the latest period' (SW-corner external wall).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.16"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

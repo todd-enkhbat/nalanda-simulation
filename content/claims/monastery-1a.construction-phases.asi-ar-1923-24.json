@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1a.construction-phases.asi-ar-1923-24",
+  "subject": "place:monastery-1a",
+  "property": "constructionPhases",
+  "value": 2,
+  "unit": "levels",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.10"
+  ],
+  "alternatives": [],
+  "note": "Earlier monastery has the same plan as the later.",
+  "review": {
+    "state": "draft"
+  }
+}

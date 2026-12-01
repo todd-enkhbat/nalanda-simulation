@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1b.stair-location.asi-ar-1924-25",
+  "subject": "place:monastery-1b",
+  "property": "stairLocation",
+  "value": "Dog-legged stair in the NE corner, descending from the roofs shared with 1A.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.06",
+    "excerpt:asi-ar-1924-25.09"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

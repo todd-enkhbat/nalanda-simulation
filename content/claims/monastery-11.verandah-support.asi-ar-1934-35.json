@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-11.verandah-support.asi-ar-1934-35",
+  "subject": "place:monastery-11",
+  "property": "verandahSupport",
+  "value": "Stone pillars fixed in concrete on stone bases; nearly complete row on south side and south halves of E and W sides.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

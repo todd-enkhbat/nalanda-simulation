@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-12.relative-position.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "relativePosition",
+  "value": "About 100 yards north of Stūpa Site 3 (Temple 3).",
+  "unit": "yards",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.02"
+  ],
+  "alternatives": [],
+  "note": "New property relativePosition. 100 yd ≈ 91 m.",
+  "review": {
+    "state": "draft"
+  }
+}

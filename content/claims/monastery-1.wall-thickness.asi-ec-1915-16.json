@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.wall-thickness.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "wallThickness",
+  "value": {
+    "northWall": 6.5,
+    "westWall": 7.5
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.08"
+  ],
+  "alternatives": [],
+  "note": "North main wall 6 ft 6 in (1.98 m); west wall '1 foot thicker still' = 7 ft 6 in (2.29 m).",
+  "review": {
+    "state": "draft"
+  }
+}

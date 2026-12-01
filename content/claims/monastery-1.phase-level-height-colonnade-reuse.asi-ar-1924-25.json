@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-1.phase-level-height-colonnade-reuse.asi-ar-1924-25",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": "Earliest parapet carried stone column bases (one in situ, NE corner); the second colonnade re-used most of them.",
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "note": "earliest level; reports assign it to the 6th-7th century"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

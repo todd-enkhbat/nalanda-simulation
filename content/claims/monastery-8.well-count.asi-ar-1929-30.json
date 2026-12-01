@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-8.well-count.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "wellCount",
+  "value": 1,
+  "unit": "wells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.03"
+  ],
+  "alternatives": [],
+  "note": "NW corner of court.",
+  "review": {
+    "state": "draft"
+  }
+}

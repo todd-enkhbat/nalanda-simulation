@@ -1,0 +1,23 @@
+{
+  "id": "claim:monastery-1.drain-location-earliest-court.asi-ar-1924-25",
+  "subject": "place:monastery-1",
+  "property": "drainLocation",
+  "value": "Curved brick-encased drain on the earliest pavement, running diagonally ~15 ft into the NE corner of the court and out through the north wall.",
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "note": "earliest level; reports assign it to the 6th-7th century"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.20"
+  ],
+  "alternatives": [],
+  "note": "15 ft ≈ 4.6 m. Cleared and reused in 1925-26.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "claim:nalanda-site.rules-severity.takakusu-1896-yijing",
+  "subject": "place:nalanda-site",
+  "property": "rulesSeverity",
+  "value": {
+    "rules": "'still more strict' than the Bharaha monastery at Tamralipti",
+    "explanation": "strict Vinaya is why residents are many and royal grants continue"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.09"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing).",
+  "review": {
+    "state": "draft"
+  }
+}

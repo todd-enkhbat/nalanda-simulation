@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-5.construction-phases.asi-ar-1925-26",
+  "subject": "place:monastery-5",
+  "property": "constructionPhases",
+  "value": 4,
+  "unit": "periods",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.20",
+    "excerpt:asi-ar-1925-26.21"
+  ],
+  "alternatives": [],
+  "note": "Periods match Monastery 4's.",
+  "review": {
+    "state": "draft"
+  }
+}

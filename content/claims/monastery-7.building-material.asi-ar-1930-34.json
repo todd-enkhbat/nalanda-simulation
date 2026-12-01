@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-7.building-material.asi-ar-1930-34",
+  "subject": "place:monastery-7",
+  "property": "buildingMaterial",
+  "value": "Uppermost courtyard paved with concrete; earliest (pre-Devapāla) courtyard paved with large-size bricks.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.33"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

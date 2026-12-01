@@ -1,0 +1,25 @@
+{
+  "id": "claim:monastery-1.finds-inscription.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "findsInscription",
+  "value": {
+    "item": "copper-plate of Devapaladeva (Pala), with seal",
+    "plate": "AR 1922-23 Pl. XV(d)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 810,
+      "latest": 850
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.19"
+  ],
+  "alternatives": [],
+  "note": "Only the plate caption appears in this volume; the grant itself was found earlier (c. 1921) and published in Epigraphia Indica (see later sources). Valid span = approximate reign, our addition.",
+  "review": {
+    "state": "draft"
+  }
+}

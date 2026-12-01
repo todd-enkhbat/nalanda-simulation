@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-9.cell-length.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "cellLength",
+  "value": {
+    "ft": 9,
+    "in": 3
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.13"
+  ],
+  "alternatives": [],
+  "note": "≈ 2.82 m. Average; verified on page image.",
+  "review": {
+    "state": "draft"
+  }
+}

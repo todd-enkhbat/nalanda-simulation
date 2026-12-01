@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-9.burn-layer.asi-ar-1936-37",
+  "subject": "place:monastery-9",
+  "property": "burnLayer",
+  "value": "Burnt wood in chases beside cell entrances and adhering to stair treads and risers.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.16"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

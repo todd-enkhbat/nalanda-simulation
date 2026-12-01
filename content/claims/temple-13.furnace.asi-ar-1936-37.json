@@ -1,0 +1,22 @@
+{
+  "id": "claim:temple-13.furnace.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "furnace",
+  "value": {
+    "chambers": 4,
+    "fluesPerChamber": 2,
+    "chamberSize": "3 ft 4½ in square",
+    "height": "3 ft 1 in",
+    "position": "near north external wall"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.08"
+  ],
+  "alternatives": [],
+  "note": "≈ 1.03 m square, 0.94 m high. New property furnace. Pl. VIII c.",
+  "review": {
+    "state": "draft"
+  }
+}

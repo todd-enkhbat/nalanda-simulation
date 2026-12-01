@@ -1,0 +1,22 @@
+{
+  "id": "claim:nalanda-site.finds-inscription-votive-stupas.asi-ar-1924-25",
+  "subject": "place:nalanda-site",
+  "property": "findsInscription",
+  "value": "Four small votive stupas with 8th-9th-century dedicatory inscriptions, one naming Mahendrapaladeva (Gurjara-Pratihara, c. 850 per report).",
+  "valid": {
+    "start": {
+      "earliest": 750,
+      "latest": 900
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.24",
+    "excerpt:asi-ar-1924-25.26"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

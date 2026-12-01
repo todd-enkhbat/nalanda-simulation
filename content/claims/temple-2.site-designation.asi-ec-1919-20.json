@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-2.site-designation.asi-ec-1919-20",
+  "subject": "place:temple-2",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "Site No. 2, local name 'Patharghati'",
+    "modern": "Temple Site 2"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.20"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

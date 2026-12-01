@@ -1,0 +1,32 @@
+{
+  "id": "claim:temple-13.wall-thickness.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "wallThickness",
+  "value": {
+    "ft": 33,
+    "in": 0
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.05"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "ft": 21,
+        "in": 0
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:asi-ar-1936-37.11"
+      ],
+      "note": "Conservation section (p. 24): full thickness 'as much as 21 ft from the inner face of the garbhagṛha to the exterior walls'."
+    }
+  ],
+  "note": "'walls of the shrine chamber which are in double section and are 33 ft in breadth' (p. 43; printed, verified on page image) ≈ 10.06 m. May measure across both sections or a different reference; 21 ft ≈ 6.40 m.",
+  "review": {
+    "state": "draft"
+  }
+}

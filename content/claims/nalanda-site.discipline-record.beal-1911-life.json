@@ -1,0 +1,39 @@
+{
+  "id": "claim:nalanda-site.discipline-record.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "disciplineRecord",
+  "value": {
+    "claim": "no single case of rebellion against the rules",
+    "foundationAge": "700 years before Xuanzang's time"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "conjecture",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1911-life.15"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "foundation": "5th century CE (Gupta)"
+      },
+      "certainty": "inferred",
+      "evidence": [],
+      "note": "Archaeological/epigraphic consensus; add secondary source."
+    }
+  ],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Hyperbole. '700 years' would put the foundation c. 1st century BCE; Beal (Intro) already questioned it.",
+  "review": {
+    "state": "draft"
+  }
+}

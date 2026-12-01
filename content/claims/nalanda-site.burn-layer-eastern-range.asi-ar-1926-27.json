@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.burn-layer-eastern-range.asi-ar-1926-27",
+  "subject": "place:nalanda-site",
+  "property": "burnLayer",
+  "value": "Cross-trenches show all monasteries in the eastern range have more than one level, and some were destroyed by fire.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.31"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

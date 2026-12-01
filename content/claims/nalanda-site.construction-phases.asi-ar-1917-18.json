@@ -1,0 +1,22 @@
+{
+  "id": "claim:nalanda-site.construction-phases.asi-ar-1917-18",
+  "subject": "place:nalanda-site",
+  "property": "constructionPhases",
+  "value": {
+    "trenchLength": 1500,
+    "trenchWidth": 35,
+    "stupasCrossed": "all big mounds in the western line, Site III to northernmost"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1917-18.01",
+    "excerpt:asi-ar-1917-18.03"
+  ],
+  "alternatives": [],
+  "note": "1,500 ft = 457 m; 35 ft = 10.7 m. Width resolves the EC OCR '85 feet'.",
+  "review": {
+    "state": "draft"
+  }
+}

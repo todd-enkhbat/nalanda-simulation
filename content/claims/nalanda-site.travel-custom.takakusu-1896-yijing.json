@@ -1,0 +1,30 @@
+{
+  "id": "claim:nalanda-site.travel-custom.takakusu-1896-yijing",
+  "subject": "place:nalanda-site",
+  "property": "travelCustom",
+  "value": {
+    "seniorLearnedMonks": "ride in sedan-chairs, never on horseback",
+    "baggage": "carried by others or by boys"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.04"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing).",
+  "review": {
+    "state": "draft"
+  }
+}

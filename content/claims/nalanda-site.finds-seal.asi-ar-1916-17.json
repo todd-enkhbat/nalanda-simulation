@@ -1,0 +1,18 @@
+{
+  "id": "claim:nalanda-site.finds-seal.asi-ar-1916-17",
+  "subject": "place:nalanda-site",
+  "property": "findsSeal",
+  "value": {
+    "type": "Nalanda monastery seal (Dharmachakra and two deer)",
+    "count": "twenty"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1916-17.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

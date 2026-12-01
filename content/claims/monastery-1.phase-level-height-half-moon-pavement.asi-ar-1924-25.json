@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.phase-level-height-half-moon-pavement.asi-ar-1924-25",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": 5,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.18"
+  ],
+  "alternatives": [],
+  "note": "Half-moon brick pavement (8th level) ~5 ft below the earliest foundations of the central chaitya (≈ 1.5 m).",
+  "review": {
+    "state": "draft"
+  }
+}

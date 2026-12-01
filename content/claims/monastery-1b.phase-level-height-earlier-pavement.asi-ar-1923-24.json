@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1b.phase-level-height-earlier-pavement.asi-ar-1923-24",
+  "subject": "place:monastery-1b",
+  "property": "phaseLevelHeight",
+  "value": 6,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.12"
+  ],
+  "alternatives": [],
+  "note": "Lower concrete cell pavement ~6 ft below the upper (≈ 1.8 m); lowest foundations ~13 ft below the top paving (≈ 4.0 m).",
+  "review": {
+    "state": "draft"
+  }
+}

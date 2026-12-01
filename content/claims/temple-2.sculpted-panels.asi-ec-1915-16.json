@@ -1,0 +1,21 @@
+{
+  "id": "claim:temple-2.sculpted-panels.asi-ec-1915-16",
+  "subject": "place:temple-2",
+  "property": "sculptedPanels",
+  "value": {
+    "total": 211,
+    "eastSide": "20 on each side of the main entrance (40)",
+    "otherSides": "19 in each of three divisions (57 per side)",
+    "dividers": "pot-and-foliage pilasters"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.15"
+  ],
+  "alternatives": [],
+  "note": "20+20+3x(3x19)=211. Some panels displaced; numbering revised in 1916-17.",
+  "review": {
+    "state": "draft"
+  }
+}

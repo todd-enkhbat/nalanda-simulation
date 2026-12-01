@@ -1,0 +1,24 @@
+{
+  "id": "claim:temple-3.height-c1890-loss.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "height",
+  "value": 15,
+  "unit": "ft",
+  "valid": {
+    "start": {
+      "earliest": 1888,
+      "latest": 1892
+    },
+    "note": "c. 35 years before 1925-26"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.14"
+  ],
+  "alternatives": [],
+  "note": "Mound was ~15 ft higher c. 1890 than in 1925 (≈ 4.6 m), lost to villagers' brick robbing.",
+  "review": {
+    "state": "draft"
+  }
+}

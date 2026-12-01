@@ -1,0 +1,27 @@
+{
+  "id": "claim:monastery-8.base-dimensions-subsidiary-shrine.asi-ar-1930-34",
+  "subject": "place:monastery-8",
+  "property": "baseDimensions",
+  "value": {
+    "length": {
+      "ft": 50,
+      "in": 0
+    },
+    "width": {
+      "ft": 35,
+      "in": 0
+    },
+    "includes": "later additions"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.30"
+  ],
+  "alternatives": [],
+  "note": "Subsidiary shrine in east half of court ≈ 15.24 x 10.67 m; orientation of dimensions not stated.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claim:temple-12.circumambulation-width-outer.asi-ar-1934-35",
+  "subject": "place:temple-12",
+  "property": "circumambulationWidth",
+  "value": {
+    "outerPathCompoundWallDistance": "20-25 ft"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.08"
+  ],
+  "alternatives": [],
+  "note": "≈ 6.1-7.6 m from main chaitya walls to compound wall of outer pradakshina.",
+  "review": {
+    "state": "draft"
+  }
+}

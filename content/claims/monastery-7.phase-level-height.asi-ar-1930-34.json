@@ -1,0 +1,26 @@
+{
+  "id": "claim:monastery-7.phase-level-height.asi-ar-1930-34",
+  "subject": "place:monastery-7",
+  "property": "phaseLevelHeight",
+  "value": {
+    "secondLevelCourtyardBelowUppermost": {
+      "ft": 6,
+      "in": 0
+    },
+    "topmostParapetFoundationDepth": {
+      "ft": 6,
+      "in": 0
+    }
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.33"
+  ],
+  "alternatives": [],
+  "note": "Both 'about six feet' ≈ 1.83 m.",
+  "review": {
+    "state": "draft"
+  }
+}

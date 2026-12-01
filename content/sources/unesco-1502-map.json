@@ -1,0 +1,23 @@
+{
+  "id": "source:unesco-1502-map",
+  "type": "map-or-plan",
+  "citation": {
+    "title": "Archaeological Site of Nalanda Mahavihara — map of inscribed property",
+    "authors": [
+      "Government of India"
+    ],
+    "year": "2016",
+    "url": "https://whc.unesco.org/document/143295"
+  },
+  "reliability": "tertiary",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only",
+    "notes": "Trace geometry; do not redistribute the image"
+  },
+  "access": {
+    "online": "https://whc.unesco.org/document/143295",
+    "status": "to-find"
+  },
+  "notes": "Primary candidate for georeferencing in QGIS."
+}

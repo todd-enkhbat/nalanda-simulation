@@ -1,0 +1,28 @@
+{
+  "id": "claim:nalanda-site.brick-size-replica-gupta.asi-ar-1923-24",
+  "subject": "place:nalanda-site",
+  "property": "brickSize",
+  "value": [
+    {
+      "l_in": 16,
+      "w_in": 10,
+      "t_in": 3
+    },
+    {
+      "l_in": 12,
+      "w_in": 8,
+      "t_in": 2.5
+    }
+  ],
+  "unit": "in",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.06"
+  ],
+  "alternatives": [],
+  "note": "Sizes of new bricks made to match the old work (≈ 41x25x7.6 cm and 30x20x6.4 cm); '2½' read from OCR '23\"'.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.phase-level-height.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": {
+    "between": "verandah pavement of level then called oldest (B) and the next pavement below (A)",
+    "value": 5.5
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.08"
+  ],
+  "alternatives": [],
+  "note": "1.68 m.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.stair-location-east-external.asi-ar-1924-25",
+  "subject": "place:monastery-4",
+  "property": "stairLocation",
+  "value": "Long wide stair projecting from the east external wall up to the upper levels, rising from the lower court of Site 5.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

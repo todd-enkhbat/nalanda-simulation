@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-5.cell-arrangement.asi-ar-1928-29",
+  "subject": "place:monastery-5",
+  "property": "cellArrangement",
+  "value": "East-side cells in three suites, each entered only through one cell; internal corbel-headed doorways.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.07"
+  ],
+  "alternatives": [],
+  "note": "ASI 'Monastery Annexe Site No. 5'. New property cellArrangement.",
+  "review": {
+    "state": "draft"
+  }
+}

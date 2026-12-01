@@ -1,0 +1,36 @@
+{
+  "id": "claim:purnavarman-copper-buddha.height.beal-1884-siyuki-vol2",
+  "subject": "place:purnavarman-copper-buddha",
+  "property": "height",
+  "value": {
+    "value": 80,
+    "qualifier": "about",
+    "material": "copper",
+    "form": "standing Buddha",
+    "cover": "pavilion of six stages",
+    "maker": "Purnavarman"
+  },
+  "unit": "ft (Chinese chi?)",
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.15",
+    "excerpt:beal-1911-life.17"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). 200 paces east, outside the walls. 80 chi ~ 24 m; a six-storey pavilion over it. Huili repeats 80 ft and six stages.",
+  "review": {
+    "state": "draft"
+  }
+}

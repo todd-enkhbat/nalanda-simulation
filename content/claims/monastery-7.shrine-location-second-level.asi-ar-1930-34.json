@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-7.shrine-location-second-level.asi-ar-1930-34",
+  "subject": "place:monastery-7",
+  "property": "shrineLocation",
+  "value": "Second level: a shrine in the east half of the courtyard.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.33"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

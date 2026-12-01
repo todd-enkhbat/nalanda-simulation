@@ -1,0 +1,31 @@
+{
+  "id": "claim:nalanda-site.enclosure-wall.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "enclosureWall",
+  "value": {
+    "wall": "high wall round all the edifices",
+    "gates": 1,
+    "builtBy": "a king of Central India (hearsay)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.06"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). The existence of the wall is observed; its builder is hearsay. Note p. 175 mentions 'the southern gate of the wall' - see entranceFacing.",
+  "review": {
+    "state": "draft"
+  }
+}

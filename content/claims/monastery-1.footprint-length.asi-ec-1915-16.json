@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.footprint-length.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "footprintLength",
+  "value": 203,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.08"
+  ],
+  "alternatives": [],
+  "note": "North wall E-W = 61.87 m. Wall of the uppermost visible structure in 1916 (later identified as the 'main wall' of the second monastery / level B).",
+  "review": {
+    "state": "draft"
+  }
+}

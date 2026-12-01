@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-12.excavation-season.asi-ar-1934-35",
+  "subject": "place:monastery-12",
+  "property": "excavationSeason",
+  "value": "Discovered 1934-35 north of Monastery 11 (not excavated in this period)",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.01"
+  ],
+  "alternatives": [],
+  "note": "Place id new: 1930s 'Monastery No. 12'.",
+  "review": {
+    "state": "draft"
+  }
+}

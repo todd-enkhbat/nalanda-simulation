@@ -1,0 +1,24 @@
+{
+  "id": "claim:monastery-9.stair-location.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "stairLocation",
+  "value": {
+    "position": "SW corner",
+    "width": {
+      "ft": 7,
+      "in": 10
+    },
+    "window": "3 ft 7 in wide in west wall, bevelled sill lighting landing",
+    "treads": "wooden planks, nosings 10½ in"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.15"
+  ],
+  "alternatives": [],
+  "note": "7 ft 10 in ≈ 2.39 m.",
+  "review": {
+    "state": "draft"
+  }
+}

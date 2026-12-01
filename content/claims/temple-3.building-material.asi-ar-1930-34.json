@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.building-material.asi-ar-1930-34",
+  "subject": "place:temple-3",
+  "property": "buildingMaterial",
+  "value": "Stucco reliefs on the Main Stūpa (deteriorating from soluble salts by 1932-33).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.37"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

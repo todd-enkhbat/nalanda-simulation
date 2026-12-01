@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1.courtyard-structure.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "courtyardStructure",
+  "value": {
+    "name": "central structure opposite the 'caves' (later 'central chaitya')",
+    "core": "undressed stone blocks, ash, charcoal; plaster/concrete floors at several depths",
+    "date": "later than A"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

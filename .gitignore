@@ -11,6 +11,13 @@ __pycache__/
 # Node (harmless if unused)
 node_modules/
 
+# Private research files (scans/PDFs of copyrighted sources) and large binaries
+library/private/
+assets/raw/
+assets/dist/
+*.blend
+*.blend1
+
 # Build output and local env
 dist/
 build/

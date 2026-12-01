@@ -1,0 +1,9 @@
+{
+  "id": "place:temple-3",
+  "type": "stupa",
+  "names": {
+    "en": "Temple 3 (Site 3, Sariputra stupa)"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

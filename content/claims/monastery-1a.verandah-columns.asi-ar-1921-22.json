@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1a.verandah-columns.asi-ar-1921-22",
+  "subject": "place:monastery-1a",
+  "property": "verandahColumns",
+  "value": "Low verandah parapet round the court with rough stone column bases in situ; original column spacing recovered from surviving bases.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.10"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

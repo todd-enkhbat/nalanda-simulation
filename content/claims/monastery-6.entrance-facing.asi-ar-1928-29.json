@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-6.entrance-facing.asi-ar-1928-29",
+  "subject": "place:monastery-6",
+  "property": "entranceFacing",
+  "value": "west",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.08",
+    "excerpt:asi-ar-1928-29.14"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

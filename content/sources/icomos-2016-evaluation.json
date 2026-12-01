@@ -1,0 +1,21 @@
+{
+  "id": "source:icomos-2016-evaluation",
+  "type": "report",
+  "citation": {
+    "title": "ICOMOS Advisory Body Evaluation, Nalanda Mahavihara (No. 1502)",
+    "authors": [
+      "ICOMOS"
+    ],
+    "year": "2016",
+    "url": "https://whc.unesco.org/document/152813"
+  },
+  "reliability": "secondary-scholarly",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "online": "https://whc.unesco.org/document/152813",
+    "status": "to-find"
+  }
+}

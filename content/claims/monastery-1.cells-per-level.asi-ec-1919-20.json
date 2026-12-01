@@ -1,0 +1,21 @@
+{
+  "id": "claim:monastery-1.cells-per-level.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "cellsPerLevel",
+  "value": {
+    "numbered": 36,
+    "level": "as planned in 1920 (B/E upper plan)",
+    "includes": "corner rooms; room 33 contains a stair"
+  },
+  "unit": "cells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.23"
+  ],
+  "alternatives": [],
+  "note": "Counted from Plate I room numbers 1-36. Corners counted once. The chapel (east) and entrance (west) are unnumbered extra bays. Text confirms cells 17, 19, 22-25 numbering.",
+  "review": {
+    "state": "draft"
+  }
+}

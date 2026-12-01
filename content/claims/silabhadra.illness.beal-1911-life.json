@@ -1,0 +1,18 @@
+{
+  "id": "claim:silabhadra.illness.beal-1911-life",
+  "subject": "person:silabhadra",
+  "property": "illness",
+  "value": {
+    "condition": "attacks of colic for twenty years and more; healed after a dream of three Bodhisattvas"
+  },
+  "certainty": "conjecture",
+  "status": "legend",
+  "evidence": [
+    "excerpt:beal-1911-life.04"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Hagiography.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.construction-phases-annex-link.asi-ar-1925-26",
+  "subject": "place:monastery-4",
+  "property": "constructionPhases",
+  "value": "Built together with Site 5: a door in Monastery 4's east wall opened onto Site 5's verandah.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.20"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

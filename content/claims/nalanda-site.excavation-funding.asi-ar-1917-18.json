@@ -1,0 +1,34 @@
+{
+  "id": "claim:nalanda-site.excavation-funding.asi-ar-1917-18",
+  "subject": "place:nalanda-site",
+  "property": "excavationFunding",
+  "value": {
+    "imperialGrant": "Rs. 2,000 (text) / Rs. 3,000 (expenditure table)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1918,
+      "latest": 1918
+    }
+  },
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1917-18.01"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "imperialGrant": "Rs. 3,000"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:asi-ec-1917-18.01"
+      ],
+      "note": "EC 1917-18 p. 2 and p. 42."
+    }
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

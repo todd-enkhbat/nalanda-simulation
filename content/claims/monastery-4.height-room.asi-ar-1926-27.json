@@ -1,0 +1,24 @@
+{
+  "id": "claim:monastery-4.height-room.asi-ar-1926-27",
+  "subject": "place:monastery-4",
+  "property": "height",
+  "value": 11,
+  "unit": "ft",
+  "valid": {
+    "start": {
+      "earliest": 800,
+      "latest": 900
+    },
+    "note": "Devapala stratum (3rd of 9 levels from the bottom in Monastery 1). Reports date Devapala to c. 844-92 (1924-25) / 'latter half of the 9th century' (1926-27); modern chronology differs, so the window is kept wide."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.09"
+  ],
+  "alternatives": [],
+  "note": "Floor to ceiling from roof-beam holes, N wall near W end; the only direct room-height evidence at Nalanda (≈ 3.35 m).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-13.finds-sculpture.asi-ar-1935-36",
+  "subject": "place:temple-13",
+  "property": "findsSculpture",
+  "value": "Lower portion of a colossal seated Buddha on a high pedestal in the central shrine.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1935-36.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

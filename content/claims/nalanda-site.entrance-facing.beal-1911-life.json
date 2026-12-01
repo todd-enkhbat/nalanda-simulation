@@ -1,0 +1,39 @@
+{
+  "id": "claim:nalanda-site.entrance-facing.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "entranceFacing",
+  "value": {
+    "value": "west",
+    "basis": "'The great temple opens to the west' (Yijing, Memoir abstract)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1911-life.26"
+  ],
+  "alternatives": [
+    {
+      "value": "south (?)",
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:beal-1884-siyuki-vol2.17"
+      ],
+      "note": "Xuanzang's 'southern gate of the wall'."
+    }
+  ],
+  "note": "Testimony: Yijing (eyewitness), but known here only through Beal's 1888 English abstract of Yijing's Memoirs (Datang Xiyu qiufa gaoseng zhuan); check Chavannes 1894 / Lahiri 1986. May describe the great temple/hall rather than the outer enclosure.",
+  "review": {
+    "state": "draft"
+  }
+}

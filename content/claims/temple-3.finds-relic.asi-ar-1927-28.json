@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-3.finds-relic.asi-ar-1927-28",
+  "subject": "place:temple-3",
+  "property": "findsRelic",
+  "value": "No relics found in any of the 7 stupas, the nucleus or the tower chamber (dug ~15 ft below its floor).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.24"
+  ],
+  "alternatives": [],
+  "note": "15 ft ≈ 4.6 m.",
+  "review": {
+    "state": "draft"
+  }
+}

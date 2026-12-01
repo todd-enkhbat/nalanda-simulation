@@ -1,0 +1,27 @@
+{
+  "id": "claim:central-avenue.exposed-area-earliest-pavement.asi-ar-1925-26",
+  "subject": "place:central-avenue",
+  "property": "exposedArea",
+  "value": {
+    "nsFt": 90,
+    "ewFt": 95
+  },
+  "unit": "ft",
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "note": "earliest level; reports assign it to the 6th-7th century"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.07"
+  ],
+  "alternatives": [],
+  "note": "Original earliest pavement of the central avenue exposed in front of Monasteries 1A and 1B (≈ 27.4 x 29.0 m).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-13.courtyard-length.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "courtyardLength",
+  "value": {
+    "ft": 180,
+    "in": 0
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.07"
+  ],
+  "alternatives": [],
+  "note": "≈ 54.86 m. East fore-court (chaityāṅgana), 'about 180 x 88 ft'; orientation of long axis not stated.",
+  "review": {
+    "state": "draft"
+  }
+}

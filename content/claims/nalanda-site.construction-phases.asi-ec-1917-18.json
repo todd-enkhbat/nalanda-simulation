@@ -1,0 +1,20 @@
+{
+  "id": "claim:nalanda-site.construction-phases.asi-ec-1917-18",
+  "subject": "place:nalanda-site",
+  "property": "constructionPhases",
+  "value": {
+    "trench": "1917-18 N-S trench c. 1,500 ft long from Site III summit to northernmost mound",
+    "stupasCrossed": 4,
+    "observations": "Broadley's stupa (next north) badly damaged; northernmost faced with ornamental brickwork differing on each side; many small stupas and shrine bases between"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.14"
+  ],
+  "alternatives": [],
+  "note": "1,500 ft = 457 m.",
+  "review": {
+    "state": "draft"
+  }
+}

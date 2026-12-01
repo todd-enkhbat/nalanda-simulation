@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-3.site-designation.asi-ec-1916-17",
+  "subject": "place:temple-3",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "Site No. 3 ('Vihara site')",
+    "equals": "Cunningham's mound A",
+    "modern": "Temple Site 3 (main stupa)"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.18"
+  ],
+  "alternatives": [],
+  "note": "Spooner already suspected it was a stupa, not a vihara.",
+  "review": {
+    "state": "draft"
+  }
+}

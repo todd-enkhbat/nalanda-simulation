@@ -1,0 +1,31 @@
+{
+  "id": "claim:daily-routine-c690.room-assignment.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "roomAssignment",
+  "value": {
+    "when": "every year before the rains retreat (varsha)",
+    "by": "the great assembly",
+    "rule": "elders (sthavira) get better rooms, down to the lowest"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.12"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Nalanda-specific annual event: residents do NOT own fixed cells.",
+  "review": {
+    "state": "draft"
+  }
+}

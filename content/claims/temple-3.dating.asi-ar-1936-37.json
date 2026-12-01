@@ -1,0 +1,29 @@
+{
+  "id": "claim:temple-3.dating.asi-ar-1936-37",
+  "subject": "place:temple-3",
+  "property": "dating",
+  "value": {
+    "inscribedBrick": "Gupta era 197 (Māgha 25) = AD 516"
+  },
+  "valid": {
+    "start": {
+      "earliest": 516,
+      "latest": 517
+    },
+    "end": {
+      "earliest": 516,
+      "latest": 517
+    },
+    "note": "Date of the inscribed brick; its relation to a specific stupa phase is not stated."
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.17"
+  ],
+  "alternatives": [],
+  "note": "Brick with Pratītyasamutpāda-sūtra in 15 lines; date reading attested, association with a construction phase unknown. Pl. XII d.",
+  "review": {
+    "state": "draft"
+  }
+}

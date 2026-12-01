@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.drain-location-seventh-level.asi-ar-1927-28",
+  "subject": "place:temple-3",
+  "property": "drainLocation",
+  "value": "Original drain curving in an ogee plan at the NE of the stupa (7th level), outlet east beneath the 7th-level enclosure wall.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.25"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

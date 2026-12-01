@@ -1,0 +1,27 @@
+{
+  "id": "source:asi-ec-1919-20",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, Eastern Circle, for 1919-20",
+    "authors": [
+      "Natesa Aiyar, V.",
+      "Hirananda Sastri"
+    ],
+    "year": "1920",
+    "publisher": "Bihar and Orissa Government Press",
+    "place": "Patna",
+    "url": "https://archive.org/details/india.history.resource.112364",
+    "container": "Archaeological Survey of India, Eastern Circle, Annual Reports"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Government of India publication, pre-1927; public domain in the US. OCR from archive.org."
+  },
+  "access": {
+    "online": "https://archive.org/details/india.history.resource.112364",
+    "status": "extracted"
+  },
+  "notes": "archive.org id india.history.resource.112364. Part I (V. Natesa Aiyar, Offg. Superintendent) pp. 2, 4; Part II 'Conservation and Excavation at Nalanda' by Hirananda Sastri pp. 34-39, list of antiquities pp. 40-48. Plates I (plan of monasteries on main site = Monastery 1 with sections) and II (plan of main stupa with subsidiary stupas) are in the scanned PDF at PDF pages 58 and 60; Plates III-IV (sculpture) at PDF pp. 62, 64. No Eastern Circle report for 1918-19 was found on archive.org; the EC 1920-21 volume (india.history.resource.112365) contains no Nalanda material because the site passed to the Central Circle."
+}

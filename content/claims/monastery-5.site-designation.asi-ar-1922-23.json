@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-5.site-designation.asi-ar-1922-23",
+  "subject": "place:monastery-5",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "structure contiguous on the east of Monastery 4 (OCR 'site No. 3'; drawings list: Monastery 5)",
+    "status": "only N, E, S walls exposed"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.12",
+    "excerpt:asi-ar-1922-23.18"
+  ],
+  "alternatives": [],
+  "note": "Modern Monastery 5 lies east/north-east of Monastery 4; verify.",
+  "review": {
+    "state": "draft"
+  }
+}

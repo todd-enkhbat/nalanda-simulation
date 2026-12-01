@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-3.function-interpretation.asi-ec-1919-20",
+  "subject": "place:temple-3",
+  "property": "functionInterpretation",
+  "value": "Hirananda identifies Site 3 with Xuanzang's stupa of the Buddha's hair and nails and the NE Avalokitesvara with the pilgrim's miraculous image (surmise)",
+  "certainty": "conjecture",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.11"
+  ],
+  "alternatives": [],
+  "note": "Author labels it a surmise.",
+  "review": {
+    "state": "draft"
+  }
+}

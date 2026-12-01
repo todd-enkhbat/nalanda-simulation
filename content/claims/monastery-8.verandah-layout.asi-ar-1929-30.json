@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-8.verandah-layout.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "verandahLayout",
+  "value": "Corner open spaces of verandahs later blocked to form extra cells.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.04"
+  ],
+  "alternatives": [],
+  "note": "New property verandahLayout.",
+  "review": {
+    "state": "draft"
+  }
+}

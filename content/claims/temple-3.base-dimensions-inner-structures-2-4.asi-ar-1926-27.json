@@ -1,0 +1,46 @@
+{
+  "id": "claim:temple-3.base-dimensions-inner-structures-2-4.asi-ar-1926-27",
+  "subject": "place:temple-3",
+  "property": "baseDimensions",
+  "value": [
+    {
+      "n": 2,
+      "side": {
+        "ft": 9,
+        "in": 8
+      },
+      "foundationAbovePrev_ft": 1
+    },
+    {
+      "n": 3,
+      "ew": {
+        "ft": 11,
+        "in": 6
+      },
+      "ns": {
+        "ft": 5,
+        "in": 6
+      },
+      "foundationAbovePrev_ft": 4
+    },
+    {
+      "n": 4,
+      "type": "hollow corbelled chamber",
+      "side": {
+        "ft": 12,
+        "in": 6
+      },
+      "floorAbovePrev_ft": 1
+    }
+  ],
+  "unit": "ft-in",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.20"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

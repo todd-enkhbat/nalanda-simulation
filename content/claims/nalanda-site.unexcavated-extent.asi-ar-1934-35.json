@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.unexcavated-extent.asi-ar-1934-35",
+  "subject": "place:nalanda-site",
+  "property": "unexcavatedExtent",
+  "value": "Monastery row 'almost certain' to continue north toward Bargaon village; extent of whole establishment undetermined.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.05"
+  ],
+  "alternatives": [],
+  "note": "New property unexcavatedExtent.",
+  "review": {
+    "state": "draft"
+  }
+}

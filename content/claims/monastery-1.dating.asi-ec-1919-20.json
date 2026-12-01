@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.dating.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "dating",
+  "value": {
+    "monasteryB": "built when Nalanda was 'in a very flourishing condition'"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.07"
+  ],
+  "alternatives": [],
+  "note": "No absolute date offered.",
+  "review": {
+    "state": "draft"
+  }
+}

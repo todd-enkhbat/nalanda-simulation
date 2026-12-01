@@ -1,0 +1,30 @@
+{
+  "id": "source:asi-ar-1924-25",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, 1924-25",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "editors": [
+      "Blakiston, J. F."
+    ],
+    "year": "1927",
+    "publisher": "Government of India",
+    "place": "Calcutta",
+    "container": "Annual Report of the Archaeological Survey of India",
+    "volume": "1924-25",
+    "url": "https://archive.org/details/dli.ministry.09384"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "short-quotes",
+    "notes": "PD in India; US status unverified; quotes kept to <= 40 words plus paraphrase."
+  },
+  "access": {
+    "online": "https://archive.org/download/dli.ministry.09384/15275.21755_djvu.txt",
+    "status": "extracted"
+  },
+  "notes": "archive.org identifier dli.ministry.09384; OCR file 15275.21755_djvu.txt. Title page: edited by J. F. Blakiston, Officiating DG; 1927. Nalanda sections are by J. A. Page (Archaeological Superintendent, Central Circle), quoted by the Director General. Page numbers taken from printed running heads in the OCR; OCR is noisy and must be checked against page images before review."
+}

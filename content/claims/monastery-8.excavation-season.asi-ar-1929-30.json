@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-8.excavation-season.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "excavationSeason",
+  "value": "1929-30 (latter half): topmost and Devapāla levels fully exposed",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

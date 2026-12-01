@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-10.courtyard-layout.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "courtyardLayout",
+  "value": "Brick paving in 16 rectangular compartments of brick-on-edge partitions; sloped to NE corner; stone pillar bases on plinth-parapet.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.22",
+    "excerpt:asi-ar-1930-34.25"
+  ],
+  "alternatives": [],
+  "note": "New property courtyardLayout.",
+  "review": {
+    "state": "draft"
+  }
+}

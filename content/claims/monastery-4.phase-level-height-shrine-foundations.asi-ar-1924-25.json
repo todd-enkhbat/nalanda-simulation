@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-4.phase-level-height-shrine-foundations.asi-ar-1924-25",
+  "subject": "place:monastery-4",
+  "property": "phaseLevelHeight",
+  "value": 32,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.23"
+  ],
+  "alternatives": [],
+  "note": "Lowest foundations ~32 ft below the topmost shrine pavement (≈ 9.75 m); a further concrete floor 9' 3\" below the sanctum floor (≈ 2.8 m).",
+  "review": {
+    "state": "draft"
+  }
+}

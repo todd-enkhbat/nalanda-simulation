@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1.finds-inscription-yasovarman.asi-ar-1925-26",
+  "subject": "place:monastery-1",
+  "property": "findsInscription",
+  "value": "Inscription of Yasovarmadeva's time on a stone capital-bracket (17½ x 11 in field), recording gifts to Baladitya's temple of the Buddha; found in the south verandah at the same level as the Devapala plate.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.25",
+    "excerpt:asi-ar-1925-26.26"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

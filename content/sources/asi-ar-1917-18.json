@@ -1,0 +1,26 @@
+{
+  "id": "source:asi-ar-1917-18",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, 1917-18",
+    "authors": [
+      "Spooner, D. B."
+    ],
+    "year": "1920",
+    "publisher": "Superintendent Government Printing, India",
+    "place": "Calcutta",
+    "url": "https://archive.org/details/dli.ministry.09381",
+    "container": "Archaeological Survey of India, Annual Reports"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Government of India publication, pre-1927; public domain in the US. OCR from archive.org."
+  },
+  "access": {
+    "online": "https://archive.org/details/dli.ministry.09381",
+    "status": "extracted"
+  },
+  "notes": "archive.org id dli.ministry.09381. Part I edited by D. B. Spooner (officiating Director-General). Nalanda: pp. 26-27; Plate XIV (bronze Buddha No. 417 from Site 1; statuette No. 61, Avalokitesvara No. 83, seated Buddha No. 54 from Site III); Plate XV (a, b: the long north-south trench from mound B)."
+}

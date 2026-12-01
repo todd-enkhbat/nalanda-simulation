@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.finds-inscription.asi-ar-1936-37",
+  "subject": "place:temple-3",
+  "property": "findsInscription",
+  "value": "Two inscribed bricks with the Pratītyasamutpāda-sūtra (one dated Gupta year 197, one unfinished).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

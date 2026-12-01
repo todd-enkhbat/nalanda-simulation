@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-9.modern-restoration.asi-ar-1935-36",
+  "subject": "place:monastery-9",
+  "property": "modernRestoration",
+  "value": "1935-36: entrance gate and two flanking chambers reconstructed; north and west external walls rebuilt.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1935-36.06",
+    "excerpt:asi-ar-1935-36.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ec-1917-18",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1917-18",
+    "periods": [
+      "April 1917",
+      "5 Dec 1917 - 17 Jan 1918",
+      "late Jan 1918",
+      "9 Feb - 4 Mar 1918",
+      "22-25 Mar 1918"
+    ]
+  },
+  "valid": {
+    "start": {
+      "earliest": 1917,
+      "latest": 1918
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

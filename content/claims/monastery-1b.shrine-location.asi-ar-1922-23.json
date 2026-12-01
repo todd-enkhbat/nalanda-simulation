@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1b.shrine-location.asi-ar-1922-23",
+  "subject": "place:monastery-1b",
+  "property": "shrineLocation",
+  "value": "south side (sanctum)",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

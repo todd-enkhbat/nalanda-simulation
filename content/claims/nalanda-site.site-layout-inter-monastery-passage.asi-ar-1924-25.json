@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.site-layout-inter-monastery-passage.asi-ar-1924-25",
+  "subject": "place:nalanda-site",
+  "property": "siteLayout",
+  "value": "At the uppermost level a gated passage ran E-W between Monastery 1 and Site 5 for their full length, with a small gateway at each end.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.16"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

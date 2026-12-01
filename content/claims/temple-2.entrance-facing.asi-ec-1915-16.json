@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-2.entrance-facing.asi-ec-1915-16",
+  "subject": "place:temple-2",
+  "property": "entranceFacing",
+  "value": "east",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.14"
+  ],
+  "alternatives": [],
+  "note": "Short flight of steps in the centre of a projection on the east side.",
+  "review": {
+    "state": "draft"
+  }
+}

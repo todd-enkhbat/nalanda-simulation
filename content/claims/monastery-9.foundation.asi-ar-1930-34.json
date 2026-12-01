@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-9.foundation.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "foundation",
+  "value": "Alternate layers of 1-2 brick courses and sand 2-6 in thick.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.20"
+  ],
+  "alternatives": [],
+  "note": "New property foundation.",
+  "review": {
+    "state": "draft"
+  }
+}

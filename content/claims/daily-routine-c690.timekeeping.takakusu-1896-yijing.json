@@ -1,0 +1,38 @@
+{
+  "id": "claim:daily-routine-c690.timekeeping.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "timekeeping",
+  "value": {
+    "device": "clepsydra: perforated copper bowl (holds ~2 prastha) floating in a copper vessel",
+    "dayHours": 4,
+    "nightHours": 4,
+    "immersionsPerHour": 4,
+    "morningToNoonImmersions": 8,
+    "seasonalAdjustment": "hole size / half a ladle of water added or removed",
+    "donors": "kings of many generations",
+    "attendants": "role:clepsydra-boy"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.21",
+    "excerpt:takakusu-1896-yijing.22",
+    "excerpt:takakusu-1896-yijing.23"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). 'This is the regulation of the clepsydra in the Nalanda monastery.' Mahabodhi and Kusinagara use 16 immersions to noon instead. Indian 'hour' here = 1/8 of day+night (~3 modern hours).",
+  "review": {
+    "state": "draft"
+  }
+}

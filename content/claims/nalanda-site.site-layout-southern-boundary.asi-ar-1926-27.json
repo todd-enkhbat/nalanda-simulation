@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.site-layout-southern-boundary.asi-ar-1926-27",
+  "subject": "place:nalanda-site",
+  "property": "siteLayout",
+  "value": "Southern boundary formed by Monasteries 1A and 1B, linking the eastern monastery range to the western stupa range.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.31"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

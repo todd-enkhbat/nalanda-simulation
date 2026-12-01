@@ -1,0 +1,25 @@
+{
+  "id": "claim:temple-3.finds-sculpture.asi-ec-1919-20",
+  "subject": "place:temple-3",
+  "property": "findsSculpture",
+  "value": {
+    "items": [
+      "naga-hooded crowned figure with rosary ('Nagarjuna?')",
+      "goddess with children ('Kotisri?')",
+      "'Vajrasattva?'",
+      "Ganesa",
+      "Siva linga"
+    ],
+    "findspot": "miniature temple at SE corner of main stupa"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.19",
+    "excerpt:asi-ec-1919-20.25"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

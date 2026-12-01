@@ -1,0 +1,28 @@
+{
+  "id": "claim:monastery-1.modern-restoration.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "modernRestoration",
+  "value": {
+    "1920": [
+      "south-wall debris buttresses removed, earth slope",
+      "north verandah back-filled",
+      "east verandah back-filled north of cells 17-19 leaving a stepped section of levels E-B",
+      "east and south outer walls of B refaced; 6 x 4 ft original facing kept as specimen",
+      "rooms 24-25, cells 22-23 repaired",
+      "west wall north of entrance stair rebuilt"
+    ]
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.03",
+    "excerpt:asi-ec-1919-20.06",
+    "excerpt:asi-ec-1919-20.08",
+    "excerpt:asi-ec-1919-20.09",
+    "excerpt:asi-ec-1919-20.10"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

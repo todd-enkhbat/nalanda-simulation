@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-7.shrine-location-subsidiary.asi-ar-1929-30",
+  "subject": "place:monastery-7",
+  "property": "shrineLocation",
+  "value": "Pre-Devapāla level: subsidiary chapel near SE of courtyard about 8 ft from the east-verandah parapet, in front of the main (east) shrine. Intermediate level: portico base before main shrine.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

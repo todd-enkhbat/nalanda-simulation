@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-3.construction-phases.asi-ec-1916-17",
+  "subject": "place:temple-3",
+  "property": "constructionPhases",
+  "value": {
+    "min": 3,
+    "description": "successive enveloping integuments; innermost stucco-faced with figures; second with terraces and steps; outermost solid brick"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

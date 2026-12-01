@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-9.doorway-detail.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "doorwayDetail",
+  "value": "North end of west verandah later blocked to form a cell with corbelled door 4 ft 1 in high (below corbelling); some cell doors bricked up later.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.18"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.entrance-facing-vestibule.asi-ar-1923-24",
+  "subject": "place:monastery-4",
+  "property": "entranceFacing",
+  "value": "West entrance vestibule with side niches and columnar porch, as in Monastery 1; later covered by a wide external stair.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

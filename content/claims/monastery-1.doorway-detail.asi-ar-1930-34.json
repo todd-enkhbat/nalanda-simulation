@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1.doorway-detail.asi-ar-1930-34",
+  "subject": "place:monastery-1",
+  "property": "doorwayDetail",
+  "value": "Vaulted chambers with arches of carved bricks set in mud mortar.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.23"
+  ],
+  "alternatives": [],
+  "note": "Mentioned only as comparison in Monastery 10 description.",
+  "review": {
+    "state": "draft"
+  }
+}

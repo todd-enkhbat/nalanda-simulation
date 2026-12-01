@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-10.excavation-season.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "excavationSeason",
+  "value": "1933-34",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.22"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

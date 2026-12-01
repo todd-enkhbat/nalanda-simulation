@@ -1,0 +1,30 @@
+{
+  "id": "claim:gatekeeper.duties.beal-1884-siyuki-vol2",
+  "subject": "role:gatekeeper",
+  "property": "duties",
+  "value": {
+    "duty": "questions outsiders who wish to enter and join the discussions; admits only those who answer",
+    "title": "'keeper of the gate'"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.08"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). Probably a learned monk (Yijing classes gate-warders among the Viharapalas).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-3.courtyard-structure.asi-ec-1917-18",
+  "subject": "place:temple-3",
+  "property": "courtyardStructure",
+  "value": {
+    "towers": "stucco-ornamented tower-like structures at NE and NW corners of the inner building",
+    "roofing": "temporary roofs added 1918"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.05"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

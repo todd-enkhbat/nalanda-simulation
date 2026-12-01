@@ -1,0 +1,20 @@
+{
+  "id": "claim:nalanda-site.name-origin.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "nameOrigin",
+  "value": {
+    "tradition": "named after the Naga 'Nalanda' of a tank in an Amra (mango) grove south of the monastery",
+    "pilgrimPreferred": "from a Bodhisattva-king's epithet 'charity without intermission'"
+  },
+  "certainty": "conjecture",
+  "status": "legend",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.01",
+    "excerpt:beal-1884-siyuki-vol2.02"
+  ],
+  "alternatives": [],
+  "note": "Testimony: hearsay / local tradition reported by the pilgrim, not observed. Xuanzang cites 'the old accounts of the country' and then gives his own preferred etymology; both are aetiological legends.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-12.stair-location.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "stairLocation",
+  "value": "Middle of east side: earlier-level flight, overlain by later broad flight, overlain by a concreted ramp at the highest level.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

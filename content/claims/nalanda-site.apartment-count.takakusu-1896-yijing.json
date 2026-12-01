@@ -1,0 +1,30 @@
+{
+  "id": "claim:nalanda-site.apartment-count.takakusu-1896-yijing",
+  "subject": "place:nalanda-site",
+  "property": "apartmentCount",
+  "value": {
+    "value": 300
+  },
+  "unit": "apartments",
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.28"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). 300 apartments (fang) for >3,000 monks implies ~10 per apartment, or that 'apartment' means a larger unit than a single excavated cell; reconcile with ASI cell counts.",
+  "review": {
+    "state": "draft"
+  }
+}

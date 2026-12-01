@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.construction-phases-east-facade.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "constructionPhases",
+  "value": "Later brick casing applied over an earlier one on the east exterior; central projecting bay.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

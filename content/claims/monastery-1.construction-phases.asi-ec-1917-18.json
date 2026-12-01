@@ -1,0 +1,30 @@
+{
+  "id": "claim:monastery-1.construction-phases.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "constructionPhases",
+  "value": {
+    "min": 5,
+    "description": "pit in SE corner of the then-lowest verandah found a pavement 5 ft 6 in lower; possibly a sixth below (potsherds, no virgin soil)"
+  },
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.08"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "count": 9
+      },
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:asi-ar-1922-23.05"
+      ],
+      "note": "Page 1922-23 (7 main + 2 subsidiary)."
+    }
+  ],
+  "note": "Lower pavement 5 ft 6 in = 1.68 m below the verandah floor of the then-'oldest' (later called B) monastery.",
+  "review": {
+    "state": "draft"
+  }
+}

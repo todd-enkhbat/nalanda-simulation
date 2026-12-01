@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1a.burn-layer.asi-ar-1924-25",
+  "subject": "place:monastery-1a",
+  "property": "burnLayer",
+  "value": "Door woodwork reduced to charcoal when the monastery was ruined by fire.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

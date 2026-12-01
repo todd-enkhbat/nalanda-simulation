@@ -1,0 +1,34 @@
+{
+  "id": "claim:daily-routine-c690.meal-time.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "mealTime",
+  "value": {
+    "latest": "noon - the 2 extra drum strokes at the end of the second (day) hour",
+    "rule": "anyone found eating after the noon signal is expelled",
+    "order": "after bathing",
+    "seating": "individual low rattan chairs (~7 in. high, 1 ft square); hands and feet washed first"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.22",
+    "excerpt:takakusu-1896-yijing.18",
+    "excerpt:takakusu-1896-yijing.03"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Noon cutoff is stated for the Nalanda clepsydra; the seating and washing are general Indian custom (analogy). Number of meals not stated in these excerpts.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "claim:temple-12.finds-sculpture-avalokitesvara.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "findsSculpture",
+  "value": {
+    "item": "standing stone Avalokiteśvara incl. pedestal",
+    "height": {
+      "ft": 5,
+      "in": 1
+    }
+  },
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.11"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "height_in": 51
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:asi-ar-1930-34.36"
+      ],
+      "note": "Museum report (p. 273) gives 51 in (= 4 ft 3 in ≈ 1.30 m)."
+    }
+  ],
+  "note": "5 ft 1 in ≈ 1.55 m. Internal inconsistency within the same volume; check Pl. LXVIII a scale or museum record.",
+  "review": {
+    "state": "draft"
+  }
+}

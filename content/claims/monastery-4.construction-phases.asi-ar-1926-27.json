@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-4.construction-phases.asi-ar-1926-27",
+  "subject": "place:monastery-4",
+  "property": "constructionPhases",
+  "value": 4,
+  "unit": "structures",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.36"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

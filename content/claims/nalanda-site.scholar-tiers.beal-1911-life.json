@@ -1,0 +1,32 @@
+{
+  "id": "claim:nalanda-site.scholar-tiers.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "scholarTiers",
+  "value": {
+    "explain20Collections": 1000,
+    "explain30Collections": 500,
+    "explain50Collections": "about 10 (incl. Xuanzang)",
+    "allCollections": "Silabhadra alone"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "conjecture",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.14"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Schematic round numbers; useful only as a ranking idea (scholars graded by number of texts they can expound).",
+  "review": {
+    "state": "draft"
+  }
+}

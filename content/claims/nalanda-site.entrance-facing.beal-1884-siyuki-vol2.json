@@ -1,0 +1,41 @@
+{
+  "id": "claim:nalanda-site.entrance-facing.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "entranceFacing",
+  "value": {
+    "value": "south (?)",
+    "basis": "'Within the southern gate of the wall is a large well'"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.17"
+  ],
+  "alternatives": [
+    {
+      "value": "west",
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:beal-1911-life.26",
+        "excerpt:beal-1911-life.25",
+        "excerpt:beal-1911-life.20"
+      ],
+      "note": "Yijing (Memoir abstract): 'The great temple opens to the west'; 'western gate of the great hall'; Huili's dream: 'Western gate of the hall of Baladitya'. These may refer to a hall/temple, not the enclosure. Excavated monasteries on the east side of the site face west - compare ASI claims."
+    }
+  ],
+  "note": "Testimony: eyewitness (Xuanzang). Conflicts with 'a high wall with one gate' unless that one gate is the southern one. Approach from Rajagriha (south) would favour a south gate.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.verandah-columns-early.asi-ar-1923-24",
+  "subject": "place:monastery-4",
+  "property": "verandahColumns",
+  "value": "Early colonnaded verandah later filled by a solid wall built on the vitrified debris of the earlier monastery.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.14"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "claim:monastery-1a.phase-level-height-south-wall-below-surface.asi-ar-1921-22",
+  "subject": "place:monastery-1a",
+  "property": "phaseLevelHeight",
+  "value": 6,
+  "unit": "ft",
+  "valid": {
+    "start": {
+      "earliest": 1921,
+      "latest": 1921
+    },
+    "note": "condition observed at excavation, not an ancient state"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.10"
+  ],
+  "alternatives": [],
+  "note": "Outer face of the south wall found 'some 6 feet or more beneath the surface' (≈ 1.8 m).",
+  "review": {
+    "state": "draft"
+  }
+}

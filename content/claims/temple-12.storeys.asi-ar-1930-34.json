@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-12.storeys.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "storeys",
+  "value": 2,
+  "unit": "storeys",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.10"
+  ],
+  "alternatives": [],
+  "note": "Upper pradakshina 15 ft above lower; drain 17 ft above shrine floor attributed to upper storey.",
+  "review": {
+    "state": "draft"
+  }
+}

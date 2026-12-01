@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.stair-location.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "stairLocation",
+  "value": {
+    "lowestMonastery": "SW angle: corner cell later overbuilt by a flight of stairs; second cell from west converted to a passage down to the original verandah"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.06"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

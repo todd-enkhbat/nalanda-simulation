@@ -1,0 +1,17 @@
+{
+  "id": "claim:nalanda-site.footprint-length.asi-ec-1915-16",
+  "subject": "place:nalanda-site",
+  "property": "footprintLength",
+  "value": 3000,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.05"
+  ],
+  "alternatives": [],
+  "note": "Approximate N-S extent of the western line of lofty mounds as seen before excavation ('some 3,000 feet') = c. 914 m. Not a measured survey.",
+  "review": {
+    "state": "draft"
+  }
+}

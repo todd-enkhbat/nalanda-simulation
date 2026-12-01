@@ -1,0 +1,31 @@
+{
+  "id": "claim:upadhyaya.duties.takakusu-1896-yijing",
+  "subject": "role:upadhyaya",
+  "property": "duties",
+  "value": {
+    "afterOrdination": "teaches the Pratimoksha; the new monk reads the Vinaya daily and is examined every morning",
+    "dailyContact": "pupil attends at the first and last night watches for lessons; pupil serves the teacher (massage, folding clothes, sweeping, filtered water)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.14",
+    "excerpt:takakusu-1896-yijing.34"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing eyewitness, but describing Indian monasteries generally or another monastery; applied to Nalanda by analogy.",
+  "review": {
+    "state": "draft"
+  }
+}

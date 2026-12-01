@@ -1,0 +1,26 @@
+{
+  "id": "claim:monastery-10.dating.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "dating",
+  "value": "Courtyard of the earliest period = Devapāla period",
+  "valid": {
+    "start": {
+      "earliest": 800,
+      "latest": 860
+    },
+    "end": {
+      "earliest": 840,
+      "latest": 900
+    },
+    "note": "'Devapāla level/period' per excavator; Devapāla c. 815-854 (H. C. Ray, cited by the 1930-34 Editor), possibly longer."
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.24"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

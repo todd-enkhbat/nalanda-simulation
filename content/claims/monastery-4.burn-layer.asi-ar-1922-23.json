@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-4.burn-layer.asi-ar-1922-23",
+  "subject": "place:monastery-4",
+  "property": "burnLayer",
+  "value": {
+    "evidence": "considerable ash and charcoal over the site; concrete roof-edge fragments fallen into court 'during the burning of the building'"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.14"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.phase-level-height-chaitya-on-debris.asi-ar-1925-26",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": 10,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.02"
+  ],
+  "alternatives": [],
+  "note": "Central chaitya raised above the earliest level on ~10 ft of debris (≈ 3 m).",
+  "review": {
+    "state": "draft"
+  }
+}

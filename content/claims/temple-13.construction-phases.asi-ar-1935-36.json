@@ -1,0 +1,19 @@
+{
+  "id": "claim:temple-13.construction-phases.asi-ar-1935-36",
+  "subject": "place:temple-13",
+  "property": "constructionPhases",
+  "value": {
+    "min": 2,
+    "detail": "Repaired and reconstructed more than once; earlier structure replaced by later."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1935-36.02",
+    "excerpt:asi-ar-1935-36.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

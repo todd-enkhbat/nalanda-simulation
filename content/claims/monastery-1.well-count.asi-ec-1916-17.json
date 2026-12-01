@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.well-count.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "wellCount",
+  "value": {
+    "count": 1,
+    "position": "north-west quadrant of courtyard",
+    "form": "circular brick collar resting on and overhanging a square brick basement",
+    "size": "very large"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.16"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

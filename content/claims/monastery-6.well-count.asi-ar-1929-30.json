@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-6.well-count.asi-ar-1929-30",
+  "subject": "place:monastery-6",
+  "property": "wellCount",
+  "value": 1,
+  "unit": "wells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.12"
+  ],
+  "alternatives": [],
+  "note": "NW corner; upper structure of well overhangs the earlier.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claim:shrine-north-of-monastery-1b.construction-phases.asi-ar-1930-34",
+  "subject": "place:shrine-north-of-monastery-1b",
+  "property": "constructionPhases",
+  "value": 2,
+  "unit": "levels",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.31"
+  ],
+  "alternatives": [],
+  "note": "'Shrine north of Monastery No. 1B' (OCR '18'); concrete stairs. Place id is new.",
+  "review": {
+    "state": "draft"
+  }
+}

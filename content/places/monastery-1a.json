@@ -1,0 +1,10 @@
+{
+  "id": "place:monastery-1a",
+  "type": "monastery",
+  "names": {
+    "en": "Monastery 1A"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": [],
+  "asiDesignation": "Monastery 1A"
+}

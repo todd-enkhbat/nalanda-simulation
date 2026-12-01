@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-6.storeys.asi-ar-1928-29",
+  "subject": "place:monastery-6",
+  "property": "storeys",
+  "value": {
+    "min": 2
+  },
+  "unit": "storeys",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.08"
+  ],
+  "alternatives": [],
+  "note": "Inferred from stair 'that once led to the upper storeys'.",
+  "review": {
+    "state": "draft"
+  }
+}

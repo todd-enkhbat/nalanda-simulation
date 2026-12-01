@@ -1,0 +1,30 @@
+{
+  "id": "claim:daily-routine-c690.ordination-time.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "ordinationTime",
+  "value": {
+    "when": "early dawn of the first day of the 'long season' (17th day of the 6th Chinese month = start of the second summer-retreat)",
+    "purpose": "to claim seniority among those ordained that summer"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.13"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Nalanda-specific annual event.",
+  "review": {
+    "state": "draft"
+  }
+}

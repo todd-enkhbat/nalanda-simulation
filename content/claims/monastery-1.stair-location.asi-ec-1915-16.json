@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-1.stair-location.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "stairLocation",
+  "value": {
+    "position": "west facade, south of a 21-ft westward projection",
+    "runWest": 38,
+    "width": 32,
+    "risers": "very gentle"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.10"
+  ],
+  "alternatives": [],
+  "note": "Grand staircase: runs 38 ft west (11.58 m), 32 ft wide (9.75 m). West wall: 50 ft 6 in (15.39 m) south from NW corner, projection 21 ft (6.40 m) west, then 19 ft 6 in (5.94 m) south to the stair. Spooner thought it led to an upper storey; in 1916-17 he reinterpreted it as access to the lofty plinth of the second monastery.",
+  "review": {
+    "state": "draft"
+  }
+}

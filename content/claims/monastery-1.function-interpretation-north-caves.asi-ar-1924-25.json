@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.function-interpretation-north-caves.asi-ar-1924-25",
+  "subject": "place:monastery-1",
+  "property": "functionInterpretation",
+  "value": "The vaulted brick 'caves' in the north court wall may have been the kitchen: chulhas with air flues and perforated tile bottoms in the chabutra in front.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.21"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

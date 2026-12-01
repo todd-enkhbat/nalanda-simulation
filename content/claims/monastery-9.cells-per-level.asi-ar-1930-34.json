@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-9.cells-per-level.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "cellsPerLevel",
+  "value": 37,
+  "unit": "cells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

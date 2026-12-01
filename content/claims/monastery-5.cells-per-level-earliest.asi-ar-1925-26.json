@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-5.cells-per-level-earliest.asi-ar-1925-26",
+  "subject": "place:monastery-5",
+  "property": "cellsPerLevel",
+  "value": {
+    "east": 7,
+    "north": 4,
+    "south": 4,
+    "rearStores_east": 7
+  },
+  "unit": "cells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.20"
+  ],
+  "alternatives": [],
+  "note": "15 cells on a verandah round three sides of the court, plus 7 doorless rear store-cells behind the east range.",
+  "review": {
+    "state": "draft"
+  }
+}

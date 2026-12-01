@@ -1,0 +1,17 @@
+{
+  "id": "claim:nalanda-site.footprint-width-acquired-area.asi-ar-1923-24",
+  "subject": "place:nalanda-site",
+  "property": "footprintWidth",
+  "value": 800,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.07"
+  ],
+  "alternatives": [],
+  "note": "E-W extent of the excavation area ('some 800 feet').",
+  "review": {
+    "state": "draft"
+  }
+}

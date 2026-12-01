@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-6.footprint-length-relative.asi-ar-1925-26",
+  "subject": "place:monastery-6",
+  "property": "footprintLength",
+  "value": "similar in size to Monastery 1",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.22"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "source:takakusu-1896-yijing",
+  "type": "translation",
+  "citation": {
+    "title": "A Record of the Buddhist Religion as Practised in India and the Malay Archipelago (A.D. 671–695)",
+    "authors": [
+      "Yijing"
+    ],
+    "translators": [
+      "Takakusu, Junjirō"
+    ],
+    "year": "1896",
+    "publisher": "Clarendon Press",
+    "place": "Oxford",
+    "url": "https://archive.org/details/arecordbuddhist00takagoog"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Public domain (1896). Extracted from archive.org OCR arecordbuddhist00takagoog_djvu.txt (Google scan); diacritics garbled in OCR and normalised to ASCII in excerpts. Alternative scan: dli.csl.3854."
+  },
+  "access": {
+    "online": "https://archive.org/details/arecordbuddhist00takagoog",
+    "status": "extracted"
+  },
+  "notes": "Main source for the Nalanda daily routine c. 675-685: clepsydra and signals (ch. XXX, pp. 144-146), bathing (ch. XX, pp. 107-110), chanting and the 8 halls / 300 apartments (ch. XXXII, pp. 152-155), population and endowment (ch. X, p. 65), room allocation (ch. XIV, p. 86), ordination (ch. XIX, p. 103), education (ch. XXXIV, pp. 167-184). Takakusu's notes also quote Chavannes's 1894 French of Yijing's Memoirs. Extraction notes: research_notes/CLIO research sprint/pilgrim_texts.md."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-1.cell-width.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "cellWidth",
+  "value": {
+    "northCentre": 9.5,
+    "northWestOfCentre": 10,
+    "westNorthHalf": 11,
+    "nearStaircase": 12
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.11"
+  ],
+  "alternatives": [],
+  "note": "Cell widths (frontage) at the uppermost level reached in 1916: 9 ft 6 in (2.90 m), 10 ft (3.05 m), 11 ft (3.35 m), 12 ft (3.66 m). Cell depth not given.",
+  "review": {
+    "state": "draft"
+  }
+}

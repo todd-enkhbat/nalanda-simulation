@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-4.excavation-season.asi-ar-1928-29",
+  "subject": "place:monastery-4",
+  "property": "excavationSeason",
+  "value": {
+    "completed": "1928-29"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.13"
+  ],
+  "alternatives": [],
+  "note": "Earlier seasons (before 1928) not covered here.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-8.doorway-detail.asi-ar-1930-34",
+  "subject": "place:monastery-8",
+  "property": "doorwayDetail",
+  "value": "SE-corner cell doorway: only one preserved to original height; lintel (wood, lost) with ornamental dentil cornice above.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.31"
+  ],
+  "alternatives": [],
+  "note": "New property doorwayDetail.",
+  "review": {
+    "state": "draft"
+  }
+}

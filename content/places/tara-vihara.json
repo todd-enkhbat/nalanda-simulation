@@ -1,0 +1,9 @@
+{
+  "id": "place:tara-vihara",
+  "type": "temple",
+  "names": {
+    "en": "Tārā shrine (textual)"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

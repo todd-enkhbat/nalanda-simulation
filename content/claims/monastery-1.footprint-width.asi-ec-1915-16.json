@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.footprint-width.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "footprintWidth",
+  "value": 168,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.08"
+  ],
+  "alternatives": [],
+  "note": "Side walls N-S, 168 ft each = 51.21 m. 'not a perfect square'.",
+  "review": {
+    "state": "draft"
+  }
+}

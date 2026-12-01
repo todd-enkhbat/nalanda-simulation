@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-12.finds-sculpture.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "findsSculpture",
+  "value": {
+    "stonePillars": "two, 7 ft 7 in high",
+    "bracket": "2 ft 6 in x 9 in x 7 in",
+    "context": "fallen in front of shrine SE corner from porch"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.04"
+  ],
+  "alternatives": [],
+  "note": "7 ft 7 in ≈ 2.31 m.",
+  "review": {
+    "state": "draft"
+  }
+}

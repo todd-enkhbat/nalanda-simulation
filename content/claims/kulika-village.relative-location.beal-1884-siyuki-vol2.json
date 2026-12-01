@@ -1,0 +1,33 @@
+{
+  "id": "claim:kulika-village.relative-location.beal-1884-siyuki-vol2",
+  "subject": "place:kulika-village",
+  "property": "relativeLocation",
+  "value": {
+    "of": "place:nalanda-site",
+    "bearing": "south-west",
+    "distance": "8 or 9 li",
+    "features": "Asoka stupa at Maudgalyayana's birthplace; stupa of his nirvana beside the village"
+  },
+  "unit": "li",
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.17"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang).",
+  "review": {
+    "state": "draft"
+  }
+}

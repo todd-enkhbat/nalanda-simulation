@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-6.building-material.asi-ar-1928-29",
+  "subject": "place:monastery-6",
+  "property": "buildingMaterial",
+  "value": "Earlier level: brick-paved courtyard; concrete floors in cells and verandah. Upper level: brick-paved courtyard.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.14",
+    "excerpt:asi-ar-1928-29.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

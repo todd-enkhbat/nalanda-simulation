@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1a.entrance-facing.asi-ar-1922-23",
+  "subject": "place:monastery-1a",
+  "property": "entranceFacing",
+  "value": "north (entrance porch/vestibule on north side)",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.16",
+    "excerpt:asi-ar-1922-23.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}
