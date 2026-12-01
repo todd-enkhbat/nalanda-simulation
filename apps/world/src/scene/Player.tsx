@@ -4,6 +4,8 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { PointerLockControls, OrbitControls } from "@react-three/drei";
 import { computeBoundsTree, acceleratedRaycast } from "three-mesh-bvh";
 import { useStore } from "../store";
+import { terrain } from "./terrain";
+import { buildStructures } from "../generate/structures";
 
 // BVH-accelerated raycasts: the merged building meshes are large, and we cast several rays per frame.
 (THREE.BufferGeometry.prototype as any).computeBoundsTree = computeBoundsTree;
@@ -31,6 +33,19 @@ function PlanCamera() {
     camera.lookAt(40, 0, -260);
   }, [camera]);
   return <OrbitControls target={[40, 0, -260]} maxPolarAngle={Math.PI / 2.2} />;
+}
+
+/** A standing point ~12 m in front of the entrance of the structure nearest (x, z). */
+function approach(x: number, z: number) {
+  const s = buildStructures().reduce((a, b) => (Math.hypot(a.x - x, a.z - z) < Math.hypot(b.x - x, b.z - z) ? a : b));
+  const bb = new THREE.Box3();
+  for (const m of s.states.standing) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox!); }
+  // entrance side in the structure's own frame: monasteries west (-x), Temples 12–14 east (+x), Temple 3 north (-z)
+  let lx = bb.min.x - 12, lz = 0;
+  if (/temple-1[234]$/.test(s.id)) lx = bb.max.x + 12;
+  if (/temple-3$/.test(s.id)) { lx = 0; lz = bb.min.z - 12; }
+  const r = (s.rot * Math.PI) / 180;
+  return { x: s.x + lx * Math.cos(r) + lz * Math.sin(r), z: s.z - lx * Math.sin(r) + lz * Math.cos(r) };
 }
 
 /** Every building mesh currently in the scene (they swap with the year), with a BVH built on first use. */
@@ -65,10 +80,12 @@ function Walker() {
   const started = useRef(false);
   useEffect(() => {
     if (flyTo) {
-      // jump to a viewpoint above the passage side of the structure, hovering until F
-      setFlying(true);
-      camera.position.set(flyTo.x - 70, 22, flyTo.z + 45);
-      camera.lookAt(flyTo.x, 4, flyTo.z);
+      // stand on the ground in front of the structure's entrance, looking at it
+      const a = approach(flyTo.x, flyTo.z);
+      setFlying(false);
+      vy.current = 0;
+      camera.position.set(a.x, terrain(a.x, a.z) + EYE + 1.5, a.z);
+      camera.lookAt(flyTo.x, 5, flyTo.z);
     } else if (!started.current || camera.position.y > 50) {
       started.current = true;
       camera.position.copy(START.pos);
@@ -121,9 +138,9 @@ function Walker() {
   const groundAt = (x: number, z: number, maxY: number) => {
     const r = ray.current;
     r.set(tmp.current.o.set(x, maxY, z), tmp.current.d.set(0, -1, 0));
-    r.far = maxY + 1;
+    r.far = maxY + 3;
     const h = r.intersectObjects(solids.current, false)[0];
-    return Math.max(0, h ? h.point.y : 0);
+    return Math.max(terrain(x, z), h ? h.point.y : -Infinity);
   };
 
   /** Slide the horizontal move along any wall it would push into (rays at knee, waist and eye height). */

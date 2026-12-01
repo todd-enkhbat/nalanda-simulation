@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { Structure } from "../generate/structures";
+import { terrain, pondAt, avenue, distToLine } from "./terrain";
 
 /**
  * Scattered trees around (not inside) the precinct. Purely atmospheric — not evidence:
@@ -13,14 +14,16 @@ function rng(seed: number) {
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 
+/** Mango-like tree: short thick trunk, broad dense dome of a crown reaching low (Amra groves are attested). */
 function broadleaf(seed: number) {
   const r = rng(seed);
-  const trunk = new THREE.CylinderGeometry(0.25, 0.45, 4, 6).translate(0, 2, 0);
+  const trunk = new THREE.CylinderGeometry(0.35, 0.6, 3.2, 7).translate(0, 1.6, 0);
   const blobs: THREE.BufferGeometry[] = [];
-  for (let i = 0; i < 7; i++) {
-    const g = new THREE.IcosahedronGeometry(2.2 + r() * 1.6, 1);
-    const a = r() * Math.PI * 2, d = r() * 2.6;
-    g.translate(Math.cos(a) * d, 5 + r() * 2.5, Math.sin(a) * d);
+  for (let i = 0; i < 16; i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 4.2;
+    const g = new THREE.IcosahedronGeometry(1.8 + r() * 1.4, 1);
+    // dome: lower and wider at the rim, higher in the middle
+    g.scale(1, 0.8, 1).translate(Math.cos(a) * d, 4.2 + (4.2 - d) * 0.7 + r() * 0.8, Math.sin(a) * d);
     blobs.push(g);
   }
   const crown = mergeGeometries(blobs.map((b) => (b.index ? b.toNonIndexed() : b)))!;
@@ -45,6 +48,7 @@ interface Spot { x: number; z: number; s: number; r: number }
 
 function scatter(structures: Structure[], n: number, seed: number): Spot[] {
   const r = rng(seed);
+  const av = avenue(structures);
   // keep-out discs around every structure (bounding sphere of its standing state + margin)
   const keep = structures.map((s) => {
     const sph = new THREE.Box3();
@@ -63,12 +67,16 @@ function scatter(structures: Structure[], n: number, seed: number): Spot[] {
     const d = 60 + Math.pow(r(), 0.7) * 900;
     const x = 20 + Math.cos(a) * d * 0.7, z = -250 + Math.sin(a) * d;
     if (keep.some((k) => Math.hypot(x - k.x, z - k.z) < k.r)) continue;
-    // keep the central passage strip clear
-    if (Math.abs(x - 34 + (z + 300) * 0.13) < 25 && z > -560 && z < -40) continue;
+    // keep the tanks and the central avenue clear
+    if (pondAt(x, z) || pondAt(x + 6, z) || pondAt(x - 6, z) || distToLine(av, x, z) < 14) continue;
     // clump: sometimes add neighbours
     out.push({ x, z, s: 0.7 + r() * 0.7, r: r() * Math.PI * 2 });
     if (r() < 0.5)
-      for (let j = 0; j < 3; j++) out.push({ x: x + (r() - 0.5) * 18, z: z + (r() - 0.5) * 18, s: 0.6 + r() * 0.6, r: r() * 6.3 });
+      for (let j = 0; j < 3; j++) {
+        const nx = x + (r() - 0.5) * 18, nz = z + (r() - 0.5) * 18;
+        if (pondAt(nx, nz) || keep.some((k) => Math.hypot(nx - k.x, nz - k.z) < k.r) || distToLine(av, nx, nz) < 14) continue;
+        out.push({ x: nx, z: nz, s: 0.6 + r() * 0.6, r: r() * 6.3 });
+      }
   }
   return out;
 }
@@ -79,7 +87,7 @@ function Instanced({ geo, mat, spots }: { geo: THREE.BufferGeometry; mat: THREE.
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
     spots.forEach((s, i) => {
       q.setFromEuler(e.set(0, s.r, 0));
-      m.compose(new THREE.Vector3(s.x, 0, s.z), q, new THREE.Vector3(s.s, s.s, s.s));
+      m.compose(new THREE.Vector3(s.x, terrain(s.x, s.z) - 0.1, s.z), q, new THREE.Vector3(s.s, s.s, s.s));
       ref.current.setMatrixAt(i, m);
     });
     ref.current.instanceMatrix.needsUpdate = true;
@@ -90,20 +98,20 @@ function Instanced({ geo, mat, spots }: { geo: THREE.BufferGeometry; mat: THREE.
 
 export function Vegetation({ structures }: { structures: Structure[] }) {
   const data = useMemo(() => {
-    const all = scatter(structures, 520, 5);
+    const all = scatter(structures, 700, 5);
     const kinds = [broadleaf(1), broadleaf(2), broadleaf(3)];
     const p = palm();
-    const groups = kinds.map((_, k) => all.filter((_, i) => i % 5 === k));
-    const palms = all.filter((_, i) => i % 5 >= 3);
+    const groups = kinds.map((_, k) => all.filter((_, i) => i % 3 === k && i % 17 !== 4));
+    const palms = all.filter((_, i) => i % 17 === 4);
     return { kinds, groups, p, palms };
   }, [structures]);
   const mats = useMemo(
     () => ({
       bark: new THREE.MeshStandardMaterial({ color: "#4a3a2c", roughness: 1 }),
       leaf: [
-        new THREE.MeshStandardMaterial({ color: "#3f5a2a", roughness: 0.9, flatShading: true }),
-        new THREE.MeshStandardMaterial({ color: "#4b6630", roughness: 0.9, flatShading: true }),
-        new THREE.MeshStandardMaterial({ color: "#35502a", roughness: 0.9, flatShading: true }),
+        new THREE.MeshStandardMaterial({ color: "#2f4a22", roughness: 0.95, flatShading: true }),
+        new THREE.MeshStandardMaterial({ color: "#3a5726", roughness: 0.95, flatShading: true }),
+        new THREE.MeshStandardMaterial({ color: "#28421f", roughness: 0.95, flatShading: true }),
       ],
       frond: new THREE.MeshStandardMaterial({ color: "#5a7034", roughness: 0.85, flatShading: true, side: THREE.DoubleSide }),
     }),

@@ -96,14 +96,15 @@ function brick(size = 2048): Surface {
       let R, G, B, h, ro;
       if (edge < joint) {
         // mud/lime joint, recessed
-        const m = 120 + 35 * nn;
-        R = m; G = m * 0.9; B = m * 0.75; h = 40 + 30 * nn; ro = 250;
+        const m = 150 + 30 * nn;
+        R = m; G = m * 0.88; B = m * 0.72; h = 40 + 30 * nn; ro = 250;
       } else {
         // fired brick: orange-red to dark purple-brown, with burnt patches and grain
-        const burn = t1 > 0.82 ? 0.55 : 1;
-        R = (138 + 50 * t0 + 30 * nn) * burn;
-        G = (78 + 30 * t0 + 20 * nn) * burn * (0.92 + 0.12 * t2);
-        B = (56 + 20 * t2 + 14 * nn) * burn;
+                // Nālandā's fired brick: warm orange-red, some pinker, a few over-fired and darker
+        const burn2 = t1 > 0.9 ? 0.72 : 1;
+        R = (178 + 42 * t0 + 22 * nn) * burn2;
+        G = (92 + 30 * t0 + 16 * nn) * burn2 * (0.94 + 0.1 * t2);
+        B = (62 + 18 * t2 + 12 * nn) * burn2;
         const s = 0.78 + 0.32 * gg;
         R *= s; G *= s; B *= s;
         const rounded = Math.min(1, (edge - joint) / (joint * 1.5));
@@ -196,17 +197,67 @@ export function addGrime(m: THREE.MeshStandardMaterial, scale = 1 / 12) {
   return m;
 }
 
+/**
+ * Court paving: bricks laid on edge in rectangular compartments framed by brick-on-edge partitions
+ * (Monastery 10: "brick paving in 16 rectangular compartments of brick-on-edge partitions"). Tile = 2 × 2 m.
+ */
+function paving(size = 2048): Surface {
+  const b = brickSize();
+  const TILE = 2, rows = Math.round(TILE / (b.thickness + 0.006)), per = Math.round(TILE / (b.length + 0.006));
+  const rh = size / rows, bw = size / per, border = Math.round(size * 0.06);
+  const n = fbm(size, 61), grain = fbm(size, 67, [64, 128, 256]);
+  const r = rng(71);
+  const tint = Array.from({ length: rows * per + 64 }, () => [r(), r()]);
+  const col = new Uint8ClampedArray(size * size * 4), bump = new Uint8ClampedArray(size * size * 4), rough = new Uint8ClampedArray(size * size * 4);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const k = (y * size + x) * 4, nn = n[y * size + x], gg = grain[y * size + x];
+      const inBorder = x < border || y < border;
+      let edge: number, t0: number, t1: number;
+      if (inBorder) {
+        // partition: bricks on edge running the other way
+        const u = x < border ? y : x, v = x < border ? x : y;
+        const bi = Math.floor(u / (border * 0.5));
+        edge = Math.min(u % (border * 0.5), border * 0.5 - (u % (border * 0.5)), v, border - v);
+        [t0, t1] = tint[(bi % 64) + rows * per];
+      } else {
+        const row = Math.floor(y / rh), off = row % 2 ? bw / 2 : 0, xs = (x + off) % size, bi = Math.floor(xs / bw);
+        edge = Math.min(y - row * rh, rh - (y - row * rh), xs - bi * bw, bw - (xs - bi * bw));
+        [t0, t1] = tint[row * per + (bi % per)];
+      }
+      let R, G, B, h;
+      if (edge < 2) { const m = 120 + 30 * nn; R = m; G = m * 0.9; B = m * 0.76; h = 60; }
+      else {
+        const worn = 0.85 + 0.2 * gg;
+        R = (176 + 40 * t0 + 20 * nn) * worn; G = (104 + 24 * t0 + 14 * nn) * worn * (0.95 + 0.08 * t1); B = (76 + 16 * t1 + 10 * nn) * worn;
+        h = 170 + 40 * gg;
+      }
+      col[k] = R; col[k + 1] = G; col[k + 2] = B; col[k + 3] = 255;
+      bump[k] = bump[k + 1] = bump[k + 2] = h; bump[k + 3] = 255;
+      rough[k] = rough[k + 1] = rough[k + 2] = 215 + 30 * gg; rough[k + 3] = 255;
+    }
+  return {
+    map: canvasTex(size, (img) => img.data.set(col), true),
+    bump: canvasTex(size, (img) => img.data.set(bump), false),
+    rough: canvasTex(size, (img) => img.data.set(rough), false),
+  };
+}
+
 let cache: Record<string, Surface> | null = null;
 export function surfaces() {
   if (cache) return cache;
   cache = {
     brick: brick(),
-    stucco: plain([226, 214, 190], 0.22, 31),
-    floor: plain([196, 172, 136], 0.3, 37, 512, [8, 16, 32, 64]),
+    // lime plaster and lime concrete: warm cream, never pure white
+    stucco: plain([206, 190, 160], 0.25, 31),
+    floor: plain([200, 182, 150], 0.25, 37, 512, [8, 16, 32, 64]),
+    paving: paving(),
+    // lacquered timber, "pearl-red" pillars (Xuanzang; inferred)
+    pillar: plain([138, 44, 30], 0.3, 59, 512, [2, 64, 256]),
     stone: plain([150, 144, 132], 0.3, 41),
     earth: plain([138, 112, 78], 0.35, 43),
     timber: plain([96, 64, 40], 0.4, 47, 512, [2, 64, 256]),
-    roof: plain([170, 156, 136], 0.3, 53),
+    roof: plain([192, 176, 148], 0.3, 53),
     ground: ground(),
   };
   return cache;

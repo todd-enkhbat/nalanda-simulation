@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { Sky, Html, Environment } from "@react-three/drei";
 import { surfaces, addGrime } from "./textures";
 import { Vegetation } from "./Vegetation";
+import { Landscape } from "./Landscape";
 import { useThree } from "@react-three/fiber";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
@@ -25,6 +26,8 @@ const KIND_STYLE: Record<Kind, { tint: string; bumpScale: number }> = {
   stone: { tint: "#ffffff", bumpScale: 1.5 },
   earth: { tint: "#ffffff", bumpScale: 2 },
   stucco: { tint: "#ffffff", bumpScale: 0.6 },
+  paving: { tint: "#ffffff", bumpScale: 1.6 },
+  pillar: { tint: "#ffffff", bumpScale: 0.5 },
 };
 
 function useMaterials() {
@@ -33,7 +36,7 @@ function useMaterials() {
     const recon = new Map<Kind, THREE.MeshStandardMaterial>();
     for (const [k, s] of Object.entries(KIND_STYLE)) {
       const t = tex[k];
-      const scale = k === "brick" ? 0.5 : 1; // brick texture spans 2 m
+      const scale = k === "brick" || k === "paving" ? 0.5 : 1; // brick textures span 2 m
       const [map, bump, rough] = [t.map, t.bump, t.rough].map((x) => {
         const c = x.clone(); c.repeat.set(scale, scale); c.needsUpdate = true; return c;
       });
@@ -131,7 +134,7 @@ export function World() {
         shadow-camera-far={1400}
       />
       {/* ground: dry-season fields around the precinct (1 texture tile = 1 m, shown at 6 m to avoid visible repeats up close) */}
-      <Ground />
+      <Landscape structures={structures} />
       <Environment key={`${Math.round(hour * 2)}-${Math.round(dayOfYear / 15)}`} frames={1} resolution={128} environmentIntensity={0.55 * (0.25 + 0.75 * day)}>
         <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
       </Environment>
@@ -141,23 +144,6 @@ export function World() {
         <StructureView key={s.id} s={s} mats={mats} />
       ))}
     </>
-  );
-}
-
-function Ground() {
-  const year = useStore((s) => s.year);
-  const mat = useMemo(() => {
-    const t = surfaces().ground;
-    const rep = 4000 / 6;
-    const tex = [t.map, t.bump].map((x) => { const c = x.clone(); c.repeat.set(rep, rep); c.needsUpdate = true; return c; });
-    return addGrime(new THREE.MeshStandardMaterial({ map: tex[0], bumpMap: tex[1], bumpScale: 1.5, roughness: 1 }), 1 / 9);
-  }, []);
-  // greener after the monastery is abandoned (ruin mounds overgrown) — atmospheric only
-  mat.color.set(year >= 1235 && year < 1900 ? "#c8d8b0" : "#ffffff");
-  return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[40, -0.02, -260]} receiveShadow material={mat}>
-      <planeGeometry args={[4000, 4000]} />
-    </mesh>
   );
 }
 
