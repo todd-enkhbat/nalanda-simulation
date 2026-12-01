@@ -68,3 +68,13 @@ Optional: VS Code, a Chromium browser with WebGPU for testing, an older laptop f
 - **Unreal / Unity / Godot** — no practical browser delivery for this (see report).
 - **AI world generators for architecture** — invent generic "ancient monastery" forms; allowed only for clearly labelled atmosphere.
 - **Git LFS for deploy assets** — bandwidth quota burns on every clone; assets live in R2.
+
+## Architectural kit (Blender)
+
+Detailed reusable pieces (plinth and cornice runs, pilaster, image niche, cell door, verandah column,
+votive stupa, tower crown, curved śikhara) are modelled by script, so they can be regenerated and reviewed:
+
+    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P tools/blender/build_kit.py
+
+This writes `apps/world/public/kit/nalanda-kit.glb`. Each piece records the evidence it is modelled on
+(`EVIDENCE` in the script, also stored as glTF extras). The generator places and certainty-tags them.
