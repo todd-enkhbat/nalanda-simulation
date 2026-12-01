@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { EffectComposer, N8AO, Bloom, Vignette, ToneMapping, SMAA, HueSaturation, BrightnessContrast } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import { World } from "./scene/World";
+import { AtmosPass } from "./scene/Atmos";
 import { Player } from "./scene/Player";
 import { Hud } from "./ui/Hud";
 import { Card } from "./ui/Card";
@@ -28,7 +29,8 @@ function App() {
         <Player />
         <EffectComposer multisampling={4}>
           <N8AO aoRadius={2.2} intensity={2.4} distanceFalloff={1} quality="medium" />
-          <Bloom intensity={0.25} luminanceThreshold={0.9} mipmapBlur />
+          <AtmosPass />
+          <Bloom intensity={0.4} luminanceThreshold={1.6} luminanceSmoothing={0.4} mipmapBlur />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
           <HueSaturation saturation={0.08} />
           <BrightnessContrast contrast={0.06} />
