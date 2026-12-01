@@ -8,6 +8,8 @@ import { World } from "./scene/World";
 import { Player } from "./scene/Player";
 import { Hud } from "./ui/Hud";
 import { Card } from "./ui/Card";
+import { PersonCard } from "./ui/PersonCard";
+import { Guide } from "./ui/Guide";
 import { buildStructures } from "./generate/structures";
 import "./styles.css";
 
@@ -33,6 +35,8 @@ function App() {
       </Canvas>
       <Hud />
       <Card usedClaims={used} />
+      <PersonCard />
+      <Guide />
     </>
   );
 }

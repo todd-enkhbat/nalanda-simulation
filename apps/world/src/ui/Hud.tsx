@@ -24,7 +24,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const month = (d: number) => MONTHS[Math.min(11, Math.floor(((d - 1) / 365) * 12))];
 
 export function Hud() {
-  const { year, hour, dayOfYear, mode, locked, flying, setYear, setHour, setDay, setMode } = useStore();
+  const { year, hour, dayOfYear, mode, locked, flying, setYear, setHour, setDay, setMode, playing, setPlaying, speed, setSpeed } = useStore();
   const modes: [Mode, string][] = [
     ["reconstruction", "Reconstruction"],
     ["evidence", "Evidence"],
@@ -73,11 +73,20 @@ export function Hud() {
           <input type="range" min={380} max={2026} step={1} value={year} onChange={(e) => setYear(+e.target.value)} />
         </div>
         <div className="row small">
+          <button className="play" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause time" : "Play time"}>{playing ? "❚❚" : "▶"}</button>
+          <select className="speed" value={speed} onChange={(e) => setSpeed(+e.target.value)} aria-label="Time speed">
+            <option value={1}>1 min/s</option>
+            <option value={5}>5 min/s</option>
+            <option value={20}>20 min/s</option>
+            <option value={60}>1 h/s</option>
+          </select>
           <label>Time {fmtHour(hour)}</label>
           <input type="range" min={4} max={20} step={0.05} value={hour} onChange={(e) => setHour(+e.target.value)} />
           <label>Season {month(dayOfYear)}</label>
           <input type="range" min={1} max={365} step={1} value={dayOfYear} onChange={(e) => setDay(+e.target.value)} />
           <div className="modes">
+            <button className={useStore.getState().labels ? "on" : ""} onClick={() => useStore.getState().setLabels(!useStore.getState().labels)}>Labels</button>
+            <button className={useStore.getState().guide ? "on" : ""} onClick={() => useStore.getState().setGuide(!useStore.getState().guide)}>Guide</button>
             {modes.map(([m, l]) => (
               <button key={m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>
                 {l}

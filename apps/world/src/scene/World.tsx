@@ -4,6 +4,9 @@ import { Sky, Html, Environment } from "@react-three/drei";
 import { surfaces, addGrime } from "./textures";
 import { Vegetation } from "./Vegetation";
 import { Landscape } from "./Landscape";
+import { People } from "./People";
+import { Clock } from "./Clock";
+import { Labels } from "./Labels";
 import { useThree } from "@react-three/fiber";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
@@ -137,6 +140,9 @@ export function World() {
       />
       {/* ground: dry-season fields around the precinct (1 texture tile = 1 m, shown at 6 m to avoid visible repeats up close) */}
       <Landscape structures={structures} />
+      <People />
+      <Clock />
+      <Labels />
       <Environment key={`${Math.round(hour * 2)}-${Math.round(dayOfYear / 15)}`} frames={1} resolution={128} environmentIntensity={0.55 * (0.25 + 0.75 * day)}>
         <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
       </Environment>

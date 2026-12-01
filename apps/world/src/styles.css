@@ -67,6 +67,7 @@ canvas { display: block; }
 .label.sel { background: var(--accent); color: #1b140c; }
 
 .card {
+  z-index: 20;
   position: fixed; top: 80px; right: 20px; bottom: 130px; width: min(440px, 42vw); overflow-y: auto;
   padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
   font: 13px/1.5 ui-sans-serif, system-ui, sans-serif; backdrop-filter: blur(6px);
@@ -91,3 +92,14 @@ canvas { display: block; }
 .evidence a { color: var(--accent); }
 .empty { color: var(--muted); }
 .flying { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); padding: 4px 12px; border-radius: 999px; background: var(--panel); font: 12px ui-sans-serif, system-ui, sans-serif; color: var(--muted); }
+.controls .play { background: var(--accent); color: #1b140c; border: 0; border-radius: 999px; width: 30px; height: 26px; cursor: pointer; font: 12px sans-serif; }
+.controls .speed { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 3px 6px; font: inherit; }
+.card.person { bottom: auto; max-height: 60vh; }
+.plabel { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 10px; border-radius: 10px; background: rgba(24,20,16,.72); border: 1px solid var(--line); font: 11px/1.3 ui-sans-serif, system-ui, sans-serif; color: var(--ink); white-space: nowrap; }
+.plabel b { font: 600 13px ui-serif, Georgia, serif; }
+.plabel span { color: var(--muted); }
+.plabel em { color: #f0c98a; font-style: normal; }
+.card.guide { left: 20px; right: auto; top: 80px; width: min(460px, 44vw); }
+.row-line { display: flex; justify-content: space-between; padding: 2px 0; border-top: 1px solid var(--line); }
+.card ul.note { margin: 6px 0 0 16px; padding: 0; }
+.controls, .title, .warning { z-index: 20; }

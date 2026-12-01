@@ -29,8 +29,22 @@ export interface Structure {
   rot: number;
   excavatedIn?: number;
   built: Built;
+  /** Walkable layout of a monastery in its own frame (for people); absent for temples. */
+  plan?: MonasteryPlan;
   usedClaims: string[];
   states: Record<"standing" | "ruin" | "mound", Mesh[]>;
+}
+
+export interface MonasteryPlan {
+  hx: number; hz: number; L0: number; COURT: number;
+  /** verandah centre-line ring half-sizes */
+  ring: { x: number; z: number };
+  court: { x: number; z: number };
+  /** point outside the entrance steps (west, −x) */
+  front: number;
+  /** shrine image position (east) */
+  shrineX: number;
+  doors: { x: number; z: number; nx: number; nz: number }[];
 }
 
 /* ───────────── helpers ───────────── */
@@ -285,6 +299,7 @@ function monastery(id: string, mapped?: [number, number]) {
   const ruin: Part[] = [];
   const RUIN_H = Math.min(wallH, 3.6); // ruins today stand ~3–4 m; ASI-rebuilt tops are modern
   const gate = 4.2;
+  const doors: MonasteryPlan["doors"] = [];
   const inPassage = (a: number, b: number) => b > -gate / 2 && a < gate / 2;
 
   // ── plinth fill: cell ranges + verandahs at L0, sunk court at COURT ──
@@ -380,6 +395,7 @@ function monastery(id: string, mapped?: [number, number]) {
       }
       // door frame with timber lintel and corbelling (kit), and the wall above it, on every floor
       const dx = s.axis === "x" ? c : lineAt + nrm[0] * 0.45, dz = s.axis === "x" ? lineAt + nrm[1] * 0.45 : c;
+      doors.push({ x: dx + nrm[0] * 0.6, z: dz + nrm[1] * 0.6, nx: nrm[0], nz: nrm[1] });
       for (let f = 0; f < n; f++) {
         put(standing, "door", cellCert, mat4(dx, lvl(f), dz, facing(nrm[0], nrm[1])));
         const y = lvl(f) + 2.66, top = sh.value - 2.66;
@@ -601,7 +617,12 @@ function monastery(id: string, mapped?: [number, number]) {
   }
 
   const moundParts: Part[] = [{ kind: "earth", certainty: "inferred", geo: mound(hx * 1.15, 6.5, hz * 1.15) }];
-  return { used, standing, ruin, mound: moundParts };
+  const plan: MonasteryPlan = {
+    hx, hz, L0, COURT,
+    ring: { x: (inner.x + court.x + PW) / 2, z: (inner.z + court.z + PW) / 2 },
+    court, front: -hx - 5.5 - 2.2 - 1.5, shrineX: small ? court.x : hx + 2.5, doors,
+  };
+  return { used, standing, ruin, mound: moundParts, plan };
 }
 
 /* ───────────── temples ───────────── */
@@ -990,6 +1011,7 @@ export function buildStructures(): Structure[] {
       rot: s.rot,
       excavatedIn: unexcavated ? Infinity : excavationYear(s.id) ?? 1925,
       built: BUILT[s.id] ?? DEFAULT_BUILT,
+      plan: (g as { plan?: MonasteryPlan }).plan,
       usedClaims: g.used,
       states: { standing: mergeParts(g.standing), ruin: mergeParts(g.ruin), mound: mergeParts(g.mound) },
     };

@@ -9,6 +9,19 @@ interface State {
   mode: Mode;
   selected: string | null;
   locked: boolean;
+  /** Clock: when playing, the hour advances at `speed` game-minutes per real second. */
+  playing: boolean;
+  speed: number;
+  setPlaying: (p: boolean) => void;
+  setSpeed: (s: number) => void;
+  /** A person picked by clicking (index into the current population). */
+  person: number | null;
+  /** Floating place labels and the guide panel */
+  labels: boolean;
+  guide: boolean;
+  setLabels: (b: boolean) => void;
+  setGuide: (b: boolean) => void;
+  setPerson: (p: number | null) => void;
   /** Free flight (no gravity/collision) vs walking on the ground. */
   flying: boolean;
   setFlying: (f: boolean) => void;
@@ -31,6 +44,16 @@ export const useStore = create<State>((set) => ({
   selected: null,
   locked: false,
   flying: false,
+  playing: true,
+  speed: 1,
+  setPlaying: (playing) => set({ playing }),
+  setSpeed: (speed) => set({ speed }),
+  person: null,
+  labels: true,
+  guide: false,
+  setLabels: (labels) => set({ labels }),
+  setGuide: (guide) => set({ guide }),
+  setPerson: (person) => set({ person }),
   setFlying: (flying) => set({ flying }),
   flyTo: null,
   goTo: (x, z) => set((s) => ({ flyTo: { x, z, n: (s.flyTo?.n ?? 0) + 1 }, mode: s.mode === "plan" ? "reconstruction" : s.mode })),
