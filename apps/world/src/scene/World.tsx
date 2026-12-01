@@ -16,6 +16,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Distant } from "./Distant";
 import { Chatter } from "./Chatter";
 import { Crowd } from "./Crowd";
+import { Particles } from "./Particles";
 import { SparkLayer, RuinsCapture } from "./Splats";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
@@ -139,6 +140,7 @@ export function World() {
       <Chatter />
       <Vegetation structures={structures} />
       <WeatherFx />
+      <Particles />
       <Lamps />
       <Soundscape />
       <Interiors />

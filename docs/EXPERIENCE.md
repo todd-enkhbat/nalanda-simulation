@@ -46,6 +46,14 @@ Clouds are drawn from the weather model; their shapes are atmosphere.
   by building.
 - Weather, trees, ponds other than the one west of Temple 3, grass, sounds: atmosphere.
 
+## Light and air
+A single atmosphere shader (`scene/AtmosphereEffect.ts`) adds ground mist with a real height profile (thick at
+winter dawns, a breath of hearth smoke at dusk), glow toward the sun through haze, light shafts between pillars and
+trees, and a grade that cools shadows at dawn and night and warms highlights at the golden hours. GPU particles add
+dust motes that glint against the sun, incense smoke before every shrine image (incense offered to the images and
+carried in the evening round: Yijing), thicker at the forenoon worship and evening service, and fireflies on
+warm-season nights. All of this is atmosphere, driven by the clock and the weather model.
+
 ## Gaussian splats in the app
 Tree and palm canopies within ~480 m of the precinct are Gaussian splats (Spark renderer), generated from the same
 layout as the polygon trees, which remain as shadow casters and as the distant trees. For the "ruins today" end of
