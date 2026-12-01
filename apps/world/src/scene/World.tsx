@@ -9,6 +9,7 @@ import { Clock } from "./Clock";
 import { Labels } from "./Labels";
 import { WeatherFx } from "./Weather";
 import { Lamps } from "./Lamps";
+import { Soundscape } from "./Soundscape";
 import { weatherAt } from "../sim/weather";
 import { useThree } from "@react-three/fiber";
 import { sunVector } from "@nalanda/timeline";
@@ -165,6 +166,7 @@ export function World() {
       <Vegetation structures={structures} />
       <WeatherFx />
       <Lamps />
+      <Soundscape />
       <Footprints />
       {structures.map((s) => (
         <StructureView key={s.id} s={s} mats={mats} />

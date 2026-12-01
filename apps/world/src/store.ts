@@ -16,6 +16,8 @@ interface State {
   setSpeed: (s: number) => void;
   /** A person picked by clicking (index into the current population). */
   person: number | null;
+  sound: boolean;
+  setSound: (b: boolean) => void;
   weather: import("./sim/weather").WeatherKind;
   setWeather: (w: import("./sim/weather").WeatherKind) => void;
   /** Floating place labels and the guide panel */
@@ -51,6 +53,8 @@ export const useStore = create<State>((set) => ({
   setPlaying: (playing) => set({ playing }),
   setSpeed: (speed) => set({ speed }),
   person: null,
+  sound: true,
+  setSound: (sound) => set({ sound }),
   weather: "auto",
   setWeather: (weather) => set({ weather }),
   labels: true,

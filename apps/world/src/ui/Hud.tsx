@@ -2,6 +2,7 @@ import { useStore, type Mode } from "../store";
 import { counts } from "../content";
 import { CERT_COLOURS } from "../scene/World";
 import { weatherAt, type WeatherKind } from "../sim/weather";
+import { startAudio, stopAudio } from "../sim/audio";
 
 /** Draft periods (docs/ARCHITECTURE.md §4.1) — to be replaced by sourced period claims. */
 const PERIODS = [
@@ -94,6 +95,7 @@ export function Hud() {
             <option value="storm">Storm</option>
           </select>
           <div className="modes">
+            <button className={useStore.getState().sound ? "on" : ""} onClick={() => { const s = !useStore.getState().sound; useStore.getState().setSound(s); s ? startAudio() : stopAudio(); }}>Sound</button>
             <button className={useStore.getState().labels ? "on" : ""} onClick={() => useStore.getState().setLabels(!useStore.getState().labels)}>Labels</button>
             <button className={useStore.getState().guide ? "on" : ""} onClick={() => useStore.getState().setGuide(!useStore.getState().guide)}>Guide</button>
             {modes.map(([m, l]) => (
