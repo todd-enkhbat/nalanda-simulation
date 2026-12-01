@@ -12,7 +12,9 @@ import { Lamps } from "./Lamps";
 import { Soundscape } from "./Soundscape";
 import { Interiors } from "./Interiors";
 import { weatherAt } from "../sim/weather";
-import { useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
+import { Distant } from "./Distant";
+import { Chatter } from "./Chatter";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
 import { buildStructures, stateAt, type Kind, type Structure } from "../generate/structures";
@@ -122,18 +124,31 @@ export function World() {
   const sun = sunVector(dayOfYear, hour);
   (window as any).__sun = sun;
   const up = Math.max(sun.y, -0.2);
-  const day = THREE.MathUtils.smoothstep(up, -0.08, 0.25);
+  const day = THREE.MathUtils.smoothstep(up, -0.16, 0.25);
+  const sunUp = THREE.MathUtils.smoothstep(up, -0.03, 0.07); // direct sunlight only while the sun is up
   const sunPos: [number, number, number] = [sun.x * 1000, sun.y * 1000, sun.z * 1000];
   const target = useRef<THREE.Object3D>(new THREE.Object3D());
+  const sunLight = useRef<THREE.DirectionalLight>(null!);
+  const sunDir = useRef(new THREE.Vector3());
+  sunDir.current.set(sun.x, Math.max(sun.y, 0.02), sun.z).normalize();
+  // the shadow frustum follows the walker (snapped to texels) so shadows stay crisp close up
+  useFrame(({ camera }) => {
+    const L = sunLight.current;
+    if (!L) return;
+    const tex = 300 / 4096;
+    const cx = Math.round(camera.position.x / tex) * tex, cz = Math.round(camera.position.z / tex) * tex;
+    target.current.position.set(cx, 0, cz);
+    L.position.set(cx + sunDir.current.x * 600, sunDir.current.y * 600, cz + sunDir.current.z * 600);
+    target.current.updateMatrixWorld();
+  });
   const scene = useThree((s) => s.scene);
-  scene.fog = useMemo(() => new THREE.Fog("#cfc6b4", 700, 3200), []);
+  scene.fog = useMemo(() => new THREE.FogExp2("#cfc6b4", 0.0001), []);
   const murk = Math.max(w.fog, w.rain * 0.7, w.haze * 0.5);
-  const fogC = new THREE.Color().setRGB(0.12 + 0.69 * day, 0.13 + 0.65 * day, 0.18 + 0.53 * day)
+  const fogC = new THREE.Color().setRGB(0.1 + 0.6 * day, 0.12 + 0.64 * day, 0.17 + 0.68 * day)
     .lerp(new THREE.Color(0.62 * day + 0.08, 0.64 * day + 0.08, 0.66 * day + 0.1), Math.min(1, w.rain + w.fog * 0.6))
     .lerp(new THREE.Color(0.85 * day, 0.74 * day, 0.58 * day), w.haze * 0.35 * (1 - w.rain));
-  (scene.fog as THREE.Fog).color.copy(fogC);
-  (scene.fog as THREE.Fog).near = THREE.MathUtils.lerp(700, 25, murk);
-  (scene.fog as THREE.Fog).far = THREE.MathUtils.lerp(3200, 420, murk);
+  (scene.fog as THREE.FogExp2).color.copy(fogC);
+  (scene.fog as THREE.FogExp2).density = 0.00007 + 0.0055 * murk * murk;
   const sunDim = 1 - 0.85 * Math.min(1, w.cloud * 1.1 - 0.15) * (w.cloud > 0.35 ? 1 : 0.3);
   // wet surfaces after rain
   for (const [k, m] of mats.recon) if (k !== "pillar" && k !== "paint") m.roughness = 1 - 0.45 * w.rain;
@@ -142,25 +157,26 @@ export function World() {
 
   return (
     <>
-      <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2 + (1 - day) * 2} mieCoefficient={0.006} mieDirectionalG={0.85} />
-      <hemisphereLight args={["#dfe8ff", "#7a6446", 0.08 + 0.15 * day + 0.35 * day * (1 - sunDim)]} />
+      <Sky distance={40000} sunPosition={sunPos} turbidity={2 + 5 * w.haze + 3 * w.cloud} rayleigh={1.7 + (1 - day) * 1.5} mieCoefficient={0.004 + 0.006 * w.haze} mieDirectionalG={0.86} />
+      <Distant />
+      <hemisphereLight args={["#dfe8ff", "#7a6446", 0.1 + 0.3 * day + 0.35 * day * (1 - sunDim)]} />
       <ambientLight intensity={0.06 + 0.04 * (1 - day)} color="#8090c0" />
       {/* moonlight when the sun is down */}
       <directionalLight position={[centre[0] - 300, 400, centre[2] + 200]} intensity={0.35 * (1 - day) * (1 - w.cloud * 0.7)} color="#9fb3e0" />
       <primitive object={target.current} />
       <directionalLight
+        ref={sunLight}
         castShadow
-        position={[centre[0] + sun.x * 500, Math.max(sun.y, 0.02) * 500, centre[2] + sun.z * 500]}
         target={target.current}
-        intensity={2.6 * day * Math.max(0.12, sunDim)}
+        intensity={2.6 * sunUp * Math.max(0.12, sunDim)}
         color={new THREE.Color().setHSL(0.09, 0.6, 0.55 + 0.4 * THREE.MathUtils.smoothstep(up, 0, 0.5))}
         shadow-mapSize={[4096, 4096]}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.6}
-        shadow-camera-left={-420}
-        shadow-camera-right={420}
-        shadow-camera-top={420}
-        shadow-camera-bottom={-420}
+        shadow-bias={-0.0002}
+        shadow-normalBias={0.05}
+        shadow-camera-left={-150}
+        shadow-camera-right={150}
+        shadow-camera-top={150}
+        shadow-camera-bottom={-150}
         shadow-camera-near={1}
         shadow-camera-far={1400}
       />
@@ -169,6 +185,7 @@ export function World() {
       <People />
       <Clock />
       <Labels />
+      <Chatter />
       <Environment key={`${Math.round(hour * 2)}-${Math.round(dayOfYear / 15)}`} frames={1} resolution={128} environmentIntensity={0.55 * (0.25 + 0.75 * day)}>
         <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
       </Environment>

@@ -72,3 +72,4 @@ export const useStore = create<State>((set) => ({
   select: (selected) => set({ selected }),
   setLocked: (locked) => set({ locked }),
 }));
+if (import.meta.env.DEV) (window as any).__store = useStore;

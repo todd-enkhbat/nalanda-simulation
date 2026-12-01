@@ -103,3 +103,6 @@ canvas { display: block; }
 .row-line { display: flex; justify-content: space-between; padding: 2px 0; border-top: 1px solid var(--line); }
 .card ul.note { margin: 6px 0 0 16px; padding: 0; }
 .controls, .title, .warning { z-index: 20; }
+.bubble { position: relative; max-width: 220px; width: max-content; padding: 5px 10px; border-radius: 12px; background: rgba(252, 246, 234, .93); color: #2a1d10; font: 12px/1.35 ui-serif, Georgia, serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); white-space: normal; text-align: center; animation: bub .35s ease-out; }
+.bubble::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: rgba(252, 246, 234, .93); }
+@keyframes bub { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }

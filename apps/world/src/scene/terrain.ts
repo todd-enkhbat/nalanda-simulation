@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { Structure } from "../generate/structures";
+import { buildStructures, type Structure } from "../generate/structures";
 import { demAt, DEM_REF } from "./dem";
 
 /**
@@ -32,7 +32,7 @@ function vnoise(x: number, z: number) {
   return (a * (1 - su) + b * su) * (1 - sv) + (c * (1 - su) + d * su) * sv;
 }
 
-/** Built-up precinct: flat. Rectangle in world coords covering the excavated area plus a margin. */
+/** Built-up precinct (world coords covering the excavated area plus a margin). Outside it: real relief and fields. */
 const SITE = { x0: -120, x1: 210, z0: -580, z1: 60 };
 
 /** Signed distance (metres, negative inside) to a pond's rectangle. */
@@ -45,21 +45,78 @@ export function pondAt(x: number, z: number) {
   return PONDS.find((p) => pondDist(p, x, z) < 0);
 }
 
+/* Building pads: the ground is levelled round every structure and along the avenue; relief only further off. */
+interface Pad { x: number; z: number; c: number; sn: number; x0: number; x1: number; z0: number; z1: number }
+let PADS: Pad[] | null = null;
+let AV: [number, number][] = [];
+function pads() {
+  if (PADS) return PADS;
+  const ss = buildStructures();
+  AV = avenue(ss);
+  PADS = ss.map((s) => {
+    const bb = new THREE.Box3();
+    for (const m of s.states.standing) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox!); }
+    const r = (s.rot * Math.PI) / 180;
+    return { x: s.x, z: s.z, c: Math.cos(r), sn: Math.sin(r), x0: bb.min.x, x1: bb.max.x, z0: bb.min.z, z1: bb.max.z };
+  });
+  return PADS;
+}
+/** Distance (m) from (x, z) to the nearest levelled area (0 inside a footprint or on the avenue). */
+export function padDist(x: number, z: number) {
+  let best = Infinity;
+  for (const f of pads()) {
+    const dx = x - f.x, dz = z - f.z;
+    const lx = dx * f.c - dz * f.sn, lz = dx * f.sn + dz * f.c;
+    const ox = Math.max(f.x0 - lx, 0, lx - f.x1), oz = Math.max(f.z0 - lz, 0, lz - f.z1);
+    best = Math.min(best, Math.hypot(ox, oz));
+    if (best === 0) return 0;
+  }
+  return Math.min(best, distToLine(AV, x, z) - 4);
+}
+
+/** Field parcels outside the precinct: id, a stable random value, and distance to the parcel edge (the bund). */
+export function parcelAt(x: number, z: number) {
+  // parcels run roughly with the cardinal directions, slightly skewed, 28–55 m
+  const u = x * 0.996 + z * 0.087, v = -x * 0.087 + z * 0.996;
+  const row = Math.floor(v / 38);
+  const shift = hash(row, 7) * 40;
+  const w = 30 + hash(row, 3) * 25;
+  const col = Math.floor((u + shift) / w);
+  const fu = (u + shift) / w - col, fv = v / 38 - row;
+  const edge = Math.min(fu * w, (1 - fu) * w, fv * 38, (1 - fv) * 38);
+  return { id: col * 7919 + row, r: hash(col, row), edge };
+}
+
+/** How far (m) a point lies outside the precinct rectangle. */
+export function outsideSite(x: number, z: number) {
+  const ox = Math.max(SITE.x0 - x, 0, x - SITE.x1), oz = Math.max(SITE.z0 - z, 0, z - SITE.z1);
+  return Math.hypot(ox, oz);
+}
+
 /** Ground height at (x, z). */
 export function terrain(x: number, z: number) {
-  // distance outside the flat precinct, for a smooth rise into the fields
-  const ox = Math.max(SITE.x0 - x, 0, x - SITE.x1), oz = Math.max(SITE.z0 - z, 0, z - SITE.z1);
-  const out = Math.hypot(ox, oz);
-  const fade = THREE.MathUtils.smoothstep(out, 0, 60);
-  // real relief from SRTM outside the precinct (clamped: villages and tree canopy read as bumps), plus fine noise
-  const real = THREE.MathUtils.clamp(demAt(x, z) - DEM_REF, -4, 6);
-  let h = fade * (real * 0.9 + 0.5 * (vnoise(x / 23, z / 23) - 0.5));
-  // tanks: stepped banks (ghats) 3 m wide down to the floor
+  const out = outsideSite(x, z);
+  const fade = THREE.MathUtils.smoothstep(out, 0, 80);
+  const level = THREE.MathUtils.smoothstep(padDist(x, z), 5, 32); // 0 on pads and the avenue
+  // gentle swells everywhere off the pads (the precinct sits on a low natural rise, the land falls away gently)
+  const swell = 1.1 * (vnoise(x / 90, z / 90) - 0.5) + 0.35 * (vnoise(x / 23, z / 23) - 0.5);
+  let h = level * swell * (0.6 + 0.4 * fade);
+  // real relief from SRTM outside the precinct (villages and tree canopy read as bumps, so clamped)
+  const real = THREE.MathUtils.clamp(demAt(x, z) - DEM_REF, -6, 9);
+  h += fade * real;
+  // fields: each parcel levelled a little differently, with a low earthen bund round it
+  if (out > 60) {
+    const f = parcelAt(x, z);
+    const k = THREE.MathUtils.smoothstep(out, 60, 120);
+    h += k * ((f.r - 0.5) * 0.35 + 0.32 * Math.max(0, 1 - f.edge / 1.1));
+  }
+  // tanks: earth dug from each tank heaped in a low embankment round it, then stepped banks (ghats) down to the floor
   for (const p of PONDS) {
     const d = pondDist(p, x, z);
+    if (d > 0 && d < 30) h += 1.8 * Math.exp(-(((d - 11) / 6) ** 2)) * THREE.MathUtils.smoothstep(padDist(x, z), 2, 12);
     if (d < 4) {
-      const t = THREE.MathUtils.clamp(-d / 4, 0, 1); // 0 at the rim, 1 at 4 m inside
-      const stepped = Math.floor(t * 5) / 5; // five steps down
+      const t = THREE.MathUtils.clamp(-d / 4, 0, 1);
+      const stepped = Math.floor(t * 5) / 5;
       h = THREE.MathUtils.lerp(Math.min(h, 0.1), POND_FLOOR, stepped);
       if (d < 0) h = Math.min(h, THREE.MathUtils.lerp(0.1, POND_FLOOR, stepped));
     }

@@ -35,19 +35,43 @@ function CloudDome({ cover, dark }: { cover: number; dark: number }) {
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
       float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
         return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
-      float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<6;i++){ v+=a*n(p); p*=2.03; a*=.5; } return v; }
+      float fbm(vec2 p){ float v=0., a=.5; mat2 r=mat2(.8,.6,-.6,.8); for(int i=0;i<7;i++){ v+=a*n(p); p=r*p*2.02; a*=.5; } return v; }
+      // cumulus: domain-warped fbm, billowy (puffy tops), thresholded by coverage
+      float cloud(vec2 p){
+        vec2 w = vec2(fbm(p*0.5 + uTime*0.002), fbm(p*0.5 + 7.3 - uTime*0.0015));
+        float c = fbm(p + w*1.2);
+        float base = 0.7 - uCover*0.5;
+        return smoothstep(base, base + 0.2, c);
+      }
       void main(){
-        if (vDir.y < 0.0) discard;
-        vec2 uv = vDir.xz / (vDir.y + 0.12) * 1.6 + vec2(uTime*0.004, uTime*0.0015);
-        float c = fbm(uv);
-        float d = smoothstep(1.0 - uCover - 0.15, 1.0 - uCover + 0.35, c);
-        float horizon = smoothstep(0.0, 0.18, vDir.y);
-        float lit = 0.55 + 0.45 * max(dot(normalize(vDir + vec3(0., .3, 0.)), uSun), 0.);
-        vec3 col = mix(vec3(0.97,0.95,0.92) * lit, vec3(0.42,0.44,0.47), uDark * 0.85);
-        col *= mix(0.12, 1.0, uDay);
-        // warm undersides near sunrise/sunset
-        col += vec3(0.25, 0.1, 0.0) * (1.0 - smoothstep(0.0, 0.35, uSun.y)) * uDay * (1.0 - uDark);
-        gl_FragColor = vec4(col, d * horizon * mix(0.85, 1.0, uDark));
+        if (vDir.y < -0.02) discard;
+        float y = max(vDir.y, 0.0) + 0.06;
+        vec2 wind = vec2(uTime*0.006, uTime*0.0025);
+        vec2 p = vDir.xz / y * 1.25 + wind;
+        float d = cloud(p);
+        // light marching two steps toward the sun: thick parts are shaded underneath, edges glow
+        vec2 sd = normalize(uSun.xz + 1e-4) * 0.09;
+        float l1 = cloud(p + sd), l2 = cloud(p + sd*2.5);
+        float shade = exp(-(l1*1.3 + l2*0.9) * (1.0 - 0.6*max(uSun.y,0.0)));
+        float mu = dot(normalize(vDir), uSun);
+        float silver = pow(max(mu, 0.0), 12.0) * (1.0 - d) * 2.5;
+        // sun colour: white at noon, gold at the ends of the day
+        float lowSun = 1.0 - smoothstep(0.0, 0.4, uSun.y);
+        vec3 sunCol = mix(vec3(1.0,0.98,0.94), vec3(1.0,0.62,0.32), lowSun);
+        vec3 skyAmb = mix(vec3(0.55,0.62,0.74), vec3(0.55,0.45,0.45), lowSun);
+        vec3 col = skyAmb*0.65 + sunCol*(shade*0.95 + silver);
+        // rain clouds: dark grey, flat
+        col = mix(col, vec3(0.36,0.38,0.41) * (0.7 + 0.3*shade), uDark*0.85);
+        col *= mix(0.06, 1.0, uDay);
+        // high cirrus streaks, thin and pale
+        vec2 q = vDir.xz / y * 0.5 + wind*0.6;
+        float ci = smoothstep(0.55, 0.85, fbm(vec2(q.x*0.6, q.y*3.0))) * 0.35 * (1.0 - uDark);
+        vec3 cic = mix(vec3(1.0), sunCol, 0.5) * mix(0.06, 1.0, uDay);
+        float horizon = smoothstep(0.0, 0.12, vDir.y);
+        float a = clamp(d*0.96, 0.0, 1.0);
+        vec3 outc = mix(cic, col, a / max(a + ci*(1.0-a), 1e-3));
+        float alpha = (a + ci*(1.0-a)) * horizon;
+        gl_FragColor = vec4(outc, alpha);
       }`,
   }), []);
   const sunV = useRef(new THREE.Vector3());
@@ -57,7 +81,7 @@ function CloudDome({ cover, dark }: { cover: number; dark: number }) {
     mat.uniforms.uCover.value += (cover - mat.uniforms.uCover.value) * Math.min(1, dt * 0.5);
     mat.uniforms.uDark.value += (dark - mat.uniforms.uDark.value) * Math.min(1, dt * 0.5);
     const sun = (window as any).__sun as THREE.Vector3 | undefined;
-    if (sun) { sunV.current.copy(sun).normalize(); mat.uniforms.uSun.value.copy(sunV.current); mat.uniforms.uDay.value = THREE.MathUtils.smoothstep(sun.y, -0.1, 0.2); }
+    if (sun) { sunV.current.copy(sun).normalize(); mat.uniforms.uSun.value.copy(sunV.current); mat.uniforms.uDay.value = THREE.MathUtils.smoothstep(sun.y, -0.2, 0.15); }
   });
   return (
     <mesh ref={ref} material={mat} renderOrder={-1}>

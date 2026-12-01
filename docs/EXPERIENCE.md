@@ -19,6 +19,19 @@ rattan chairs before the noon drum and conch → study → afternoon lectures ac
 forecourt → the precentor's chanting round hall to hall with children carrying incense → evening chanting → first watch
 by lamplight → sleep. Water-clock hours are sounded by drum and conch.
 
+## People as NPCs
+People keep to the schedule above, and react to you: they turn their heads when you come within ~8 m, greet you
+with joined palms and *svāgatam* ("welcome", the greeting Yijing records), step aside instead of being walked
+through, face one another when standing together, and gesture while talking. Speech bubbles over the nearest
+speakers quote the curriculum (Nāgārjuna, Dignāga, Vasubandhu, the sūtras), the chants Yijing names, or are marked
+as lines written for the model; click a person to see the source of what they are saying.
+
+## Land and sky
+Near the precinct the ground is levelled round the buildings and swells gently beyond; tanks have the low
+embankments of their own dug earth; outside, field parcels with bunds (February crops: analogy). Beyond ~1 km the
+land comes from real elevation tiles (SRTM, z11) out to 22 km, so the Rajgir hills stand on the south-west horizon.
+Clouds are drawn from the weather model; their shapes are atmosphere.
+
 ## What is evidence and what is not
 - Buildings: positions from mapped ruin outlines; dimensions from the ASI reports; forms from the ASI plans
   (EC 1919-20 Pl. I–II) and photographs (AR 1926-27 Pl. VI–VII). Each part carries a certainty

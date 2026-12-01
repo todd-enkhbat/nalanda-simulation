@@ -39,7 +39,9 @@ export function Labels() {
         out[id] = { act: act as ActivityId, n };
       }
       setNow(out);
-      setNear(new Set(structures.filter((s) => Math.hypot(s.x - camera.position.x, s.z - camera.position.z) < 170).map((s) => s.id)));
+      // only the three nearest buildings are labelled, so the view stays clear
+      setNear(new Set(structures.map((s) => [s.id, Math.hypot(s.x - camera.position.x, s.z - camera.position.z)] as const)
+        .filter(([, d]) => d < 170).sort((p, q) => p[1] - q[1]).slice(0, 2).map(([id]) => id)));
     };
     tick();
     const t = setInterval(tick, 1500);

@@ -1,0 +1,67 @@
+import type { ActivityId, Agent } from "./routine";
+
+/**
+ * What people say. Every line is either a quotation of a text in the Nālandā curriculum, a formula the sources say
+ * was used (greeting, chant), or an everyday line written for the model and marked as such.
+ */
+export interface Line { text: string; src: string; cert: "attested" | "inferred" | "analogy" | "conjecture" }
+
+const L = (text: string, src: string, cert: Line["cert"]): Line => ({ text, src, cert });
+
+export const GREETING: Line[] = [
+  L("Svāgatam! Welcome, friend.", "Monks greet a newcomer with 'svāgata', 'welcome' (Yijing, ch. on receiving guests).", "attested"),
+  L("Svāgatam, āyuṣman. Have you come far?", "The 'svāgata' greeting (Yijing); the question is written for the model.", "inferred"),
+];
+
+const BY_ACT: Partial<Record<ActivityId, Line[]>> = {
+  debate: [
+    L("Sound is impermanent — because it is produced — like a pot.", "Dignāga's standard example of a valid inference (Nyāyamukha), taught in the logic (hetuvidyā) curriculum.", "attested"),
+    L("Your reason is inconclusive: space is unproduced, yet is it permanent?", "Debate in the hetuvidyā manner; the wording is written for the model.", "conjecture"),
+    L("Whatever arises dependently, that we call emptiness.", "Nāgārjuna, Mūlamadhyamakakārikā 24.18.", "attested"),
+    L("If all is empty, your own words are empty too!", "A standard objection answered in Nāgārjuna's Vigrahavyāvartanī.", "attested"),
+    L("All this is mind only.", "'Cittamātram idaṃ', Daśabhūmika Sūtra, central to Yogācāra study at Nālandā.", "attested"),
+    L("Then how do separate minds see one world?", "A standard objection answered in Vasubandhu's Viṃśatikā.", "attested"),
+  ],
+  forenoonLecture: [
+    L("Evaṃ mayā śrutam — thus have I heard…", "Opening formula of the sūtras.", "attested"),
+    L("All conditioned things are impermanent.", "'Sarve saṃskārā anityāḥ', a core teaching.", "attested"),
+    L("Consciousness has three natures: imagined, dependent, perfected.", "Vasubandhu, Trisvabhāvanirdeśa (Yogācāra; Śīlabhadra taught Xuanzang the Yogācārabhūmi).", "attested"),
+  ],
+  afternoonLecture: [
+    L("Neither from itself nor from another do things arise.", "Nāgārjuna, Mūlamadhyamakakārikā 1.1.", "attested"),
+    L("A valid cognition is one that does not deceive.", "The definition of pramāṇa in the Dignāga–Dharmakīrti tradition.", "attested"),
+  ],
+  chanting: [
+    L("Buddhaṃ śaraṇaṃ gacchāmi…", "The threefold refuge.", "attested"),
+    L("♪ (Mātṛceṭa's Hymn in 150 Verses)", "Yijing: Mātṛceṭa's hymns are learnt by all and chanted in the evening service.", "attested"),
+  ],
+  procession: [L("♪ (three to five ślokas at each hall)", "The precentor chants 3–5 ślokas in each hall (Yijing).", "attested")],
+  attendTeacher: [L("Upādhyāya, here are your water-pot and tooth-wood.", "Pupils bring the teacher water and tooth-wood at the start of the day (Yijing).", "attested")],
+  firstWatch: [L("(meditating in silence)", "First watch: meditation (Yijing).", "attested")],
+  lastWatch: [L("(meditating in silence)", "Last watch: meditation (Yijing).", "attested")],
+  bathing: [L("The ghaṇṭī has sounded — to the tank.", "The bell calls the monks to bathe (Yijing); the wording is written for the model.", "inferred")],
+  meal: [L("(eating in silence before noon)", "The meal is finished before noon (Yijing).", "attested")],
+  serveMeal: [L("Rice, ghee and lentils for the saṅgha.", "Xuanzang's allowance at Nālandā included rice, ghee and other foods (Huili); the line is written for the model.", "inferred")],
+  carryWater: [L("Clean water for the drinking-pots.", "Two water pots, one clean (Yijing); the line is written for the model.", "inferred")],
+  gate: [L("Before you enter, stranger: what is the mark of a valid reason?", "Outsiders were tested with hard questions at the gate; 7–8 in 10 failed (Xuanzang).", "attested")],
+  drum: [L("(beating the gate drum)", "At dawn and sunset a drum is beaten outside the gate (Yijing).", "attested")],
+  pilgrimage: [L("Namo buddhāya.", "Homage formula.", "attested")],
+  circumambulation: [L("(walking clockwise, keeping the shrine on the right)", "Pradakṣiṇā.", "attested")],
+  vinayaExam: [L("A bhikṣu who eats after noon commits an offence…", "Rule on untimely eating (Prātimokṣa), recited daily by new monks (Yijing).", "attested")],
+  imageBathing: [L("(pouring scented water over the image)", "Bathing the image with perfumed water (Yijing).", "attested")],
+};
+
+/** The line an agent is saying now, or null if silent. Changes every ~6 s; only some people speak at a time. */
+export function lineFor(a: Agent, act: ActivityId, t: number): Line | null {
+  const pool = BY_ACT[act];
+  if (!pool) return null;
+  const slot = Math.floor((t + a.id * 1.37) / 6);
+  // a conversation: about half the time this person is the one speaking
+  if ((slot + a.id) % 2 === 1 && act !== "chanting" && act !== "procession") return null;
+  // at a lecture only the teacher speaks
+  if ((act === "forenoonLecture" || act === "afternoonLecture") && a.role !== "upadhyaya") return null;
+  if (act === "gate" && a.role !== "gatekeeper") return null;
+  // debate goes in pairs of thesis and objection, so neighbours answer each other
+  if (act === "debate") { const topic = Math.floor(a.id / 2 + slot / 4) % (pool.length / 2); return pool[2 * topic + (slot % 2)]; }
+  return pool[(slot + a.id) % pool.length];
+}

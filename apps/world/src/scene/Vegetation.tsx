@@ -31,7 +31,35 @@ function broadleaf(seed: number) {
   const p = crown.attributes.position;
   for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + (r() - 0.5) * 0.5, p.getY(i) + (r() - 0.5) * 0.5, p.getZ(i) + (r() - 0.5) * 0.5);
   crown.computeVertexNormals();
+  shadeCrown(crown, 3, 10);
   return { trunk, crown };
+}
+
+/** Baked shading: darker inside and underneath the crown, lighter at the outer top (cheap ambient occlusion). */
+function shadeCrown(g: THREE.BufferGeometry, y0: number, y1: number) {
+  const p = g.attributes.position, col = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const up = THREE.MathUtils.smoothstep(y, y0, y1), out = Math.min(1, Math.hypot(x, z) / 5);
+    const k = 0.35 + 0.45 * up + 0.3 * out + (Math.random() - 0.5) * 0.12;
+    col.set([k, k * (1.02 + Math.random() * 0.06), k], i * 3);
+  }
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+}
+
+/** Small shrub (understorey, field margins). */
+function shrub(seed: number) {
+  const r = rng(seed);
+  const blobs: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < 6; i++) {
+    const g = new THREE.IcosahedronGeometry(0.6 + r() * 0.5, 1);
+    g.translate((r() - 0.5) * 1.4, 0.5 + r() * 0.4, (r() - 0.5) * 1.4);
+    blobs.push(g.toNonIndexed());
+  }
+  const g = mergeGeometries(blobs)!;
+  g.computeVertexNormals();
+  shadeCrown(g, 0, 1.4);
+  return g;
 }
 
 function palm() {
@@ -98,20 +126,24 @@ function Instanced({ geo, mat, spots }: { geo: THREE.BufferGeometry; mat: THREE.
 
 export function Vegetation({ structures }: { structures: Structure[] }) {
   const data = useMemo(() => {
-    const all = scatter(structures, 700, 5);
+    const all = scatter(structures, 1700, 5);
     const kinds = [broadleaf(1), broadleaf(2), broadleaf(3)];
     const p = palm();
     const groups = kinds.map((_, k) => all.filter((_, i) => i % 3 === k && i % 17 !== 4));
     const palms = all.filter((_, i) => i % 17 === 4);
-    return { kinds, groups, p, palms };
+    // shrubs round the trees and along field margins
+    const rr = rng(77);
+    const shrubs = all.flatMap((t) => (rr() < 0.6 ? [{ x: t.x + (rr() - 0.5) * 12, z: t.z + (rr() - 0.5) * 12, s: 0.6 + rr() * 0.9, r: rr() * 6 }] : []))
+      .filter((q) => !pondAt(q.x, q.z));
+    return { kinds, groups, p, palms, shrub: shrub(9), shrubs };
   }, [structures]);
   const mats = useMemo(
     () => ({
       bark: new THREE.MeshStandardMaterial({ color: "#4a3a2c", roughness: 1 }),
       leaf: [
-        new THREE.MeshStandardMaterial({ color: "#2f4a22", roughness: 0.95, flatShading: true }),
-        new THREE.MeshStandardMaterial({ color: "#3a5726", roughness: 0.95, flatShading: true }),
-        new THREE.MeshStandardMaterial({ color: "#28421f", roughness: 0.95, flatShading: true }),
+        new THREE.MeshStandardMaterial({ color: "#3d5e2a", roughness: 0.9, vertexColors: true }),
+        new THREE.MeshStandardMaterial({ color: "#4a6c2e", roughness: 0.9, vertexColors: true }),
+        new THREE.MeshStandardMaterial({ color: "#33522a", roughness: 0.9, vertexColors: true }),
       ],
       frond: new THREE.MeshStandardMaterial({ color: "#5a7034", roughness: 0.85, flatShading: true, side: THREE.DoubleSide }),
     }),
@@ -127,6 +159,7 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
       ))}
       <Instanced geo={data.p.trunk} mat={mats.bark} spots={data.palms} />
       <Instanced geo={data.p.crown} mat={mats.frond} spots={data.palms} />
+      <Instanced geo={data.shrub} mat={mats.leaf[1]} spots={data.shrubs} />
     </>
   );
 }

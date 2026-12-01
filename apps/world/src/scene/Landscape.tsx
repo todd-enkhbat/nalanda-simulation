@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import type { Structure } from "../generate/structures";
 import { surfaces, addGrime, photo } from "./textures";
-import { PONDS, WATER_Y, terrain, avenue, distToLine, footprints, insideFootprint, pondAt } from "./terrain";
+import { PONDS, WATER_Y, terrain, avenue, distToLine, footprints, insideFootprint, pondAt, parcelAt, padDist, outsideSite } from "./terrain";
 import { useStore } from "../store";
 
 /** Terrain, tanks with lotus, the avenue, and wind-blown grass around the walker. Atmosphere, not evidence. */
@@ -25,18 +25,34 @@ export function Landscape({ structures }: { structures: Structure[] }) {
 function Ground({ av }: { av: [number, number][] }) {
   const year = useStore((s) => s.year);
   const { geo, mat } = useMemo(() => {
-    const S = 2400, N = 480;
+    const S = 2400, N = 800;
     const g = new THREE.PlaneGeometry(S, S, N, N).rotateX(-Math.PI / 2).translate(40, 0, -260);
     const p = g.attributes.position;
     const col = new Float32Array(p.count * 3);
+    const c = new THREE.Color();
+    // February (rabi season) field colours: young wheat/barley, flowering mustard, fallow and stubble (analogy, atmosphere)
+    const CROPS = [new THREE.Color(0.8, 1.08, 0.62), new THREE.Color(0.72, 1.0, 0.58), new THREE.Color(1.5, 1.32, 0.42), new THREE.Color(1.25, 1.05, 0.78), new THREE.Color(1.12, 0.98, 0.72), new THREE.Color(0.9, 1.04, 0.7)];
+    const EARTH = new THREE.Color(1.28, 1.05, 0.8);
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), z = p.getZ(i);
       p.setY(i, terrain(x, z));
-      // vertex tint: beaten earth near the avenue and the buildings, green fields further out
+      c.setRGB(1, 1, 1);
+      // fields beyond the precinct
+      const out = outsideSite(x, z);
+      if (out > 60) {
+        const f = parcelAt(x, z);
+        const crop = CROPS[Math.floor(f.r * CROPS.length)];
+        const k = THREE.MathUtils.smoothstep(out, 60, 130) * (f.edge < 1.2 ? 0.35 : 1);
+        c.lerp(crop, k);
+      }
+      // beaten earth along the avenue and round the buildings, where people walk
       const dAv = distToLine(av, x, z);
-      const path = 1 - THREE.MathUtils.smoothstep(dAv, 4, 9);
-      const c = new THREE.Color().setRGB(1, 1, 1).lerp(new THREE.Color(1.12, 1.0, 0.82), path);
-      col.set([c.r, c.g, c.b], i * 3);
+      const pd = padDist(x, z);
+      const path = Math.max(1 - THREE.MathUtils.smoothstep(dAv, 4, 10), 0.8 * (1 - THREE.MathUtils.smoothstep(pd, 0.5, 7)));
+      c.lerp(EARTH, path);
+      // slight large-scale variation so the plain is not one flat colour
+      const v = 0.9 + 0.2 * Math.sin(x * 0.013 + Math.sin(z * 0.011) * 2) * Math.cos(z * 0.017);
+      col.set([c.r * v, c.g * v, c.b * v], i * 3);
     }
     g.setAttribute("color", new THREE.BufferAttribute(col, 3));
     g.computeVertexNormals();
