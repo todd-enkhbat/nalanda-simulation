@@ -41,30 +41,50 @@ export function Lamps() {
   const camera = useThree((st) => st.camera);
   const lights = useRef<THREE.PointLight[]>([]);
   const last = useRef(0);
-  const flameMat = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 2.2, 0.7), toneMapped: false }), []);
+  const flameMat = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(16, 8, 2.2), toneMapped: false }), []);
   useFrame(({ clock }) => {
     const f = 0.85 + 0.15 * Math.sin(clock.elapsedTime * 13) * Math.sin(clock.elapsedTime * 7.3);
-    flameMat.color.setRGB(4 * f, 2.2 * f, 0.7 * f);
+    flameMat.color.setRGB(16 * f, 8 * f, 2.2 * f);
+    haloMat.uniforms.uF.value = f;
     if (clock.elapsedTime - last.current > 0.5) {
       last.current = clock.elapsedTime;
       const near = [...pts].sort((a, b) => a.distanceToSquared(camera.position) - b.distanceToSquared(camera.position)).slice(0, lights.current.length);
       near.forEach((p, i) => lights.current[i]?.position.set(p.x, p.y + 0.25, p.z));
     }
-    for (const l of lights.current) if (l) l.intensity = lit ? 2.2 * f : 0;
+    for (const l of lights.current) if (l) l.intensity = lit ? 3.4 * f : 0;
   });
   return (
     <>
       <instancedMesh ref={bowl} args={[BOWL, BOWL_MAT, Math.max(1, pts.length)]} />
       <instancedMesh ref={flame} args={[FLAME, flameMat, Math.max(1, pts.length)]} visible={lit} />
-      {Array.from({ length: 8 }, (_, i) => (
-        <pointLight key={i} ref={(l) => { if (l) lights.current[i] = l; }} color="#ffae5c" distance={9} decay={1.6} intensity={0} />
+      {Array.from({ length: 12 }, (_, i) => (
+        <pointLight key={i} ref={(l) => { if (l) lights.current[i] = l; }} color="#ffa04a" distance={11} decay={1.5} intensity={0} />
       ))}
-      <instancedMesh ref={halo} args={[HALO, HALO_MAT, Math.max(1, pts.length)]} visible={lit} />
+      <instancedMesh ref={halo} args={[HALO, haloMat, Math.max(1, pts.length)]} visible={lit} renderOrder={8} />
     </>
   );
 }
 const BOWL = new THREE.CylinderGeometry(0.07, 0.04, 0.05, 8);
 const BOWL_MAT = new THREE.MeshStandardMaterial({ color: "#7a4a2c", roughness: 0.9 });
 const FLAME = new THREE.ConeGeometry(0.025, 0.09, 6).translate(0, 0.02, 0);
-const HALO = new THREE.SphereGeometry(0.16, 10, 8);
-const HALO_MAT = new THREE.MeshBasicMaterial({ color: "#ffb060", transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+/** A soft camera-facing glow round each flame (a quad billboarded in the vertex shader, radial falloff). */
+const HALO = new THREE.PlaneGeometry(1.1, 1.1);
+const haloMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+  uniforms: { uF: { value: 1 } },
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main(){
+      vUv = uv;
+      vec4 c = modelViewMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+      c.xy += position.xy;
+      gl_Position = projectionMatrix * c;
+    }`,
+  fragmentShader: /* glsl */ `
+    uniform float uF; varying vec2 vUv;
+    void main(){
+      float d = length(vUv - 0.5) * 2.0;
+      float g = exp(-d * d * 7.0) * 0.9 + exp(-d * 3.5) * 0.25;
+      gl_FragColor = vec4(vec3(1.6, 0.85, 0.32) * g * uF, g);
+    }`,
+});
