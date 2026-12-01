@@ -11,7 +11,7 @@ Local scans: `library/private/plates/ar-1926-27_n289..n295.jpg` (git-ignored).
 | VII (b) | Exterior of the stepped stair side-wall: empanelled Buddhas and Bodhisattvas | New kit piece `standing` (pilasters with base/capital, trefoil head, dentilled cornice, standing figure with halo); side walls carry a register of standing figures, a cornice, and seated figures above |
 | VII (c, d) | Monastery 1 main entrance, external stair before/after reconstruction | Flat-topped massive side walls flanking the monastery entrance stairs (the stepped side wall in (c) is noted as an incorrect PWD repair) |
 
-Not yet used: AR 1927-28 Pl. VII (Temple 3 east front façade) and AR 1925-26 Pl. VII (Monastery 4 west-front cornice) — next candidates.
+Correction (Dec 2026): AR 1927-28 Pl. VII is Monastery 4 (corbel-headed passage, west front), and the 1925-26 Nālandā plates are Pl. VIII (verandahs of Monasteries 1 and 4) and Pl. XLII (Temple 3 east elevation); see below.
 
 ## Outer walls (applied Dec 2026)
 - **Stair window (attested)**: Monastery 9 cells "have one door and apparently no windows, but the staircase at the
@@ -24,3 +24,17 @@ Not yet used: AR 1927-28 Pl. VII (Temple 3 east front façade) and AR 1925-26 Pl
 - **Offsets and dentil course (analogy)**: shallow projecting piers at the ends of each face and every ~8.5 m, and a
   dentil course under the crowning cornice, after the offsets at the Monastery 1 entrance (Pl. VII e) and the
   dentilled cornices of the Temple 3 stair walls (Pl. VII b).
+
+## Further plates (Dec 2026)
+- **AR 1927-28 Pl. VII (a, b)**: Monastery 4, "corbel-headed passage around east sanctum", as excavated and after
+  repair: a narrow, tall passage whose head is formed by brick courses stepping inward from both sides to a point.
+  Modelled as a 1.05 m passage round three sides of the east sanctum, five corbel courses over a 2.6 m wall; the
+  sanctum now has its own west wall and door. Attested for Monasteries 4 and 7 (the Monastery 7 plan, AR 1928-29
+  Pl. XXXIV, marks a "passage" round the main shrine), analogy elsewhere.
+- **AR 1927-28 Pl. VII (c, d)**: Monastery 4 west front: massive plain brick with a projecting plinth course;
+  consistent with what is already modelled.
+- **AR 1925-26 Pl. VIII**: verandahs of Monasteries 1 and 4: plain brick walls, tall narrow cell doors, and a row of
+  beam holes high on the wall. Modelled as timber joists (0.18 × 0.24 m at 0.8 m) under every verandah floor,
+  bearing on the cell fronts and running to the column line.
+- **AR 1925-26 Pl. XLII**: Temple 3 east elevation (measured drawing). The 5th stupa facade alternates image niches
+  with panels of standing figures, over stacked base mouldings; modelled on the second terrace.

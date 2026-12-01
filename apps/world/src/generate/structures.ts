@@ -525,6 +525,26 @@ function monastery(id: string, mapped?: [number, number]) {
     standing.push({ kind: "brick", certainty: stairCert, geo: box(stairW, h, tread, vMid, L0, stairZ0 + (i + 0.5) * tread) });
   }
 
+  // ── verandah ceilings: timber joists under each floor slab, from the cell fronts to the column line. The verandah
+  //    walls carry rows of beam holes for them (Monastery 1, AR 1925-26 Pl. VIII b; "beam holes in verandah walls",
+  //    Monastery 11), and the floors were "beams and 10 in. of concrete" (Monastery 9) ──
+  {
+    const jc: Certainty = has(id, "floorConstruction") ? "attested" : "inferred";
+    const a0 = inner.x - 0.45, z0 = inner.z - 0.45, cxe = court.x - 0.55, cze = court.z - 0.55;
+    for (let f = 1; f <= n; f++) {
+      const y = lvl(f) - (f === n ? -0.02 : 0.3) - 0.24;
+      // north and south verandahs: joists run north–south
+      for (let x = -cxe + 0.4; x < cxe - 0.3; x += 0.8)
+        for (const sz of [-1, 1]) standing.push({ kind: "timber", certainty: jc, geo: blk(0.18, 0.24, z0 - cze, x, y, sz * (z0 + cze) / 2) });
+      // east and west verandahs: joists run east–west (left open over the stairwell)
+      for (let z = -cze + 0.4; z < cze - 0.3; z += 0.8)
+        for (const sx of [-1, 1]) {
+          if (f === 1 && sx < 0 && z > stairZ0 - 0.2) continue;
+          standing.push({ kind: "timber", certainty: jc, geo: blk(a0 - cxe, 0.24, 0.18, sx * (a0 + cxe) / 2, y, z) });
+        }
+    }
+  }
+
   // ── verandah parapet with column bases, columns, upper parapets ──
   const postCert: Certainty = has(id, "verandahColonnade") || has(id, "verandahSupport") ? "attested" : "analogy";
   const parH = 0.45; // above the verandah floor
@@ -636,29 +656,69 @@ function monastery(id: string, mapped?: [number, number]) {
     runAlong(standing, "cornice_4m", "analogy", [hx0 - len + 0.6, zc + sz * 0.6], [hx0 + 0.6, zc + sz * 0.6], [0, sz], L0 + 0.4, 0.35);
   }
 
-  // ── shrine chamber in the bay projecting from the east wall (shrine on the east: attested type) ──
+  // ── shrine in the bay projecting from the east wall (shrine on the east: attested type), with a corbel-headed
+  //    passage running round the sanctum ("corbel-headed passage around east sanctum", Monastery 4, AR 1927-28
+  //    Pl. VII a–b; "passage" round the main shrine, Monastery 7 plan, AR 1928-29 Pl. XXXIV) ──
   const shrineCert: Certainty = has(id, "shrineLocation") ? "attested" : "analogy";
+  let shrineFront = hx + 2.5;
   if (!small) {
     const scs = resolve(db.claimIndex, "place:monastery-9", "shrineChamberSize");
     const cl = 19.4 * FT, cb = 14 * FT; // Monastery 9: 19 ft 5 in × 14 ft (analogy elsewhere)
     if (scs && id === "place:monastery-9") used.push(scs.claim.id);
-    const WT = 1.5, bayD = cb + WT, bayW = cl + 2 * WT, bx0 = hx; // bay starts at the outer east face
-    const sh2 = wallH + 1.5;
-    standing.push({ kind: "floor", certainty: shrineCert, geo: box(bayD, L0, bayW, bx0 + bayD / 2, 0, 0) });
+    const passCert: Certainty = /monastery-(4|7)$/.test(id) ? "attested" : "analogy";
+    const WT = 1.5, P = 1.05, WO = 1.2;
+    const x0s = hx + P, x1s = x0s + WT + cb + WT, zs = cl / 2 + WT; // sanctum block
+    const xo = x1s + P + WO, zo = zs + P + WO; // outer extent of the bay
+    const sh2 = wallH + 1.5, pH = L0 + 2.6, steps = 5, stepH = 0.21, closeY = pH + steps * stepH, outerH = closeY + 0.35;
+    standing.push({ kind: "floor", certainty: shrineCert, geo: box(xo - hx, L0, 2 * zo, (hx + xo) / 2, 0, 0) });
+    // sanctum: side and back walls rise as a tower; the west wall has the door
+    const doorW2 = 2.2, dH = 3.2;
     for (const sz of [-1, 1]) {
-      standing.push({ kind: "brick", certainty: shrineCert, geo: box(bayD, sh2, WT, bx0 + bayD / 2, 0, sz * (bayW / 2 - WT / 2)) });
-      ruin.push({ kind: "brick", certainty: shrineCert, geo: box(bayD, RUIN_H, WT, bx0 + bayD / 2, 0, sz * (bayW / 2 - WT / 2)) });
+      standing.push({ kind: "brick", certainty: shrineCert, geo: box(x1s - x0s, sh2, WT, (x0s + x1s) / 2, 0, sz * (zs - WT / 2)) });
+      ruin.push({ kind: "brick", certainty: shrineCert, geo: box(x1s - x0s, RUIN_H, WT, (x0s + x1s) / 2, 0, sz * (zs - WT / 2)) });
+      const seg = cl / 2 - doorW2 / 2;
+      standing.push({ kind: "brick", certainty: shrineCert, geo: box(WT, sh2, seg, x0s + WT / 2, 0, sz * (doorW2 / 2 + seg / 2)) });
+      ruin.push({ kind: "brick", certainty: shrineCert, geo: box(WT, RUIN_H, seg, x0s + WT / 2, 0, sz * (doorW2 / 2 + seg / 2)) });
     }
-    standing.push({ kind: "brick", certainty: shrineCert, geo: box(WT, sh2, bayW, bx0 + bayD - WT / 2, 0, 0) });
-    ruin.push({ kind: "brick", certainty: shrineCert, geo: box(WT, RUIN_H, bayW, bx0 + bayD - WT / 2, 0, 0) });
-    standing.push({ kind: "roof", certainty: "conjecture", geo: box(bayD, 0.4, bayW, bx0 + bayD / 2, sh2 - 0.4, 0) });
-    for (const f of faces(bayD / 2, bayW / 2, bx0 + bayD / 2, 0))
+    standing.push({ kind: "brick", certainty: shrineCert, geo: box(WT, sh2 - (L0 + dH), doorW2, x0s + WT / 2, L0 + dH, 0) });
+    standing.push({ kind: "brick", certainty: shrineCert, geo: box(WT, sh2, 2 * zs, x1s - WT / 2, 0, 0) });
+    ruin.push({ kind: "brick", certainty: shrineCert, geo: box(WT, RUIN_H, 2 * zs, x1s - WT / 2, 0, 0) });
+    standing.push({ kind: "roof", certainty: "conjecture", geo: box(x1s - x0s, 0.4, 2 * zs, (x0s + x1s) / 2, sh2 - 0.4, 0) });
+    put(standing, "door", shrineCert, mat4(x0s + WT / 2, L0, 0, facing(-1, 0)));
+    // outer walls of the passage
+    for (const sz of [-1, 1]) {
+      standing.push({ kind: "brick", certainty: passCert, geo: box(xo - hx, outerH, WO, (hx + xo) / 2, 0, sz * (zo - WO / 2)) });
+      ruin.push({ kind: "brick", certainty: passCert, geo: box(xo - hx, Math.min(outerH, RUIN_H), WO, (hx + xo) / 2, 0, sz * (zo - WO / 2)) });
+    }
+    standing.push({ kind: "brick", certainty: passCert, geo: box(WO, outerH, 2 * zo, xo - WO / 2, 0, 0) });
+    ruin.push({ kind: "brick", certainty: passCert, geo: box(WO, Math.min(outerH, RUIN_H), 2 * zo, xo - WO / 2, 0, 0) });
+    // the corbelled head: brick courses stepping in from both sides until they meet over the passage
+    const corbel = (out: Part[], alongX: boolean, c0: number, c1: number, fixedA: number, fixedB: number) => {
+      // fixedA/fixedB: the two wall faces bounding the passage (A < B), measured across it
+      for (let k = 0; k < steps; k++) {
+        const pr = (k + 1) * (P / 2 / steps), y = pH + k * stepH, len = c1 - c0, mid = (c0 + c1) / 2;
+        for (const [face, dir] of [[fixedA, 1], [fixedB, -1]] as const) {
+          const cAcross = face + (dir * pr) / 2;
+          out.push({ kind: "brick", certainty: passCert, geo: alongX ? box(len, stepH, pr, mid, y, cAcross) : box(pr, stepH, len, cAcross, y, mid) });
+        }
+      }
+    };
+    for (const sz of [-1, 1]) {
+      const A = sz < 0 ? -(zo - WO) : zs, B = sz < 0 ? -zs : zo - WO;
+      corbel(standing, true, hx, xo - WO, A, B); // north and south passages
+    }
+    corbel(standing, false, -(zo - WO), zo - WO, x1s, xo - WO); // east passage
+    standing.push({ kind: "roof", certainty: "conjecture", geo: box(xo - hx, 0.35, 2 * zo, (hx + xo) / 2, closeY, 0) });
+    for (const f of faces((xo - hx) / 2, zo, (hx + xo) / 2, 0))
       if (f.n[0] !== -1) {
         runAlong(standing, "plinth_4m", "analogy", f.a, f.b, f.n, 0);
-        runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, sh2 - 0.5);
+        runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, outerH - 0.5);
       }
+    for (const f of faces((x1s - x0s) / 2, zs, (x0s + x1s) / 2, 0))
+      if (f.n[0] !== -1) runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, sh2 - 0.5);
     // the image on its pedestal against the back wall, facing west down the axis (form conjectural)
-    const px = bx0 + bayD - WT - 0.9;
+    const px = x1s - WT - 0.9;
+    shrineFront = px - 0.8;
     standing.push({ kind: "stucco", certainty: "conjecture", geo: box(1.6, 0.9, 2.6, px, L0, 0) });
     put(standing, "niche", "conjecture", mat4(px + 0.3, L0 + 0.9, 0, facing(-1, 0), 1.6, 1.6, 1.6));
   }
@@ -710,7 +770,7 @@ function monastery(id: string, mapped?: [number, number]) {
   const plan: MonasteryPlan = {
     hx, hz, L0, COURT,
     ring: { x: (inner.x + court.x + PW) / 2, z: (inner.z + court.z + PW) / 2 },
-    court, front: -hx - 5.5 - 2.2 - 1.5, shrineX: small ? court.x : hx + 2.5, doors,
+    court, front: -hx - 5.5 - 2.2 - 1.5, shrineX: small ? court.x : shrineFront, doors,
     floors: Array.from({ length: n }, (_, f) => lvl(f)), cellDepth: depth,
     hearths: Array.from({ length: Math.min(ovens, 4) }, (_, i) => ({ x: court.x * 0.35, z: -3 + i * 2.2 })),
   };
@@ -751,6 +811,8 @@ function temple3() {
     const hw = t.w / 2, hd = t.d / 2;
     for (const f of faces(hw, hd)) {
       runAlong(standing, "plinth_4m", "analogy", f.a, f.b, f.n, y, Math.min(1, t.h / 3.5));
+      // a second, lighter base moulding above the first: the facade rises from stacked mouldings (Pl. XLII)
+      if (i < 2) runAlong(standing, "cornice_4m", "attested", f.a, f.b, f.n, y + Math.min(1, t.h / 3.5) * 0.95, 0.28, "stucco");
       runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, y + t.h - 0.55, 0.55);
       if (i < 2) runAlong(ruin, "plinth_4m", "analogy", f.a, f.b, f.n, y, Math.min(1, t.h / 3.5));
       // stucco façade of pilasters and image niches on the 2nd and 3rd terraces (5th stūpa façade, attested)
@@ -765,7 +827,12 @@ function temple3() {
         spaced(standing, "pilaster", "attested", A, Bp, f.n, y + 0.75, 2.6, [0.9, t.h - 1.35, 1], "stucco");
         const half = 1.3;
         const A2 = inset(A, Bp, half), B2 = inset(Bp, A, half);
-        spaced(standing, "niche", "attested", A2, B2, f.n, y + 0.8, 2.6, [0.7, Math.min(1, (t.h - 1.4) / 2.1), 0.7]);
+        if (i === 1) {
+          // east elevation (AR 1925-26 Pl. XLII): image niches alternate with panels of standing figures
+          spaced(standing, "niche", "attested", A2, B2, f.n, y + 0.8, 5.2, [0.7, Math.min(1, (t.h - 1.4) / 2.1), 0.7]);
+          const A3 = inset(A2, B2, 2.6);
+          spaced(standing, "standing", "attested", A3, B2, f.n, y + 0.8, 5.2, [0.62, (t.h - 1.5) / 2.7, 0.62], "stucco");
+        } else spaced(standing, "niche", "attested", A2, B2, f.n, y + 0.8, 2.6, [0.7, Math.min(1, (t.h - 1.4) / 2.1), 0.7]);
         if (i === 1) spaced(ruin, "niche", "attested", A2, B2, f.n, y + 0.8, 2.6, [0.7, Math.min(0.8, (t.h - 1.4) / 2.1), 0.7]);
       }
     }
