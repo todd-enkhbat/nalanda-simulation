@@ -3,6 +3,7 @@ import type { Claim } from "@nalanda/schema";
 import { claimsAbout } from "@nalanda/timeline";
 import { db, cite } from "../content";
 import { useStore } from "../store";
+import { BUILT } from "../generate/chronology";
 import { CERT_COLOURS } from "../scene/World";
 
 const pretty = (v: unknown): string => {
@@ -90,6 +91,19 @@ export function Card({ usedClaims }: { usedClaims: Map<string, string[]> }) {
               </span>
             </summary>
             <blockquote>{s.identification.reasoning}</blockquote>
+          </details>
+        );
+      })()}
+      {(() => {
+        const b = BUILT[selected];
+        if (!b) return null;
+        return (
+          <details className="evidence position">
+            <summary>
+              Built c. {b.from}–{b.to} CE{" "}
+              <span className="badge" style={{ background: CERT_COLOURS[b.certainty] }}>{b.certainty}</span>
+            </summary>
+            <blockquote>{b.basis}</blockquote>
           </details>
         );
       })()}

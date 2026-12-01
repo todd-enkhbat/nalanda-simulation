@@ -12,6 +12,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { kit, RUN } from "./kit";
+import { BUILT, DEFAULT_BUILT, type Built } from "./chronology";
 import type { Certainty } from "@nalanda/schema";
 import { resolve, toMetres, presence } from "@nalanda/timeline";
 import { db, firstModernYear } from "../content";
@@ -27,6 +28,7 @@ export interface Structure {
   z: number;
   rot: number;
   excavatedIn?: number;
+  built: Built;
   usedClaims: string[];
   states: Record<"standing" | "ruin" | "mound", Mesh[]>;
 }
@@ -987,6 +989,7 @@ export function buildStructures(): Structure[] {
       z: s.z,
       rot: s.rot,
       excavatedIn: unexcavated ? Infinity : excavationYear(s.id) ?? 1925,
+      built: BUILT[s.id] ?? DEFAULT_BUILT,
       usedClaims: g.used,
       states: { standing: mergeParts(g.standing), ruin: mergeParts(g.ruin), mound: mergeParts(g.mound) },
     };
@@ -1002,9 +1005,9 @@ export const SITE = {
 
 /** Which state a structure is in at `year`, plus a 0..1 rise factor for construction. */
 export function stateAt(s: Structure, year: number): { state: State; rise: number } {
-  const rise = presence({ start: SITE.founding }, year);
-  if (rise <= 0) return { state: "absent", rise: 0 };
-  if (year < SITE.founding.latest) return { state: "rising", rise };
+  const b = s.built;
+  if (year < b.from) return { state: "absent", rise: 0 };
+  if (year < b.to) return { state: "rising", rise: Math.max(0.03, (year - b.from) / (b.to - b.from)) };
   if (year < SITE.destruction.earliest) return { state: "standing", rise: 1 };
   if (year < SITE.destruction.latest) return { state: "ruin", rise: 1 };
   if (year < (s.excavatedIn ?? 1925)) return { state: "mound", rise: 1 };
