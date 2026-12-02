@@ -2,7 +2,7 @@ import { useStore, type Mode } from "../store";
 import { counts } from "../content";
 import { CERT_COLOURS } from "../scene/World";
 import { weatherAt, type WeatherKind } from "../sim/weather";
-import { startAudio, stopAudio } from "../sim/audio";
+import { startAudio, stopAudio, setVolume, volumes } from "../sim/audio";
 import { T, LangToggle } from "./T";
 
 /** Draft periods (docs/ARCHITECTURE.md §4.1) — to be replaced by sourced period claims. */
@@ -104,6 +104,14 @@ export function Hud() {
               <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
             </select>
             <button className={useStore.getState().sound ? "on" : ""} onClick={() => { const s = !useStore.getState().sound; useStore.getState().setSound(s); s ? startAudio() : stopAudio(); }}><T en="Sound" inline /></button>
+            <details className="mixer">
+              <summary title="Volume">♪</summary>
+              <div className="mixpanel">
+                {([["master", "All"], ["music", "Chant & music"], ["nature", "Nature"], ["signals", "Drums, conch, bells"]] as const).map(([k, l]) => (
+                  <label key={k}>{l}<input type="range" min={0} max={1} step={0.01} defaultValue={volumes()[k]} onChange={(e) => setVolume(k, +e.target.value)} /></label>
+                ))}
+              </div>
+            </details>
             <button className={useStore.getState().labels ? "on" : ""} onClick={() => useStore.getState().setLabels(!useStore.getState().labels)}><T en="Labels" inline /></button>
             <button className={useStore.getState().guide ? "on" : ""} onClick={() => useStore.getState().setGuide(!useStore.getState().guide)}><T en="Guide" inline /></button>
             {modes.map(([m, l]) => (
