@@ -25,7 +25,7 @@ export function Landscape({ structures }: { structures: Structure[] }) {
 function Ground({ av }: { av: [number, number][] }) {
   const year = useStore((s) => s.year);
   const { geo, mat } = useMemo(() => {
-    const S = 2400, N = 800;
+    const S = 2400, N = 600;
     const g = new THREE.PlaneGeometry(S, S, N, N).rotateX(-Math.PI / 2).translate(40, 0, -260);
     const p = g.attributes.position;
     const col = new Float32Array(p.count * 3);

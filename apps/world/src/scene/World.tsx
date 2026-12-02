@@ -18,6 +18,8 @@ import { Chatter } from "./Chatter";
 import { Crowd } from "./Crowd";
 import { Avatar } from "./Avatar";
 import { Artifacts } from "./Artifacts";
+import { Animals } from "./Animals";
+import { Safe } from "./Safe";
 import { Particles } from "./Particles";
 import { SparkLayer, RuinsCapture } from "./Splats";
 import { sunVector } from "@nalanda/timeline";
@@ -139,6 +141,7 @@ export function World() {
       <Crowd />
       <Avatar />
       <Artifacts />
+      <Safe name="animals"><Animals /></Safe>
       <Clock />
       <Labels />
       <Chatter />

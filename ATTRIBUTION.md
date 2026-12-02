@@ -37,3 +37,8 @@ precinct; SRTM records today's surface.
 - Splat rendering: **Spark** (`@sparkjsdev/spark`, MIT, World Labs). Tree and palm canopies near the precinct are
   generated as splats in code (atmosphere, not capture). A captured splat of today's ruins can be dropped into
   `apps/world/public/splats/` (see `scene/Splats.tsx`); none ships, as no openly licensed Nālandā capture exists.
+
+## Animals and type
+- Cattle (retinted as zebu), dog, eagle (as black kite), horse: **Farm Animals** and **Animal Pack Vol. 2** by
+  Quaternius, CC0 1.0 (OpenGameArt); converted by `tools/blender/build_animals.py`.
+- **Noto Sans Siddham**, © The Noto Project Authors, SIL Open Font License 1.1 (`apps/world/public/fonts`).
