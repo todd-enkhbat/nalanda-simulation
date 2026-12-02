@@ -5,7 +5,7 @@
  * ASI reports) or from the named Sanskrit text.
  */
 export interface Folio {
-  id: string; title: string; sa: string; excerpt?: string; quote?: string; source?: string;
+  id: string; title: string; sa: string; excerpt?: string; quote?: string; source?: string; context?: string;
   place: string; at: "entrance" | "court" | "verandah" | "north" | "east" | "south" | "west";
 }
 export const FOLIOS: Folio[] = [
@@ -16,7 +16,7 @@ export const FOLIOS: Folio[] = [
   { id: "clock", title: "Water-clocks and the hours", sa: "ghaṭikāyantram", excerpt: "excerpt:takakusu-1896-yijing.21", place: "place:monastery-6", at: "court" },
   { id: "siddham", title: "Learning to read: the Siddham primer", sa: "siddhirastu", excerpt: "excerpt:takakusu-1896-yijing.31", place: "place:monastery-7", at: "verandah" },
   { id: "masters", title: "The masters of Nālandā", sa: "nālandāyā ācāryāḥ", excerpt: "excerpt:beal-1884-siyuki-vol2.09", place: "place:temple-12", at: "east" },
-  { id: "baladitya", title: "Bālāditya's great vihāra", sa: "bālādityasya mahāvihāraḥ", excerpt: "excerpt:beal-1884-siyuki-vol2.13", place: "place:temple-3", at: "north" },
+  { id: "baladitya", title: "Bālāditya's great vihāra", sa: "bālādityasya mahāvihāraḥ", excerpt: "excerpt:beal-1884-siyuki-vol2.13", context: "Xuanzang attributes a great vihāra to Bālāditya. The identification of that building with excavated Temple 3 remains open. This reading stand invites comparison with the surviving brickwork.", place: "place:temple-3", at: "north" },
   { id: "founders", title: "The kings who built it", sa: "saṅghārāmakārakā rājānaḥ", excerpt: "excerpt:beal-1884-siyuki-vol2.04", place: "place:temple-13", at: "east" },
   { id: "teachers", title: "The teachers Yijing knew", sa: "ācāryāḥ", excerpt: "excerpt:takakusu-1896-yijing.33", place: "place:monastery-10", at: "court" },
   { id: "silabhadra", title: "Śīlabhadra", sa: "śīlabhadraḥ", excerpt: "excerpt:beal-1884-siyuki-vol2.18", place: "place:monastery-11", at: "court" },
@@ -27,8 +27,8 @@ export const FOLIOS: Folio[] = [
   { id: "orange", title: "Peeling the stūpa like an orange", sa: "stūpasya utkhananam", excerpt: "excerpt:asi-ar-1925-26.08", place: "place:temple-3", at: "east" },
   { id: "emptiness", title: "Teaching: dependent arising", sa: "yaḥ pratītyasamutpādaḥ śūnyatāṃ tāṃ pracakṣmahe",
     quote: "Whatever arises dependently, that we call emptiness; that is a dependent designation; that itself is the middle way.", source: "Nāgārjuna, Mūlamadhyamakakārikā 24.18 — studied at Nālandā (the Madhyamaka masters Āryadeva and Candrakīrti are associated with it).", place: "place:monastery-5", at: "verandah" },
-  { id: "inference", title: "Teaching: a valid inference", sa: "anityaḥ śabdaḥ kṛtakatvāt ghaṭavat",
-    quote: "Sound is impermanent, because it is produced, like a pot: the thesis, the reason, and the example.", source: "Dignāga's standard example (Nyāyamukha); logic (hetuvidyā) was among the subjects Huili lists for Nālandā.", place: "place:monastery-4", at: "verandah" },
+  { id: "inference", title: "Teaching · a valid inference", sa: "hetu · dṛṣṭānta",
+    excerpt: "excerpt:dsbc-nyayapravesaka.01", place: "place:monastery-4", at: "verandah" },
   { id: "mind-only", title: "Teaching: mind only", sa: "cittamātram idaṃ yad uta traidhātukam",
     quote: "All this, the three realms, is mind only.", source: "Daśabhūmika Sūtra; Śīlabhadra expounded the Yogācārabhūmi to Xuanzang here (Huili).", place: "place:monastery-6", at: "verandah" },
 ];

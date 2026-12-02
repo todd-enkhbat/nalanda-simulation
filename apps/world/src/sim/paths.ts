@@ -1,3 +1,4 @@
+import type { Dating } from "../generate/chronology";
 import * as THREE from "three";
 import { stateAt, type Structure } from "../generate/structures";
 import { PONDS, VILLAGES, avenue, footprints, insideFootprint, type Footprint } from "../scene/terrain";
@@ -165,16 +166,30 @@ function wanderRoute(route: [number, number][], seed: number, amp: number, fp: F
   return out;
 }
 
-const cache = new Map<string, PathLine[]>();
-export function buildPaths(structures: Structure[], year: number): PathLine[] {
-  const key = `${structures.length}:${Math.round(year / 5)}`;
-  const hit = cache.get(key);
+const cache = new WeakMap<Structure[], Map<string, PathLine[]>>();
+export function buildPaths(structures: Structure[], year: number, dating: Dating = "earliest"): PathLine[] {
+  let layouts = cache.get(structures);
+  if (!layouts) {
+    layouts = new Map<string, PathLine[]>();
+    cache.set(structures, layouts);
+  }
+  const states = structures.map((s) => stateAt(s, year, dating).state);
+  const key = states.join(",");
+  const hit = layouts.get(key);
   if (hit) return hit;
   const lines: PathLine[] = [];
-  const av = avenue(structures);
-  if (av.length < 2) return lines;
+  const standing = structures.filter((_, i) => states[i] === "standing");
+  // The pilgrim bathing and provisioning journeys belong to an occupied monastery.
+  if (!standing.length) { layouts.set(key, lines); return lines; }
+  const av = avenue(standing);
+  // Before the north–south row exists, a short approach ends at the first occupied entrance.
+  if (!av.length) {
+    const s = standing.find(s => s.plan) ?? standing[0];
+    const f = frontOf(s), outward = f.clone().sub(new THREE.Vector2(s.x, s.z)).normalize();
+    av.push([f.x + outward.x * 3, f.y + outward.y * 3], [f.x + outward.x * 12, f.y + outward.y * 12]);
+  }
+  if (av.length < 2) { layouts.set(key, lines); return lines; }
   lines.push({ kind: "avenue", pts: av, w: 7 });
-  const standing = structures.filter((s) => { const st = stateAt(s, year).state; return st === "standing" || st === "rising"; });
   // spurs: every entrance and shrine front to the avenue (the short way)
   for (const s of standing) {
     const f = frontOf(s), p = project(av, f.x, f.y);
@@ -182,7 +197,7 @@ export function buildPaths(structures: Structure[], year: number): PathLine[] {
     lines.push({ kind: "spur", pts: [[f.x, f.y], [p.x, p.z]], w: s.plan ? 3.6 : 2.6 });
   }
   // tanks: from the avenue to the bathing steps of the two near tanks, round any building in the way
-  const fp = footprints(structures.filter((s) => { const st = stateAt(s, year).state; return st !== "mound"; }), 2.5);
+  const fp = footprints(standing, 2.5);
   const north = av[av.length - 1], south = av[0];
   PONDS.slice(0, 2).forEach((pd, k) => {
     const from = project(av, pd.x, pd.z);
@@ -199,7 +214,7 @@ export function buildPaths(structures: Structure[], year: number): PathLine[] {
     const w = walkOf(structures, s, fp);
     if (w) lines.push({ kind: "walk", pts: [[w[0].x, w[0].y], [w[1].x, w[1].y]], w: 1.4 });
   }
-  cache.set(key, lines);
+  layouts.set(key, lines);
   return lines;
 }
 

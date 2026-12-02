@@ -13,12 +13,12 @@ import { useStore } from "../store";
  */
 
 const soft = /* glsl */ `
-  float softDisc(vec2 c){ float d = length(c - 0.5) * 2.0; return smoothstep(1.0, 0.0, d); }
+  float softDisc(vec2 c){ float d = length(c - 0.5) * 2.0; return 1.0 - smoothstep(0.0, 1.0, d); }
 `;
 
 function Motes() {
   const camera = useThree((s) => s.camera);
-  const N = 1800, BOX = 26;
+  const N = 800, BOX = 26;
   const { geo, mat } = useMemo(() => {
     const g = new THREE.BufferGeometry();
     const p = new Float32Array(N * 3), s = new Float32Array(N);
@@ -46,9 +46,9 @@ function Motes() {
           // forward scattering: bright when looking toward the sun through them
           vec3 vd = normalize(w - uCam);
           float fwd = pow(max(dot(vd, uSun), 0.0), 5.0);
-          vCol = uSunCol * (0.08 + 2.2 * fwd);
-          vA = 0.7 * uAmt * smoothstep(1.5, 3.5, d) * (1.0 - smoothstep(10.0, 14.0, d)) * (0.5 + 0.5 * sin(uT * 2.0 + seed * 60.0));
-          gl_PointSize = (1.0 + seed * 1.5) * 38.0 / max(d, 0.5);
+          vCol = uSunCol * (0.025 + 1.2 * fwd);
+          vA = 0.46 * uAmt * smoothstep(1.5, 3.5, d) * (1.0 - smoothstep(10.0, 14.0, d)) * (0.5 + 0.5 * sin(uT * 2.0 + seed * 60.0));
+          gl_PointSize = clamp((1.0 + seed) * 12.0 / max(d, 0.5), 0.9, 3.5);
         }`,
       fragmentShader: soft + /* glsl */ `
         varying vec3 vCol; varying float vA;
@@ -63,6 +63,7 @@ function Motes() {
     if (sun) {
       mat.uniforms.uSun.value.copy(sun).normalize();
       const day = THREE.MathUtils.smoothstep(sun.y, -0.05, 0.2), low = 1 - THREE.MathUtils.smoothstep(sun.y, 0.05, 0.5);
+      mat.uniforms.uAmt.value = day * (0.25 + 0.75 * low);
       mat.uniforms.uSunCol.value.setRGB(1, 0.85 - 0.25 * low, 0.65 - 0.35 * low).multiplyScalar(day);
     }
   });
@@ -70,17 +71,18 @@ function Motes() {
 }
 
 function Incense() {
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const sources = useMemo(() => {
     const out: THREE.Vector3[] = [];
     for (const s of buildStructures()) {
-      const st = stateAt(s, year).state;
-      if (!s.plan || (st !== "standing" && st !== "rising")) continue;
+      const st = stateAt(s, year, dating).state;
+      if (!s.plan || st !== "standing") continue;
       const r = (s.rot * Math.PI) / 180, lx = s.plan.shrineX + 0.2;
       out.push(new THREE.Vector3(s.x + lx * Math.cos(r), s.plan.L0 + 0.95, s.z - lx * Math.sin(r)));
     }
     return out;
-  }, [year]);
+  }, [year, dating]);
   const PER = 90;
   const { geo, mat } = useMemo(() => {
     const g = new THREE.BufferGeometry();

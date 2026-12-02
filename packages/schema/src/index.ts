@@ -115,12 +115,14 @@ export type Source = z.infer<typeof Source>;
 export const Excerpt = z.object({
   id: idOf("excerpt"),
   source: idOf("source"),
+  url: z.string().url().optional(), // link to the specific page or plate when available
   locator: z.string(), // "vol. II p. 170", "pl. XII", "fol. 23a"
   kind: z.enum(["quote", "paraphrase", "measurement", "figure-description"]),
   text: z.string(),
   language: z.string().default("en"),
   addedBy: z.string().optional(),
 });
+export type Excerpt = z.infer<typeof Excerpt>;
 
 /* ───────────────────────── claims ───────────────────────── */
 
@@ -273,6 +275,8 @@ export const Schedule = z.object({
     }),
   ),
 });
+
+export type Schedule = z.infer<typeof Schedule>;
 
 export const Persona = z.object({
   id: idOf("persona"),

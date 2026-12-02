@@ -342,13 +342,14 @@ def offset_onto(bm, body, off):
             v.co = loc + nrm * off
 
 
-def push_out(o, body, gap):
-    """Move vertices that are inside the body, or closer to it than `gap`, out to `gap`."""
+def push_out(o, body, gap, most=0.035):
+    """Move vertices that are inside the body, or closer to it than `gap`, out to `gap` (but never far: a vertex that
+    would have to jump more than `most` is left where it is)."""
     from mathutils.bvhtree import BVHTree
     tree = BVHTree.FromPolygons([v.co for v in body.data.vertices], [p.vertices[:] for p in body.data.polygons])
     for v in o.data.vertices:
         loc, nrm, _, d = tree.find_nearest(v.co)
-        if loc is not None and ((v.co - loc).dot(nrm) < gap):
+        if loc is not None and ((v.co - loc).dot(nrm) < gap) and ((loc + nrm * gap) - v.co).length < most:
             v.co = loc + nrm * gap
 
 
@@ -359,7 +360,7 @@ def upper_robe(i, body):
     sx = B("upperarm_l").head_local.x / 0.192  # shoulder width against the mannequin's
 
     def keep(co, w):
-        if co.z < 0.86 * HS:
+        if co.z < 0.80 * HS:  # tucked into the lower robe at the waist
             return False
         if w.get("head", 0) + w.get("neck_01", 0) > 0.3:
             return False
@@ -380,6 +381,16 @@ def upper_robe(i, body):
     kept = {f for f in bm.faces if all(keep(v.co, {names[g]: w for g, w in v[dl].items()}) for v in f.verts)}
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if f not in kept], context="FACES")
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    # a hemmed border: the cut edge smoothed into a clean line (the faces kept were ragged along it)
+    for _ in range(8):
+        edge = [v for v in bm.verts if v.is_boundary]
+        new = {}
+        for v in edge:
+            nb = [e.other_vert(v) for e in v.link_edges if e.is_boundary]
+            if len(nb) == 2:
+                new[v] = v.co * 0.4 + (nb[0].co + nb[1].co) * 0.3
+        for v, c in new.items():
+            v.co = c
     # a cloth layer a little off the skin, smoothed so it hides the muscles, never sinking back into the body
     offset_onto(bm, body, 0.022)
     for _ in range(2):
@@ -393,6 +404,8 @@ def upper_robe(i, body):
     for g in body.vertex_groups:
         o.vertex_groups.new(name=g.name)
     me.materials.append(SASH)
+    for poly in me.polygons:
+        poly.use_smooth = True
     armature_mod(o, REF)
     return o
 
@@ -400,26 +413,45 @@ def upper_robe(i, body):
 def lower_robe(i, body):
     """A skirt from the waist to the shins, sized to this body, weights taken from it and blended across the legs."""
     pts = [body.matrix_world @ v.co for v in body.data.vertices if not any(n.startswith(ARMS) for n, w in weights(body)(v).items() if w > 0.3)]
-    N, loops = 32, []
+    N, loops = 64, []
     bm = bmesh.new()
     last = (0, 0)
-    for z0 in SKIRT_RINGS:
+    zs = [SKIRT_RINGS[0] + (SKIRT_RINGS[-1] - SKIRT_RINGS[0]) * k / 15 for k in range(16)]
+    meas = []
+    for j, z0 in enumerate(zs):
         z = z0 * HS
         band = [p for p in pts if abs(p.z - z) < 0.035] or pts
         cy = (max(p.y for p in band) + min(p.y for p in band)) / 2
-        rx = max(abs(p.x) for p in band) + 0.015
-        ry = max(abs(p.y - cy) for p in band) + 0.02
-        rx, ry = max(rx, last[0] + 0.003), max(ry, last[1] + 0.002)  # the cloth falls as a bell, never tighter below
-        last = (rx, ry)
+        # tied close at the waist, looser below so it can fall into folds
+        loose = 0.012 if j == 0 else 0.03 + 0.03 * min(1, j / 4)
+        meas.append([max(abs(p.x) for p in band) + loose, max(abs(p.y - cy) for p in band) + loose + 0.005, cy])
+    # the cloth hangs in one smooth bell: smooth the measured rings and never let it narrow below
+    for _ in range(3):
+        meas = [meas[0]] + [[(meas[k - 1][c] + 2 * meas[k][c] + meas[k + 1][c]) / 4 for c in range(3)] for k in range(1, len(meas) - 1)] + [meas[-1]]
+    for k in range(1, len(meas)):
+        meas[k][0] = max(meas[k][0], meas[k - 1][0] + 0.002)
+        meas[k][1] = max(meas[k][1], meas[k - 1][1] + 0.001)
+    for j, z0 in enumerate(zs):
+        z = z0 * HS
+        rx, ry, cy = meas[j]
+        # hanging folds: none at the waist, deepening toward the hem; the cloth is gathered and tucked in at the
+        # front (−y), where a bundle of close pleats falls from the knot
+        u = j / (len(zs) - 1)
+        depth = 0.012 + 0.05 * u ** 1.2
         loop = []
         for k in range(N):
             a = 2 * math.pi * k / N
-            fold = 1 + 0.035 * math.sin(a * 8) * (1.02 - z0)
-            loop.append(bm.verts.new((math.cos(a) * rx * fold, cy + math.sin(a) * ry * fold, z)))
+            front = math.exp(-((math.atan2(math.sin(a + math.pi / 2), math.cos(a + math.pi / 2))) / 0.35) ** 2)
+            fold = (0.55 * math.sin(a * 7 + 0.6) + 0.3 * math.sin(a * 11 + 2.1) + 0.15 * math.sin(a * 17 + 4.0)) * (1 - front)
+            fold += front * 0.9 * math.sin(a * 26)
+            rr = 1 + depth * fold / max(rx, 0.1)
+            loop.append(bm.verts.new((math.cos(a) * rx * rr, cy + math.sin(a) * ry * rr - front * 0.012 * (1 - u), z)))
         loops.append(loop)
     for a_, b_ in zip(loops, loops[1:]):
         for k in range(N):
             bm.faces.new((a_[k], a_[(k + 1) % N], b_[(k + 1) % N], b_[k]))
+    for f in bm.faces:
+        f.smooth = True
     bm.normal_update()
     me = bpy.data.meshes.new(f"Robe_V{i}")
     bm.to_mesh(me)

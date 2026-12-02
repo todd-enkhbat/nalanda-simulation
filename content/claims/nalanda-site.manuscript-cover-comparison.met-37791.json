@@ -1,0 +1,12 @@
+{
+  "id": "claim:nalanda-site.manuscript-cover-comparison.met-37791",
+  "subject": "place:nalanda-site",
+  "property": "comparativeManuscriptCovers",
+  "value": "Protective boards around model palm-leaf bundles draw on regional comparisons.",
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": ["excerpt:met-37791.01"],
+  "alternatives": [],
+  "note": "The object derives from the Kathmandu Valley. It supplies a material analogy. Cord knots, cabinet forms, desk dimensions and room positions are interpretive.",
+  "review": {"state":"draft"}
+}

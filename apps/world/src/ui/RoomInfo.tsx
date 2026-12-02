@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useStore } from "../store";
 import { buildStructures, stateAt } from "../generate/structures";
 import { db, cite } from "../content";
+import { cellAt } from "../sim/rooms";
 import { ME } from "../scene/me";
 import { ACTIVITIES } from "../sim/routine";
 import { ARTIFACTS } from "../scene/Artifacts";
@@ -14,7 +15,7 @@ import { SA_ACT } from "./sa";
  * Where you are standing, what that space was for, what the excavators recorded about it, what is happening there now,
  * and what was found there — on a leaf in the corner. Updates as you walk.
  */
-type Zone = { place: string; name: string; zone: "Cell" | "Verandah" | "Court" | "Shrine" | "Entrance" | "Temple" | "Stūpa" };
+type Zone = { cell?: string; phase?: string; place: string; name: string; zone: "Cell" | "Verandah" | "Court" | "Shrine" | "Entrance" | "Temple" | "Stūpa" };
 const ZONE_TEXT: Record<Zone["zone"], { en: string; sa: string; props: RegExp }> = {
   Cell: { en: "A monk's cell: one door to the verandah, no window, a raised bed recess and wall niches for lamp, pots and books. One or two monks lived in each.", sa: "layanam", props: /cell|niche|bed|couch|fitting/i },
   Verandah: { en: "The verandah ran round the court on pillars; its timber joists sat in beam holes in the wall. Monks studied and walked here out of the sun and rain.", sa: "ālindaḥ", props: /verandah|pillar|floor|stair|beam/i },
@@ -28,7 +29,7 @@ const ZONE_TEXT: Record<Zone["zone"], { en: string; sa: string; props: RegExp }>
 function locate(structures: ReturnType<typeof buildStructures>, year: number): Zone | null {
   const { x, z } = ME.eye;
   for (const s of structures) {
-    const st = stateAt(s, year).state;
+    const st = stateAt(s, year, useStore.getState().dating).state;
     if (st === "absent") continue;
     const r = (s.rot * Math.PI) / 180, dx = x - s.x, dz = z - s.z;
     const lx = dx * Math.cos(r) - dz * Math.sin(r), lz = dx * Math.sin(r) + dz * Math.cos(r);
@@ -36,7 +37,8 @@ function locate(structures: ReturnType<typeof buildStructures>, year: number): Z
       const p = s.plan;
       if (Math.abs(lz) < p.hz && Math.abs(lx) < p.hx) {
         if (Math.abs(lx) < p.court.x && Math.abs(lz) < p.court.z) return { place: s.id, name: s.name, zone: "Court" };
-        if (Math.abs(lx) > p.ring.x + 1.2 || Math.abs(lz) > p.ring.z + 1.2) return { place: s.id, name: s.name, zone: "Cell" };
+        const cell = cellAt(s, lx, ME.eye.y, lz);
+        if (cell) return { place: s.id, name: s.name, zone: "Cell", cell: cell.id, phase: st };
         return { place: s.id, name: s.name, zone: "Verandah" };
       }
       if (lx >= p.hx && lx < p.hx + 12 && Math.abs(lz) < 9) return { place: s.id, name: s.name, zone: "Shrine" };
@@ -64,7 +66,7 @@ export function RoomInfo() {
   useEffect(() => {
     const tick = () => {
       const z = locate(structures, useStore.getState().year);
-      setZone((prev) => (prev?.place === z?.place && prev?.zone === z?.zone ? prev : z));
+      setZone((prev) => (prev?.place === z?.place && prev?.zone === z?.zone && prev?.cell === z?.cell && prev?.phase === z?.phase ? prev : z));
       // what the people in this building are doing now
       const live = (window as any).__live;
       if (z && live?.n) {
@@ -87,14 +89,15 @@ export function RoomInfo() {
   const finds = db.claims.filter((c: any) => c.subject === zone.place && /^finds/.test(c.property)).slice(0, 4);
   const arts = ARTIFACTS.filter((a) => a.place === zone.place);
   return (
-    <aside className="roomleaf">
-      <button className="close" onClick={() => setOpen(!open)} aria-label="Fold">{open ? "–" : "+"}</button>
+    <aside className={open ? "roomleaf" : "roomleaf room-folded"}>
+      <button className="close" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Collapse room notes" : "Open room notes"}>{open ? "–" : "+"}</button>
       <div className="where">
         <b><T en={zone.zone} /></b> <span>· {zone.name.replace(/\s*\(.*\)/, "")}{open ? "" : " · I for more"}</span>
       </div>
       {open && (
         <div className="cols">
           <p>{zt.en}</p>
+          {zone.cell && <p><b>Model room</b> {zone.cell} · generated from the residential plan. Individual occupancy is interpretive.</p>}
           {now.length > 0 && (
             <p className="now"><b><T en="Now" inline />:</b> {now.map(([a, n]) => (lang === "sa" ? <T key={a} en={ACTIVITIES[a as keyof typeof ACTIVITIES].label} sa={SA_ACT[a]} inline /> : `${ACTIVITIES[a as keyof typeof ACTIVITIES].label} (${n})`)).map((el, k) => <span key={k}>{k ? " · " : ""}{el}</span>)}</p>
           )}

@@ -4,20 +4,15 @@ import { useStore } from "../store";
 import { buildStructures, stateAt } from "../generate/structures";
 import { ACTIVITIES, SUBJECTS, sample, type ActivityId, type Sample } from "../sim/routine";
 import { placeRole } from "./places";
-import { CERT_COLOURS } from "../scene/World";
+import { WitnessSchedule } from "./WitnessSchedule";
+import { SourceIndex } from "./SourceIndex";
 
 const tmp: Sample = { pos: new THREE.Vector3(), heading: 0, pose: "hidden", act: "sleep", walkPhase: 0 };
-
-/** The day, as the sources describe it (clock hours approximate; Yijing counts 4 day-hours by water-clock). */
-const TIMETABLE: [string, ActivityId][] = [
-  ["before dawn", "lastWatch"], ["dawn: drum at the gate; ghaṇṭī", "bathing"], ["forenoon", "forenoonLecture"], ["forenoon", "imageBathing"],
-  ["before noon (noon drum and conch end it)", "meal"], ["afternoon", "afternoonLecture"], ["afternoon", "debate"],
-  ["late afternoon → twilight", "procession"], ["evening", "chanting"], ["first watch", "firstWatch"], ["middle watch", "sleep"],
-];
 
 export function Guide() {
   const open = useStore((s) => s.guide);
   const setGuide = useStore((s) => s.setGuide);
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const goTo = useStore((s) => s.goTo);
   const select = useStore((s) => s.select);
@@ -34,24 +29,18 @@ export function Guide() {
     return () => clearInterval(t);
   }, [open]);
   if (!open) return null;
-  const places = buildStructures().filter((s) => stateAt(s, year).state !== "absent");
+  const places = buildStructures().filter((s) => stateAt(s, year, dating).state !== "absent");
   return (
     <aside className="card guide">
       <button className="close" onClick={() => setGuide(false)} aria-label="Close">×</button>
       <h2>Guide to Nālandā</h2>
       <div className="sub">What is happening now, the day's order, and what each place was for.</div>
+      <SourceIndex />
       <h3>Happening now</h3>
       {counts.map(([a, n]) => (
         <div key={a} className="row-line"><span>{ACTIVITIES[a].label}</span><b>{n}</b></div>
       ))}
-      <h3>The day</h3>
-      {TIMETABLE.map(([when, a], i) => (
-        <div key={i} className="claim">
-          <div className="claim-head"><span className="value">{when}</span> <span>{ACTIVITIES[a].label}</span>
-            <span className="badge" style={{ background: CERT_COLOURS[ACTIVITIES[a].certainty] }}>{ACTIVITIES[a].certainty}</span></div>
-          <div className="note">{ACTIVITIES[a].evidence}</div>
-        </div>
-      ))}
+      <WitnessSchedule year={year} />
       <h3>Places in {year < 0 ? `${-year} BCE` : `${year} CE`}</h3>
       {places.map((s) => {
         const r = placeRole(s.id);

@@ -1,7 +1,8 @@
-import { useEffect, useMemo } from "react";
+import { Suspense, useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { makeSlot, wear, MODEL_H } from "./Crowd";
+import { makeSlot, wear, MODEL_H, usePeopleModel } from "./Crowd";
+import { Safe } from "./Safe";
 import { ME } from "./me";
 import { useStore } from "../store";
 
@@ -13,21 +14,25 @@ const EYE = 1.6;
 export function Avatar() {
   const view = useStore((s) => s.view);
   const flying = useStore((s) => s.flying);
+  if (view !== "third" || flying) return null;
+  return <Safe name="student avatar"><Suspense fallback={null}><WalkingAvatar /></Suspense></Safe>;
+}
+
+function WalkingAvatar() {
+  const gltf = usePeopleModel();
   const slot = useMemo(() => {
-    const s = makeSlot();
+    const s = makeSlot(gltf);
     s.mats.Robe?.color.set("#b5651d");
     s.mats.Sash?.color.set("#9c4f17");
     wear(s, 1, new THREE.Color("#7a5136"), false, true);
     s.root.scale.setScalar(1.6 / MODEL_H);
     s.root.traverse((o) => { o.userData.people = false; o.userData.me = true; });
     return s;
-  }, []);
+  }, [gltf]);
   useEffect(() => () => { slot.mixer.stopAllAction(); }, [slot]);
   const heading = useMemo(() => ({ v: 0, clip: "" }), []);
   useFrame((_, dt) => {
-    const show = view === "third" && !flying;
-    slot.root.visible = show;
-    if (!show) return;
+    slot.root.visible = true;
     slot.root.position.set(ME.eye.x, ME.eye.y - EYE, ME.eye.z);
     // turn smoothly toward the direction of travel
     const d = Math.atan2(Math.sin(ME.heading - heading.v), Math.cos(ME.heading - heading.v));

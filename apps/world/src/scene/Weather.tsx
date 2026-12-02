@@ -1,9 +1,16 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
+import { sunVector } from "@nalanda/timeline";
 import { Stars } from "@react-three/drei";
 import { useStore } from "../store";
 import { weatherAt } from "../sim/weather";
+
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function subscribeMotion(change: () => void) {
+  motion.addEventListener("change",change);
+  return () => motion.removeEventListener("change",change);
+}
 
 /** Cloud dome, rain, lightning and stars, driven by the weather model and the clock. */
 export function WeatherFx() {
@@ -11,13 +18,14 @@ export function WeatherFx() {
   const hour = useStore((s) => s.hour);
   const kind = useStore((s) => s.weather);
   const w = weatherAt(day, hour, kind);
-  const night = hour < 5.2 || hour > 19;
+  const reduceMotion = useSyncExternalStore(subscribeMotion, () => motion.matches);
+  const darkness = 1 - THREE.MathUtils.smoothstep(sunVector(day, hour).y, -0.22, -0.09);
   return (
     <>
       <CloudDome cover={w.cloud} dark={w.rain} />
       {w.rain > 0.02 && <Rain amount={w.rain} />}
-      {w.storm && <Lightning />}
-      {night && w.cloud < 0.7 && <Stars radius={1800} depth={200} count={9000} factor={22} saturation={0.15} fade speed={0.2} />}
+      {w.storm && !reduceMotion && <Lightning />}
+      {darkness > 0 && w.cloud < 0.7 && <Stars radius={1800} depth={200} count={9000} factor={8 * darkness} saturation={0.15} fade speed={reduceMotion ? 0 : 0.15} />}
       <MilkyWay cover={w.cloud} />
     </>
   );

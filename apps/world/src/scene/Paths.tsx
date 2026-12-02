@@ -102,10 +102,11 @@ export function ribbon(lines: PathLine[]) {
 }
 
 export function Paths({ structures }: { structures: Structure[] }) {
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const mode = useStore((s) => s.mode);
-  const y5 = Math.round(year / 5);
-  const geo = useMemo(() => ribbon(buildPaths(structures, y5 * 5)), [structures, y5]);
+  const lines = buildPaths(structures, year, dating);
+  const geo = useMemo(() => ribbon(lines), [lines]);
   // after the abandonment the paths grass over
   const gone = year > 1250 && year < 1900;
   return <mesh geometry={geo} material={pathMaterial()} receiveShadow renderOrder={1} visible={mode !== "plan" && !gone} />;

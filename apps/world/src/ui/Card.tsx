@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { Claim } from "@nalanda/schema";
 import { claimsAbout } from "@nalanda/timeline";
+import { ClaimLink } from "./ClaimLink";
 import { db, cite } from "../content";
 import { useStore } from "../store";
 import { BUILT } from "../generate/chronology";
@@ -20,7 +21,7 @@ const label = (p: string) => p.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c
 
 function ClaimRow({ c, used }: { c: Claim; used: boolean }) {
   return (
-    <div className="claim">
+    <div className="claim" id={c.id}>
       <div className="claim-head">
         <span className="badge" style={{ background: CERT_COLOURS[c.certainty] }}>{c.certainty}</span>
         {c.status !== "accepted" && <span className={`badge status-${c.status}`}>{c.status}</span>}
@@ -41,6 +42,7 @@ function ClaimRow({ c, used }: { c: Claim; used: boolean }) {
           </details>
         );
       })}
+      <ClaimLink claim={c.id} place={c.subject}/>
       {c.alternatives.length > 0 && (
         <div className="alts">
           Alternatives:{" "}

@@ -1,52 +1,77 @@
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "../store";
-import { ACTIVITIES, ROLE_LABEL, sample, type Sample } from "../sim/routine";
-import { CERT_COLOURS } from "../scene/World";
+import { useVisit } from "../sim/visit";
+import { getResidentWorld, LIVE } from "../scene/People";
 import { db } from "../content";
-import * as THREE from "three";
+import { ActivityEvidence } from "./ActivityEvidence";
+import { ACTIVITIES, type ActivityId } from "../sim/activities";
+import { describeNext, nextActivity, residentNames, residentReply, useEncounter } from "../sim/encounter";
 import { lineFor } from "../sim/speech";
 
-const tmp: Sample = { pos: new THREE.Vector3(), heading: 0, pose: "hidden", act: "sleep", walkPhase: 0 };
+function closeEncounter() {
+  useStore.getState().setPerson(null);
+  requestAnimationFrame(() => {
+    const target = document.querySelector<HTMLButtonElement>(".meet-resident") ?? document.querySelector<HTMLButtonElement>("#walk:not([hidden])") ?? document.querySelector<HTMLButtonElement>(".mast-date");
+    target?.focus({preventScroll:true});
+  });
+}
 
-/** Who is this, and what are they doing now — with the evidence for the activity. */
 export function PersonCard() {
-  const person = useStore((s) => s.person);
-  const hour = useStore((s) => s.hour);
-  const setPerson = useStore((s) => s.setPerson);
-  const world = (window as any).__people;
-  if (person === null || !world) return null;
-  const a = world.agents[person];
-  if (!a) return null;
-  sample(a, hour, tmp);
-  const act = ACTIVITIES[tmp.act];
-  const home = a.home === "village:baragaon" ? "Baragaon, a village that supplies the monastery" : db.places.get(a.home)?.names?.en ?? a.home;
-  return (
-    <aside className="card person">
-      <button className="close" onClick={() => setPerson(null)} aria-label="Close">×</button>
-      <h2>{ROLE_LABEL[a.role as keyof typeof ROLE_LABEL]}</h2>
-      <div className="sub">Lives in {home} · an illustrative person, not a named individual</div>
-      <h3>Now</h3>
-      <div className="claim">
-        <div className="claim-head">
-          <span className="value">{act.label}</span>
-          <span className="badge" style={{ background: CERT_COLOURS[act.certainty] }}>{act.certainty}</span>
-        </div>
-        <div className="note">{act.evidence}</div>
-      </div>
-      {(() => {
-        const line = lineFor(a, tmp.act, performance.now() / 1000) ?? lineFor({ ...a, id: a.id + 1 }, tmp.act, performance.now() / 1000);
-        return line ? (<><h3>Saying</h3><div className="claim"><div className="claim-head"><span className="value">“{line.text}”</span>
-          <span className="badge" style={{ background: CERT_COLOURS[line.cert] }}>{line.cert}</span></div><div className="note">{line.src}</div></div></>) : null;
-      })()}
-      {a.role === "upadhyaya" && (() => {
-        const pp = world.pulpits.reduce((b: any, q: any) => (q.pos.distanceTo(tmp.pos) < b.pos.distanceTo(tmp.pos) ? q : b), world.pulpits[0]);
-        return pp ? (<><h3>Teaching</h3><div className="note">{pp.subject} <i>(illustrative: the subject is attested in the curriculum; which pulpit taught it is not)</i></div></>) : null;
-      })()}
-      <h3>Dress</h3>
-      <div className="note">
-        {a.lay
-          ? "White lay cloth (analogy with contemporary sculpture and painting)."
-          : "Kāṣāya robes in ochre to maroon; inside the monastery 'robe bands need not be worn; shoulder need not be bared' (Yijing, analogy); shaven head."}
-      </div>
-    </aside>
-  );
+  const id = useStore(s => s.person);
+  return id === null ? null : <Conversation key={id} id={id}/>;
+}
+
+function Conversation({id}: { id: number }) {
+  const year = useStore(s => s.year);
+  const second = useStore(s => Math.floor(s.hour * 3600));
+  const residents = useVisit(s => s.residents);
+  const canSpeak = useEncounter(s => s.canSpeak);
+  const [answer, setAnswer] = useState<{question:"task" | "next"; text:string} | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const world = getResidentWorld();
+  const agent = world?.agents[id];
+  const activity = LIVE.act[id] as ActivityId | undefined;
+  useEffect(() => {
+    heading.current?.focus({preventScroll:true});
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); closeEncounter(); }
+    };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, []);
+  if (!agent || !activity || !world) return null;
+  const home = agent.home === "village:baragaon" ? "Baragaon" : db.places.get(agent.home)?.names.en ?? agent.home;
+  const shortHome = home.split(" (")[0];
+  const role = residentNames[agent.role];
+  const identity = `${role} · ${shortHome} · resident ${agent.id + 1} (${year} CE)`;
+  function askNext() {
+    const next = nextActivity(agent!, useStore.getState().hour, activity!, world!);
+    setAnswer({question:"next",text:describeNext(next)});
+  }
+  const line = lineFor(agent, activity, second, !!LIVE.greeting[id]);
+  const pulpit = agent.role === "upadhyaya" ? world.pulpits.filter(p => p.home === agent.home)
+    .sort((a,b) => Math.hypot(a.pos.x-LIVE.x[id],a.pos.z-LIVE.z[id]) - Math.hypot(b.pos.x-LIVE.x[id],b.pos.z-LIVE.z[id]))[0] : null;
+  return <aside className="resident-card" role="dialog" aria-labelledby="resident-name">
+    <div className="resident-head">
+      <div><p>{shortHome} · {year} CE</p><h2 ref={heading} tabIndex={-1} id="resident-name">{role}</h2></div>
+      <button className="resident-close" aria-label="Close resident conversation" onClick={closeEncounter}>×</button>
+    </div>
+    <p className="resident-task">{ACTIVITIES[activity].label}</p>
+    {canSpeak ? <div className="resident-questions" aria-label="Ask the resident">
+      <button aria-pressed={answer?.question === "task"} onClick={() => setAnswer({question:"task",text:residentReply(activity)})}>What are you doing?</button>
+      <button aria-pressed={answer?.question === "next"} onClick={askNext}>Where are you going next?</button>
+    </div> : <p className="resident-note">Walk within speaking distance to ask a question.</p>}
+    <div aria-live="polite">{answer && <blockquote className="resident-answer">{answer.text}<footer>Dialogue written for this visit</footer></blockquote>}</div>
+    <div className="resident-actions">
+      <button onClick={() => { useVisit.setState({following:null}); useEncounter.setState({tracking:id,metres:-1}); closeEncounter(); }}>Keep this resident in sight</button>
+      <button disabled={residents.includes(identity)} onClick={() => useVisit.setState(s => ({ residents:[...new Set([...s.residents,identity])] }))}>{residents.includes(identity) ? "Saved to journal" : "Remember resident"}</button>
+    </div>
+    <details className="resident-evidence"><summary>Evidence for this encounter</summary>
+      <p>This resident’s identity, schedule and words are reconstructed. The source below describes the underlying practice.</p>
+      <ActivityEvidence id={activity} year={year} role={agent.role}/>
+      {line && <p><em>{line.form === "action" ? "Modeled action" : "Overheard in the scene"}</em> · {line.text}<br/>{line.src}</p>}
+      {pulpit && <p><em>Teaching seat</em> · {pulpit.subject}. The model assigns this subject to the seat.</p>}
+      <p><em>Dress</em> · {agent.lay ? "White cloth, modeled by analogy with contemporary art." : "Ochre to maroon kāṣāya robes, with variation in how residents cover the shoulder."}</p>
+    </details>
+  </aside>;
 }

@@ -1,0 +1,20 @@
+{
+  "id": "source:tsadra-bca-verse",
+  "type": "book",
+  "citation": {
+    "title": "Bodhicaryāvatāra, verse 10.55, parallel readings",
+    "year": "modern online edition",
+    "publisher": "Tsadra Foundation, Bodhicitta Resource Hub",
+    "url": "https://bodhicitta.tsadra.org/index.php/BCA_10.55"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "unknown",
+    "allowed": "short-quotes"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://bodhicitta.tsadra.org/index.php/BCA_10.55"
+  },
+  "notes": "The Standard Tibetan panel identifies the 1990 Si khron mi rigs dpe skrun khang edition and gives the parallel Degé Tengyur record D3871. This excerpt uses that panel. Published English translations and recordings have separate rights."
+}

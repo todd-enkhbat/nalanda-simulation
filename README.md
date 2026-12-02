@@ -1,12 +1,16 @@
 # Walk Nālandā (nalanda-simulation)
 
-A time-scrubbable, walkable, populated reconstruction of Nālandā Mahāvihāra in the browser, where every wall, person and line of dialogue is generated from a single evidence database and shows how certain it is.
+A walkable browser reconstruction of Nālandā Mahāvihāra. Follow a pupil through a day around 680 CE, study an argument, and return to the same viewpoint during excavation. The research workspace connects reconstructed buildings, activities and teaching materials to their sources.
 
 Unofficial student project.
 
 ## Status
 
-First playable build: a walkable site generated from the evidence database, with a year slider (380 CE → today), real sun position, Reconstruction / Evidence / Plan views and a source card for every structure. Building dimensions come from the excavation reports; building **positions are placeholders** until the ASI plans are traced.
+The world opens at the north entrance to Temple 3 at 12:37 in 680 CE. Approach a resident, press **T** to speak and follow their round up to the shrine. In Dharmagañja, the translators’ table lets you compare a Sanskrit verse with its Tibetan reading and trace the account of its revision.
+
+Walk from your cell to the western pool and on to the teaching verandah, enter the Dharmagañja manuscript room, or open the historical date to explore nine dated campus views. The demonstration also includes a six-stop student day and a stratigraphic comparison at Monastery 4. The site model uses local metres, excavated dimensions where available, and mapped ruin outlines. Building identification, room layouts and dating vary in confidence. Open **Research → Campus coverage** to inspect an individual structure.
+
+![A pupil and teacher in the west verandah of Monastery 4, rendered in the walkable 680 CE scene.](docs/media/nalanda-lesson.png)
 
 ## Run it
 
@@ -19,7 +23,10 @@ npm test           # unit tests
 
 ## Docs
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — the system design: evidence model, time system, rendering, NPCs, pipeline, shipping
+- [Matched before-and-after photographs of the walk and masonry](docs/media/walk-comparison/index.html)
+- [Professor demonstration](docs/PRESENTATION.md) with launch instructions, a six-minute route and offline rehearsal
+- [Reconstruction methods](docs/RECONSTRUCTION_METHOD.md) with archaeological, textual and material decisions
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) with the evidence model, time system, rendering and population
 - [docs/EVIDENCE_LIBRARY.md](docs/EVIDENCE_LIBRARY.md) — how sources become claims; reading list for CLIO
 - [docs/STACK.md](docs/STACK.md) — what to install and download
 - [packages/schema/src/index.ts](packages/schema/src/index.ts) — the content schema (Zod)

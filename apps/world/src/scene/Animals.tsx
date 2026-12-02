@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
-import { terrain, outsideSite, pondAt, padDist } from "./terrain";
+import { meshHeight, outsideSite, pondAt, padDist } from "./terrain";
 import { useStore } from "../store";
 
 /**
@@ -13,8 +13,10 @@ import { useStore } from "../store";
  */
 const load = (n: string) => new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}animals/${n}.glb`);
 type G = Awaited<ReturnType<typeof load>>;
-let models: { zebu: G; dog: G; kite: G } | null = null;
-const ready = Promise.all([load("zebu"), load("dog"), load("kite")]).then(([zebu, dog, kite]) => (models = { zebu, dog, kite }));
+type AnimalModels = { zebu:G; dog:G; kite:G };
+const ready = Promise.all([load("zebu"), load("dog"), load("kite")])
+  .then(([zebu, dog, kite]) => ({ zebu, dog, kite }))
+  .catch(error => { console.warn("Animal models could not be loaded", error); return null; });
 
 type Beast = {
   root: THREE.Object3D; mixer: THREE.AnimationMixer; walk: THREE.AnimationAction; idle: THREE.AnimationAction;
@@ -36,13 +38,16 @@ function make(g: G, length: number, walkName: RegExp, idleName: RegExp, pos: THR
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
 export function Animals() {
-  const [ok, setOk] = useState(!!models);
-  useEffect(() => { if (!ok) ready.then(() => setOk(true)); }, [ok]);
-  return ok ? <Herds /> : null;
+  const [models, setModels] = useState<AnimalModels | null>(null);
+  useEffect(() => {
+    let active = true;
+    ready.then(loaded => { if (active) setModels(loaded); });
+    return () => { active = false; };
+  }, []);
+  return models ? <Herds {...models} /> : null;
 }
 
-function Herds() {
-  const { zebu, dog, kite } = models!;
+function Herds({ zebu, dog, kite }: AnimalModels) {
   const mode = useStore((s) => s.mode);
   const beasts = useMemo(() => {
     const out: Beast[] = [];
@@ -60,7 +65,7 @@ function Herds() {
       out.push(make(dog, 0.95, /Walk/, /Idle/, pick(), 1.1, pick));
     }
     return out;
-  }, []);
+  }, [zebu, dog]);
   const kites = useMemo(() => Array.from({ length: 6 }, (_, i) => {
     const root = SkeletonUtils.clone(kite.scene);
     const bb = new THREE.Box3().setFromObject(root), size = bb.getSize(new THREE.Vector3());
@@ -70,7 +75,7 @@ function Herds() {
     const fly = mixer.clipAction(kite.animations.find((a) => /Fly/.test(a.name)) ?? kite.animations[0]);
     fly.play(); fly.time = Math.random(); fly.timeScale = 0.35; // mostly soaring
     return { root, mixer, c: new THREE.Vector3(rnd(-120, 160), rnd(45, 90), rnd(-450, 60)), r: rnd(40, 110), w: rnd(0.08, 0.16) * (i % 2 ? 1 : -1), ph: rnd(0, 6.28) };
-  }), []);
+  }), [kite]);
   if (import.meta.env.DEV) (window as any).__animals = beasts;
   useFrame(({ clock }, dt) => {
     const t = clock.elapsedTime;
@@ -87,7 +92,7 @@ function Herds() {
       } else if ((b.wait -= dt) <= 0) {
         b.goal.copy(b.pick()); b.walking = true; b.idle.fadeOut(0.4); b.walk.reset().fadeIn(0.4).play();
       }
-      b.root.position.set(b.pos.x, terrain(b.pos.x, b.pos.z), b.pos.z);
+      b.root.position.set(b.pos.x, meshHeight(b.pos.x, b.pos.z), b.pos.z);
       b.root.rotation.y = b.heading;
       b.mixer.update(dt);
     }

@@ -1,8 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { VILLAGES, pondAt } from "./terrain";
-import { groundHeight } from "./Distant";
+import { VILLAGES, pondAt, meshHeight } from "./terrain";
 import { useStore } from "../store";
 
 /**
@@ -47,7 +46,15 @@ export function Villages() {
         const x = v.x + Math.cos(lane) * along - Math.sin(lane) * off, z = v.z + Math.sin(lane) * along + Math.cos(lane) * off;
         if (pondAt(x, z)) continue;
         const s = 0.8 + r() * 0.5;
-        houses.push(m().compose(new THREE.Vector3(x, groundHeight(x, z) - 0.05, z), q.setFromAxisAngle(Y, -lane + (off > 0 ? Math.PI : 0)), new THREE.Vector3(s, 0.9 + r() * 0.2, s)));
+        const angle = -lane + (off > 0 ? Math.PI : 0);
+        // Seat the broad plinth at its lowest footprint contact on sloping ground.
+        let baseY = meshHeight(x,z);
+        for (const lx of [-2.3 * s, 0, 2.3 * s]) for (const lz of [-1.8 * s, 0, 1.8 * s]) {
+          const sx = x + lx * Math.cos(angle) + lz * Math.sin(angle);
+          const sz = z - lx * Math.sin(angle) + lz * Math.cos(angle);
+          baseY = Math.min(baseY,meshHeight(sx,sz));
+        }
+        houses.push(m().compose(new THREE.Vector3(x, baseY - 0.04, z), q.setFromAxisAngle(Y, angle), new THREE.Vector3(s, 0.9 + r() * 0.2, s)));
       }
       // groves round the village
       for (let i = 0; i < v.size * 3; i++) {
@@ -55,12 +62,12 @@ export function Villages() {
         const x = v.x + Math.cos(a) * d, z = v.z + Math.sin(a) * d;
         if (pondAt(x, z)) continue;
         const s = 0.7 + r() * 0.8;
-        (r() < 0.25 ? palms : trees).push(m().compose(new THREE.Vector3(x, groundHeight(x, z) - 0.1, z), q.setFromAxisAngle(Y, r() * 6.28), new THREE.Vector3(s, s, s)));
+        (r() < 0.25 ? palms : trees).push(m().compose(new THREE.Vector3(x, meshHeight(x, z) - 0.1, z), q.setFromAxisAngle(Y, r() * 6.28), new THREE.Vector3(s, s, s)));
       }
       // threshing floors: smooth plastered circles at the edge of the fields
       for (let i = 0; i < 2; i++) {
         const a = r() * 6.28, x = v.x + Math.cos(a) * (R + 30), z = v.z + Math.sin(a) * (R + 30);
-        floors.push(m().compose(new THREE.Vector3(x, groundHeight(x, z) + 0.03, z), q.identity(), new THREE.Vector3(1, 1, 1)));
+        floors.push(m().compose(new THREE.Vector3(x, meshHeight(x, z) + 0.03, z), q.identity(), new THREE.Vector3(1, 1, 1)));
       }
     });
     // tree lines and groves across the plain out to ~4.5 km (grove pattern from noise, densest round villages), so the
@@ -78,7 +85,7 @@ export function Villages() {
       if (!nearV && g < 0.6) continue;
       if (pondAt(x, z)) continue;
       const s = 0.9 + r() * 1.2;
-      far.push(m().compose(new THREE.Vector3(x, groundHeight(x, z) - 0.2, z), q.setFromAxisAngle(Y, r() * 6.28), new THREE.Vector3(s, s * (0.8 + r() * 0.5), s)));
+      far.push(m().compose(new THREE.Vector3(x, meshHeight(x, z) - 0.2, z), q.setFromAxisAngle(Y, r() * 6.28), new THREE.Vector3(s, s * (0.8 + r() * 0.5), s)));
     }
     return { houses, trees, palms, floors, far };
   }, []);
@@ -86,12 +93,12 @@ export function Villages() {
     const h = houseGeo();
     const blobs: THREE.BufferGeometry[] = [];
     const r = rng(41);
-    for (let i = 0; i < 9; i++) { const a = r() * 6.28, d = r() * 3.4; blobs.push(new THREE.IcosahedronGeometry(2 + r() * 1.3, 1).translate(Math.cos(a) * d, 5 + (3.4 - d) * 0.6 + r(), Math.sin(a) * d).toNonIndexed()); }
+    for (let i = 0; i < 9; i++) { const a = r() * 6.28, d = r() * 3.4; blobs.push(new THREE.IcosahedronGeometry(2 + r() * 1.3, 1).translate(Math.cos(a) * d, 5 + (3.4 - d) * 0.6 + r(), Math.sin(a) * d)); }
     const crown = mergeGeometries(blobs)!; crown.computeVertexNormals();
     const trunk = new THREE.CylinderGeometry(0.3, 0.5, 4.5, 6).translate(0, 2.25, 0);
     const palm = mergeGeometries([new THREE.CylinderGeometry(0.2, 0.3, 11, 6).translate(0, 5.5, 0).toNonIndexed(),
       ...Array.from({ length: 10 }, (_, i) => new THREE.ConeGeometry(0.7, 3.6, 3).rotateZ(Math.PI / 2.3).translate(1.7, 10.9, 0).rotateY((i / 10) * 6.28).toNonIndexed())])!;
-    const farCrown = mergeGeometries([new THREE.IcosahedronGeometry(3.6, 0).scale(1, 0.85, 1).translate(0, 5.5, 0).toNonIndexed(), new THREE.IcosahedronGeometry(2.6, 0).translate(1.8, 6.6, 0.6).toNonIndexed(), new THREE.CylinderGeometry(0.4, 0.6, 3, 5).translate(0, 1.5, 0).toNonIndexed()])!;
+    const farCrown = mergeGeometries([new THREE.IcosahedronGeometry(3.6, 0).scale(1, 0.85, 1).translate(0, 5.5, 0), new THREE.IcosahedronGeometry(2.6, 0).translate(1.8, 6.6, 0.6), new THREE.CylinderGeometry(0.4, 0.6, 3, 5).translate(0, 1.5, 0).toNonIndexed()])!;
     farCrown.computeVertexNormals();
     return { ...h, crown, trunk, palm, farCrown, floor: new THREE.CircleGeometry(5, 24).rotateX(-Math.PI / 2) };
   }, []);

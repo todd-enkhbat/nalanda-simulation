@@ -1,0 +1,21 @@
+{
+  "id": "claim:nalanda-site.monastery-endowment.sastri-1942-epigraphy",
+  "subject": "place:nalanda-site",
+  "property": "endowment",
+  "value": {
+    "commissionedBy": "Bālaputradeva of Suvarṇadvīpa",
+    "endowedBy": "Devapāla",
+    "grant": "Revenues of five villages for the community, writing texts, and upkeep."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:sastri-1942-epigraphy.03",
+    "excerpt:asi-ar-1926-27.26"
+  ],
+  "alternatives": [],
+  "note": "The charter names the patron and the donor. Its reported discovery in Monastery 1 supplies a findspot. The architectural identification remains uncertain. The timeline uses 850 CE as a representative ninth-century year.",
+  "review": {
+    "state": "draft"
+  }
+}

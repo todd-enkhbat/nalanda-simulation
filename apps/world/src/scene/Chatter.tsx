@@ -1,77 +1,149 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Html } from "@react-three/drei";
-import { useFrame, useThree } from "@react-three/fiber";
-import { sample, type Sample } from "../sim/routine";
-import { GREETING, lineFor, type Line } from "../sim/speech";
+import { useFrame } from "@react-three/fiber";
+import { getResidentWorld, LIVE } from "./People";
+import type { ActivityId } from "../sim/activities";
+import { lineFor, type Line } from "../sim/speech";
 import { useStore } from "../store";
+import { siddham } from "../ui/sa";
 import { ME } from "./me";
 
-const tmp: Sample = { pos: new THREE.Vector3(), heading: 0, pose: "hidden", act: "sleep", walkPhase: 0 };
-const MAX = 4, RANGE = 14;
+const MAX = 4,
+  RANGE = 14;
+const forms = {
+  dialogue: "Composed dialogue",
+  reading: "Text reading",
+  action: "Modeled action",
+};
+interface Speaker {
+  i: number;
+  line: Line;
+  distance: number;
+}
 
-/** Speech bubbles over the few nearest people who are talking: quotations from the curriculum, chants, greetings. */
 export function Chatter() {
-  const camera = useThree((s) => s.camera);
   const show = useStore((s) => s.labels);
-  const [said, setSaid] = useState<{ i: number; line: Line }[]>([]);
+  const lang = useStore((s) => s.lang);
+  const [said, setSaid] = useState<Speaker[]>([]);
   const groups = useRef<(THREE.Group | null)[]>([]);
-  const greeted = useRef(new Map<number, number>());
 
   useEffect(() => {
     const tick = () => {
-      const w = (window as any).__people;
-      if (!w) return;
-      const hour = useStore.getState().hour, t = performance.now() / 1000;
-      const out: { i: number; line: Line; d: number }[] = [];
-      w.agents.forEach((a: any, i: number) => {
-        sample(a, hour, tmp);
-        if (tmp.pose === "hidden") return;
-        const d = Math.hypot(tmp.pos.x - ME.eye.x, tmp.pos.z - ME.eye.z);
-        if (d > RANGE || Math.abs(ME.eye.y - 1.6 - tmp.pos.y) > 3) return;
-        // a greeting when you come close (once per approach)
-        const g = greeted.current.get(i);
-        if (d < 2.6 && tmp.act !== "lastWatch" && tmp.act !== "firstWatch" && (g === undefined || t - g > 40)) greeted.current.set(i, t);
-        if (g !== undefined && t - g < 3.5) { out.push({ i, line: GREETING[i % GREETING.length], d: 0 }); return; }
-        const line = lineFor(a, tmp.act, t);
-        if (line) out.push({ i, line, d });
-      });
-      out.sort((p, q) => p.d - q.d);
-      setSaid(out.slice(0, MAX));
-      // the nearest speaker as a subtitle on a leaf (used when floating labels are off)
-      const top = out[0];
-      const role = top ? (w.agents[top.i].role as string) : "";
+      const world = getResidentWorld();
+      const second = Math.floor(useStore.getState().hour * 3600);
+      const out: Speaker[] = [];
+      // Use the activity, gesture and position that the resident animation actually displayed.
+      if (world && world.agents.length === LIVE.n) {
+        for (let i = 0; i < LIVE.n; i++) {
+          if (
+            LIVE.pose[i] === "hidden" ||
+            Math.abs(ME.eye.y - 1.6 - LIVE.y[i]) > 3
+          )
+            continue;
+          const distance = Math.hypot(
+            LIVE.x[i] - ME.eye.x,
+            LIVE.z[i] - ME.eye.z,
+          );
+          if (distance > RANGE) continue;
+          const line = lineFor(
+            world.agents[i],
+            LIVE.act[i] as ActivityId,
+            second,
+            !!LIVE.greeting[i],
+          );
+          if (line) out.push({ i, line, distance });
+        }
+      }
+      out.sort((a, b) => a.distance - b.distance);
+      const nearest = out.slice(0, MAX);
+      setSaid((current) =>
+        current.length === nearest.length &&
+        current.every(
+          (old, i) => old.i === nearest[i].i && old.line === nearest[i].line,
+        )
+          ? current
+          : nearest,
+      );
+      const first = out.find((speaker) => speaker.line.form !== "action");
+      const next =
+        first && world
+          ? {
+              who: world.agents[first.i].role,
+              text: first.line.text,
+              sa: first.line.sa,
+              src: first.line.src,
+            }
+          : null;
       const prev = useStore.getState().subtitle;
-      const next = top ? { who: role, text: top.line.text, sa: top.line.sa, src: top.line.src } : null;
-      if ((prev?.text ?? "") !== (next?.text ?? "")) useStore.setState({ subtitle: next });
+      if (
+        prev?.who !== next?.who ||
+        prev?.text !== next?.text ||
+        prev?.src !== next?.src ||
+        prev?.sa !== next?.sa
+      )
+        useStore.setState({ subtitle: next });
     };
     tick();
     const h = setInterval(tick, 700);
-    return () => clearInterval(h);
-  }, [camera]);
+    return () => {
+      clearInterval(h);
+      useStore.setState({ subtitle: null });
+    };
+  }, []);
 
   useFrame(() => {
-    const w = (window as any).__people;
-    if (!w) return;
-    const hour = useStore.getState().hour;
-    said.forEach((s, k) => {
-      const g = groups.current[k];
+    if (!show) return;
+    const world = getResidentWorld();
+    said.forEach((speaker, k) => {
+      const g = groups.current[k],
+        i = speaker.i;
       if (!g) return;
-      sample(w.agents[s.i], hour, tmp);
-      g.position.set(tmp.pos.x, tmp.pos.y + (tmp.pose === "sit" ? 1.35 : 1.95) * w.agents[s.i].height, tmp.pos.z);
+      const agent = world?.agents[i];
+      g.visible = !!agent && i < LIVE.n && LIVE.pose[i] !== "hidden";
+      if (g.visible && agent)
+        g.position.set(
+          LIVE.x[i],
+          LIVE.y[i] + (LIVE.pose[i] === "sit" ? 1.35 : 1.95) * agent.height,
+          LIVE.z[i],
+        );
     });
   });
 
   if (!show) return null;
   return (
     <>
-      {/* fixed slots so the HTML overlays are not remounted as speakers change */}
       {Array.from({ length: MAX }, (_, k) => {
         const s = said[k];
         return (
-          <group key={k} ref={(g) => { groups.current[k] = g; }} visible={!!s}>
-            <Html center zIndexRange={[6, 0]} style={{ pointerEvents: "none", display: s ? "block" : "none" }}>
-              <div className="bubble" key={s?.line.text} title={s?.line.src}>{s?.line.text}</div>
+          <group
+            key={k}
+            ref={(g) => {
+              groups.current[k] = g;
+            }}
+            visible={!!s}
+          >
+            <Html
+              center
+              zIndexRange={[6, 0]}
+              style={{ pointerEvents: "none", display: s ? "block" : "none" }}
+            >
+              {s && (
+                <div className="bubble" key={s.line.text} title={s.line.src}>
+                  <small style={{ display: "block", fontSize: "0.7em" }}>
+                    {forms[s.line.form]}
+                  </small>
+                  {lang === "sa" && s.line.sa ? (
+                    <span lang="sa">
+                      <span className="sid">{siddham(s.line.sa)}</span>
+                      <br />
+                      <span lang="sa-Latn">{s.line.sa}</span>
+                    </span>
+                  ) : (
+                    s.line.text
+                  )}
+                </div>
+              )}
             </Html>
           </group>
         );

@@ -1,0 +1,45 @@
+.library-tradition figure {
+  margin: 1rem 0 .65rem;
+  border: 1px solid #baa88b;
+  background: #eee5d4;
+  color: #453526;
+}
+.library-model {
+  position: relative;
+  height: 178px;
+  overflow: hidden;
+  background-image: linear-gradient(#947f5f24 1px, transparent 1px);
+  background-size: 100% 14px;
+}
+.library-plane {
+  position: absolute;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  box-sizing: border-box;
+  background: #cfab7e;
+  border: 1.5px solid #604935;
+  box-shadow: 3px 3px #8f654a;
+  transform: translateX(-50%) matrix(.96,.34,-.96,.34,0,0);
+  transform-origin: center bottom;
+}
+.library-unknown {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  padding: .3rem 1.2rem;
+  color: #745c41;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  background: #eee5d4;
+  font-size: 2rem;
+}
+.library-tradition figcaption {
+  padding: .6rem .8rem;
+  border-top: 1px solid #baa88b;
+  font-size: 15px;
+}
+.library-tradition .field-actions button[aria-pressed="true"] {
+  background: #553921;
+  color: #fff6e6;
+}

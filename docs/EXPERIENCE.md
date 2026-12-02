@@ -2,15 +2,17 @@
 
 Run: `npm run dev` (from the repo root), open http://127.0.0.1:5199.
 
+## Enter the student day
+
+Open **Student’s journal** to take a bathing cloth, follow the signal to water, attend a lesson and return with a manuscript reading. At each stop, choose the walking directions or travel directly. **Research** opens the sources, dating alternatives, presentation stops and excavation comparison. For the complete rehearsal see [the professor demonstration](PRESENTATION.md).
+
 ## Controls
 - **Click to walk**: WASD, Shift to run, Space to jump; **F** toggles flight (Space/C up/down); Esc frees the cursor.
 - **V** switches first person / third person: in third person you are a novice monk (śrāmaṇera) in ochre robes, with
   the camera over your shoulder (pulled in when a wall is behind you).
 - **M** opens the map, drawn on a palm leaf: buildings by their state in the chosen year, the tanks, everyone on
   campus, and you; click a building to walk there.
-- **English / Sanskrit**: every panel is a palm leaf; the toggle shows Sanskrit in Siddham script (the script Yijing's
-  pupils learnt first, from the *siddhirastu* primer) with IAST beneath. Quotations show their Sanskrit originals;
-  long evidence notes stay in English.
+- **English / Sanskrit** changes labels that have a Sanskrit rendering. The demonstration and methods notes are in English. The manuscript lesson follows the Devanāgarī of its modern printed witness.
 - **Room panel** (top left): where you are (cell, verandah, court, shrine, entrance, temple), what the space was for,
   what the excavators recorded there, what is happening now, and what was found there.
 - **Artifacts**: replicas of excavated finds on timber stands at their find spots, in the years they existed (the
@@ -19,8 +21,7 @@ Run: `npm run dev` (from the repo root), open http://127.0.0.1:5199.
 - **Quality**: Low / Medium / High, and resolution drops automatically if frames fall.
 - **Click / E** on a building → its card: every claim, its evidence, build dates and their basis, "Go there".
 - **Click / E** on a person → who they are, what they are doing now, and the source for that activity.
-- **Year slider**: the campus grows building by building (late 5th → 9th c.), stands, is destroyed (1190–1235),
-  lies buried, and is excavated (per building, by the season it was dug).
+- **Year slider** follows proposed construction intervals, a simplified transition through ruin and burial, and each recorded excavation season. ICOMOS describes a reduced community into later centuries. Its summary leaves the occupied buildings unidentified.
 - **Time**: play/pause and speed (1 min/s → 1 h/s); the day follows Yijing's order (below).
 - **Season**, **Weather** (auto from the climate model, or override), **Sound**, **Labels**, **Guide**,
   **Reconstruction / Evidence / Plan** views. Evidence view colours every part by certainty.
@@ -116,8 +117,9 @@ orange-red flower (Huili's "kanaka flowers of deep red colour", Butea); mango or
 palmyras line the tank embankments. Water-pots and sandals stand at the cell doors and robes dry on lines in the courts.
 
 ## Temple 3
-Xuanzang saw "a great vihāra, in height about 300 feet, built by Bālāditya-rāja … like the great vihāra under the
-Bodhi tree". Site 3 is given that form (conjecture for the identification, analogy with Mahābodhi for the form).
+The north stair leads from the paved forecourt to the berm used for circumambulation. The 1926–27 excavation report records modeled images on its stepped side walls. The southeast corner tower preserves the evidence for tiers of figures made in stucco over clay. The repeated niches, their individual carvings, exposed brick colour and reconstructed heights are interpretations. [ASI 1926–27, p. 128](../content/excerpts/asi-ar-1926-27.17.json) · [ASI 1925–26, p. 103](../content/excerpts/asi-ar-1925-26.15.json)
+
+Excavators recorded the foundations of a summit sanctuary with a northern vestibule and a rear image pedestal. The walk completes it with a conjectural low roof. The precise seventh-century summit and its association with Bālāditya’s great vihāra remain open. [ASI 1925–26, pp. 102–103](../content/excerpts/asi-ar-1925-26.13.json) · [Bālāditya attribution](../content/claims/baladitya-great-vihara.height.beal-1884-siyuki-vol2.json)
 
 ## Animals
 Zebu cattle grazing in the fields, pariah dogs on the avenue, black kites wheeling overhead (CC0 models, atmosphere).
@@ -130,15 +132,24 @@ dust motes that glint against the sun, incense smoke before every shrine image (
 carried in the evening round: Yijing), thicker at the forenoon worship and evening service, and fireflies on
 warm-season nights. All of this is atmosphere, driven by the clock and the weather model.
 
-## Gaussian splats in the app
-Tree and palm canopies within ~480 m of the precinct are Gaussian splats (Spark renderer), generated from the same
-layout as the polygon trees, which remain as shadow casters and as the distant trees. For the "ruins today" end of
-the timeline, put a capture (Scaniverse/Polycam/Luma phone scan, drone photogrammetry, or a World Labs Marble scene
-made from your own site photos) at `apps/world/public/splats/ruins-today.spz` with
-`ruins-today.json` = `{ "url": "splats/ruins-today.spz", "position": [x, y, z], "rotationY": 0, "scale": 1 }`;
-it appears once the year is past the excavations.
+## Canopies and survey captures
+
+Nearby trees have grown branch meshes and alpha-tested leaf sprays. Distant trees use instanced low-detail crowns. Huili describes shaded āmra groves. Individual planting positions and the representation of a flowering palāśa remain interpretive.
+
+A licensed capture can be registered with `apps/world/public/splats/ruins-today.json`. Record the actual acquisition year, source and license alongside its app-relative asset URL. The optional transform aligns the capture to the local site coordinate system. Spark loads the capture in Reconstruction view only for its survey year. See [Attribution](../ATTRIBUTION.md#survey-capture) for the manifest fields.
 
 ## Why the reconstruction itself is not splats or a world model
 Splats capture what exists today (the ruins) and need on-site photography; world models invent plausible detail with
 no link to evidence. Both are useful for the **ruins today** end of the slider (a future step: a phone or drone capture
 of the site), but the reconstruction itself has to stay traceable to sources, so it is generated from the claims.
+
+## Depth-guided grove trial
+
+In Research, open **Grove reconstruction trial**. The workbench is a bounded 104 × 78 m planting study with an editable path. Its original blockout is an atmospheric reconstruction. The campus and the modern survey have separate renderers and inputs.
+
+1. Adjust the authored tree height. Use the three fixed viewpoints and **Walk to the edge** to inspect canopy depth and the field boundary.
+2. **Export depth-guided input** downloads a ZIP with an editable GLB, a camera manifest and three matched 640 × 360 colour/depth pairs. The PNG depth guides use white for near and black for far. The 16-bit big-endian PGM stores axial camera depth in metres as sample × 110 / 65535. A value of 65535 includes the background. The camera matrices are column-major and the scene uses metres, Y up.
+3. To run an external world-generation trial, supply the original blockout and its matched guides to a provider that accepts them, following that provider’s camera and depth conventions. Record the provider, version, prompt, input archive and transformation used. The workbench runs locally. External generation requires a separately configured provider.
+4. Register the resulting local SPZ in the workbench. Align scale, rotation and origin with the editable ground, then switch between **Authored grove** and **Generated variant** from each viewpoint. Check motion parallax, crowns extending across the boundary, the footpath clearance, and performance on the presentation laptop. The ground and path remain authored metric geometry. Registration lasts for the open study session.
+
+The viewer uses Spark's local byte loader. [Spark SplatMesh documentation](https://sparkjs.dev/docs/splat-mesh/)

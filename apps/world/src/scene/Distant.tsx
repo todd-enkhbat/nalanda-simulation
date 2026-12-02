@@ -1,15 +1,13 @@
 import { useMemo } from "react";
 import * as THREE from "three";
-import { demFar, DEM_REF } from "./dem";
-import { terrain } from "./terrain";
+import { FAR_GRID, ringRadius, farVertexHeight } from "./farTerrain";
 
 /**
  * The land beyond the near ground, out to ~22 km, from real elevation (SRTM-derived terrain tiles, z11): the flat
  * Gangetic plain with its village groves, and to the south-west the Rajgir hills (Rājagṛha's five hills, which
  * Xuanzang visited from Nālandā). Heights are true to the data; colours are atmosphere.
  */
-const CX = 40, CZ = -260;
-const R0 = 1050, R1 = 22000, NR = 170, NA = 320;
+const { x: CX, z: CZ, rings: NR, sectors: NA } = FAR_GRID;
 
 function hash(i: number, j: number) {
   const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
@@ -21,13 +19,6 @@ function vnoise(x: number, z: number) {
   return (hash(i, j) * (1 - su) + hash(i + 1, j) * su) * (1 - sv) + (hash(i, j + 1) * (1 - su) + hash(i + 1, j + 1) * su) * sv;
 }
 
-/** Ground height anywhere: the near terrain inside the ground square, the flattened far DEM beyond it. */
-export function groundHeight(x: number, z: number) {
-  if (Math.abs(x - 40) < 1190 && Math.abs(z + 260) < 1190) return terrain(x, z);
-  const h = demFar(x, z) - DEM_REF;
-  return h < 25 ? h * 0.25 : h;
-}
-
 export function Distant() {
   const geo = useMemo(() => {
     const pos = new Float32Array(NR * NA * 3), col = new Float32Array(NR * NA * 3);
@@ -36,16 +27,11 @@ export function Distant() {
     const ROCK = new THREE.Color(0.42, 0.36, 0.3), SCRUB = new THREE.Color(0.22, 0.26, 0.14);
     const hs = new Float32Array(NR * NA);
     for (let i = 0; i < NR; i++) {
-      const t = i / (NR - 1);
-      const r = R0 * Math.pow(R1 / R0, t);
+      const r = ringRadius(i);
       for (let j = 0; j < NA; j++) {
         const a = (j / NA) * Math.PI * 2;
         const x = CX + Math.cos(a) * r, z = CZ + Math.sin(a) * r;
-        let h = demFar(x, z) - DEM_REF;
-        // the plain: small values are canopy/villages in the DSM — flatten them, keep the hills
-        if (h < 25) h = h * 0.25;
-        // sink the inner edge under the near ground so the seam does not show
-        h -= 2 * (1 - THREE.MathUtils.smoothstep(r, R0, R0 + 400));
+        const h = farVertexHeight(i, j);
         hs[i * NA + j] = h;
         pos.set([x, h, z], (i * NA + j) * 3);
       }

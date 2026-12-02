@@ -1,0 +1,20 @@
+{
+  "id": "source:tsadra-bca-catalogue",
+  "type": "book",
+  "citation": {
+    "title": "Bodhicaryāvatāra, Resources for Kanjur and Tanjur Studies record 3216",
+    "year": "online catalogue",
+    "publisher": "Tsadra Foundation, Bodhicitta Resource Hub",
+    "url": "https://bodhicitta.tsadra.org/index.php/Texts/RKTST_3216"
+  },
+  "reliability": "tertiary",
+  "license": {
+    "status": "unknown",
+    "allowed": "short-quotes"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://bodhicitta.tsadra.org/index.php/Texts/RKTST_3216"
+  },
+  "notes": "Tibetan, Sanskrit, alternate titles and attribution. The catalogue gives approximate dates for Śāntideva."
+}

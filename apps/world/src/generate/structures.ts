@@ -12,14 +12,19 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { MeshBVH, acceleratedRaycast } from "three-mesh-bvh";
 import { kit, RUN } from "./kit";
+import { barrelVault, chaitya, chamberCentres, chamberRadius, frustum, galleryBearing, hearthAnchors, hearthLid, hearthSize, hexa, potOffsets, potRest, vaultBack } from "./construction";
+import { cornerShaft, type PanelPose, type TemplePanels, templeTerrace, terraceBatter, terraceFace, towerProjection } from "./templeFabric";
+import { monasteryTreads, type Tread } from "./placement";
+import { burialRelief } from "./burialRelief";
 import { BUILT, DEFAULT_BUILT, type Built } from "./chronology";
 import type { Certainty } from "@nalanda/schema";
 import { resolve, toMetres, presence } from "@nalanda/timeline";
 import { db, firstModernYear } from "../content";
 
 export type Kind = "brick" | "floor" | "timber" | "roof" | "stone" | "earth" | "stucco" | "paving" | "pillar" | "tile" | "paint";
-export type State = "absent" | "rising" | "standing" | "ruin" | "mound";
+export type { State } from "./chronology";
 interface Part { kind: Kind; certainty: Certainty; geo: THREE.BufferGeometry; group?: number }
 export interface Mesh { kind: Kind; certainty: Certainty; geometry: THREE.BufferGeometry }
 export interface Structure {
@@ -32,8 +37,14 @@ export interface Structure {
   built: Built;
   /** Walkable layout of a monastery in its own frame (for people); absent for temples. */
   plan?: MonasteryPlan;
+  templeAccess?: TempleAccess;
+  templePanels?: TemplePanels;
   usedClaims: string[];
   states: Record<"standing" | "ruin" | "mound", Mesh[]>;
+}
+
+export interface TempleAccess {
+  footZ: number; topZ: number; rise: number; steps: number; width: number; northZ: number; thresholdRun: number; courtHalfWidth: number; pavingY: number;
 }
 
 export interface MonasteryPlan {
@@ -41,13 +52,15 @@ export interface MonasteryPlan {
   /** verandah centre-line ring half-sizes */
   ring: { x: number; z: number };
   court: { x: number; z: number };
+  galleryStair: { east: number; south: number; north: number; courtWall: number };
   /** point outside the entrance steps (west, −x) */
   front: number;
+  hallFront: number; hallWidth: number; treads: Tread[];
   /** shrine image position (east) */
   shrineX: number;
   doors: { x: number; z: number; nx: number; nz: number; w: number }[];
   /** floor levels of the cell storeys, cell depth, hearth positions */
-  floors: number[]; cellDepth: number; hearths: { x: number; z: number }[];
+  floors: number[]; cellDepth: number; hearths: ReturnType<typeof hearthAnchors>;
   /** the court well (local), if any */
   well: { x: number; z: number } | null;
 }
@@ -68,31 +81,6 @@ const cyl = (rTop: number, rBot: number, h: number, x: number, y: number, z: num
   new THREE.CylinderGeometry(rTop, rBot, h, seg).translate(x, y + h / 2, z);
 const dome = (r: number, x: number, y: number, z: number) =>
   new THREE.SphereGeometry(r, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2).translate(x, y, z);
-const mound = (rx: number, ry: number, rz: number) =>
-  new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(rx, ry, rz);
-
-/**
- * A solid from 8 corners (bottom 4 then top 4, counter-clockwise seen from above) — for battered (slanted) walls,
- * stair side walls whose top follows the slope, and tapering tiers.
- */
-function hexa(c: [number, number, number][]) {
-  const quads = [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
-  const pos: number[] = [];
-  for (const [a, b, cc, d] of quads) for (const i of [a, b, cc, a, cc, d]) pos.push(...c[i]);
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.computeVertexNormals();
-  return g;
-}
-
-/** Battered tier: w × d at the base, sides leaning in by `batter` metres over its height h. */
-const frustum = (w: number, d: number, h: number, batter: number, x = 0, y = 0, z = 0) => {
-  const a = w / 2, b = d / 2, ta = a - batter, tb = b - batter;
-  return hexa([
-    [x - a, y, z - b], [x + a, y, z - b], [x + a, y, z + b], [x - a, y, z + b],
-    [x - ta, y + h, z - tb], [x + ta, y + h, z - tb], [x + ta, y + h, z + tb], [x - ta, y + h, z + tb],
-  ]);
-};
 
 /**
  * Wall running along z from z0 to z1 at x (thickness t), bottom at y=0, top sloping from h0 to h1 — a stair's side wall.
@@ -325,8 +313,9 @@ function metreUVs(geo: THREE.BufferGeometry) {
 /** Template from the measured monasteries (Monasteries 1, 7, 9, 10, 11 ≈ 61–65 × 51–54 m). */
 const TEMPLATE = { length: 63, width: 52, wall: 2.3, cellDepth: 3.0, verandah: 3.2, storeyHeight: 3.35 };
 
-function monastery(id: string, mapped?: [number, number]) {
+export function buildMonastery(id: string, mapped?: [number, number]) {
   const used: string[] = [];
+  if (id === "place:monastery-1") used.push("claim:monastery-1.brick-finish.sastri-1942-epigraphy");
   const read = makeReader(id, used);
   const an = (value: number): Dim => ({ value, certainty: "analogy" });
   // No measured size in the reports: use the mapped outline (inferred) before the template (analogy).
@@ -380,6 +369,13 @@ function monastery(id: string, mapped?: [number, number]) {
   // concrete floors in cells and verandahs (attested, Monastery 6); brick-paved court (attested, Monasteries 6, 10)
   ringFill(L0, standing, "floor", "analogy");
   ringFill(L0, ruin, "floor", "analogy");
+  // The entrance hall and shrine meet the outer wall face. Carry their paving through the
+  // two wall openings to the inner ring, otherwise there is a wall-thickness trench.
+  for (const sign of [-1, 1]) {
+    const threshold = box(T, L0, gate, sign * (hx - T / 2), 0, 0);
+    standing.push({kind: "floor", certainty: "inferred", geo: threshold});
+    ruin.push({kind: "floor", certainty: "inferred", geo: threshold.clone()});
+  }
   const courtFloor = box(2 * court.x, COURT, 2 * court.z, 0, 0, 0);
   standing.push({ kind: "paving", certainty: "inferred", geo: courtFloor });
   ruin.push({ kind: "paving", certainty: "inferred", geo: courtFloor.clone() });
@@ -509,23 +505,23 @@ function monastery(id: string, mapped?: [number, number]) {
   for (let f = 1; f <= n; f++) {
     // the top roof is laid over the wall heads (not flush with them), out to the outer faces
     const top = f === n;
-    const y = top ? lvl(f) + 0.02 : lvl(f) - 0.3;
+    const {slab, slabBottom: y} = galleryBearing(lvl(f), top);
     const ox = top ? hx : hx - T, oz = top ? hz : hz - T, ix = court.x - 0.6, iz = court.z - 0.6; // slab overhangs the column line
-    standing.push({ kind: "roof", certainty: slabCert, geo: box(2 * ox, 0.3, oz - iz, 0, y, -(oz + iz) / 2) });
-    standing.push({ kind: "roof", certainty: slabCert, geo: box(2 * ox, 0.3, oz - iz, 0, y, (oz + iz) / 2) });
-    standing.push({ kind: "roof", certainty: slabCert, geo: box(ox - ix, 0.3, 2 * iz, (ox + ix) / 2, y, 0) });
+    standing.push({ kind: "roof", certainty: slabCert, geo: box(2 * ox, slab, oz - iz, 0, y, -(oz + iz) / 2) });
+    standing.push({ kind: "roof", certainty: slabCert, geo: box(2 * ox, slab, oz - iz, 0, y, (oz + iz) / 2) });
+    standing.push({ kind: "roof", certainty: slabCert, geo: box(ox - ix, slab, 2 * iz, (ox + ix) / 2, y, 0) });
     if (f === 1) {
       // west range slab with the stairwell left open
       const x0 = -ox, x1 = -ix, sx0 = vMid - stairW / 2 - 0.1, sx1 = vMid + stairW / 2 + 0.1;
-      standing.push({ kind: "roof", certainty: slabCert, geo: box(sx0 - x0, 0.3, 2 * iz, (x0 + sx0) / 2, y, 0) });
-      standing.push({ kind: "roof", certainty: slabCert, geo: box(x1 - sx1, 0.3, 2 * iz, (sx1 + x1) / 2, y, 0) });
-      standing.push({ kind: "roof", certainty: slabCert, geo: box(sx1 - sx0, 0.3, stairZ0 + iz, vMid, y, (-iz + stairZ0) / 2) });
-    } else standing.push({ kind: "roof", certainty: slabCert, geo: box(ox - ix, 0.3, 2 * iz, -(ox + ix) / 2, y, 0) });
+      standing.push({ kind: "roof", certainty: slabCert, geo: box(sx0 - x0, slab, 2 * iz, (x0 + sx0) / 2, y, 0) });
+      standing.push({ kind: "roof", certainty: slabCert, geo: box(x1 - sx1, slab, 2 * iz, (sx1 + x1) / 2, y, 0) });
+      standing.push({ kind: "roof", certainty: slabCert, geo: box(sx1 - sx0, slab, stairZ0 + iz, vMid, y, (-iz + stairZ0) / 2) });
+    } else standing.push({ kind: "roof", certainty: slabCert, geo: box(ox - ix, slab, 2 * iz, -(ox + ix) / 2, y, 0) });
   }
   // a low parapet round the flat roof terrace (analogy: flat-roofed brick monasteries elsewhere in eastern India)
   for (const f of faces(hx, hz)) {
     const L = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]), cx = (f.a[0] + f.b[0]) / 2 - f.n[0] * 0.25, cz = (f.a[1] + f.b[1]) / 2 - f.n[1] * 0.25;
-    standing.push({ kind: "brick", certainty: "analogy", geo: f.n[0] ? box(0.5, 0.75, L, cx, lvl(n) + 0.32, cz) : box(L, 0.75, 0.5, cx, lvl(n) + 0.32, cz) });
+    standing.push({ kind: "brick", certainty: "analogy", geo: f.n[0] ? box(0.5, 0.75, L, cx, galleryBearing(lvl(n), true).slabTop, cz) : box(L, 0.75, 0.5, cx, galleryBearing(lvl(n), true).slabTop, cz) });
   }
   for (let i = 0; i < nSt; i++) {
     const h = ((i + 1) / nSt) * sh.value;
@@ -539,15 +535,21 @@ function monastery(id: string, mapped?: [number, number]) {
     const jc: Certainty = has(id, "floorConstruction") ? "attested" : "inferred";
     const a0 = inner.x - 0.45, z0 = inner.z - 0.45, cxe = court.x - 0.55, cze = court.z - 0.55;
     for (let f = 1; f <= n; f++) {
-      const y = lvl(f) - (f === n ? -0.02 : 0.3) - 0.24;
+      const bearing = galleryBearing(lvl(f), f === n);
+      const y = bearing.joistBottom;
+      // A continuous timber beam spans the capitals, including the open axial bays. Every joist bears on it.
+      for (const sign of [-1, 1]) {
+        standing.push({kind: "timber", certainty: "inferred", geo: blk(2 * post.x + 0.3, bearing.beam, 0.3, 0, bearing.beamBottom, sign * post.z)});
+        standing.push({kind: "timber", certainty: "inferred", geo: blk(0.3, bearing.beam, 2 * post.z - 0.3, sign * post.x, bearing.beamBottom, 0)});
+      }
       // north and south verandahs: joists run north–south
       for (let x = -cxe + 0.4; x < cxe - 0.3; x += 0.8)
-        for (const sz of [-1, 1]) standing.push({ kind: "timber", certainty: jc, geo: blk(0.18, 0.24, z0 - cze, x, y, sz * (z0 + cze) / 2) });
+        for (const sz of [-1, 1]) standing.push({ kind: "timber", certainty: jc, geo: blk(0.18, bearing.joist, z0 - cze, x, y, sz * (z0 + cze) / 2) });
       // east and west verandahs: joists run east–west (left open over the stairwell)
       for (let z = -cze + 0.4; z < cze - 0.3; z += 0.8)
         for (const sx of [-1, 1]) {
           if (f === 1 && sx < 0 && z > stairZ0 - 0.2) continue;
-          standing.push({ kind: "timber", certainty: jc, geo: blk(a0 - cxe, 0.24, 0.18, sx * (a0 + cxe) / 2, y, z) });
+          standing.push({ kind: "timber", certainty: jc, geo: blk(a0 - cxe, bearing.joist, 0.18, sx * (a0 + cxe) / 2, y, z) });
         }
     }
   }
@@ -569,26 +571,27 @@ function monastery(id: string, mapped?: [number, number]) {
   // ground floor: parapet rises from the court to just above the verandah floor
   parapetRing(0, L0 + parH, standing, "stucco", postCert);
   parapetRing(0, L0 + parH, ruin, "stucco", postCert);
-  // steps down from the verandah into the court at both openings
-  for (const sx of [-1, 1])
-    for (let i = 0; i < 2; i++) {
-      const g = box(0.35, ((L0 - COURT) * (2 - i)) / 3, gate - 0.2, sx * (court.x - 0.175 - i * 0.35), COURT, 0);
-      standing.push({ kind: "brick", certainty: "analogy", geo: g });
-      ruin.push({ kind: "brick", certainty: "analogy", geo: g.clone() });
-    }
   // upper galleries: carved balustrade along the column line ("balustrades richly adorned": inferred)
   const sq = (hx2: number, hz2: number) => faces(hx2, hz2).map((f) => ({ ...f, n: [-f.n[0], -f.n[1]] as [number, number] }));
   for (let f = 1; f < n; f++)
     for (const e of sq(post.x, post.z)) runAlong(standing, "balustrade_4m", "inferred", e.b, e.a, e.n, lvl(f));
   // tiled pent-roof eaves at each slab edge, sloping into the court ("soaring eaves", "roofs covered with tiles")
-  for (let f = 1; f <= n; f++)
-    for (const e of sq(court.x - 0.6, court.z - 0.6)) runAlong(standing, "eave_4m", "inferred", e.b, e.a, e.n, lvl(f) - 1.0);
+  for (let f = 1; f <= n; f++) {
+    for (const e of sq(court.x + 0.18, court.z + 0.18)) {
+      const highEdge = galleryBearing(lvl(f), f === n).slabTop - 1.0;
+      if (id === "place:monastery-1" && f === 1 && e.n[1] === 1) {
+        // The north chambers rise through this overhang. Stop the tile runs against their outer shoulders.
+        runAlong(standing, "eave_4m", "inferred", e.a, [chamberCentres[0] - chamberRadius, e.a[1]], e.n, highEdge);
+        runAlong(standing, "eave_4m", "inferred", [chamberCentres[1] + chamberRadius, e.a[1]], e.b, e.n, highEdge);
+      } else runAlong(standing, "eave_4m", "inferred", e.b, e.a, e.n, highEdge);
+    }
+  }
   // corner turrets "like pointed hill-tops" (Huili): small solid spires on the corners of the flat roof terrace,
   // standing on a square base (form by analogy with Pāla shrine spires; place conjecture)
   for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
     const cx = sx * (hx - 1.6), cz = sz * (hz - 1.6);
-    standing.push({ kind: "brick", certainty: "conjecture", geo: box(1.8, 0.8, 1.8, cx, lvl(n) + 0.32, cz) });
-    put(standing, "shikhara", "conjecture", mat4(cx, lvl(n) + 1.12, cz, 0, 0.3, 0.34, 0.3), "brick");
+    standing.push({ kind: "brick", certainty: "conjecture", geo: box(1.8, 0.8, 1.8, cx, galleryBearing(lvl(n), true).slabTop, cz) });
+    put(standing, "shikhara", "conjecture", mat4(cx, galleryBearing(lvl(n), true).slabTop + 0.8, cz, 0, 0.3, 0.34, 0.3), "brick");
   }
   const posts = (len: number) => Math.max(2, Math.round(len / 3.2));
   const ring: [number, number][] = [];
@@ -601,9 +604,10 @@ function monastery(id: string, mapped?: [number, number]) {
   }
   for (const [x, z] of ring) {
     for (let f = 0; f < n; f++) {
-      const base = f === 0 ? L0 + parH : lvl(f) + 0.75;
+      const base = f === 0 ? L0 + parH : lvl(f);
+      const bearing = galleryBearing(lvl(f + 1), f + 1 === n);
       standing.push({ kind: "stone", certainty: postCert, geo: box(0.5, 0.25, 0.5, x, base, z) });
-      put(standing, "column", postCert, mat4(x, base + 0.25, z, 0, 1, lvl(f + 1) - 0.3 - (base + 0.25), 1), "pillar");
+      put(standing, "column", postCert, mat4(x, base + 0.25, z, 0, 1, bearing.beamBottom - (base + 0.25), 1), "pillar");
     }
     ruin.push({ kind: "stone", certainty: postCert, geo: box(0.5, 0.25, 0.5, x, L0 + parH, z) });
   }
@@ -624,7 +628,7 @@ function monastery(id: string, mapped?: [number, number]) {
     for (const sz of [-1, 1]) out.push({ kind: "brick", certainty: porchCert, geo: box(wallT, hh, seg, hx0 + wallT / 2, 0, sz * (doorW / 2 + seg / 2)) });
     if (out === standing) out.push({ kind: "brick", certainty: porchCert, geo: box(wallT, hh - (L0 + doorH), doorW, hx0 + wallT / 2, L0 + doorH, 0) });
   }
-  standing.push({ kind: "roof", certainty: porchCert, geo: box(hallD + 0.1, 0.3, hallW, -hx - hallD / 2 - 0.05, wallH + 0.02, 0) });
+  standing.push({ kind: "roof", certainty: porchCert, geo: box(hallD + 0.1, 0.3, hallW, -hx - hallD / 2 - 0.05, wallH, 0) });
   // the bay's own plinth, cornice and string course; side niches flanking the door (attested type)
   for (const f of faces(hallD / 2, hallW / 2, -hx - hallD / 2, 0)) {
     if (f.n[0] === 1) continue; // joins the main wall
@@ -654,19 +658,19 @@ function monastery(id: string, mapped?: [number, number]) {
   // a low parapet round the flat roof terrace of the entrance bay (analogy)
   for (const f of faces(hallD / 2, hallW / 2, -hx - hallD / 2, 0)) if (f.n[0] !== 1) {
     const L = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]), cx = (f.a[0] + f.b[0]) / 2 - f.n[0] * 0.2, cz = (f.a[1] + f.b[1]) / 2 - f.n[1] * 0.2;
-    standing.push({ kind: "brick", certainty: "analogy", geo: f.n[0] ? box(0.4, 0.7, L, cx, wallH + 0.32, cz) : box(L, 0.7, 0.4, cx, wallH + 0.32, cz) });
+    standing.push({ kind: "brick", certainty: "analogy", geo: f.n[0] ? box(0.4, 0.7, L, cx, galleryBearing(wallH, true).slabTop, cz) : box(L, 0.7, 0.4, cx, galleryBearing(wallH, true).slabTop, cz) });
   }
-  // steps up to the hall
-  const nPs = Math.ceil(L0 / 0.2);
-  for (let i = 0; i < nPs; i++) {
-    const h = ((i + 1) / nPs) * L0;
-    const g = box(0.32, h, doorW + 2.4, hx0 - (nPs - i - 0.5) * 0.32, 0, 0);
-    standing.push({ kind: "brick", certainty: porchCert, geo: g });
-    ruin.push({ kind: "brick", certainty: porchCert, geo: g.clone() });
+  // Both circulation and the rendered stair use the same tread profiles.
+  const treads = monasteryTreads(hx0, court.x, gate, L0, COURT);
+  for (const tread of treads) {
+    const geo = box(tread.width, tread.top - tread.bottom, tread.depth, tread.x, tread.bottom, 0);
+    const certainty = tread.bottom === 0 ? porchCert : "analogy";
+    standing.push({ kind: "brick", certainty, geo });
+    ruin.push({ kind: "brick", certainty, geo: geo.clone() });
   }
   // massive flat-topped side walls flanking the external stair (AR 1926-27 Pl. VII c–d, Monastery 1 main entrance)
   for (const sz of [-1, 1]) {
-    const len = nPs * 0.32 + 0.6, zc = sz * ((doorW + 2.4) / 2 + 0.6);
+    const len = hx0 - (treads[0].x - treads[0].width / 2) + 0.6, zc = sz * ((doorW + 2.4) / 2 + 0.6);
     for (const out of [standing, ruin]) out.push({ kind: "brick", certainty: "attested", geo: box(len, L0 + 0.75, 1.2, hx0 - len / 2 + 0.6, 0, zc) });
     runAlong(standing, "cornice_4m", "analogy", [hx0 - len + 0.6, zc + sz * 0.6], [hx0 + 0.6, zc + sz * 0.6], [0, sz], L0 + 0.4, 0.35);
   }
@@ -754,22 +758,35 @@ function monastery(id: string, mapped?: [number, number]) {
   }
   // long cooking hearths (chulhas) set into the court pavement towards the middle (attested in several)
   const ovens = count(resolve(db.claimIndex, id, "ovenCount")?.value) ?? (has(id, "ovenCount") ? 2 : 0);
-  for (let i = 0; i < Math.min(ovens, 4); i++) {
-    const g = box(4.0, 0.45, 0.9, court.x * 0.35, COURT, -3 + i * 2.2);
-    standing.push({ kind: "brick", certainty: "attested", geo: g });
-    ruin.push({ kind: "brick", certainty: "attested", geo: g.clone() });
+  const hearthClaim = "claim:monastery-1.oven-count-south-of-chaitya.asi-ar-1925-26";
+  const southOfChaitya = id === "place:monastery-1" && db.claimsById.has(hearthClaim);
+  if (southOfChaitya) used.push(hearthClaim);
+  const hearths = hearthAnchors(court, ovens, COURT, southOfChaitya);
+  for (const hearth of hearths) {
+    const g = box(hearthSize.width, hearthSize.height, hearthSize.depth, hearth.x, COURT, hearth.z);
+    ruin.push({kind: "brick", certainty: "inferred", geo: g});
+    if (southOfChaitya) {
+      // The row is recorded, exact flue dimensions and pot spacing are working geometry.
+      const wall = 0.2, lidBase = COURT + hearthSize.height - 0.12;
+      for (const sign of [-1,1]) standing.push({kind: "brick", certainty: "analogy",
+        geo: box(hearthSize.width, lidBase - COURT, wall, hearth.x, COURT, hearth.z + sign * (hearthSize.depth - wall) / 2)});
+      standing.push({kind: "brick", certainty: "analogy", geo: hearthLid().translate(hearth.x, lidBase, hearth.z)});
+      for (const dx of potOffsets) standing.push({kind: "earth", certainty: "conjecture",
+        geo: potRest().translate(hearth.x + dx, COURT + hearthSize.height, hearth.z)});
+    } else standing.push({kind: "brick", certainty: "inferred", geo: g.clone()});
   }
+  if (southOfChaitya) used.push("claim:monastery-1.oven-count-caves-chabutra.asi-ar-1924-25");
 
   if (id === "place:monastery-1") {
     // central chaitya in the court (attested: "central chaitya", three integuments) — form of the top conjectural
     for (const out of [standing, ruin]) {
-      const hh = out === standing ? 1.6 : 1.2;
-      out.push({ kind: "brick", certainty: "attested", geo: frustum(10, 10, hh, 0.2, 2, COURT, 0) });
+      const hh = out === standing ? chaitya.height : 1.2;
+      out.push({ kind: "brick", certainty: "attested", geo: frustum(chaitya.width, chaitya.depth, hh, 0.2, chaitya.x, COURT, chaitya.z) });
     }
-    for (const f of faces(5, 5, 2, 0)) runAlong(standing, "plinth_4m", "analogy", f.a, f.b, f.n, COURT, 0.8);
-    put(standing, "votive", "conjecture", mat4(2, COURT + 1.6, 0, 0, 1.7, 1.7, 1.7));
+    for (const f of faces(chaitya.width / 2 - 0.06, chaitya.depth / 2 - 0.06, chaitya.x, chaitya.z)) runAlong(standing, "plinth_4m", "analogy", f.a, f.b, f.n, COURT, 0.8);
+    put(standing, "votive", "conjecture", mat4(chaitya.x, COURT + chaitya.height, chaitya.z, 0, 1.7, 1.7, 1.7));
     // two vaulted brick chambers built out from the north side of the court (attested; "true brick vaults")
-    for (const vx of [-6, -1]) {
+    for (const vx of chamberCentres) {
       const z0 = -court.z + 2.2;
       for (const out of [standing, ruin]) {
         const hh = out === standing ? 2.2 : 1.6;
@@ -778,18 +795,22 @@ function monastery(id: string, mapped?: [number, number]) {
         out.push({ kind: "brick", certainty: "attested", geo: box(0.7, hh, 3.9, vx + 1.85, COURT, z0 + 0.15) });
       }
       // barrel vault spanning the two side walls
-      const vault = new THREE.CylinderGeometry(2.2, 2.2, 3.9, 16, 1, false, Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(vx, COURT + 2.2, z0 + 0.15);
-      standing.push({ kind: "brick", certainty: "attested", geo: vault });
+      const rear = z0 + 0.15 - 3.9 / 2;
+      const vault = barrelVault(chamberRadius, 0.7, 3.9).translate(vx, COURT + 2.2, rear);
+      standing.push({kind: "brick", certainty: "inferred", geo: vault});
+      standing.push({kind: "brick", certainty: "conjecture", geo: vaultBack(chamberRadius - 0.7, 0.55).translate(vx, COURT + 2.2, rear)});
     }
   }
 
-  const moundParts: Part[] = [{ kind: "earth", certainty: "inferred", geo: mound(hx * 1.15, 6.5, hz * 1.15) }];
+  const moundParts: Part[] = [{ kind: "earth", certainty: "conjecture", geo: burialRelief(id, hx * 1.15, 6.5, hz * 1.15) }];
   const plan: MonasteryPlan = {
     hx, hz, L0, COURT,
     ring: { x: (inner.x + court.x + PW) / 2, z: (inner.z + court.z + PW) / 2 },
+    hallFront: hx0, hallWidth: hallW, treads,
+    galleryStair: { east: vMid + stairW / 2, south: stairZ1, north: stairZ0, courtWall: -court.x - PW },
     court, front: -hx - 5.5 - 2.2 - 1.5, shrineX: small ? court.x : shrineFront, doors,
     floors: Array.from({ length: n }, (_, f) => lvl(f)), cellDepth: depth,
-    hearths: Array.from({ length: Math.min(ovens, 4) }, (_, i) => ({ x: court.x * 0.35, z: -3 + i * 2.2 })),
+    hearths,
     well: wellAt,
   };
   return { used, standing, ruin, mound: moundParts, plan };
@@ -805,154 +826,131 @@ function monastery(id: string, mapped?: [number, number]) {
  * stūpas on the south and west; a cruciform shrine to the south-east. Heights are scaled to the attested ~50 ft mound.
  * Local frame: north = −z.
  */
-function temple3() {
-  const used: string[] = [];
-  const read = makeReader("place:temple-3", used);
-  const H = read("height", metres, { value: 15.2, certainty: "conjecture" });
-  const standing: Part[] = [];
-  const ruin: Part[] = [];
-  const P: Certainty = "inferred"; // dimensions scaled from the plate
-  const B = 0.35; // batter of each terrace face
-  // terraces [E–W, N–S, height]
-  const k = Math.min(1.25, Math.max(0.75, H.value / 15.2));
+export function buildTemple3() {
+  const claim = (property: string) => "claim:temple-3." + property;
+  const heightClaim = db.claimsById.get(claim("height-spout-drop.asi-ar-1927-28"))!;
+  // This measures the approximate mound-to-ground drop. The modern observation gives a scale;
+  // it does not determine the height of an ancient register or the lost summit.
+  const observedDrop = metres(heightClaim.value,heightClaim.unit)!;
+  const used = [heightClaim.id, ...["building-material.asi-ar-1925-26","courtyard-structure.asi-ec-1919-20",
+    "finds-sculpture-se-tower-stucco.asi-ar-1925-26","stair-location-fifth-stupa.asi-ar-1926-27",
+    "stair-location.asi-ec-1917-18","base-dimensions-fourth-stupa.asi-ar-1926-27","shrine-location-summit.asi-ar-1925-26",
+    "dating-fifth-stupa-towers.asi-ar-1925-26"].map(claim)];
+  const standing: Part[] = [], ruin: Part[] = [];
+  const templePanels: TemplePanels = {seated:[],preaching:[],standing:[]};
+  const P: Certainty = "inferred";
+  const B=terraceBatter;
   const T = [
-    { w: 98 * FT, d: 117 * FT, h: 3.2 * k },
-    { w: 76 * FT, d: 96 * FT, h: 3.4 * k },
-    { w: 53 * FT, d: 51 * FT, h: 2.8 * k },
-    { w: 36 * FT, d: 36 * FT, h: 1.6 * k },
+    { w: 98*FT, d:117*FT, h:observedDrop*.158 },
+    { w: 76*FT, d:96*FT, h:observedDrop*.168 },
+    { w: 53*FT, d:51*FT, h:observedDrop*.138 },
+    { w: 36*FT, d:36*FT, h:observedDrop*.276 },
   ];
-  let y = 0;
-  const tops: number[] = [];
-  for (const [i, t] of T.entries()) {
-    standing.push({ kind: "brick", certainty: P, geo: frustum(t.w, t.d, t.h, B, 0, y, 0) });
-    if (i < 2) ruin.push({ kind: "brick", certainty: P, geo: frustum(t.w, t.d, t.h * (i === 1 ? 0.8 : 1), B, 0, y, 0) });
-    const hw = t.w / 2, hd = t.d / 2;
-    for (const f of faces(hw, hd)) {
-      runAlong(standing, "plinth_4m", "analogy", f.a, f.b, f.n, y, Math.min(1, t.h / 3.5));
-      // a second, lighter base moulding above the first: the facade rises from stacked mouldings (Pl. XLII)
-      if (i < 2) runAlong(standing, "cornice_4m", "attested", f.a, f.b, f.n, y + Math.min(1, t.h / 3.5) * 0.95, 0.28, "stucco");
-      runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, y + t.h - 0.55, 0.55);
-      if (i < 2) runAlong(ruin, "plinth_4m", "analogy", f.a, f.b, f.n, y, Math.min(1, t.h / 3.5));
-      // stucco façade of pilasters and image niches on the 2nd and 3rd terraces (5th stūpa façade, attested)
-      if (i === 1 || i === 2) {
-        const inset = (pt: [number, number], q: [number, number], d: number): [number, number] => {
-          const L = Math.hypot(q[0] - pt[0], q[1] - pt[1]);
-          return [pt[0] + ((q[0] - pt[0]) * d) / L, pt[1] + ((q[1] - pt[1]) * d) / L];
-        };
-        const a2 = inset(f.a, f.b, i === 1 ? 4.2 : 1.2), b2 = inset(f.b, f.a, i === 1 ? 4.2 : 1.2);
-        const nOff: [number, number] = [f.n[0] * -B * 0.5, f.n[1] * -B * 0.5]; // follow the batter
-        const A: [number, number] = [a2[0] + nOff[0], a2[1] + nOff[1]], Bp: [number, number] = [b2[0] + nOff[0], b2[1] + nOff[1]];
-        spaced(standing, "pilaster", "attested", A, Bp, f.n, y + 0.75, 2.6, [0.9, t.h - 1.35, 1], "stucco");
-        const half = 1.3;
-        const A2 = inset(A, Bp, half), B2 = inset(Bp, A, half);
-        if (i === 1) {
-          // east elevation (AR 1925-26 Pl. XLII): image niches alternate with panels of standing figures
-          spaced(standing, "niche", "attested", A2, B2, f.n, y + 0.8, 5.2, [0.7, Math.min(1, (t.h - 1.4) / 2.1), 0.7]);
-          const A3 = inset(A2, B2, 2.6);
-          spaced(standing, "standing", "attested", A3, B2, f.n, y + 0.8, 5.2, [0.62, (t.h - 1.5) / 2.7, 0.62], "stucco");
-        } else spaced(standing, "niche", "attested", A2, B2, f.n, y + 0.8, 2.6, [0.7, Math.min(1, (t.h - 1.4) / 2.1), 0.7]);
-        if (i === 1) spaced(ruin, "niche", "attested", A2, B2, f.n, y + 0.8, 2.6, [0.7, Math.min(0.8, (t.h - 1.4) / 2.1), 0.7]);
-      }
-    }
-    y += t.h;
-    tops.push(y);
+  type Face = ReturnType<typeof faces>[number];
+  // Back bedding runs into the continuous wall and leans at the same angle, from sill to arch.
+  function image(face: Face, t: number, y: number, height: number,
+    pose: PanelPose, slope=0) {
+    const s=height/1.36;
+    const x=face.a[0]+(face.b[0]-face.a[0])*t, z=face.a[1]+(face.b[1]-face.a[1])*t;
+    const transform=mat4(x,y,z,facing(...face.n),s,s,s);
+    const incline=new THREE.Matrix4().set(1,0,0,0, 0,1,0,0, 0,-slope,1,0, 0,0,0,1);
+    transform.multiply(incline);
+    templePanels[pose].push(transform);
   }
-  // the crowning shrine: Xuanzang saw at Nālandā "a great vihāra, in height about 300 feet, built by Bālāditya-rāja
-  // … it resembles the great vihāra built under the Bodhi tree" (Beal II p. 173–174). Which ruin it was is debated;
-  // here Site 3 is given the Mahābodhi form — a sanctum on the top terrace under a tall, slightly curved pyramidal
-  // spire of niche-bearing stages, an āmalaka and a stūpa finial, with four smaller corner spires.
-  // Identification: conjecture. Form: analogy (Mahābodhi). Height kept below the 300 ft of the text.
-  const spireCert: Certainty = "conjecture";
-  const B0 = T[3].w; // base of the sanctum = top terrace core
-  standing.push({ kind: "stucco", certainty: spireCert, geo: box(B0, 3.4, B0, 0, y, 0) });
-  for (const f of faces(B0 / 2, B0 / 2)) runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, y + 2.9, 0.5, "stucco");
-  put(standing, "door", spireCert, mat4(0, y, -B0 / 2 + 0.6, facing(0, -1), 1.4, 1.3, 1)); // the sanctum opens north, to the stair
-  const stages = 14, stageH = 2.35, topW = B0 * 0.3;
-  let yy = y + 3.4;
-  for (let i = 0; i < stages; i++) {
-    const t0 = i / stages, t1 = (i + 1) / stages;
-    // a gently convex taper (curvilinear spire)
-    const w0 = B0 * 0.86 - (B0 * 0.86 - topW) * Math.pow(t0, 1.35), w1 = B0 * 0.86 - (B0 * 0.86 - topW) * Math.pow(t1, 1.35);
-    standing.push({ kind: "stucco", certainty: spireCert, geo: frustum(w0, w0, stageH, (w0 - w1) / 2, 0, yy, 0) });
-    // a band of image niches on every face: a central niche and, lower down, two flanking ones
-    for (const f of faces(w0 / 2, w0 / 2)) {
-      runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, yy + stageH - 0.36, 0.32, "stucco");
-      const mid: [number, number] = [(f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2];
-      put(standing, "niche", spireCert, mat4(mid[0], yy + 0.35, mid[1], facing(f.n[0], f.n[1]), 0.5, (stageH - 0.8) / 2.1, 0.5), "stucco");
-      if (i < 8) for (const sgn of [-0.3, 0.3]) {
-        const px = mid[0] + (f.b[0] - f.a[0]) * sgn, pz = mid[1] + (f.b[1] - f.a[1]) * sgn;
-        put(standing, "niche", spireCert, mat4(px, yy + 0.35, pz, facing(f.n[0], f.n[1]), 0.4, (stageH - 0.9) / 2.1, 0.4), "stucco");
-      }
-    }
-    yy += stageH;
-  }
-  // āmalaka (ribbed crowning disc), neck, and a small stūpa finial with a spire of parasols
-  standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(topW * 0.42, topW * 0.42, 0.4, 0, yy, 0, 24) });
-  standing.push({ kind: "stucco", certainty: spireCert, geo: new THREE.SphereGeometry(topW * 0.62, 32, 10).scale(1, 0.36, 1).translate(0, yy + 0.4 + topW * 0.22, 0) });
-  const yf = yy + 0.4 + topW * 0.44;
-  standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(topW * 0.28, topW * 0.34, 0.5, 0, yf, 0, 20) });
-  standing.push({ kind: "stucco", certainty: spireCert, geo: dome(topW * 0.3, 0, yf + 0.5, 0) });
-  standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(0.06, 0.09, 3.2, 0, yf + 0.5 + topW * 0.28, 0, 8) });
-  for (const [j, r] of [0.55, 0.42, 0.3].entries())
-    standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(r, r * 0.8, 0.12, 0, yf + 1.4 + topW * 0.28 + j * 0.7, 0, 16) });
-  // four smaller corner spires on the top terrace
-  const cs = T[2].w / 2 - 2.4;
-  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-    let yc = tops[2]; // standing on the third terrace, at its corners
-    const cx = sx * cs, cz = sz * cs;
-    standing.push({ kind: "stucco", certainty: spireCert, geo: box(3.2, 2.2, 3.2, cx, yc, cz) });
-    yc += 2.2;
-    for (let i = 0; i < 5; i++) {
-      const w0 = 2.8 - i * 0.42, w1 = 2.8 - (i + 1) * 0.42;
-      standing.push({ kind: "stucco", certainty: spireCert, geo: frustum(w0, w0, 1.2, (w0 - w1) / 2, cx, yc, cz) });
-      yc += 1.2;
-    }
-    standing.push({ kind: "stucco", certainty: spireCert, geo: new THREE.SphereGeometry(0.55, 16, 6).scale(1, 0.4, 1).translate(cx, yc + 0.2, cz) });
-    standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(0.05, 0.07, 1.2, cx, yc + 0.35, cz, 6) });
-  }
-
-  // corner towers at the corners of the 2nd terrace (AR 1926-27 Pl. VI b, VII a): a square shaft with a projecting
-  // central offset on each face, stacked registers of pilastered image niches between heavy moulded bands, a smaller
-  // crowning stage, then the circular drum ("square for most of its height and topped by a circular drum": attested)
-  const t2 = T[1], tw = 12 * FT;
-  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-    const cx = sx * (t2.w / 2 - tw / 2), cz = sz * (t2.d / 2 - tw / 2);
-    const y0 = tops[0], reg = 2.0, nReg = 4, shaft = nReg * reg + 0.5;
-    standing.push({ kind: "stucco", certainty: "attested", geo: box(tw, shaft, tw, cx, y0, cz) });
-    ruin.push({ kind: "stucco", certainty: "attested", geo: box(tw, t2.h + 1.4, tw, cx, y0, cz) });
-    // projecting central offsets (ratha) on all four faces
-    const off = tw * 0.46, pr = 0.28;
-    standing.push({ kind: "stucco", certainty: "attested", geo: box(off, shaft, tw + 2 * pr, cx, y0, cz) });
-    standing.push({ kind: "stucco", certainty: "attested", geo: box(tw + 2 * pr, shaft, off, cx, y0, cz) });
-    const ext = tw / 2 + pr;
-    for (const f of faces(tw / 2, tw / 2, cx, cz)) runAlong(standing, "plinth_4m", "analogy", f.a, f.b, f.n, y0, 0.55, "stucco");
-    for (let r = 0; r < nReg; r++) {
-      const yb = y0 + 0.5 + r * reg;
-      // moulded band at the top of each register, wrapping the offsets
-      for (const f of faces(ext, ext, cx, cz)) runAlong(standing, "cornice_4m", "attested", f.a, f.b, f.n, yb + reg - 0.38, 0.38, "stucco");
-      for (const f of faces(ext, ext, cx, cz)) {
-        if (!(f.n[0] === sx || f.n[1] === sz)) continue; // the outward faces carry the images
-        const mid: [number, number] = [(f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2];
-        put(standing, r % 2 ? "niche" : "standing", "attested", mat4(mid[0], yb, mid[1], facing(f.n[0], f.n[1]), 0.55, (reg - 0.45) / (r % 2 ? 2.1 : 2.7), 0.55));
-        // pilasters at the corners of the recessed faces
-        const ux = f.b[0] - f.a[0], uz = f.b[1] - f.a[1], L = Math.hypot(ux, uz);
-        for (const t of [0.12, 0.88]) {
-          const px = f.a[0] + ux * t - f.n[0] * pr, pz = f.a[1] + uz * t - f.n[1] * pr;
-          put(standing, "pilaster", "attested", mat4(px, yb, pz, facing(f.n[0], f.n[1]), 0.6, reg - 0.4, 1), "stucco");
-          void L;
+  let y=0;
+  const tops: number[]=[];
+  for(const [i,t] of T.entries()) {
+    standing.push({kind:"brick",certainty:P,geo:templeTerrace(t.w,t.d,t.h,y)});
+    // Terrace slabs finish level with the stair and cover the centre of the brick coping.
+    standing.push({kind:"paving",certainty:P,geo:blk(t.w-2*B,t.h*.012,t.d-2*B,0,y+t.h-t.h*.012+.002,0)});
+    if(i<2) ruin.push({kind:"brick",certainty:P,geo:templeTerrace(t.w,t.d,t.h*(i===1?.80:1),y)});
+    if(i===1 || i===2) {
+      const sill=t.h*.212;
+      const facades=faces(terraceFace(t.w,t.h,sill),terraceFace(t.d,t.h,sill));
+      for(const [f,face] of facades.entries()) {
+        const L=Math.hypot(face.a[0]-face.b[0],face.a[1]-face.b[1]);
+        const margin=i===1?3.98:.45;
+        const number=Math.max(1,Math.floor((L-2*margin)/1.4));
+        for(let j=0;j<number;j++) {
+          const along=(margin+(j+.5)*(L-2*margin)/number)/L;
+          if(i===1 && f===0 && Math.abs(face.a[0]+(face.b[0]-face.a[0])*along)<4.7) continue; // stair landing
+          const pose = i===1&&j%3===1?"standing":j%3===2?"preaching":"seated";
+          image(face,along,y+sill,t.h*.51,pose,B/t.h);
         }
       }
     }
-    // smaller crowning stage, then the drum crown
-    const yt = y0 + shaft;
-    standing.push({ kind: "stucco", certainty: "inferred", geo: box(tw * 0.78, 1.1, tw * 0.78, cx, yt, cz) });
-    for (const f of faces(tw * 0.39, tw * 0.39, cx, cz)) runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, yt + 0.7, 0.4, "stucco");
-    put(standing, "towertop", "inferred", mat4(cx, yt + 1.1, cz, 0, 0.8, 0.8, 0.8));
+    if(i===3) {
+      // Bond the projecting central face into the core. The archaeological wall offset is documented
+      // on an inner stage; its use on this completion of the upper platform is an analogy.
+      for(const face of faces(t.w/2,t.d/2)) {
+        const [nx,nz]=face.n, bw=t.w*.34, length=.98;
+        const x=nx*(t.w/2-.30), z=nz*(t.d/2-.30);
+        const w=nx?length:bw, d=nz?length:bw;
+        standing.push({kind:"brick",certainty:"analogy",geo:frustum(w,d,t.h,.16,x,y,z)});
+      }
+    }
+    y+=t.h; tops.push(y);
+  }
+
+  // The excavated summit has a south sanctum, north vestibule and a rear image pedestal
+  // (ASI 1925–26, p. 102). Its seventh-century height and roof are unknown.
+  const chamber=T[3].w/2-B-.28, wall=.72, wallH=2.6, door=1.65;
+  const chamberWall = (w:number,h:number,d:number,x:number,z:number) =>
+    standing.push({kind:"brick",certainty:"inferred",geo:box(w,h,d,x,y,z)});
+  chamberWall(2*chamber,wallH,wall,0,chamber-wall/2);
+  for(const side of [-1,1]) {
+    chamberWall(wall,wallH,2*chamber,side*(chamber-wall/2),0);
+    chamberWall(chamber-door/2,wallH,wall,side*(chamber+door/2)/2,-chamber+wall/2);
+  }
+  standing.push({kind:"brick",certainty:"inferred",geo:box(door,wallH-1.96,wall,0,y+1.96,-chamber+wall/2)});
+  chamberWall(2.6,.52,1.25,0,chamber-wall-.66);
+  // A low stepped weathering cap is deliberately conjectural; no text securely ties a vast spire to Site 3.
+  const roofY=y+wallH;
+  standing.push({kind:"brick",certainty:"conjecture",geo:frustum(2*chamber+.22,2*chamber+.22,.26,.07,0,roofY,0)});
+  standing.push({kind:"brick",certainty:"conjecture",geo:frustum(2*chamber+.06,2*chamber+.06,1.38,1.45,0,roofY+.26,0)});
+  standing.push({kind:"brick",certainty:"conjecture",geo:box(2*chamber-2.78,.22,2*chamber-2.78,0,roofY+1.64,0)});
+
+  // The square towers have projecting bays with multiple registers; the SE drum is recorded,
+  // its dome was missing. Its silhouette and the completion of the other corners are inferred.
+  const t2=T[1], tw=12*FT;
+  const shaft=5.85, nReg=3, base=tops[0];
+  for(const sx of [-1,1]) for(const sz of [-1,1]) {
+    const cx=sx*(t2.w/2-tw/2), cz=sz*(t2.d/2-tw/2);
+    standing.push({kind:"brick",certainty:P,geo:cornerShaft(tw,shaft,nReg,cx,base,cz)});
+    ruin.push({kind:"brick",certainty:P,geo:cornerShaft(tw,shaft*.69,2,cx,base,cz)});
+    const reg=(shaft-.29)/nReg, facesAt=faces(tw/2,tw/2,cx,cz);
+    for(let j=0;j<nReg;j++) {
+      const y0=base+.29+j*reg+.08;
+      for(const face of facesAt) {
+        // The two inward faces become visible from the berm above the lower terrace.
+        if((face.n[0]===-sx || face.n[1]===-sz) && y0<tops[1]) continue;
+        const main={...face,a:[face.a[0]+face.n[0]*towerProjection,face.a[1]+face.n[1]*towerProjection] as [number,number],
+          b:[face.b[0]+face.n[0]*towerProjection,face.b[1]+face.n[1]*towerProjection] as [number,number]};
+        image(main,.5,y0,reg*.69,j===0?"standing":j===2?"preaching":"seated");
+        for(const t of [.12,.88]) image(face,t,y0+.05,reg*.53,"seated");
+      }
+    }
+    const crown=base+shaft, r=tw*.39;
+    standing.push({kind:"brick",certainty:P,geo:templeTerrace(tw-.10,tw-.10,.42,crown,cx,cz)});
+    standing.push({kind:"brick",certainty:P,geo:cyl(r,r+.09,.83,cx,crown+.42,cz,32)});
+    // The drum is the most exposed zone; figures sit against its cylindrical core.
+    for(let j=0;j<10;j++) {
+      const a=(j+.5)*2*Math.PI/10, nx=Math.sin(a), nz=Math.cos(a), x=cx+nx*(r-.024),z=cz+nz*(r-.024);
+      const face: Face={a:[x-nz*.1,z+nx*.1],b:[x+nz*.1,z-nx*.1],n:[nx,nz]};
+      image(face,.5,crown+.48,.71,j%2===0?"preaching":"seated");
+    }
+    standing.push({kind:"brick",certainty:P,geo:cyl(r+.08,r+.08,.14,cx,crown+1.25,cz,32)});
+    const lid=dome(r,cx,0,cz);
+    lid.translate(-cx,0,-cz).scale(1,.67,1).translate(cx,crown+1.39,cz);
+    standing.push({kind:"brick",certainty:"conjecture",geo:lid});
+    standing.push({kind:"brick",certainty:"conjecture",geo:box(.48,.22,.48,cx,crown+1.39+r*.66-.02,cz)});
   }
 
   // the great stair on the north, from the forecourt to the top of the 2nd terrace, between stepped side walls
   const rise = tops[1], nSt = Math.ceil(rise / 0.22), tread = 0.32, run = nSt * tread, sw = 6.2;
-  const zTop = -t2.d / 2 + 0.6, zBot = zTop - run;
+  const zTop = -t2.d / 2 - 0.48, zBot = zTop - run;
+  // Meet the coping on a level landing. An embedded flight runs into the face courses before its last tread.
+  for(const out of [standing,ruin]) out.push({kind:"brick",certainty:P,geo:blk(sw,rise,1.24,0,0,zTop+.62)});
   for (let i = 0; i < nSt; i++) {
     const g = box(sw, ((i + 1) / nSt) * rise, tread, 0, 0, zBot + (i + 0.5) * tread);
     standing.push({ kind: "brick", certainty: "attested", geo: g });
@@ -968,16 +966,16 @@ function temple3() {
       const g = box(th, top, z1 - z0, x, 0, (z0 + z1) / 2);
       standing.push({ kind: "brick", certainty: "attested", geo: g });
       ruin.push({ kind: "brick", certainty: "attested", geo: box(th, Math.min(top, 1.2 + j * 0.9), z1 - z0, x, 0, (z0 + z1) / 2) });
-      const face: [number, number] = [sx, 0], xf = x + sx * th / 2;
-      runAlong(standing, "plinth_4m", "analogy", [xf, z0], [xf, z1], face, 0, 0.7);
-      runAlong(standing, "cornice_4m", "attested", [xf, z0], [xf, z1], face, top - 0.45, 0.45);
-      // registers of images where the stage is tall enough
-      const nFig = Math.max(1, Math.floor((z1 - z0) / 1.75));
-      if (top > 3.6) {
-        spaced(standing, "standing", "attested", [xf, z0], [xf, z1], face, top - 3.6, (z1 - z0) / nFig, [0.62, 0.78, 0.62]);
-        runAlong(standing, "cornice_4m", "attested", [xf, z0], [xf, z1], face, top - 1.45, 0.3);
+      // The intact stepped side walls bore modeled clay and stucco figures. Their spacing is inferred.
+      const xf=x+sx*th/2;
+      const face: Face={a:[xf,z0],b:[xf,z1],n:[sx,0]};
+      const rows=Math.max(1,Math.min(3,Math.floor(top/1.28)));
+      for(let r=0; r<rows; r++) {
+        const available=(top-.38)/rows;
+        for(const t of [.26,.74]) image(face,t,.18+available*r,Math.min(available*.89,1.14),r===0&&j>0?"standing":"seated");
       }
-      if (top > 1.9) spaced(standing, "niche", "attested", [xf, z0], [xf, z1], face, top - 1.2, (z1 - z0) / nFig, [0.42, 0.33, 0.42]);
+      // The masonry coping crosses the full thickness of each stage.
+      standing.push({kind:"brick",certainty:P,geo:box(th+.15,.13,z1-z0+.03,x,top-.11,(z0+z1)/2)});
     }
   }
 
@@ -993,11 +991,25 @@ function temple3() {
   encl(1.0, ruin);
   // forecourt: walled and brick-paved (plan), about 30 × 60 ft
   const fw = 30 * FT, fd = 60 * FT, fz = -ed / 2 - fd / 2;
-  for (const out of [standing, ruin]) out.push({ kind: "paving", certainty: P, geo: box(fw, 0.12, fd, 0, 0, fz) });
+  const northZ=fz-fd/2, thresholdRun=.62, pavingY=.12;
+  for (const out of [standing,ruin]) {
+    out.push({kind:"paving",certainty:P,geo:box(fw,pavingY+.10,fd,0,-.10,fz)});
+    // The junction of soil and paving is reconstructed. A sloping bed of brick
+    // closes the 12 cm rise across the entrance without an exposed vertical lip.
+    const w=fw/2, z0=northZ-thresholdRun;
+    out.push({kind:"brick",certainty:"conjecture",geo:hexa([
+      [-w,-.10,z0],[w,-.10,z0],[w,-.10,northZ],[-w,-.10,northZ],
+      [-w,0,z0],[w,0,z0],[w,pavingY,northZ],[-w,pavingY,northZ],
+    ])});
+  }
   for (const sx of [-1, 1]) {
-    standing.push({ kind: "brick", certainty: P, geo: box(0.9, 2.4, fd, sx * fw / 2, 0, fz) });
-    ruin.push({ kind: "brick", certainty: P, geo: box(0.9, 1.0, fd, sx * fw / 2, 0, fz) });
-    runAlong(standing, "cornice_4m", "analogy", [sx * (fw / 2 + 0.45), fz - fd / 2], [sx * (fw / 2 + 0.45), fz + fd / 2], [sx, 0], 1.9, 0.5);
+    const x=sx*fw/2;
+    standing.push({kind:"brick",certainty:P,geo:box(.9,2.40,fd,x,-.10,fz)});
+    ruin.push({kind:"brick",certainty:P,geo:box(.9,1.10,fd,x,-.10,fz)});
+    // A plain, reconstructed weathering course spans the full wall thickness.
+    // Its underside seats into the wall below the rounded top arris.
+    standing.push({kind:"brick",certainty:"conjecture",geo:box(.98,.105,fd+.045,x,2.26,fz)});
+    standing.push({kind:"brick",certainty:"conjecture",geo:box(1.04,.105,fd+.095,x,2.34,fz)});
   }
 
   // votive stūpas, round and square, in rows on the south and west (about fifty attested; plan shows both kinds)
@@ -1023,7 +1035,8 @@ function temple3() {
   }
   put(standing, "shikhara", "conjecture", mat4(cx0, 3.6, cz0, 0, 0.42, 0.32, 0.42));
 
-  return { used, standing, ruin, mound: [{ kind: "earth" as Kind, certainty: "inferred" as Certainty, geo: mound(24, 20, 26) }] };
+  const templeAccess: TempleAccess = { footZ:zBot, topZ:zTop, rise, steps:nSt, width:sw, northZ, thresholdRun, courtHalfWidth:fw/2, pavingY };
+  return { used, standing, ruin, templeAccess, templePanels, mound: [{ kind: "earth" as Kind, certainty: "conjecture" as Certainty, geo: burialRelief("place:temple-3", 24, 20, 26) }] };
 }
 
 /**
@@ -1041,12 +1054,14 @@ function shrineTemple(id: string, opts: { platform: number; height: number; corn
   const h = opts.height, half = side / 2;
   standing.push({ kind: "brick", certainty: "inferred", geo: frustum(side, side, h, 0.35) });
   ruin.push({ kind: "brick", certainty: "inferred", geo: frustum(side, side, h * 0.85, 0.3) });
+  const leanTop = 0.35 * ((h - 0.55) / h); // the battered face has leaned in this far where the cornice sits
   for (const f of faces(half, half)) {
     const segs: [[number, number], [number, number]][] = f.n[0] === 1 ? [[f.a, [f.a[0], -4.4]], [[f.a[0], 4.4], f.b]] : [[f.a, f.b]];
     for (const [a, b] of segs) {
       runAlong(standing, "plinth_4m", "analogy", a, b, f.n, 0);
       runAlong(ruin, "plinth_4m", "analogy", a, b, f.n, 0);
-      runAlong(standing, "cornice_4m", "analogy", a, b, f.n, h - 0.55, 0.55);
+      const ia: [number, number] = [a[0] - f.n[0] * leanTop, a[1] - f.n[1] * leanTop], ib: [number, number] = [b[0] - f.n[0] * leanTop, b[1] - f.n[1] * leanTop];
+      runAlong(standing, "cornice_4m", "analogy", ia, ib, f.n, h - 0.55, 0.55);
       // bays of pilasters with image niches on the platform faces (analogy with Temple 2's panelled plinth)
       const nOff: [number, number] = [f.n[0] * -0.17, f.n[1] * -0.17];
       const A: [number, number] = [a[0] + nOff[0], a[1] + nOff[1]], B2: [number, number] = [b[0] + nOff[0], b[1] + nOff[1]];
@@ -1120,7 +1135,7 @@ function shrineTemple(id: string, opts: { platform: number; height: number; corn
     standing.push({ kind: "paving", certainty: "attested", geo: g });
     ruin.push({ kind: "paving", certainty: "attested", geo: g.clone() });
   }
-  return { used, standing, ruin, mound: [{ kind: "earth" as Kind, certainty: "inferred" as Certainty, geo: mound(side * 0.8, h + 6, side * 0.8) }] };
+  return { used, standing, ruin, mound: [{ kind: "earth" as Kind, certainty: "conjecture" as Certainty, geo: burialRelief(id, side * 0.8, h + 6, side * 0.8) }] };
 }
 
 function temple2() {
@@ -1135,7 +1150,7 @@ function temple2() {
     spaced(standing, "niche", "attested", f.a, f.b, f.n, 0.05, 1.3, [0.55, 0.8, 0.5], "stone");
     spaced(ruin, "niche", "attested", f.a, f.b, f.n, 0.05, 1.3, [0.55, 0.8, 0.5], "stone");
   }
-  return { used: [], standing, ruin, mound: [{ kind: "earth" as Kind, certainty: "inferred" as Certainty, geo: mound(14, 4, 11) }] };
+  return { used: [], standing, ruin, mound: [{ kind: "earth" as Kind, certainty: "conjecture" as Certainty, geo: burialRelief("place:temple-2", 14, 4, 11) }] };
 }
 
 /* ───────────── support check (development) ───────────── */
@@ -1184,6 +1199,60 @@ export function unsupported(parts: Part[], tol = 0.06) {
   return out;
 }
 
+/**
+ * A stricter check than unsupported(): for every part, points on its underside are tested against the real surfaces
+ * of all the other parts (BVH raycasts): each must rest on something just below it or be fixed to a face just beside
+ * it. Catches mouldings set out from a battered wall, slabs bridging nothing, and the like, which bounding boxes miss.
+ * Development only (window.__overhangs()).
+ */
+export function overhangs(parts: Part[], gap = 0.12) {
+  const geos = parts.map((p) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", p.geo.getAttribute("position")); if (p.geo.index) g.setIndex(p.geo.index); return g.index ? g.toNonIndexed() : g; });
+  const owner: number[] = [];
+  geos.forEach((g, i) => { for (let t = 0; t < g.getAttribute("position").count / 3; t++) owner.push(i); });
+  const all = mergeGeometries(geos, false)!;
+  const bvh = new MeshBVH(all);
+  const mesh = new THREE.Mesh(all, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+  mesh.raycast = acceleratedRaycast;
+  (mesh as any).geometry.boundsTree = bvh;
+  const ray = new THREE.Raycaster();
+  (ray as any).firstHitOnly = false;
+  const out: { i: number; kind: Kind; at: number[]; free: number }[] = [];
+  const dirs = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -1)];
+  const down = new THREE.Vector3(0, -1, 0);
+  parts.forEach((p, i) => {
+    if (["roof", "tile", "paint", "earth"].includes(p.kind)) return;
+    p.geo.computeBoundingBox();
+    const bb = p.geo.boundingBox!;
+    if (bb.min.y < 0.08) return; // on the ground
+    // a 5 × 5 grid over the underside (pulled in a little from its edges)
+    const pts: THREE.Vector3[] = [];
+    for (let u = 0; u < 5; u++) for (let v = 0; v < 5; v++)
+      pts.push(new THREE.Vector3(THREE.MathUtils.lerp(bb.min.x, bb.max.x, 0.06 + 0.88 * u / 4), bb.min.y, THREE.MathUtils.lerp(bb.min.z, bb.max.z, 0.06 + 0.88 * v / 4)));
+    // only points actually under the piece (a ray up from below meets it near its underside)
+    const under = pts.filter((q) => { ray.set(q.clone().setY(q.y - 0.02), new THREE.Vector3(0, 1, 0)); ray.far = 0.15; return ray.intersectObject(mesh, false).some((h) => owner[h.faceIndex!] === i); });
+    if (under.length < 3) return;
+    const held: THREE.Vector3[] = [];
+    let free = 0;
+    for (const s of under) {
+      const hit = (o: THREE.Vector3, d: THREE.Vector3, far: number) => {
+        ray.set(o, d); ray.far = far;
+        return ray.intersectObject(mesh, false).some((h) => owner[h.faceIndex!] !== i && (parts[owner[h.faceIndex!]].group === undefined || parts[owner[h.faceIndex!]].group !== p.group));
+      };
+      const below = hit(s.clone().setY(s.y + 0.01), down, gap + 0.01);
+      const beside = !below && dirs.some((d) => hit(s.clone().setY(s.y + 0.05), d, gap));
+      if (below || beside) held.push(s); else free++;
+    }
+    // held at two places at least a third of its length apart: a beam or lintel spanning its supports
+    const span = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z);
+    const spanning = held.some((a) => held.some((c) => a.distanceTo(c) > span * 0.6));
+    if (spanning || held.length / under.length >= 0.4) return;
+    const pts2 = under;
+    const c = bb.getCenter(new THREE.Vector3());
+    out.push({ i, kind: p.kind, at: [+c.x.toFixed(1), +bb.min.y.toFixed(2), +c.z.toFixed(1)], free: +(free / pts2.length).toFixed(2) });
+  });
+  return out;
+}
+
 /* ───────────── assemble ───────────── */
 
 const CERT_ORDER: Certainty[] = ["conjecture", "analogy", "inferred", "attested"];
@@ -1203,7 +1272,7 @@ export function buildStructures(): Structure[] {
   return (cache ??= db.layout.structures.map((s) => {
     const place = db.places.get(s.id);
     let g;
-    if (s.id === "place:temple-3") g = temple3();
+    if (s.id === "place:temple-3") g = buildTemple3();
     else if (s.id === "place:temple-12") g = shrineTemple(s.id, { platform: 30, height: 4.6, corner: true });
     else if (s.id === "place:temple-13") g = shrineTemple(s.id, { platform: 26, height: 5.5, corner: false, forecourt: [27, 55] });
     else if (s.id === "place:temple-14") g = shrineTemple(s.id, { platform: 26, height: 5, corner: false });
@@ -1214,11 +1283,15 @@ export function buildStructures(): Structure[] {
       const mapped: [number, number] | undefined = fp
         ? [fp.length > 70 ? fp.length - 11.6 : fp.length, fp.width]
         : s.fallbackSize;
-      g = monastery(s.id, mapped);
+      g = buildMonastery(s.id, mapped);
     }
     if (import.meta.env.DEV) {
       const w = window as any;
       (w.__floating ??= {})[s.id] = { standing: unsupported(g.standing), ruin: unsupported(g.ruin) };
+      const gg = g;
+      (w.__overhangParts ??= {})[s.id] = gg;
+      w.__overhangs ??= (id?: string) => Object.fromEntries(Object.entries(w.__overhangParts as Record<string, { standing: Part[] }>)
+        .filter(([k]) => !id || k === id).map(([k, v]) => [k, overhangs(v.standing)]));
     }
     const unexcavated = s.id === "place:monastery-12";
     return {
@@ -1230,26 +1303,12 @@ export function buildStructures(): Structure[] {
       excavatedIn: unexcavated ? Infinity : excavationYear(s.id) ?? 1925,
       built: BUILT[s.id] ?? DEFAULT_BUILT,
       plan: (g as { plan?: MonasteryPlan }).plan,
+      templeAccess: (g as { templeAccess?: TempleAccess }).templeAccess,
+      templePanels: (g as {templePanels?: TemplePanels}).templePanels,
       usedClaims: g.used,
       states: { standing: mergeParts(g.standing), ruin: mergeParts(g.ruin), mound: mergeParts(g.mound) },
     };
   }));
 }
 
-/* ───────────── site chronology (single site-wide span for now) ───────────── */
-
-export const SITE = {
-  founding: { earliest: 415, latest: 455 },
-  destruction: { earliest: 1190, latest: 1235 },
-};
-
-/** Which state a structure is in at `year`, plus a 0..1 rise factor for construction. */
-export function stateAt(s: Structure, year: number): { state: State; rise: number } {
-  const b = s.built;
-  if (year < b.from) return { state: "absent", rise: 0 };
-  if (year < b.to) return { state: "rising", rise: Math.max(0.03, (year - b.from) / (b.to - b.from)) };
-  if (year < SITE.destruction.earliest) return { state: "standing", rise: 1 };
-  if (year < SITE.destruction.latest) return { state: "ruin", rise: 1 };
-  if (year < (s.excavatedIn ?? 1925)) return { state: "mound", rise: 1 };
-  return { state: "ruin", rise: 1 };
-}
+export { SITE, stateAt } from "./chronology";

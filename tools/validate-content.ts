@@ -65,6 +65,15 @@ for (const { file, kind, data } of records) {
     mustExist(file, data.partOf, "partOf");
     for (const p of data.phases) mustExist(file, p, "phase");
   }
+  if (kind === "schedule") {
+    mustExist(file, data.role, "role");
+    for (const entry of data.entries) {
+      mustExist(file, entry.place, "place");
+      if (entry.endMin <= entry.startMin) errors.push(`${file}: invalid interval for ${entry.activity}`);
+      if (!entry.claims.length) errors.push(`${file}: missing claim for ${entry.activity}`);
+      for (const id of entry.claims) mustExist(file, id, "schedule claim");
+    }
+  }
   if (kind === "phase") mustExist(file, data.place, "place");
   if (kind === "person") for (const r of data.roles) mustExist(file, r, "role");
 }

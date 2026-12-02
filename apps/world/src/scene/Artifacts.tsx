@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import * as THREE from "three";
+import { toWorld } from "../generate/placement";
 import { buildStructures, stateAt } from "../generate/structures";
 import { useStore } from "../store";
 
@@ -43,6 +44,7 @@ function sealTexture() {
 }
 
 export function Artifacts() {
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const mode = useStore((s) => s.mode);
   const placed = useMemo(() => {
@@ -50,13 +52,14 @@ export function Artifacts() {
     return ARTIFACTS.flatMap((a) => {
       const s = ss.get(a.place);
       if (!s?.plan || year < a.from) return [];
-      const st = stateAt(s, year).state;
-      if (st !== "standing" && st !== "rising") return [];
+      const st = stateAt(s, year, dating).state;
+      if (st !== "standing") return [];
       const r = (s.rot * Math.PI) / 180, p = s.plan;
       const lx = -p.ring.x + a.local[0], lz = a.local[1];
-      return [{ a, x: s.x + lx * Math.cos(r) + lz * Math.sin(r), z: s.z - lx * Math.sin(r) + lz * Math.cos(r), y: p.L0, rot: -r }];
+      const position = toWorld(s, lx, lz);
+      return [{ a, x: position.x, z: position.y, y: p.L0, rot: r }];
     });
-  }, [year]);
+  }, [year, dating]);
   const mats = useMemo(() => {
     const bump = sealTexture();
     return {
@@ -84,7 +87,7 @@ export function Artifacts() {
   return (
     <group>
       {placed.map(({ a, x, z, y, rot }) => (
-        <group key={a.id} position={[x, y, z]} rotation={[0, rot, 0]} userData={{ artifact: a.id }}>
+        <group key={a.id} name={`artifact:${a.id}`} position={[x, y, z]} rotation={[0, rot, 0]} userData={{ artifact: a.id }}>
           <mesh geometry={geos.stand} material={mats.wood} castShadow receiveShadow userData={{ artifact: a.id }} />
           <mesh geometry={geos.cloth} material={mats.cloth} receiveShadow userData={{ artifact: a.id }} />
           {a.kind === "seal" && <mesh geometry={geos.seal} material={mats.terracotta} castShadow userData={{ artifact: a.id }} />}

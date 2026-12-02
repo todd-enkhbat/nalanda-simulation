@@ -40,10 +40,17 @@ precinct; SRTM records today's surface.
   MakeHuman bodies, dressed in robes and given props by `tools/blender/build_humans.py` →
   `apps/world/public/people/people.glb`.
 
-## Gaussian splats
-- Splat rendering: **Spark** (`@sparkjsdev/spark`, MIT, World Labs). Tree and palm canopies near the precinct are
-  generated as splats in code (atmosphere, not capture). A captured splat of today's ruins can be dropped into
-  `apps/world/public/splats/` (see `scene/Splats.tsx`); none ships, as no openly licensed Nālandā capture exists.
+## Trees and garden vegetation
+
+Nearby broadleaf trees use Daniel Greenheck’s [EZ-Tree](https://github.com/dgreenheck/ez-tree) (MIT), with locally adjusted crown forms, branch habit and seasonal colours. The mango leaf card is an original drawing based on the narrow, oblong-lanceolate shape in [Kew’s botanical description](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A69913-1/general-information). Other leaf cards use illustrative library shapes. The wet-bank grass clumps and blue water-lily flower and leaf meshes are original procedural geometry. Banyan root columns connect sampled spreading branches to local ground heights. Planting density, exact beds and seasonal colour transitions are reconstructions. For the historical description of the groves, see `excerpt:beal-1911-life.11` and its dated landscape claim.
+
+## Survey capture
+
+[Spark](https://sparkjs.dev/) by World Labs (MIT) displays an optional, dated survey capture. A local registration file at `public/splats/ruins-today.json` must give its asset URL relative to the app, integer `surveyYear`, `source` and `license`. Optional position in metres, rotationY in degrees and uniform scale align it with the scene. Display is restricted to the survey year in Reconstruction view. The survey layer is empty until a licensed capture is registered.
+
+## Production derivatives
+
+The asset build retains source GLBs and texture plates in the project. It uses [glTF Transform](https://gltf-transform.dev/) and [meshoptimizer](https://github.com/zeux/meshoptimizer) to compress the delivery copy of the student and crowd rig and checks its animation, node, material and joint names after decoding. Production JPEG derivatives use [sharp](https://sharp.pixelplumbing.com/). [Recast Navigation](https://github.com/isaac-mason/recast-navigation-js) supplies the WebAssembly navigation pilot on the western bathing track.
 
 ## Animals and type
 - Cattle (retinted as zebu), dog, eagle (as black kite), horse: **Farm Animals** and **Animal Pack Vol. 2** by
@@ -63,3 +70,13 @@ precinct; SRTM records today's surface.
 - `birds-leaves.mp3` — Singing birds, thunder and rustling leaves.oga — Malenki — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ASinging_birds%2C_thunder_and_rustling_leaves.oga
 - `bell.mp3` — Tibetan Singing Bowl hit 11inch.flac — דג בלי מלח — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ATibetan_Singing_Bowl_hit_11inch.flac
 - `chant-dharani.mp3` — Usnidha Sitatapatra dharani, Siddham chant and Buddhist Sanskrit mantra chant 420 590.ogg — Ven Chan Master Hsuan Hua — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AUsnidha_Sitatapatra_dharani%2C_Siddham_chant_and_Buddhist_Sanskrit_mantra_chant_420_590.ogg
+
+### Monastery 4 excavation photograph
+
+The excavation viewer reproduces the lower-right panel of Plate IX in the *Annual Report of the Archaeological Survey of India, 1923–24*, edited by John Marshall (Government of India, Calcutta, 1926). The crop retains the original caption beneath the photograph and is encoded as WebP. It comes from the public Internet Archive scan, item `dli.ministry.09383`, PDF leaf 270. The 1926 government publication is in the public domain in India and the US. [Original plate](https://archive.org/download/dli.ministry.09383/15274.21752.pdf#page=270) · [India, government works term](https://copyright.gov.in/Copyright_Act_1957/chapter_v.html)
+
+### Pāla manuscript comparison
+
+The manuscript room uses both full-leaf views of Met object 74903, images DP156752 and DP156753. The local WebP copies are resized from the museum photographs. The small tabletop image is a crop of DP156752. The image named 36bR2_61E in the museum record is an enlarged painting detail. All three museum images are public domain. The study room’s limewash texture derives from the credited Poly Haven clay plaster, lightened and converted to WebP. The shelving, bundles and geometry are project-authored interpretations. [Official object metadata and image list](https://collectionapi.metmuseum.org/public/collection/v1/objects/74903)
+
+The manuscript viewer uses the Metropolitan Museum of Art’s public-domain photograph of *Leaves from an Ashtasahasrika Prajnaparamita Sutra*, Mahavihara Master, early twelfth century, West Bengal or Bangladesh, accession 2001.445c. Purchase, Lila Acheson Wallace Gift, 2001. The local JPEG is the original image supplied by the Met Collection API. The viewer uses it as a regional comparison. [Collection record](https://www.metmuseum.org/art/collection/search/74903) · [Official object metadata](https://collectionapi.metmuseum.org/public/collection/v1/objects/74903)

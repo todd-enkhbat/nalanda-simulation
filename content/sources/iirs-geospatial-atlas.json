@@ -1,0 +1,25 @@
+{
+  "id": "source:iirs-geospatial-atlas",
+  "type": "report",
+  "citation": {
+    "title": "Exploring Footprints of the Past: Heritage Documentation – A Geospatial Approach",
+    "authors": [
+      "Indian Institute of Remote Sensing"
+    ],
+    "publisher": "Indian Space Research Organisation",
+    "place": "Dehradun",
+    "year": "2023 online edition; foreword dated 2022",
+    "url": "https://www.isro.gov.in/media_isro/pdf/Publications/book/Atlasfinal28pril_2023spread.pdf"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "unknown",
+    "allowed": "citation-and-paraphrase-only",
+    "notes": "Rights for redistribution of atlas figures and underlying scans or models have not been verified."
+  },
+  "access": {
+    "online": "https://www.isro.gov.in/media_isro/pdf/Publications/book/Atlasfinal28pril_2023spread.pdf",
+    "status": "extracted"
+  },
+  "notes": "Scope of extraction: Nālandā case study, especially printed pp. 40–45. Published renderings were inspected. Raw point clouds and scan-derived meshes were not obtained."
+}

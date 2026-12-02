@@ -1,0 +1,20 @@
+{
+  "id": "source:tsadra-bca-colophon",
+  "type": "book",
+  "citation": {
+    "title": "Bodhicaryāvatāra, chapter 10, translation colophon",
+    "year": "modern online edition",
+    "publisher": "Tsadra Foundation, Bodhicitta Resource Hub",
+    "url": "https://bodhicitta.tsadra.org/index.php/Texts/Bodhicary%C4%81vat%C4%81ra/Chapter_10"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "unknown",
+    "allowed": "short-quotes"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://bodhicitta.tsadra.org/index.php/Texts/Bodhicary%C4%81vat%C4%81ra/Chapter_10"
+  },
+  "notes": "The project paraphrases the sequence of manuscript comparisons in the published colophon. No published English translation is reproduced."
+}

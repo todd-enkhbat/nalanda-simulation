@@ -1,0 +1,27 @@
+{
+  "id": "claim:daily-routine-c690.tooth-cleaning.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "toothCleaning",
+  "value": "Cleaning the teeth with a chewed stick in the morning.",
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.toothwood"
+  ],
+  "alternatives": [],
+  "note": "The description concerns practice in India. The author singles out a tree at Nālandā, but this does not identify a planting location or establish the routine of a particular student.",
+  "review": {
+    "state": "draft"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  }
+}

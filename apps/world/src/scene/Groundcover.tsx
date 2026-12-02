@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { useFrame } from "@react-three/fiber";
@@ -6,12 +6,14 @@ import type { Structure } from "../generate/structures";
 import { stateAt } from "../generate/structures";
 import { buildPaths, pathEdge, walkOf, toWorld } from "../sim/paths";
 import { footprints, insideFootprint, pondAt, meshHeight, PONDS } from "./terrain";
+import { shrubGeometry } from "./shrubGeometry";
+import { monthOf } from "../sim/weather";
 import { useStore } from "../store";
+import { species, detailOf, Grove } from "./Trees";
 
 /**
- * What grows between the buildings and along the ways, in February:
- *  - palāśa (Butea monosperma, 'flame of the forest'), leafless now and covered in orange-red flowers — Huili's
- *    "kanaka flowers of deep red colour" by the pools, which Beal identifies as Butea (attested);
+ * Illustrative planting between the buildings and along the ways.
+ *  - Flowering palāśa is one visual interpretation of the red flowers in Huili. Exact species and planting locations are uncertain.
  *  - clumps of kuśa grass (Desmostachya), the coarse sacred grass cut for seats and mats (analogy);
  *  - scrub of ākanda (Calotropis), oleander (karavīra) and jasmine (mallikā) along walls and paths — flowers for
  *    the daily offerings (Yijing: "incense and flowers"; the species are native and in use then; placing is atmosphere);
@@ -24,46 +26,6 @@ function vnoise(x: number, z: number) {
   const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
   return (h(i, j) * (1 - su) + h(i + 1, j) * su) * (1 - sv) + (h(i, j + 1) * (1 - su) + h(i + 1, j + 1) * su) * sv;
 }
-const flat = (g: THREE.BufferGeometry) => (g.index ? g.toNonIndexed() : g);
-function paint(g: THREE.BufferGeometry, f: (x: number, y: number, z: number) => [number, number, number]) {
-  const p = g.attributes.position, c = new Float32Array(p.count * 3);
-  for (let i = 0; i < p.count; i++) c.set(f(p.getX(i), p.getY(i), p.getZ(i)), i * 3);
-  g.setAttribute("color", new THREE.BufferAttribute(c, 3));
-  return g;
-}
-
-/** A shrub: a few lumpy blobs of leaves, normals pointing out from the middle (soft foliage shading), optional flowers. */
-function shrubGeo(seed: number, leaf: [number, number, number], flower: [number, number, number] | null, nFlowers = 26) {
-  const r = rng(seed), parts: THREE.BufferGeometry[] = [];
-  const centre = new THREE.Vector3(0, 0.45, 0);
-  for (let k = 0; k < 6; k++) {
-    const g = flat(new THREE.IcosahedronGeometry(0.32 + r() * 0.22, 1));
-    const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) { const s = 0.8 + 0.4 * Math.sin(p.getX(i) * 13 + p.getY(i) * 7 + k); p.setXYZ(i, p.getX(i) * s, p.getY(i) * s * 0.8, p.getZ(i) * s); }
-    g.translate((r() - 0.5) * 0.7, 0.3 + r() * 0.45, (r() - 0.5) * 0.7);
-    parts.push(g);
-  }
-  const leaves = mergeGeometries(parts)!;
-  const n = new Float32Array(leaves.attributes.position.count * 3), v = new THREE.Vector3();
-  for (let i = 0; i < leaves.attributes.position.count; i++) { v.fromBufferAttribute(leaves.attributes.position, i).sub(centre).normalize(); n.set([v.x, v.y, v.z], i * 3); }
-  leaves.setAttribute("normal", new THREE.BufferAttribute(n, 3));
-  // darker inside and below, lighter on top; clumps of leaves catch the light unevenly
-  paint(leaves, (x, y, z) => {
-    const n = Math.sin(x * 23.1 + z * 17.3) * Math.sin(y * 19.7 + x * 7.1), k = (0.5 + 0.6 * Math.min(1, y / 0.9)) * (0.78 + 0.32 * n);
-    return [leaf[0] * k, leaf[1] * k * (1 + 0.06 * n), leaf[2] * k];
-  });
-  if (!flower) return leaves;
-  const fl: THREE.BufferGeometry[] = [];
-  for (let k = 0; k < nFlowers; k++) {
-    const a = r() * Math.PI * 2, el = r() * 1.2, rad = 0.55 + r() * 0.15;
-    const g = flat(new THREE.OctahedronGeometry(0.05 + r() * 0.03)).translate(Math.cos(a) * Math.cos(el) * rad, 0.5 + Math.sin(el) * rad * 0.7, Math.sin(a) * Math.cos(el) * rad);
-    g.deleteAttribute("uv");
-    fl.push(paint(g, () => flower));
-  }
-  leaves.deleteAttribute("uv");
-  return mergeGeometries([leaves, ...fl])!;
-}
-
 /** A clump of coarse grass: a fan of tapered blades, dark at the root, straw at the tips. */
 function tuftGeo(seed: number, dry: number) {
   const r = rng(seed), pos: number[] = [], col: number[] = [];
@@ -82,38 +44,6 @@ function tuftGeo(seed: number, dry: number) {
   for (let i = 0; i < n.length; i += 3) n[i + 1] = 1; // lit like the ground under them
   g.setAttribute("normal", new THREE.BufferAttribute(n, 3));
   return g;
-}
-
-/** Palāśa in flower: a crooked trunk, a few spreading limbs, no leaves, dense orange-red flower clusters at the tips. */
-function palashGeo(seed: number) {
-  const r = rng(seed), wood: THREE.BufferGeometry[] = [], fl: THREE.BufferGeometry[] = [];
-  const limb = (a: THREE.Vector3, b: THREE.Vector3, r0: number, r1: number) => {
-    const d = b.clone().sub(a), L = d.length();
-    const g = new THREE.CylinderGeometry(r1, r0, L, 6, 1, true).translate(0, L / 2, 0);
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(a.x, a.y, a.z);
-    g.deleteAttribute("uv");
-    wood.push(flat(g));
-  };
-  const top = new THREE.Vector3((r() - 0.5) * 0.8, 3.2 + r() * 1.2, (r() - 0.5) * 0.8);
-  limb(new THREE.Vector3(0, -0.2, 0), top, 0.2, 0.13);
-  for (let k = 0; k < 6; k++) {
-    const a = (k / 6) * Math.PI * 2 + r() * 0.6, L = 1.6 + r() * 1.6;
-    const mid = top.clone().add(new THREE.Vector3(Math.cos(a) * L * 0.55, 0.7 + r() * 0.8, Math.sin(a) * L * 0.55));
-    const tip = mid.clone().add(new THREE.Vector3(Math.cos(a + 0.3) * L * 0.5, 0.4 + r() * 0.9, Math.sin(a + 0.3) * L * 0.5));
-    limb(top, mid, 0.11, 0.07);
-    limb(mid, tip, 0.07, 0.03);
-    // flower clusters along the outer limb and round the tip
-    for (let q = 0; q < 26; q++) {
-      const t = 0.3 + r() * 0.7, c = mid.clone().lerp(tip, t).add(new THREE.Vector3((r() - 0.5) * 0.7, (r() - 0.3) * 0.6, (r() - 0.5) * 0.7));
-      const g = flat(new THREE.OctahedronGeometry(0.09 + r() * 0.06)).scale(1, 1.6, 1).translate(c.x, c.y, c.z);
-      g.deleteAttribute("uv");
-      const hue = r();
-      fl.push(paint(g, () => (hue < 0.7 ? [0.95, 0.28 + 0.1 * r(), 0.04] : [0.85, 0.42, 0.08])));
-    }
-  }
-  const w = mergeGeometries(wood)!;
-  paint(w, () => [0.33, 0.27, 0.22]);
-  return { wood: w, flowers: mergeGeometries(fl)! };
 }
 
 interface Spot { x: number; z: number; s: number; r: number; c?: THREE.Color }
@@ -136,24 +66,25 @@ function Inst({ geo, mat, spots, shadow = true, sink = 0 }: { geo: THREE.BufferG
 }
 
 export function Groundcover({ structures }: { structures: Structure[] }) {
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const quality = useStore((s) => s.quality);
   const mode = useStore((s) => s.mode);
-  const y5 = Math.round(year / 5);
+  const month = useStore((s) => monthOf(s.dayOfYear));
+  const monsoon = month >= 5 && month <= 8;
+  const flowering = month >= 1 && month <= 3;
+  const lines = buildPaths(structures, year, dating);
   const geos = useMemo(() => ({
-    oleander: shrubGeo(3, [0.2, 0.36, 0.14], [0.95, 0.35, 0.5]),
-    jasmine: shrubGeo(5, [0.16, 0.34, 0.12], [1.0, 0.98, 0.9], 40),
-    akanda: shrubGeo(7, [0.3, 0.36, 0.26], [0.7, 0.62, 0.82], 10),
-    scrub: shrubGeo(9, [0.25, 0.33, 0.13], null),
+    oleander: shrubGeometry(3, [0.095, 0.20, 0.052], [0.64, 0.27, 0.34], 14),
+    jasmine: shrubGeometry(5, [0.071, 0.17, 0.054], [0.8, 0.77, 0.66], 18),
+    akanda: shrubGeometry(7, [0.12, 0.19, 0.11], [0.57, 0.44, 0.57], 10),
+    scrub: shrubGeometry(9, [0.13, 0.18, 0.060], null),
     tuftGreen: tuftGeo(11, 0.2), tuftDry: tuftGeo(13, 0.85),
-    palash: [palashGeo(21), palashGeo(23)],
-    veg: shrubGeo(31, [0.22, 0.45, 0.14], null),
+    veg: shrubGeometry(31, [0.11, 0.26, 0.07], null),
   }), []);
   const mats = useMemo(() => ({
-    leaf: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }),
+    leaf: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, side: THREE.DoubleSide }),
     grass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }),
-    wood: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }),
-    flower: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, emissive: new THREE.Color("#5a1400"), emissiveIntensity: 0.35 }),
     bed: new THREE.MeshStandardMaterial({ color: "#6b5038", roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }),
   }), []);
   // wind in the grass clumps and the shrubs
@@ -172,10 +103,18 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
   }, [mats, wind]);
   useFrame((_, dt) => { wind.uTime.value += dt; });
 
+  // Material changes preserve individual plant positions when the visitor moves the season slider.
+  useEffect(() => {
+    mats.grass.color.set(monsoon ? "#a2cb78" : "#fff3ca");
+    mats.leaf.color.set(monsoon ? "#d4edcf" : "#f2e2c8");
+  }, [mats, monsoon]);
+
   const data = useMemo(() => {
-    const standing = structures.filter((s) => { const st = stateAt(s, y5 * 5).state; return st === "standing" || st === "rising"; });
-    const notMound = structures.filter((s) => stateAt(s, y5 * 5).state !== "mound");
-    const lines = buildPaths(structures, y5 * 5);
+    const standing = structures.filter((s) => stateAt(s, year, dating).state === "standing");
+    const notMound = structures.filter((s) => {
+      const state = stateAt(s, year, dating).state;
+      return state === "standing" || state === "ruin";
+    });
     const fpIn = footprints(notMound, 0.8), fpNear = footprints(standing, 5), fpWide = footprints(standing, 14);
     const k = quality === "low" ? 0.4 : quality === "medium" ? 0.7 : 1;
     const r = rng(4242);
@@ -183,7 +122,6 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
     const X0 = -260, X1 = 320, Z0 = -660, Z1 = 160;
     const shrubs: Record<"oleander" | "jasmine" | "akanda" | "scrub", Spot[]> = { oleander: [], jasmine: [], akanda: [], scrub: [] };
     const tufts: { g: Spot[]; d: Spot[] } = { g: [], d: [] };
-    const tint = (c: number) => new THREE.Color().setHSL(0.25 + (c - 0.5) * 0.05, 0.5, 0.42 + (c - 0.5) * 0.2).multiplyScalar(2.2);
     // shrubs: thick along the foot of walls and the edges of paths, scattered elsewhere
     for (let n = 0; n < 40000 * k; n++) {
       const x = X0 + r() * (X1 - X0), z = Z0 + r() * (Z1 - Z0);
@@ -192,7 +130,8 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
       const p = nearWall ? 0.75 : pe < 3.5 ? 0.45 : 0.03 + 0.25 * Math.max(0, patch - 0.5);
       if (r() > p) continue;
       const kind = nearWall ? (r() < 0.45 ? "jasmine" : r() < 0.6 ? "oleander" : "scrub") : pe < 3.5 ? (r() < 0.5 ? "akanda" : r() < 0.7 ? "oleander" : "scrub") : r() < 0.6 ? "scrub" : "akanda";
-      shrubs[kind].push({ x, z, s: 0.6 + r() * 0.8, r: r() * 6.28, c: new THREE.Color(1, 1, 1).multiplyScalar(0.85 + r() * 0.3) });
+      const spot = { x, z, s: 0.6 + r() * 0.8, r: r() * 6.28, c: new THREE.Color(1, 1, 1).multiplyScalar(0.85 + r() * 0.3) };
+      if (pe > geos[kind].userData.reach * spot.s + 0.18) shrubs[kind].push(spot);
     }
     // kuśa and other coarse grass in patches out in the open (the near lawn is drawn blade by blade in Landscape)
     for (let n = 0; n < 60000 * k; n++) {
@@ -230,9 +169,8 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
         }
       }
     }
-    void tint;
     return { shrubs, tufts, palash, beds, veg };
-  }, [structures, y5, quality]);
+  }, [structures, lines, quality, geos]);
 
   const bedGeo = useMemo(() => {
     const parts = data.beds.map((b) => {
@@ -245,24 +183,26 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
     return parts.length ? mergeGeometries(parts)! : new THREE.BufferGeometry();
   }, [data.beds]);
 
-  const gone = year > 1250 && year < 1900; // the abandoned site reverted to scrub; these are the living campus's
+  const palashTrees = useMemo(() => species(detailOf(quality)).palash, [quality]);
+  useEffect(() => {
+    // Illustrative seasonal treatment: dry-season flower clusters give way to leaf cover.
+    for (const tree of palashTrees) {
+      if (tree.leaf instanceof THREE.MeshStandardMaterial) tree.leaf.color.set(flowering ? "#ed652e" : "#557440");
+    }
+  }, [palashTrees, flowering]);
+  const palashSpots = useMemo(() => [...data.palash[0], ...data.palash[1]], [data.palash]);
   if (mode === "plan") return null;
   return (
     <group>
-      <Inst geo={geos.oleander} mat={mats.leaf} spots={data.shrubs.oleander} sink={0.12} />
-      <Inst geo={geos.jasmine} mat={mats.leaf} spots={data.shrubs.jasmine} sink={0.12} />
-      <Inst geo={geos.akanda} mat={mats.leaf} spots={data.shrubs.akanda} sink={0.12} />
-      <Inst geo={geos.scrub} mat={mats.leaf} spots={data.shrubs.scrub} sink={0.12} />
+      <Inst geo={geos.oleander} mat={mats.leaf} spots={data.shrubs.oleander} sink={0.018} />
+      <Inst geo={geos.jasmine} mat={mats.leaf} spots={data.shrubs.jasmine} sink={0.018} />
+      <Inst geo={geos.akanda} mat={mats.leaf} spots={data.shrubs.akanda} sink={0.018} />
+      <Inst geo={geos.scrub} mat={mats.leaf} spots={data.shrubs.scrub} sink={0.018} />
       <Inst geo={geos.tuftGreen} mat={mats.grass} spots={data.tufts.g} shadow={false} sink={0.02} />
       <Inst geo={geos.tuftDry} mat={mats.grass} spots={data.tufts.d} shadow={false} sink={0.02} />
-      {geos.palash.map((p, i) => (
-        <group key={i}>
-          <Inst geo={p.wood} mat={mats.wood} spots={data.palash[i]} />
-          <Inst geo={p.flowers} mat={mats.flower} spots={data.palash[i]} />
-        </group>
-      ))}
-      {!gone && <mesh geometry={bedGeo} material={mats.bed} receiveShadow />}
-      {!gone && <Inst geo={geos.veg} mat={mats.leaf} spots={data.veg} sink={0.05} />}
+      <Grove list={palashTrees} spots={palashSpots} />
+      {data.beds.length > 0 && <mesh geometry={bedGeo} material={mats.bed} receiveShadow />}
+      {data.veg.length > 0 && <Inst geo={geos.veg} mat={mats.leaf} spots={data.veg} sink={0.05} />}
     </group>
   );
 }

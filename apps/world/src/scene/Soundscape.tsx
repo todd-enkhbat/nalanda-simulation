@@ -61,7 +61,7 @@ export function Soundscape() {
     }
     camera.getWorldDirection(fwd);
     updateAudio({
-      hour: s.hour, day: s.dayOfYear, rain: w.rain, night: s.hour < 5 || s.hour > 19,
+      inhabited: !!(window as any).__people?.agents?.length, hour: s.hour, day: s.dayOfYear, rain: w.rain, night: s.hour < 5 || s.hour > 19,
       listener: { x: ME.eye.x, y: ME.eye.y, z: ME.eye.z, fx: fwd.x, fz: fwd.z },
       enclosed: S.enclosed, chantAt: S.chantAt, reciteAt: S.reciteAt, voices: S.voices, groves: S.groves,
     });

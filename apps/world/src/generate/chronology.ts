@@ -2,7 +2,7 @@ import type { Certainty } from "@nalanda/schema";
 
 /**
  * When each structure was built (the form shown in the reconstruction), with the basis for the dates.
- * Spans are fuzzy: the building rises between `from` and `to`. Destruction (1190–1235) is site-wide.
+ * The two bounds describe uncertain dating. Destruction (1190–1235) is site-wide.
  * These are the best current readings of the dating claims — see content/claims/*.dating / *.constructionPhases.
  */
 export interface Built { from: number; to: number; certainty: Certainty; basis: string }
@@ -28,3 +28,21 @@ export const BUILT: Record<string, Built> = {
 };
 
 export const DEFAULT_BUILT: Built = { from: 415, to: 455, certainty: "conjecture", basis: "Site founding (Gupta, c. 427)." };
+
+export const SITE = {
+  founding: { earliest: 415, latest: 455 },
+  destruction: { earliest: 1190, latest: 1235 },
+};
+
+export type Dating = "earliest" | "latest";
+export type State = "absent" | "standing" | "ruin" | "mound";
+
+/** Compare the endpoints of a dating interval while keeping each inhabited phase at its physical scale. */
+export function stateAt(s: { built: Built; excavatedIn?: number }, year: number, dating: Dating = "earliest"): { state: State; uncertainDate: boolean } {
+  if (year < s.built.from) return { state: "absent", uncertainDate: false };
+  if (year < s.built.to) return { state: dating === "earliest" ? "standing" : "absent", uncertainDate: true };
+  if (year < SITE.destruction.earliest) return { state: "standing", uncertainDate: false };
+  if (year < SITE.destruction.latest) return { state: "ruin", uncertainDate: true };
+  if (year < (s.excavatedIn ?? 1925)) return { state: "mound", uncertainDate: false };
+  return { state: "ruin", uncertainDate: false };
+}

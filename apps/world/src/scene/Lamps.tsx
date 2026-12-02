@@ -9,14 +9,15 @@ import { useStore } from "../store";
  * night watches (meditation, chanting before the image: Yijing). Lamp type by analogy with excavated terracotta lamps.
  */
 export function Lamps() {
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const hour = useStore((s) => s.hour);
   const lit = (hour > 18.2 && hour < 21.6) || (hour > 4.1 && hour < 6.2);
   const pts = useMemo(() => {
     const out: THREE.Vector3[] = [];
     for (const s of buildStructures()) {
-      const st = stateAt(s, year).state;
-      if (!s.plan || (st !== "standing" && st !== "rising")) continue;
+      const st = stateAt(s, year, dating).state;
+      if (!s.plan || st !== "standing") continue;
       const r = (s.rot * Math.PI) / 180, c = Math.cos(r), sn = Math.sin(r);
       const w = (lx: number, lz: number, y: number) => new THREE.Vector3(s.x + lx * c + lz * sn, y, s.z - lx * sn + lz * c);
       for (const d of s.plan.doors) {
@@ -26,7 +27,7 @@ export function Lamps() {
       out.push(w(s.plan.shrineX + 1.0, -0.9, s.plan.L0 + 0.925), w(s.plan.shrineX + 1.0, 0.9, s.plan.L0 + 0.925)); // on the pedestal
     }
     return out;
-  }, [year]);
+  }, [year, dating]);
   const flame = useRef<THREE.InstancedMesh>(null!), bowl = useRef<THREE.InstancedMesh>(null!), halo = useRef<THREE.InstancedMesh>(null!);
   useLayoutEffect(() => {
     const m = new THREE.Matrix4();

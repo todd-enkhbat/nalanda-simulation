@@ -48,7 +48,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   float a = uMist * wisps;
   float h0 = max(uCamPos.y, 0.0);
   float od = abs(dy) > 1e-3
-    ? a * exp(-b * h0) * (1.0 - exp(-b * dy)) / (b * rd.y)
+    ? a * (exp(-b * h0) - exp(-b * max(h0 + dy, 0.0))) / (b * rd.y)
     : a * exp(-b * h0) * dist;
   od = max(od, 0.0);
   float mist = 1.0 - exp(-od);
@@ -59,7 +59,9 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   if (!sky) col = mix(col, scat, mist);
   else col = mix(col, scat, mist * 0.5);
   // the sun's aureole in the haze
-  col += uSunCol * pow(mu, 24.0) * uHaze * 0.35;
+  // Near walls and timber interrupt the light path; distant foliage sits in more air.
+  float airPath = sky ? 1.0 : 1.0 - exp(-max(dist - 2.0, 0.0) * 0.018);
+  col += uSunCol * pow(mu, 24.0) * uHaze * 0.35 * airPath;
 
   // ── light shafts: march toward the sun through the sky mask ──
   if (uRays > 0.001 && uSunOnScreen > 0.0) {
@@ -75,7 +77,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
       decay *= 0.94;
     }
     illum /= 24.0;
-    col += uSunCol * illum * uRays * uSunOnScreen;
+    col += uSunCol * illum * uRays * uSunOnScreen * airPath;
   }
 
   // ── grade: tint shadows and highlights by the hour ──

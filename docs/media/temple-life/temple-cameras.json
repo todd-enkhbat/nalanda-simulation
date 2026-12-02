@@ -1,0 +1,27 @@
+{
+  "archivedEdition": "2cb49d5c64a85bfe",
+  "viewport": [1280, 900],
+  "devicePixelRatio": 1,
+  "verticalFieldOfViewDegrees": 70,
+  "description": "The submitted screen crop identifies Temple 3, 680 CE and 12:37, without stored camera metadata. The terrace camera approximates its view from the north berm, with the northeast corner on the left. Its archived and revised images use the exact same camera, date and hour. The archived application already renders some backing absent from the submitted crop. The tower camera gives a second, closer inspection of the same corner.",
+  "views": {
+    "terrace": {
+      "eye": [-73.1692431195323, 6.55, -16.59062015180322],
+      "angles": [0.022660772474530695, -2.479433576006933],
+      "year": 680,
+      "hour": 12.616666666666667,
+      "day": 100,
+      "place": null,
+      "dating": "earliest"
+    },
+    "tower": {
+      "eye": [-70.70973651228775, 6.55, -13.66986215961688],
+      "angles": [0.17437685822854815, -0.9540605286336116],
+      "year": 680,
+      "hour": 12.616666666666667,
+      "day": 100,
+      "place": null,
+      "dating": "earliest"
+    }
+  }
+}

@@ -31,14 +31,14 @@ export function AtmosPass() {
     // ground mist: thick at winter dawns and after rain, a breath of it at dusk (hearth smoke), faint by day
     const dawn = ss(h, 4.5, 6.0) * (1 - ss(h, 7.0, 9.5));
     const dusk = ss(h, 17.0, 18.5) * (1 - ss(h, 21, 23));
-    const mist = 0.0006 + 0.007 * w.fog * (1 - ss(h, 8.0, 10.0)) + 0.006 * dawn * (0.4 + w.haze) + 0.003 * dusk + 0.008 * w.rain;
+    const mist = 0.00036 + 0.005 * w.fog * (1 - ss(h, 8.0, 10.0)) + 0.0045 * dawn * (0.4 + w.haze) + 0.003 * dusk + 0.008 * w.rain;
     fx.uniforms.get("uMist")!.value = mist;
     fx.uniforms.get("uMistFall")!.value = 0.22 - 0.1 * w.rain; // ~4.5 m scale height; deeper in rain
     lerpC(DAY_MIST, DAWN_MIST, low * (0.5 + 0.5 * dawn + 0.5 * dusk), tmp.a);
     lerpC(NIGHT_MIST, tmp.a, day, fx.u<THREE.Color>("uMistCol")).multiplyScalar(0.55 + 0.6 * day);
-    fx.uniforms.get("uHaze")!.value = 0.15 + w.haze * 0.6 + w.fog * 0.4;
+    fx.uniforms.get("uHaze")!.value = 0.09 + w.haze * 0.42 + w.fog * 0.35;
     // shafts: strongest when the air is moist or dusty and the sun is low
-    fx.uniforms.get("uRays")!.value = sunUp * (0.08 + 0.9 * low) * (0.3 + 1.6 * Math.min(1, mist * 60) + 0.6 * w.haze) * (1 - w.rain);
+    fx.uniforms.get("uRays")!.value = sunUp * (0.045 + 0.65 * low) * (0.3 + 1.6 * Math.min(1, mist * 60) + 0.6 * w.haze) * (1 - w.rain);
     // grade: cool lifted shadows at dawn/night, warm highlights at the golden hours
     const night = 1 - day;
     fx.u<THREE.Color>("uShadowTint").setRGB(1 - 0.06 * low - 0.12 * night, 1 - 0.02 * low - 0.06 * night, 1 + 0.06 * low + 0.12 * night);

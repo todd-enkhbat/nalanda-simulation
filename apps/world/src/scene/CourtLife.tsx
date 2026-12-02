@@ -32,9 +32,9 @@ function robeGeo(w: number, drop: number) {
 }
 
 export function CourtLife({ structures }: { structures: Structure[] }) {
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const mode = useStore((s) => s.mode);
-  const y5 = Math.round(year / 5);
   const robe = useMemo(() => robeGeo(1.5, 0.75), []);
   const mats = useMemo(() => ({
     pot: new THREE.MeshStandardMaterial({ color: "#a0583a", roughness: 0.55, metalness: 0.05 }),
@@ -57,7 +57,7 @@ export function CourtLife({ structures }: { structures: Structure[] }) {
   useFrame((_, dt) => { sway.uT.value += dt; });
 
   const data = useMemo(() => {
-    const mons = structures.filter((s) => s.plan && stateAt(s, y5 * 5).state === "standing");
+    const mons = structures.filter((s) => s.plan && stateAt(s, year, dating).state === "standing");
     const pots: THREE.Matrix4[] = [], brass: THREE.Matrix4[] = [], sandals: THREE.Matrix4[] = [], poles: THREE.Matrix4[] = [], robes: { m: THREE.Matrix4; c: THREE.Color }[] = [];
     const lines: number[] = [];
     let seed = 99;
@@ -104,7 +104,7 @@ export function CourtLife({ structures }: { structures: Structure[] }) {
     const lg = new THREE.BufferGeometry();
     lg.setAttribute("position", new THREE.Float32BufferAttribute(lines, 3));
     return { pots, brass, sandals, poles, robes, lg };
-  }, [structures, y5]);
+  }, [structures, year, dating]);
 
   if (mode === "plan" || (year > 1250 && year < 1900)) return null;
   return (

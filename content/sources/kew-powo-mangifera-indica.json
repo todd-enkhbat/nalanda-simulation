@@ -1,0 +1,14 @@
+{
+  "id": "source:kew-powo-mangifera-indica",
+  "type": "website",
+  "citation": {
+    "title": "Mangifera indica L. — Plants of the World Online",
+    "authors": ["Royal Botanic Gardens, Kew"],
+    "year": "accessed 2 December 2026",
+    "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:69913-1/general-information"
+  },
+  "reliability": "secondary-scholarly",
+  "license": { "status": "unknown", "allowed": "citation-and-paraphrase-only" },
+  "access": { "status": "extracted", "online": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:69913-1/general-information" },
+  "notes": "Consulted the taxonomic account and the description attributed to George R. Proctor, Flora of the Cayman Islands, second edition, 2012. No images or botanical illustrations were reproduced."
+}

@@ -12,6 +12,7 @@ const tmp: Sample = { pos: new THREE.Vector3(), heading: 0, pose: "hidden", act:
 /** Floating labels: what each building was, and what is happening there now (tallied from the people inside). */
 export function Labels() {
   const show = useStore((s) => s.labels);
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const mode = useStore((s) => s.mode);
   const camera = useThree((s) => s.camera);
@@ -52,11 +53,11 @@ export function Labels() {
   return (
     <>
       {structures.map((s) => {
-        const st = stateAt(s, year).state;
+        const st = stateAt(s, year, dating).state;
         const hide = st === "absent" || !near.has(s.id); // kept mounted (hidden) so overlays are not remounted
         const r = placeRole(s.id);
         const live = now[s.id];
-        const standing = st === "standing" || st === "rising";
+        const standing = st === "standing";
         return (
           <Html key={s.id} position={[s.x, 18, s.z]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none", display: hide ? "none" : "block" }}>
             <div className="plabel">

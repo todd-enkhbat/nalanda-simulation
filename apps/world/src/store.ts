@@ -1,9 +1,13 @@
+import type { Dating } from "./generate/chronology";
 import { create } from "zustand";
 
 export type Mode = "reconstruction" | "evidence" | "plan";
+/** Clock settings use simulated minutes per real second. */
+export const WALKING_CLOCK = 1 / 60;
 
 interface State {
   year: number;
+  dating: Dating;
   dayOfYear: number;
   hour: number;
   mode: Mode;
@@ -49,16 +53,24 @@ interface State {
   setLocked: (l: boolean) => void;
 }
 
+function readFound(): string[] {
+  try {
+    const found: unknown = JSON.parse(localStorage.getItem("nalanda.found") ?? "[]");
+    return Array.isArray(found) ? found.filter((id): id is string => typeof id === "string") : [];
+  } catch { return []; }
+}
+
 export const useStore = create<State>((set) => ({
-  year: 650,
-  dayOfYear: 40, // early February: dry season, clear light
+  year: 680,
+  dating: "earliest",
+  dayOfYear: 100, // a spring morning; saved visits restore their own season
   hour: 8.5,
   mode: "reconstruction",
   selected: null,
   locked: false,
   flying: false,
   playing: true,
-  speed: 1,
+  speed: WALKING_CLOCK,
   setPlaying: (playing) => set({ playing }),
   setSpeed: (speed) => set({ speed }),
   person: null,
@@ -73,7 +85,7 @@ export const useStore = create<State>((set) => ({
   lang: "en",
   artifact: null,
   folio: null,
-  found: JSON.parse(localStorage.getItem("nalanda.found") ?? "[]"),
+  found: readFound(),
   journal: false,
   subtitle: null,
   guide: false,

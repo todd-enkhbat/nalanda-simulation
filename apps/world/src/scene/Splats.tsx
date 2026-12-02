@@ -1,18 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
-import { terrain } from "./terrain";
-import { useStore } from "../store";
+import { meshHeight } from "./terrain";
+import type { SurveyCapture } from "./RuinsCapture";
 
 /**
  * Gaussian splats (Spark renderer, MIT). Two uses:
  *  1. Tree canopies near the precinct as thousands of soft leaf-clump splats instead of polygon blobs.
  *     These are generated, not captured: atmosphere, like all the vegetation.
- *  2. A captured splat of the ruins as they are today (phone or drone capture, or a world-model scene), shown at the
- *     "excavated" end of the timeline, if public/splats/ruins-today.json is present:
- *       { "url": "splats/ruins-today.spz", "position": [x, y, z], "rotationY": deg, "scale": s }
- *     No such capture is published for Nālandā yet, so none ships with the app.
+ *  2. A licensed survey of the ruins, framed by its acquisition year and registered to the site mesh.
  */
 
 export function SparkLayer() {
@@ -44,7 +41,7 @@ export function SplatCrowns({ crowns, palms = [], bamboo = [], bambooTips = [] }
         const r = rng(4242);
         const c = new THREE.Vector3(), sc = new THREE.Vector3(), q = new THREE.Quaternion(), e = new THREE.Euler(), col = new THREE.Color();
         for (const t of crowns) {
-          const g = terrain(t.x, t.z) - 0.1;
+          const g = meshHeight(t.x, t.z) - 0.1;
           const cs = Math.cos(t.r), sn = Math.sin(t.r);
           // clusters roughly as the polygon crowns (shadow casters) are built
           const clusters: [number, number, number, number][] = [];
@@ -76,7 +73,7 @@ export function SplatCrowns({ crowns, palms = [], bamboo = [], bambooTips = [] }
         // palmyra palms (Borassus): a crown of 20–25 stiff fan leaves on long stalks, dead leaves hanging below
         const f0 = new THREE.Color("#5f7a3a"), dead = new THREE.Color("#7a6440");
         for (const t of palms) {
-          const g = terrain(t.x, t.z) - 0.1, top = g + 10.5 * t.s;
+          const g = meshHeight(t.x, t.z) - 0.1, top = g + 10.5 * t.s;
           for (let k = 0; k < 24; k++) {
             const a = r() * Math.PI * 2, el = -0.3 + r() * 1.5; // leaf direction: azimuth and elevation
             const dir = new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el));
@@ -101,7 +98,7 @@ export function SplatCrowns({ crowns, palms = [], bamboo = [], bambooTips = [] }
         // bamboo: narrow leaves in sprays along the upper culms
         const bl = new THREE.Color("#7a9a3c");
         for (const t of bamboo) {
-          const g = terrain(t.x, t.z) - 0.1, cs = Math.cos(t.r), sn = Math.sin(t.r);
+          const g = meshHeight(t.x, t.z) - 0.1, cs = Math.cos(t.r), sn = Math.sin(t.r);
           for (const tp of bambooTips) {
             for (let j = 0; j < 70; j++) {
               const u = 0.3 + 0.7 * Math.sqrt(r());
@@ -131,26 +128,22 @@ export function SplatCrowns({ crowns, palms = [], bamboo = [], bambooTips = [] }
   return <primitive object={mesh} />;
 }
 
-/** A captured splat of today's ruins, shown once a building is excavated, if one has been dropped into public/splats. */
-export function RuinsCapture() {
-  const year = useStore((s) => s.year);
-  const mode = useStore((s) => s.mode);
-  const [cfg, setCfg] = useState<{ url: string; position?: number[]; rotationY?: number; scale?: number } | null>(null);
+/** Allocated only while the registered survey is visible. */
+export function SurveySplat({ capture }: { capture: SurveyCapture }) {
+  const gl = useThree((s) => s.gl);
+  const group = useMemo(() => new THREE.Group(), []);
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}splats/ruins-today.json`)
-      .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : null))
-      .then(setCfg)
-      .catch(() => setCfg(null));
-  }, []);
-  const mesh = useMemo(() => {
-    if (!cfg) return null;
-    const m = new SplatMesh({ url: `${import.meta.env.BASE_URL}${cfg.url}` });
-    const [x = 0, y = 0, z = 0] = cfg.position ?? [];
-    m.position.set(x, y, z);
-    m.rotation.y = ((cfg.rotationY ?? 0) * Math.PI) / 180;
-    m.scale.setScalar(cfg.scale ?? 1);
-    return m;
-  }, [cfg]);
-  if (!mesh || year < 1915 || mode === "plan") return null;
-  return <primitive object={mesh} />;
+    const renderer = new SparkRenderer({ renderer: gl });
+    const survey = new SplatMesh({ url: `${import.meta.env.BASE_URL}${capture.url}` });
+    survey.position.fromArray(capture.position ?? [0, 0, 0]);
+    survey.rotation.y = THREE.MathUtils.degToRad(capture.rotationY ?? 0);
+    survey.scale.setScalar(capture.scale ?? 1);
+    group.add(renderer, survey);
+    return () => {
+      group.remove(renderer, survey);
+      survey.dispose();
+      renderer.dispose();
+    };
+  }, [gl, capture, group]);
+  return <primitive object={group} />;
 }

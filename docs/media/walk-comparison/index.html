@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4e9">
+  <title>Before and after · Walk Nālandā</title>
+  <style>
+    :root { color-scheme:light; --paper:#f8f4e9; --ink:#2b2923; --muted:#5c574b; --rule:#c8c0ad; --red:#873c24; --strong:#eae2ce; }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia,"Times New Roman",serif; }
+    a { color:var(--red); text-underline-offset:.18em; }
+    a:hover { color:#56230f; }
+    :focus-visible { outline:3px solid #245c54; outline-offset:3px; }
+    .wrap { width:min(100% - clamp(32px,7vw,140px),1700px); margin-inline:auto; }
+    .masthead { border-bottom:1px solid var(--rule); }
+    .masthead .wrap { min-height:55px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight:700; font-size:21px; letter-spacing:-.045em; }
+    .masthead a, nav, fieldset, figcaption, .meta, footer, .wipe, .skip { font:13px/1.45 system-ui,sans-serif; }
+    .skip { position:absolute; top:-80px; left:12px; padding:10px; background:var(--paper); z-index:2; }
+    .skip:focus { top:6px; }
+    .intro { padding:clamp(32px,5vw,68px) 0 clamp(24px,3.4vw,48px); }
+    h1,h2,p,figure { margin:0; }
+    h1 { font:normal clamp(42px,5.4vw,82px)/1.04 Georgia,"Times New Roman",serif; letter-spacing:-.052em; text-wrap:balance; }
+    .intro p { max-width:68ch; margin-top:14px; font-size:clamp(16px,1.45vw,21px); color:var(--muted); }
+    .layout { display:grid; grid-template-columns:minmax(160px,205px) minmax(0,1fr); gap:clamp(24px,3vw,52px); align-items:start; }
+    aside { position:sticky; top:16px; align-self:start; }
+    nav { border-top:2px solid var(--ink); padding-top:12px; }
+    nav h2, fieldset legend { font:600 12px/1.4 system-ui,sans-serif; letter-spacing:.035em; margin:0 0 7px; }
+    nav a { display:flex; align-items:center; gap:10px; padding:8px 2px; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule); }
+    nav a span { color:var(--muted); font-variant-numeric:tabular-nums; font-size:11px; }
+    nav a:hover, nav a[aria-current] { color:var(--red); }
+    nav a[aria-current] { font-weight:700; }
+    fieldset { padding:0; margin:24px 0 0; border:0; min-width:0; }
+    fieldset label { display:flex; align-items:center; gap:7px; min-height:35px; cursor:pointer; }
+    input { accent-color:var(--red); }
+    [hidden] { display:none !important; }
+    .plate { scroll-margin-top:14px; border-top:1px solid var(--rule); padding:18px 0 clamp(32px,4vw,64px); }
+    .plate:first-child { border-top:2px solid var(--ink); }
+    .meta { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+    .meta span { padding:0 3px; color:var(--red); }
+    h2 { margin-top:4px; font:normal clamp(28px,3vw,44px)/1.12 Georgia,"Times New Roman",serif; letter-spacing:-.04em; text-wrap:balance; }
+    .plate > p { max-width:76ch; margin:7px 0 16px; color:var(--muted); }
+    .frames { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+    figure { min-width:0; }
+    figcaption { display:flex; align-items:center; justify-content:space-between; padding-bottom:6px; font-weight:650; }
+    figcaption a { font-size:12px; font-weight:400; }
+    img { width:100%; height:auto; display:block; background:var(--strong); }
+    .single .frames { grid-template-columns:minmax(0,1fr); }
+    .compare .plate:not(.single) .frames { gap:0; }
+    .compare .plate:not(.single) figure { display:contents; }
+    .compare .plate:not(.single) figcaption { grid-row:1; }
+    .compare .before figcaption { grid-column:1; margin-right:12px; }
+    .compare .after figcaption { grid-column:2; margin-left:12px; }
+    .compare .plate:not(.single) img, .divider { grid-area:2 / 1 / 3 / -1; }
+    .compare .plate:not(.single) .after img { clip-path:inset(0 0 0 var(--split,50%)); }
+    .divider { display:none; }
+    .compare .divider { display:block; position:relative; z-index:1; align-self:stretch; margin-left:var(--split,50%); width:2px; transform:translateX(-1px); background:#fff; box-shadow:0 0 0 1px #2822188a; pointer-events:none; }
+    .motion-study { margin-top:16px; border-bottom:1px solid var(--rule); padding-bottom:10px; }
+    .motion-study summary { cursor:pointer; min-height:36px; color:var(--red); font:15px/1.5 system-ui,sans-serif; }
+    .motion-study video { display:block; margin-top:7px; width:min(100%,960px); height:auto; }
+    .wipe { display:none; }
+    .compare .wipe { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-top:10px; }
+    .wipe input { min-width:140px; max-width:420px; flex:1; height:26px; margin:0; }
+    footer { margin-top:12px; border-top:1px solid var(--rule); padding:15px 0 32px; color:var(--muted); display:flex; gap:8px 24px; flex-wrap:wrap; }
+    @media(max-width:900px) {
+      .layout { grid-template-columns:1fr; gap:23px; }
+      aside { position:static; }
+      nav { display:flex; flex-wrap:wrap; align-items:center; gap:3px 14px; }
+      nav h2 { flex-basis:100%; margin-bottom:1px; }
+      nav a { border:none; min-height:38px; padding:3px 0; }
+      fieldset { margin:7px 0 0; display:flex; gap:12px; align-items:center; }
+      fieldset legend { float:left; margin:0 12px 0 0; }
+    }
+    @media(max-width:620px) {
+      .frames { grid-template-columns:1fr; gap:12px; }
+      .compare .plate:not(.single) .frames { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .wrap { width:calc(100% - 32px); }
+      .intro { padding:28px 0 22px; }
+      nav { gap:0 12px; }
+      nav a { gap:5px; }
+      fieldset { flex-wrap:wrap; }
+    }
+    @media print {
+      body { background:white; }
+      .wrap { width:100%; }
+      .masthead a, aside, footer, .skip, .wipe, figcaption a, .divider { display:none !important; }
+      .layout { display:block; }
+      .plate { break-inside:avoid; }
+      .compare .plate:not(.single) .frames, .frames { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .compare .plate:not(.single) figure { display:block; }
+      .compare .plate:not(.single) .after img { clip-path:none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#plates">Skip to photographs</a>
+  <header class="masthead"><div class="wrap"><span class="brand">Walk Nālandā</span><a href="../temple-life/matched-views.jpg">Open the matched views</a></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Before and after</h1>
+      <p>Revisit the same position in two editions of the world. The latest comparisons follow the residents at Temple 3, inspect its brickwork up close and enter the manuscript room.</p>
+    </div>
+    <div class="layout">
+      <aside>
+        <nav aria-label="Photograph index"><h2>Views</h2>
+        <a href="#temple">People at the shrine</a>
+        <a href="#brickwork">The terrace courses</a>
+        <a href="#tower">The corner shrine</a>
+        <a href="#manuscript-room">The readers’ hall</a>
+        <a href="#cell"><span>01</span>Student cell</a>
+        <a href="#pool"><span>02</span>Bathing pool</a>
+        <a href="#lesson"><span>03</span>Teaching verandah</a>
+        <a href="#hover"><span>04</span>Courtyard shrine</a>
+        <a href="#hearth"><span>05</span>Cooking hearths</a>
+        <a href="#vault"><span>06</span>Vaulted chambers</a>
+        <a href="#grove"><span>07</span>Grove path</a>
+        <a href="#library"><span>08</span>Library study</a>
+        </nav>
+        <fieldset hidden id="format">
+          <legend>Display</legend>
+          <label><input type="radio" name="format" value="pair" checked>Paired views</label>
+          <label><input type="radio" name="format" value="overlay">Overlay</label>
+        </fieldset>
+      </aside>
+      <div id="plates" tabindex="-1">
+      <section id="temple" class="plate" aria-labelledby="title-temple">
+        <div class="meta">Temple 3 · 680 CE · 12:37</div>
+        <h2 id="title-temple">People at the shrine</h2>
+        <p>The north entrance at the same minute in both editions. Residents pass through on staggered rounds, stop to speak and climb towards the shrine.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Previous edition<a href="../temple-life/entrance-before.jpg" aria-label="Open full-size before image of people at the shrine">Full size ↗</a></figcaption>
+            <img src="../temple-life/entrance-before.jpg" alt="Empty approach to the shrine at midday." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised edition<a href="../temple-life/entrance-after.jpg" aria-label="Open full-size after image of people at the shrine">Full size ↗</a></figcaption>
+            <img src="../temple-life/entrance-after.jpg" alt="The same approach with residents travelling and gathering." loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <details class="motion-study"><summary>Watch residents at the north entrance · 12 seconds</summary>
+          <video controls playsinline preload="none" poster="../temple-life/entrance-after.jpg" aria-label="Silent recording of the live Temple 3 approach"><source src="../temple-life/temple-round.mp4" type="video/mp4"></video>
+          <p class="meta">A stationary visitor watches the rounds at walking speed. This continuous capture has no audio.</p>
+        </details>
+      </section>
+      <section id="brickwork" class="plate" aria-labelledby="title-brickwork">
+        <div class="meta">Temple 3 · 680 CE · 12:37</div>
+        <h2 id="title-brickwork">The terrace courses</h2>
+        <p>This view revisits the angle of the reported gap between the terrace and its projecting brick courses. The two captures use one camera.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Previous edition<a href="../temple-life/terrace-before.jpg" aria-label="Open full-size before image of the terrace courses">Full size ↗</a></figcaption>
+            <img src="../temple-life/terrace-before.jpg" alt="Earlier terrace with detached brick courses." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised edition<a href="../temple-life/terrace-after.jpg" aria-label="Open full-size after image of the terrace courses">Full size ↗</a></figcaption>
+            <img src="../temple-life/terrace-after.jpg" alt="Continuous courses and the supporting terrace." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="tower" class="plate" aria-labelledby="title-tower">
+        <div class="meta">Temple 3 · 680 CE · 12:37</div>
+        <h2 id="title-tower">The corner shrine</h2>
+        <p>At close range the corner tower reveals how its projecting bands and recessed images meet the backing masonry.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Previous edition<a href="../temple-life/tower-before.jpg" aria-label="Open full-size before image of the corner shrine">Full size ↗</a></figcaption>
+            <img src="../temple-life/tower-before.jpg" alt="Earlier bands around the corner tower." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised edition<a href="../temple-life/tower-after.jpg" aria-label="Open full-size after image of the corner shrine">Full size ↗</a></figcaption>
+            <img src="../temple-life/tower-after.jpg" alt="Revised relief and masonry at the same corner." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="manuscript-room" class="plate" aria-labelledby="title-manuscript-room">
+        <div class="meta">Dharmagañja · interpretive interior</div>
+        <h2 id="title-manuscript-room">The readers’ hall</h2>
+        <p>Both views are taken from the entrance to the reading room. The hall, its readers and the arrangement of storage are reconstructed. The works on the desks lead to dated textual witnesses.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Previous edition<a href="../temple-life/library-before.jpg" aria-label="Open full-size before image of the readers’ hall">Full size ↗</a></figcaption>
+            <img src="../temple-life/library-before.jpg" alt="The original short manuscript room seen from the entrance." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised edition<a href="../temple-life/library-after.jpg" aria-label="Open full-size after image of the readers’ hall">Full size ↗</a></figcaption>
+            <img src="../temple-life/library-after.jpg" alt="A deeper timber hall with occupied desks and manuscript bundles." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="cell" class="plate" aria-labelledby="title-cell">
+        <div class="meta">View 01 <span>·</span> Monastery 1 · 06:03</div>
+        <h2 id="title-cell">Student cell</h2>
+        <p>The view looks from a cell through its doorway to the verandah.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Archived<a href="cell-before.jpg" aria-label="Open full-size archived student cell image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="760" src="cell-before.jpg" alt="A dim brick cell with a doorway onto the colonnade." decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised<a href="cell-after.jpg" aria-label="Open full-size revised student cell image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="760" src="cell-after.jpg" alt="The revised cell, seen from the same doorway sightline." decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="pool" class="plate" aria-labelledby="title-pool">
+        <div class="meta">View 02 <span>·</span> Bathing pool · 06:22</div>
+        <h2 id="title-pool">Bathing pool</h2>
+        <p>The camera faces the bank used in the morning bathing sequence.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Archived<a href="pool-before.jpg" aria-label="Open full-size archived bathing pool image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="760" src="pool-before.jpg" alt="Residents gather in a straight line at the edge of the water." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised<a href="pool-after.jpg" aria-label="Open full-size revised bathing pool image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="760" src="pool-after.jpg" alt="The revised pool margin with residents at the morning bathing hour." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="lesson" class="plate" aria-labelledby="title-lesson">
+        <div class="meta">View 03 <span>·</span> Monastery 4 · 09:18</div>
+        <h2 id="title-lesson">Teaching verandah</h2>
+        <p>From a seated pupil’s eye level, the teacher and fellow student share a bay beside the court.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Archived<a href="lesson-before.jpg" aria-label="Open full-size archived teaching verandah image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="760" src="lesson-before.jpg" alt="The seated teacher, pupil and teaching pot beneath the gallery beams." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised<a href="lesson-after.jpg" aria-label="Open full-size revised teaching verandah image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="760" src="lesson-after.jpg" alt="The same teaching group seen from the pupil’s seated position." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="hover" class="plate" aria-labelledby="title-hover">
+        <div class="meta">View 04 <span>·</span> Monastery 1 · 09:40</div>
+        <h2 id="title-hover">Courtyard shrine</h2>
+        <p>The shrine’s base now has a solid wall and top. The fine joints follow Sastri’s description of Monastery 1 (1942, p. 22). The hue and plaster patches in this 680 CE view are interpretive.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Archived<a href="hover-before.jpg" aria-label="Open full-size archived courtyard shrine image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="900" src="hover-before.jpg" alt="The near face of the shrine base is missing and two cooking pots show through the opening." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised<a href="hover-after.jpg" aria-label="Open full-size revised courtyard shrine image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="900" src="hover-after.jpg" alt="A continuous brick face carries the plastered shrine above it." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="hearth" class="plate" aria-labelledby="title-hearth">
+        <div class="meta">View 05 <span>·</span> Monastery 1 · 09:40</div>
+        <h2 id="title-hearth">Cooking hearths</h2>
+        <p>The excavation report places the row south of the chaitya. The revised geometry seats the pots on the hearths. Their spacing and the flue dimensions are interpretive.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Archived<a href="hearth-before.jpg" aria-label="Open full-size archived cooking hearths image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="900" src="hearth-before.jpg" alt="Cooking vessels intersect the footprint of the central shrine base." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised<a href="hearth-after.jpg" aria-label="Open full-size revised cooking hearths image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="900" src="hearth-after.jpg" alt="Two low cooking hearths with open flues and pots sit south of the shrine." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="vault" class="plate" aria-labelledby="title-vault">
+        <div class="meta">View 06 <span>·</span> Monastery 1 · 09:57</div>
+        <h2 id="title-vault">Vaulted chambers</h2>
+        <p>The northern chambers have brick vaults that bear on both walls. The revised view shows the curved interior and the junction with the gallery roof.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Archived<a href="vault-before.jpg" aria-label="Open full-size archived vaulted chambers image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="900" src="vault-before.jpg" alt="Two brick chambers have flat semicircular fronts above rectangular gaps." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised<a href="vault-after.jpg" aria-label="Open full-size revised vaulted chambers image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="900" src="vault-after.jpg" alt="Two arched openings reveal curved brick ceilings and closed rear walls." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="grove" class="plate" aria-labelledby="title-grove">
+        <div class="meta">View 07 <span>·</span> Western pool · 08:06</div>
+        <h2 id="title-grove">Grove path</h2>
+        <p>The two frames record the planting seen by a walker. Tree positions and canopy spacing are modeled.</p>
+        <div class="frames">
+          <figure class="before">
+            <figcaption>Archived<a href="grove-before.jpg" aria-label="Open full-size archived grove path image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="760" src="grove-before.jpg" alt="Archived planting along the path, viewed at walking height." loading="lazy" decoding="async">
+          </figure>
+          <figure class="after">
+            <figcaption>Revised<a href="grove-after.jpg" aria-label="Open full-size revised grove path image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1280" height="760" src="grove-after.jpg" alt="Revised tree canopies and understory along the same path." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section id="library" class="plate single" aria-labelledby="title-library">
+        <div class="meta">View 08 <span>·</span> Unlocated library tradition</div>
+        <h2 id="title-library">Library study</h2>
+        <p>This separate study explores a later account of Dharmagañja. Its shelves, furnishings and room layout are illustrative.</p>
+        <div class="frames">
+          <figure class="after">
+            <figcaption>Revised<a href="library-after.jpg" aria-label="Open full-size revised library study image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+            <img width="1440" height="900" src="library-after.jpg" alt="Reconstructed reading room with timber shelving, bound manuscripts, reading mats and a central table." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      </div>
+    </div>
+    <footer>Archived edition efaefe710556e11d <a href="viewpoints.json">Student route cameras</a><a href="hover-cameras.json">Courtyard cameras</a><a href="grove-camera.json">Grove camera</a><a href="campus-eras.jpg">The campus in three periods</a></footer>
+  </main>
+  <script>
+    const format = document.getElementById("format");
+    for (const plate of document.querySelectorAll(".plate:not(.single)")) {
+      const divider = document.createElement("span");
+      divider.className = "divider";
+      divider.setAttribute("aria-hidden", "true");
+      plate.querySelector(".frames").append(divider);
+      const label = document.createElement("label");
+      label.className = "wipe";
+      label.append("Move comparison line");
+      const slider = document.createElement("input");
+      slider.type = "range";
+      slider.value = "50";
+      slider.setAttribute("aria-label", plate.querySelector("h2").textContent + " comparison line");
+      const update = () => {
+        plate.style.setProperty("--split", slider.value + "%");
+        slider.setAttribute("aria-valuetext", slider.value + "% archived, " + (100 - slider.value) + "% revised");
+      };
+      slider.addEventListener("input", update);
+      update();
+      label.append(slider);
+      plate.append(label);
+    }
+    format.hidden = false;
+    format.addEventListener("change", () => {
+      document.body.classList.toggle("compare", format.querySelector(":checked").value === "overlay");
+    });
+    const links = Array.from(document.querySelectorAll("nav a"));
+    function current(id) {
+      for (const link of links) {
+        if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }
+    current(location.hash.slice(1) || "temple");
+    window.addEventListener("hashchange", () => current(location.hash.slice(1)));
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) current(entry.target.id);
+      }, {rootMargin:"0px 0px -60% 0px"});
+      document.querySelectorAll(".plate").forEach(plate => observer.observe(plate));
+    }
+  </script>
+</body>
+</html>
+

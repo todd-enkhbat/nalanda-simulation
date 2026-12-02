@@ -1,0 +1,3 @@
+{
+  "id":"claim:student.wisdom-reading.dsbc-astasa-prathama", "subject":"role:student", "property":"comparativeWisdomReading", "value":"Śāriputra tells Subhūti that a student of the bodhisattva path should listen to the perfection of wisdom, take it up, keep it in mind, recite it, master it and set it in motion.", "certainty":"analogy", "status":"accepted", "evidence":["excerpt:dsbc-astasa-prathama.01"], "alternatives":[], "note":"The excerpt comes from the edited Sanskrit text. Its appearance beside a museum photograph is a teaching comparison. The project has not identified the passage on the photographed leaf.", "review":{"state":"draft"}
+}

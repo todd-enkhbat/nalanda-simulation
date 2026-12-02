@@ -10,9 +10,15 @@
     "validate": "tsx tools/validate-content.ts",
     "test": "vitest run",
     "dev": "npm run dev -w @nalanda/world",
-    "build": "npm run validate && npm run build -w @nalanda/world"
+    "build": "npm run validate && npm run build -w @nalanda/world",
+    "postbuild": "node tools/offline-edition.mjs"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

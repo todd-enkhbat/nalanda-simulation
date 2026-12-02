@@ -17,6 +17,7 @@ import { Interiors } from "./Interiors";
 import { weatherAt } from "../sim/weather";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Distant } from "./Distant";
+import { TempleReliefs, templeSurfaces } from "./TempleReliefs";
 import { Chatter } from "./Chatter";
 import { Crowd } from "./Crowd";
 import { Avatar } from "./Avatar";
@@ -26,12 +27,17 @@ import { Villages } from "./Villages";
 import { Folios } from "./Folios";
 import { Safe } from "./Safe";
 import { Particles } from "./Particles";
-import { SparkLayer, RuinsCapture } from "./Splats";
+import { RuinsCapture } from "./RuinsCapture";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
 import { buildStructures, stateAt, type Kind, type Structure } from "../generate/structures";
 import { useStore } from "../store";
 import { db } from "../content";
+import { useVisit } from "../sim/visit";
+import { sectionPhase } from "../generate/templeSection";
+import { TempleSection } from "./TempleSection";
+import { burialSurface } from "./burialSurface";
+import { dressedFinishClaim, dressedMonasteryBrick } from "./monasteryBrick";
 
 export const CERT_COLOURS: Record<Certainty, string> = {
   attested: "#3fa34d",
@@ -62,10 +68,9 @@ function useMaterials() {
       const ph = photo(k);
       const rep = (x: THREE.Texture, r: number) => { const c = x.clone(); c.repeat.set(r, r); c.needsUpdate = true; return c; };
       if (ph) {
-        const r = 1 / ph.size;
         recon.set(k as Kind, addGrime(new THREE.MeshStandardMaterial({
-          color: ph.tint, map: rep(ph.map, r), normalMap: rep(ph.normal, r), normalScale: new THREE.Vector2(1, 1),
-          roughnessMap: rep(ph.rough, r), roughness: 1,
+          color: ph.tint, map: ph.map, normalMap: ph.normal, normalScale: new THREE.Vector2().setScalar(k === "stucco" || k === "paint" ? 0.36 : 0.8),
+          roughnessMap: ph.rough, roughness: 1,
         }), 1 / 6));
         continue;
       }
@@ -87,25 +92,32 @@ function useMaterials() {
         color, roughness: 0.7, transparent: conj, opacity: conj ? 0.45 : 1, depthWrite: !conj,
       }));
     }
-    return { recon, evidence };
+    const dressed = new Map(recon);
+    dressed.set("brick", dressedMonasteryBrick());
+    return { recon, dressed, temple:templeSurfaces(recon), evidence, burial: burialSurface(), dryColors: new Map([...recon].map(([kind,m]) => [kind,m.color.clone()])) };
   }, []);
 }
 
 function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useMaterials> }) {
+  const dating = useStore((s) => s.dating);
   const year = useStore((st) => st.year);
   const mode = useStore((st) => st.mode);
   const selected = useStore((st) => st.selected);
   const select = useStore((st) => st.select);
   const locked = useStore((st) => st.locked);
-  const { state, rise } = stateAt(s, year);
+  const section = useVisit((st) => s.id === "place:temple-3" ? st.templeSelection : null);
+  if (section !== null && mode !== "plan") {
+    return <TempleSection building={s} phase={sectionPhase(section, year, dating)} brick={mats.recon.get("brick")!}/>;
+  }
+  const { state } = stateAt(s, year, dating);
   if (state === "absent") return null;
-  const meshes = s.states[state === "rising" ? "standing" : state];
+  const meshes = s.states[state];
+  const surfaces = state === "standing" && s.templePanels ? mats.temple : state === "standing" && s.usedClaims.includes(dressedFinishClaim) ? mats.dressed : mats.recon;
   const isSel = selected === s.id;
   return (
     <group
       position={[s.x, 0, s.z]}
       rotation={[0, (s.rot * Math.PI) / 180, 0]}
-      scale={[1, Math.max(rise, 0.02), 1]}
       userData={{ entityId: s.id }}
       onClick={(e) => {
         if (locked) return;
@@ -117,12 +129,14 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
         <mesh
           key={i}
           geometry={m.geometry}
-          material={mode === "evidence" ? mats.evidence.get(m.certainty) : mats.recon.get(m.kind)}
+          material={mode === "evidence" ? mats.evidence.get(m.certainty) : state === "mound" ? mats.burial : surfaces.get(m.kind)}
           castShadow
           receiveShadow
           userData={{ entityId: s.id, certainty: m.certainty }}
         />
       ))}
+      {s.templePanels && state === "standing" && <TempleReliefs panels={s.templePanels} materials={surfaces}
+        evidence={mode === "evidence" ? mats.evidence.get("inferred") : undefined}/>}
       {mode === "plan" && (
         <Html position={[0, 30, 0]} center style={{ pointerEvents: "none" }}>
           <div className={`label ${isSel ? "sel" : ""}`}>{s.name}</div>
@@ -135,6 +149,17 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
 export function World() {
   const structures = useMemo(() => buildStructures(), []);
   const mats = useMaterials();
+  const setFrameloop = useThree(s => s.setFrameloop);
+  const invalidate = useThree(s => s.invalidate);
+  useEffect(() => {
+    const focusPreview = (event: Event) => {
+      const active = (event as CustomEvent<boolean>).detail;
+      setFrameloop(active ? "never" : "always");
+      if (!active) invalidate();
+    };
+    window.addEventListener("nalanda:grove-preview", focusPreview);
+    return () => window.removeEventListener("nalanda:grove-preview", focusPreview);
+  }, [setFrameloop, invalidate]);
   // only the atmosphere follows the clock every frame; everything else re-renders on its own state
   return (
     <>
@@ -143,7 +168,6 @@ export function World() {
       <Paths structures={structures} />
       <Safe name="groundcover"><Groundcover structures={structures} /></Safe>
       <Safe name="courtlife"><CourtLife structures={structures} /></Safe>
-      <SparkLayer />
       <RuinsCapture />
       <People />
       <Crowd />
@@ -174,10 +198,11 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
   const w = weatherAt(dayOfYear, hour, wkind);
   const sun = sunVector(dayOfYear, hour);
   (window as any).__sun = sun;
-  const up = Math.max(sun.y, -0.2);
-  const day = THREE.MathUtils.smoothstep(up, -0.16, 0.25);
-  const sunUp = THREE.MathUtils.smoothstep(up, -0.03, 0.07); // direct sunlight only while the sun is up
+  const up = sun.y;
+  const day = THREE.MathUtils.smoothstep(up, -0.145, 0.18);
+  const sunUp = THREE.MathUtils.smoothstep(up, -0.008, 0.095); // direct sunlight only while the sun is up
   const sunPos: [number, number, number] = [sun.x * 1000, sun.y * 1000, sun.z * 1000];
+  const turbidity = 2 + 5 * w.haze + 3 * w.cloud;
   const target = useRef<THREE.Object3D>(new THREE.Object3D());
   const sunLight = useRef<THREE.DirectionalLight>(null!);
   // the analytic sky stays faintly grey after dusk; dim it toward a true night sky (stars and the Milky Way show)
@@ -189,19 +214,33 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
     m.userData.dim = true;
     m.onBeforeCompile = (sh) => {
       sh.uniforms.uDim = skyDim.current;
-      sh.fragmentShader = sh.fragmentShader.replace("void main() {", "uniform float uDim;\nvoid main() {").replace(/}\s*$/, "  gl_FragColor.rgb *= uDim;\n}");
+      // The display curve in the sky shader predates our HDR compositor. Feed
+      // daylight radiance into the same tone mapper as the brick and foliage.
+      sh.fragmentShader = sh.fragmentShader.replace("void main() {", "uniform float uDim;\nvoid main() {")
+        .replace("vec4( retColor, 1.0 )",
+          "vec4(uDim * mix(retColor, texColor * 0.32, smoothstep(-0.02, 0.28, vSunDirection.y)), 1.0)");
     };
     m.needsUpdate = true;
   }, []);
   skyDim.current.value = 0.035 + 0.965 * THREE.MathUtils.smoothstep(sun.y, -0.24, -0.03);
   const sunDir = useRef(new THREE.Vector3());
   sunDir.current.set(sun.x, Math.max(sun.y, 0.02), sun.z).normalize();
-  // the shadow frustum follows the walker (snapped to texels) so shadows stay crisp close up
+  const sightline = useMemo(() => new THREE.Vector3(), []);
+  // Keep a dense shadow map at walking scale and widen it for a campus survey.
   useFrame(({ camera }) => {
     const L = sunLight.current;
     if (!L) return;
-    const tex = 300 / 2048;
-    const cx = Math.round(camera.position.x / tex) * tex, cz = Math.round(camera.position.z / tex) * tex;
+    const shadow = L.shadow.camera;
+    const halfWidth = camera.position.y > 40 ? 240 : 48;
+    if (shadow.right !== halfWidth) {
+      Object.assign(shadow, { left: -halfWidth, right: halfWidth, top: halfWidth, bottom: -halfWidth });
+      shadow.updateProjectionMatrix();
+    }
+    camera.getWorldDirection(sightline);
+    const lead = camera.position.y > 40 ? camera.position.y / Math.max(0.18, -sightline.y) : 9;
+    const tex = 2 * halfWidth / L.shadow.mapSize.x;
+    const cx = Math.round((camera.position.x + sightline.x * lead) / tex) * tex;
+    const cz = Math.round((camera.position.z + sightline.z * lead) / tex) * tex;
     target.current.position.set(cx, 0, cz);
     L.position.set(cx + sunDir.current.x * 600, sunDir.current.y * 600, cz + sunDir.current.z * 600);
     target.current.updateMatrixWorld();
@@ -216,37 +255,43 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
   (scene.fog as THREE.FogExp2).density = 0.00007 + 0.0055 * murk * murk;
   const sunDim = 1 - 0.85 * Math.min(1, w.cloud * 1.1 - 0.15) * (w.cloud > 0.35 ? 1 : 0.3);
   // wet surfaces after rain
-  for (const [k, m] of mats.recon) if (k !== "pillar" && k !== "paint") m.roughness = 1 - 0.45 * w.rain;
+  for (const [k, m] of mats.recon) if (k !== "pillar" && k !== "paint") {
+    m.roughness = 1 - 0.45 * w.rain;
+    m.color.copy(mats.dryColors.get(k)!).multiplyScalar(1 - (k === "brick" || k === "paving" ? 0.22 : 0.09) * w.rain);
+  }
+  const dressed = mats.dressed.get("brick")!, brick = mats.recon.get("brick")!;
+  dressed.roughness = brick.roughness;
+  dressed.color.copy(brick.color);
   const centre: [number, number, number] = [40, 0, -260];
-  target.current.position.set(...centre);
+  const sunTint = new THREE.Color("#ffb97f").lerp(new THREE.Color("#fff6e9"), THREE.MathUtils.smoothstep(up, 0.025, 0.6));
 
   return (
     <>
-      <Sky ref={skyRef as any} distance={40000} sunPosition={sunPos} turbidity={2 + 5 * w.haze + 3 * w.cloud} rayleigh={1.7 - (1 - day) * 1.2} mieCoefficient={0.004 + 0.006 * w.haze} mieDirectionalG={0.86} />
+      <Sky ref={skyRef as any} distance={40000} sunPosition={sunPos} turbidity={turbidity} rayleigh={1.7 - (1 - day) * 1.2} mieCoefficient={0.004 + 0.006 * w.haze} mieDirectionalG={0.86} />
       <Distant />
-      <hemisphereLight args={["#dfe8ff", "#7a6446", 0.1 + 0.3 * day + 0.35 * day * (1 - sunDim)]} />
+      <hemisphereLight args={["#c8d8e8", "#a87955", 0.14 + 0.62 * day + 0.38 * day * (1 - sunDim)]} />
       <ambientLight intensity={0.06 + 0.12 * (1 - day)} color="#8090c0" />
       {/* moonlight when the sun is down */}
-      <directionalLight position={[centre[0] - 300, 400, centre[2] + 200]} intensity={0.55 * (1 - day) * (1 - w.cloud * 0.7)} color="#9fb3e0" />
+      <directionalLight position={[centre[0] - 300, 400, centre[2] + 200]} intensity={0.20 * (1 - day) * (1 - w.cloud * 0.7)} color="#9fb3e0" />
       <primitive object={target.current} />
       <directionalLight
         ref={sunLight}
         castShadow
         target={target.current}
-        intensity={2.6 * sunUp * Math.max(0.12, sunDim)}
-        color={new THREE.Color().setHSL(0.09, 0.6, 0.55 + 0.4 * THREE.MathUtils.smoothstep(up, 0, 0.5))}
+        intensity={2.4 * sunUp * Math.max(0.12, sunDim)}
+        color={sunTint}
         shadow-mapSize={[2048, 2048]}
-        shadow-bias={-0.0002}
-        shadow-normalBias={0.05}
-        shadow-camera-left={-150}
-        shadow-camera-right={150}
-        shadow-camera-top={150}
-        shadow-camera-bottom={-150}
+        shadow-bias={-0.000055}
+        shadow-normalBias={0.018}
+        shadow-camera-left={-48}
+        shadow-camera-right={48}
+        shadow-camera-top={48}
+        shadow-camera-bottom={-48}
         shadow-camera-near={1}
         shadow-camera-far={1400}
       />
-      <Environment key={`${Math.round(hour * 6)}-${Math.round(dayOfYear / 15)}`} frames={1} resolution={128} environmentIntensity={0.55 * (0.25 + 0.75 * day)}>
-        <Sky sunPosition={sunPos} turbidity={9} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
+      <Environment key={`${Math.round(hour * 6)}-${Math.round(dayOfYear / 15)}-${wkind}`} frames={1} resolution={128} environmentIntensity={0.30 * (0.25 + 0.75 * day)}>
+        <Sky sunPosition={sunPos} turbidity={turbidity} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
       </Environment>
     </>
   );

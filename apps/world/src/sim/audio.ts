@@ -36,7 +36,8 @@ function impulse(seconds = 2.8, decay = 2.6) {
 
 /** A looping bed on a bus, optionally placed in 3D. Starts silent; gains are steered every frame. */
 async function bed(key: string, file: string, b: Bus, spatial = false) {
-  const buf = await load(file);
+  const buf = await load(file).catch(() => null);
+  if (!buf) return;
   const c = ctx!;
   const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
   const gain = c.createGain(); gain.gain.value = 0;
@@ -82,7 +83,7 @@ export function startAudio() {
   void bed("rain", "rain.mp3", "nature");
   void bed("chantCourt", "chant-piritha.mp3", "music", true);
   void bed("recite", "chant-patimokkha.mp3", "music", true);
-  void load("koel.mp3"); void load("peafowl.mp3"); void load("bell.mp3");
+  for (const clip of ["koel.mp3","peafowl.mp3","bell.mp3"]) void load(clip).catch(() => {});
 }
 
 export function stopAudio() { ctx?.suspend(); }
@@ -131,7 +132,7 @@ function conch(t: number, dur = 2.2) {
   o.connect(f).connect(g).connect(bus.signals); g.connect(reverbSend); o.start(t); o.stop(t + dur);
 }
 
-const SIGNALS: { h: number; what: "gateDrum" | "ghanti" | "hour1" | "noon" | "hour" }[] = [
+export const SIGNALS: { h: number; what: "gateDrum" | "ghanti" | "hour1" | "noon" | "hour" }[] = [
   { h: 5.7, what: "gateDrum" }, { h: 5.85, what: "ghanti" }, { h: 9.0, what: "hour1" }, { h: 12.0, what: "noon" },
   { h: 15.0, what: "hour" }, { h: 18.0, what: "gateDrum" }, { h: 21.0, what: "hour" }, { h: 0.0, what: "hour" }, { h: 3.0, what: "hour" },
 ];
@@ -145,8 +146,33 @@ function play(what: string) {
   if (what === "hour") { const a = strokes(4, t); conch(a + 0.3); strokes(1, a + 2.9); }
 }
 
+export async function replayBathingSignal() {
+  startAudio();
+  await load("bell.mp3");
+  play("ghanti");
+}
+
+/** An authored impulse for the logic lesson. The partials decay at different rates. */
+export function strikeTeachingPot() {
+  startAudio();
+  const c = ctx!;
+  const start = c.currentTime + 0.03;
+  for (const [hz, gain, decay] of [[418, 0.22, 0.6], [784, 0.1, 0.3], [1217, 0.06, 0.18]]) {
+    const mode = c.createOscillator();
+    const envelope = c.createGain();
+    mode.frequency.value = hz;
+    envelope.gain.setValueAtTime(0.0001, start);
+    envelope.gain.exponentialRampToValueAtTime(gain, start + 0.004);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, start + decay);
+    mode.connect(envelope).connect(bus.signals);
+    mode.start(start);
+    mode.stop(start + decay);
+    mode.onended = () => { mode.disconnect(); envelope.disconnect(); };
+  }
+}
+
 export interface AudioScene {
-  hour: number; day: number; rain: number; night: boolean; listener: { x: number; y: number; z: number; fx: number; fz: number };
+  inhabited: boolean; hour: number; day: number; rain: number; night: boolean; listener: { x: number; y: number; z: number; fx: number; fz: number };
   enclosed: number; // 0 open field … 1 inside a court/verandah (more reverb, less wind)
   chantAt: { x: number; y: number; z: number; level: number } | null; // the evening service / chanting nearby
   reciteAt: { x: number; y: number; z: number; level: number } | null; // morning Vinaya recitation nearby
@@ -201,7 +227,7 @@ export function updateAudio(s: AudioScene) {
     nextCall = now + 25 + Math.random() * 40;
   }
   // time signals
-  if (lastHour >= 0) {
+  if (s.inhabited && lastHour >= 0) {
     const a = lastHour, b = h;
     const forward = b > a && b - a < 0.25, wrap = b < a && a - b > 23.75;
     for (const sg of SIGNALS) if ((forward && sg.h > a && sg.h <= b) || (wrap && (sg.h > a || sg.h <= b))) play(sg.what);

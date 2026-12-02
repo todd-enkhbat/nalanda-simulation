@@ -1,0 +1,20 @@
+{
+  "id": "source:84000-tengyur-scholars-room",
+  "type": "book",
+  "citation": {
+    "title": "Facts and figures about the Kangyur and Tengyur",
+    "publisher": "84000, Scholar’s Room",
+    "year": "online publication",
+    "url": "https://scholar.84000.co/article/facts-and-figures-about-the-kangyur-and-tengyur"
+  },
+  "reliability": "tertiary",
+  "license": {
+    "status": "unknown",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://scholar.84000.co/article/facts-and-figures-about-the-kangyur-and-tengyur"
+  },
+  "notes": "Institutional explanation by the 84000 translation project. Only project paraphrase serves the desk. The work’s historical dates come from the separate textual records."
+}

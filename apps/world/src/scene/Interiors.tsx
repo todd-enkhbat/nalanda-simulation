@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { buildStructures, stateAt } from "../generate/structures";
+import { cookingPot, potOffsets } from "../generate/construction";
 import { useStore } from "../store";
 
 /**
@@ -19,7 +20,7 @@ const GEO: Record<Item, THREE.BufferGeometry> = {
   stand: new THREE.BoxGeometry(0.6, 0.22, 0.32).translate(0, 0.11, 0),
   leaves: new THREE.BoxGeometry(0.5, 0.09, 0.08).translate(0, 0.045, 0),
   flower: new THREE.SphereGeometry(0.05, 6, 5),
-  cookpot: new THREE.SphereGeometry(0.3, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.62).rotateX(Math.PI).translate(0, 0.28, 0),
+  cookpot: cookingPot(),
 };
 const MAT: Record<Item, THREE.Material> = {
   mat: new THREE.MeshStandardMaterial({ color: "#b89a62", roughness: 1 }),
@@ -34,6 +35,7 @@ const MAT: Record<Item, THREE.Material> = {
 };
 
 export function Interiors() {
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const mode = useStore((s) => s.mode);
   const items = useMemo(() => {
@@ -41,8 +43,8 @@ export function Interiors() {
     let seed = 7;
     const r = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
     for (const s of buildStructures()) {
-      const st = stateAt(s, year).state;
-      if (!s.plan || (st !== "standing" && st !== "rising")) continue;
+      const st = stateAt(s, year, dating).state;
+      if (!s.plan || st !== "standing") continue;
       const p = s.plan, rot = (s.rot * Math.PI) / 180, c = Math.cos(rot), sn = Math.sin(rot);
       const W = (lx: number, ly: number, lz: number, yaw = 0, sc = 1) =>
         new THREE.Matrix4().compose(new THREE.Vector3(s.x + lx * c + lz * sn, ly, s.z - lx * sn + lz * c), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw + rot), new THREE.Vector3(sc, sc, sc));
@@ -72,10 +74,10 @@ export function Interiors() {
       // offerings before the shrine image: flowers along the pedestal
       for (let j = 0; j < 14; j++) out.flower.push(W(p.shrineX + 0.1 + r() * 0.5, p.L0 + 0.92, (r() - 0.5) * 2.2));
       // cooking pots on the court hearths
-      for (const h of p.hearths) for (const dx of [-1.3, 0, 1.3]) out.cookpot.push(W(h.x + dx, p.COURT + 0.45, h.z));
+      for (const h of p.hearths) for (const dx of potOffsets) out.cookpot.push(W(h.x + dx, h.top, h.z));
     }
     return out;
-  }, [year]);
+  }, [year, dating]);
   const refs = useRef<Partial<Record<Item, THREE.InstancedMesh>>>({});
   useLayoutEffect(() => {
     for (const k of Object.keys(items) as Item[]) {

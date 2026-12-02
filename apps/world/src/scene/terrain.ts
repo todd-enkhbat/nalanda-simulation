@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { buildStructures, type Structure } from "../generate/structures";
+import { farSurface } from "./farTerrain";
 import { demAt, DEM_REF } from "./dem";
 
 /**
@@ -101,10 +102,11 @@ export function outsideSite(x: number, z: number) {
 export function terrain(x: number, z: number) {
   const out = outsideSite(x, z);
   const fade = THREE.MathUtils.smoothstep(out, 0, 80);
-  const level = THREE.MathUtils.smoothstep(padDist(x, z), 5, 32); // 0 on pads and the avenue
-  // gentle swells everywhere off the pads (the precinct sits on a low natural rise, the land falls away gently)
+  // Buildings share a local vertical datum. Keep a continuous alluvial surface across
+  // the precinct so future building outlines do not sculpt terraces into earlier years.
+  const level = THREE.MathUtils.smoothstep(out, 0, 32);
   const swell = 1.1 * (vnoise(x / 90, z / 90) - 0.5) + 0.35 * (vnoise(x / 23, z / 23) - 0.5);
-  let h = level * swell * (0.6 + 0.4 * fade);
+  let h = swell * (0.6 + 0.4 * fade);
   // real relief from SRTM outside the precinct (villages and tree canopy read as bumps, so clamped)
   const real = THREE.MathUtils.clamp(demAt(x, z) - DEM_REF, -6, 9);
   h += fade * real;
@@ -114,15 +116,16 @@ export function terrain(x: number, z: number) {
     const k = THREE.MathUtils.smoothstep(out, 60, 120);
     h += k * ((f.r - 0.5) * 0.35 + 0.32 * Math.max(0, 1 - f.edge / 1.1));
   }
+  h *= level;
   // tanks: earth dug from each tank heaped in a low embankment round it, then stepped banks (ghats) down to the floor
   for (const p of PONDS) {
     const d = pondDist(p, x, z);
     if (d > 0 && d < 30) h += 1.8 * Math.exp(-(((d - 11) / 6) ** 2)) * THREE.MathUtils.smoothstep(padDist(x, z), 2, 12);
-    if (d < 4) {
-      const t = THREE.MathUtils.clamp(-d / 4, 0, 1);
-      const stepped = Math.floor(t * 5) / 5;
-      h = THREE.MathUtils.lerp(Math.min(h, 0.1), POND_FLOOR, stepped);
-      if (d < 0) h = Math.min(h, THREE.MathUtils.lerp(0.1, POND_FLOOR, stepped));
+    if (d < 8) {
+      // A level lip contains the water even where today's DEM descends below the tank.
+      const bank = THREE.MathUtils.smoothstep(d, 0, 8);
+      const stepped = Math.floor(THREE.MathUtils.clamp(-d / 4, 0, 1) * 5) / 5;
+      h = THREE.MathUtils.lerp(THREE.MathUtils.lerp(0.1, POND_FLOOR, stepped), h, bank);
     }
   }
   return h;
@@ -131,15 +134,24 @@ export function terrain(x: number, z: number) {
 /** The ground mesh (Landscape: 2400 m square, 600 cells, centred on (40, −260)) samples terrain() at 4 m; things laid
  *  flat on the ground (paths) follow the mesh's own triangles so they neither sink into it nor float above it. */
 export const GROUND = { x0: 40 - 1200, z0: -260 - 1200, cell: 4, n: 600 };
+const groundVertices = new Float32Array((GROUND.n + 1) ** 2).fill(NaN);
+export function groundVertex(ix: number, iz: number) {
+  const k = iz * (GROUND.n + 1) + ix;
+  if (Number.isNaN(groundVertices[k])) groundVertices[k] = terrain(GROUND.x0 + ix * GROUND.cell, GROUND.z0 + iz * GROUND.cell);
+  return groundVertices[k];
+}
+
 export function meshHeight(x: number, z: number) {
   const u = (x - GROUND.x0) / GROUND.cell, v = (z - GROUND.z0) / GROUND.cell;
-  if (u < 0 || v < 0 || u >= GROUND.n || v >= GROUND.n) return terrain(x, z);
-  const ix = Math.floor(u), iy = Math.floor(v), fu = u - ix, fv = v - iy;
-  const X = (i: number) => GROUND.x0 + i * GROUND.cell, Z = (j: number) => GROUND.z0 + j * GROUND.cell;
-  const hb = terrain(X(ix), Z(iy + 1)), hd = terrain(X(ix + 1), Z(iy));
-  if (fu + fv < 1) { const ha = terrain(X(ix), Z(iy)); return ha + (hd - ha) * fu + (hb - ha) * fv; }
-  const hc = terrain(X(ix + 1), Z(iy + 1));
-  return hc + (hb - hc) * (1 - fu) + (hd - hc) * (1 - fv);
+  const far = farSurface(x, z);
+  if (u < 0 || v < 0 || u > GROUND.n || v > GROUND.n) return far ?? terrain(x, z);
+  const ix = Math.min(Math.floor(u), GROUND.n - 1), iz = Math.min(Math.floor(v), GROUND.n - 1);
+  const fu = u - ix, fv = v - iz;
+  const b = groundVertex(ix, iz + 1), d = groundVertex(ix + 1, iz);
+  const h = fu + fv <= 1
+    ? (1 - fu - fv) * groundVertex(ix, iz) + fu * d + fv * b
+    : (fu + fv - 1) * groundVertex(ix + 1, iz + 1) + (1 - fu) * b + (1 - fv) * d;
+  return Math.max(h, far ?? -Infinity);
 }
 
 /** A polyline down the middle of the passage between the monastery row and the temple row. */

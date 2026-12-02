@@ -1,0 +1,9 @@
+{
+  "id": "source:dsbc-astasa-prathama",
+  "type": "book",
+  "citation": {"title":"Aṣṭasāhasrikā Prajñāpāramitā, chapter I, Sarvākārajñatācaryā", "editors":["Vaidya, P. L."], "year":"1960 (electronic input 2005)", "publisher":"Mithila Institute of Post-Graduate Studies and Research in Sanskrit Learning", "place":"Darbhanga", "url":"https://dsbcproject.org/public/canon-text/book/68"},
+  "reliability":"primary-textual",
+  "license":{"status":"unknown","allowed":"short-quotes"},
+  "access":{"status":"extracted","online":"https://www.dsbcproject.org/canon-text/content/68/557"},
+  "notes":"Romanized text prepared by DSBC staff and proofread by Miroj Shakya. The project records a short passage and an independently worded English interpretation."
+}

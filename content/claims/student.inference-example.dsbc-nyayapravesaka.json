@@ -1,0 +1,20 @@
+{
+  "id": "claim:student.inference-example.dsbc-nyayapravesaka",
+  "subject": "role:student",
+  "property": "inferenceExample",
+  "value": "Sound is impermanent because it is produced. A pot supplies a similar example.",
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:dsbc-nyayapravesaka.01",
+    "excerpt:beal-1911-life.13",
+    "excerpt:dhruva-1930-nyayapravesa.proposition",
+    "excerpt:dhruva-1930-nyayapravesa.reason",
+    "excerpt:dhruva-1930-nyayapravesa.example"
+  ],
+  "alternatives": [],
+  "note": "The treatise supplies the worked example. Huili names logic in the curriculum during Xuanzang’s visit. Their combination in a lesson around 680 CE, the speaker, and the pot used as a prop are interpretive.",
+  "review": {
+    "state": "draft"
+  }
+}

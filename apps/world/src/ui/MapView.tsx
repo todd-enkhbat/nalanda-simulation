@@ -13,6 +13,7 @@ import { SA, siddham } from "./sa";
 const W = 900, H = 420;
 export function MapView() {
   const open = useStore((s) => s.map);
+  const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const lang = useStore((s) => s.lang);
   const cv = useRef<HTMLCanvasElement>(null);
@@ -40,13 +41,13 @@ export function MapView() {
       // buildings: bounding outlines in their orientation
       g.font = "12px Georgia, serif"; g.textAlign = "center";
       for (const s of structures) {
-        const st = stateAt(s, year).state;
+        const st = stateAt(s, year, dating).state;
         if (st === "absent") continue;
         const r = (s.rot * Math.PI) / 180, c3 = Math.cos(r), sn = Math.sin(r);
         const hx = s.plan?.hx ?? 14, hz = s.plan?.hz ?? 14;
         const pts = [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]].map(([lx, lz]) => toPx(s.x + lx * c3 + lz * sn, s.z - lx * sn + lz * c3));
         g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath();
-        g.fillStyle = st === "standing" || st === "rising" ? "rgba(184,52,27,.28)" : st === "mound" ? "rgba(110,90,50,.25)" : "rgba(90,60,30,.18)";
+        g.fillStyle = st === "standing" ? "rgba(184,52,27,.28)" : st === "mound" ? "rgba(110,90,50,.25)" : "rgba(90,60,30,.18)";
         g.fill(); g.lineWidth = 1.6; g.strokeStyle = "#2a180b"; g.stroke();
         const [tx, ty] = toPx(s.x, s.z);
         g.fillStyle = "#2a180b";
@@ -82,13 +83,13 @@ export function MapView() {
     };
     draw();
     return () => cancelAnimationFrame(raf);
-  }, [open, year, lang, structures]); // eslint-disable-line
+  }, [open, dating, year, lang, structures]); // eslint-disable-line
   if (!open) return null;
   const click = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = ((e.clientX - rect.left) / rect.width) * W, py = ((e.clientY - rect.top) / rect.height) * H;
     let best: (typeof structures)[number] | null = null, bd = 30;
-    for (const s of structures) { const [x, y] = toPx(s.x, s.z); const d = Math.hypot(x - px, y - py); if (d < bd) { bd = d; best = s; } }
+    for (const s of structures) { if (stateAt(s, year, dating).state === "absent") continue; const [x, y] = toPx(s.x, s.z); const d = Math.hypot(x - px, y - py); if (d < bd) { bd = d; best = s; } }
     if (best) { useStore.getState().goTo(best.x, best.z); useStore.setState({ map: false }); }
   };
   return (

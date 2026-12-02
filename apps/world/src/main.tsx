@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useMemo, useState } from "react";
+import { StrictMode, Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { PerformanceMonitor } from "@react-three/drei";
 import { useStore } from "./store";
 import { createRoot } from "react-dom/client";
@@ -9,20 +9,30 @@ import { ToneMappingMode } from "postprocessing";
 import { World } from "./scene/World";
 import { AtmosPass } from "./scene/Atmos";
 import { Player } from "./scene/Player";
+import { CourtDrain } from "./scene/CourtDrain";
+import { FieldVisit } from "./scene/FieldVisit";
 import { Hud } from "./ui/Hud";
 import { Card } from "./ui/Card";
 import { PersonCard } from "./ui/PersonCard";
 import { Guide } from "./ui/Guide";
+import { SignalCaption } from "./ui/SignalCaption";
 import { Subtitle } from "./ui/Subtitle";
 import { MapView } from "./ui/MapView";
 import { RoomInfo, ArtifactCard } from "./ui/RoomInfo";
 import { FolioCard } from "./ui/FolioCard";
 import { buildStructures } from "./generate/structures";
 import "./styles.css";
+import "./field.css";
+import { enterArchive, useArchive } from "./library/roomPlan";
+import { useVisit } from "./sim/visit";
+import { goStop } from "./ui/StudentDay";
+import { visitTempleCourt } from "./sim/templeArrival";
+const Archive = lazy(() => import("./library/Archive"));
 
 /** Rendering budget by quality: resolution, anti-aliasing, ambient occlusion. Auto-lowered if frames drop. */
 const DPR = { low: 0.85, medium: 1.15, high: 1.6 };
 function App() {
+  const archive = useArchive(s => s.open);
   const quality = useStore((s) => s.quality);
   const [dpr, setDpr] = useState(DPR[quality]);
   useEffect(() => setDpr(Math.min(DPR[quality], window.devicePixelRatio)), [quality]);
@@ -31,6 +41,7 @@ function App() {
   return (
     <>
       <Canvas
+        frameloop={archive ? "never" : "always"}
         shadows
         camera={{ fov: 70, near: 0.15, far: 40000, position: [-8, 1.6, -41.5] }}
         gl={{ antialias: true, toneMapping: THREE.NoToneMapping }}
@@ -39,14 +50,16 @@ function App() {
         <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(0.7, d - 0.15))} onIncline={() => setDpr((d) => Math.min(DPR[quality], d + 0.1))} flipflops={4} />
         <World />
         <Player />
+        <FieldVisit />
+        <CourtDrain />
         <EffectComposer multisampling={0}>
-          {quality !== "low" ? <N8AO aoRadius={2.2} intensity={2.2} distanceFalloff={1} quality={quality === "high" ? "medium" : "performance"} halfRes={quality !== "high"} /> : <></>}
+          {quality !== "low" ? <N8AO aoRadius={0.85} intensity={1.05} distanceFalloff={1} quality={quality === "high" ? "medium" : "performance"} halfRes={quality !== "high"} /> : <></>}
           <AtmosPass />
-          <Bloom intensity={0.4} luminanceThreshold={1.6} luminanceSmoothing={0.4} mipmapBlur />
+          <Bloom intensity={0.25} luminanceThreshold={1.6} luminanceSmoothing={0.4} mipmapBlur />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-          <HueSaturation saturation={0.08} />
-          <BrightnessContrast contrast={0.06} />
-          <Vignette offset={0.3} darkness={0.45} />
+          <HueSaturation saturation={0.025} />
+          <BrightnessContrast contrast={0.025} />
+          <Vignette offset={0.3} darkness={0.22} />
           <SMAA />
         </EffectComposer>
       </Canvas>
@@ -55,12 +68,26 @@ function App() {
       <PersonCard />
       <Guide />
       <Subtitle />
+      <SignalCaption />
       <MapView />
       <RoomInfo />
       <ArtifactCard />
       <FolioCard />
+      {archive && <Suspense fallback={<div role="status" className="field-flight">Opening the manuscript room…</div>}><Archive/></Suspense>}
     </>
   );
+}
+
+// A shared camera takes precedence over an entry destination on the same link.
+if (!new URLSearchParams(location.hash.slice(1)).has("view")) {
+  const destination = new URLSearchParams(location.search).get("visit");
+  if (destination === "temple" || !destination) visitTempleCourt();
+  if (destination === "library") enterArchive();
+  if (destination === "morning") {
+    goStop("cell");
+    useVisit.setState({ panel: "day" });
+  }
+  if (destination === "timeline") useVisit.setState({ panel: "research" });
 }
 
 createRoot(document.getElementById("root")!).render(
