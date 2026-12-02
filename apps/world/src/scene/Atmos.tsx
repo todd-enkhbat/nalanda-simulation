@@ -31,7 +31,7 @@ export function AtmosPass() {
     // ground mist: thick at winter dawns and after rain, a breath of it at dusk (hearth smoke), faint by day
     const dawn = ss(h, 4.5, 6.0) * (1 - ss(h, 7.0, 9.5));
     const dusk = ss(h, 17.0, 18.5) * (1 - ss(h, 21, 23));
-    const mist = 0.0008 + 0.007 * w.fog + 0.006 * dawn * (0.4 + w.haze) + 0.003 * dusk + 0.008 * w.rain;
+    const mist = 0.0006 + 0.007 * w.fog * (1 - ss(h, 8.0, 10.0)) + 0.006 * dawn * (0.4 + w.haze) + 0.003 * dusk + 0.008 * w.rain;
     fx.uniforms.get("uMist")!.value = mist;
     fx.uniforms.get("uMistFall")!.value = 0.22 - 0.1 * w.rain; // ~4.5 m scale height; deeper in rain
     lerpC(DAY_MIST, DAWN_MIST, low * (0.5 + 0.5 * dawn + 0.5 * dusk), tmp.a);

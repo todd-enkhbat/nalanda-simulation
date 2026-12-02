@@ -520,6 +520,11 @@ function monastery(id: string, mapped?: [number, number]) {
       standing.push({ kind: "roof", certainty: slabCert, geo: box(sx1 - sx0, 0.3, stairZ0 + iz, vMid, y, (-iz + stairZ0) / 2) });
     } else standing.push({ kind: "roof", certainty: slabCert, geo: box(ox - ix, 0.3, 2 * iz, -(ox + ix) / 2, y, 0) });
   }
+  // a low parapet round the flat roof terrace (analogy: flat-roofed brick monasteries elsewhere in eastern India)
+  for (const f of faces(hx, hz)) {
+    const L = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]), cx = (f.a[0] + f.b[0]) / 2 - f.n[0] * 0.25, cz = (f.a[1] + f.b[1]) / 2 - f.n[1] * 0.25;
+    standing.push({ kind: "brick", certainty: "analogy", geo: f.n[0] ? box(0.5, 0.75, L, cx, lvl(n) + 0.32, cz) : box(L, 0.75, 0.5, cx, lvl(n) + 0.32, cz) });
+  }
   for (let i = 0; i < nSt; i++) {
     const h = ((i + 1) / nSt) * sh.value;
     standing.push({ kind: "brick", certainty: stairCert, geo: box(stairW, h, tread, vMid, L0, stairZ0 + (i + 0.5) * tread) });
@@ -576,9 +581,13 @@ function monastery(id: string, mapped?: [number, number]) {
   // tiled pent-roof eaves at each slab edge, sloping into the court ("soaring eaves", "roofs covered with tiles")
   for (let f = 1; f <= n; f++)
     for (const e of sq(court.x - 0.6, court.z - 0.6)) runAlong(standing, "eave_4m", "inferred", e.b, e.a, e.n, lvl(f) - 1.0);
-  // roof turrets at the four corners ("turrets like pointed hill-tops": conjecture for form and place)
-  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]])
-    put(standing, "turret", "conjecture", mat4(sx * (hx - T / 2), wallH + 0.32, sz * (hz - T / 2), 0, 0.95, 0.95, 0.95));
+  // corner turrets "like pointed hill-tops" (Huili): small solid spires on the corners of the flat roof terrace,
+  // standing on a square base (form by analogy with Pāla shrine spires; place conjecture)
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+    const cx = sx * (hx - 1.6), cz = sz * (hz - 1.6);
+    standing.push({ kind: "brick", certainty: "conjecture", geo: box(1.8, 0.8, 1.8, cx, lvl(n) + 0.32, cz) });
+    put(standing, "shikhara", "conjecture", mat4(cx, lvl(n) + 1.12, cz, 0, 0.3, 0.34, 0.3), "brick");
+  }
   const posts = (len: number) => Math.max(2, Math.round(len / 3.2));
   const ring: [number, number][] = [];
   const nx = posts(2 * post.x), nz = posts(2 * post.z);
@@ -640,7 +649,11 @@ function monastery(id: string, mapped?: [number, number]) {
     standing.push({ kind: "stone", certainty: porchCert, geo: box(0.5, 0.25, 0.5, hx0 + wallT / 2, L0, zc) });
     put(standing, "column", porchCert, mat4(hx0 + wallT / 2, L0 + 0.25, zc, Math.PI / 2, 1.1, doorH - 0.25, 1.1), "pillar");
   }
-  put(standing, "turret", "conjecture", mat4(-hx - hallD / 2, wallH + 0.32, 0, 0, 1.15, 1.15, 1.15));
+  // a low parapet round the flat roof terrace of the entrance bay (analogy)
+  for (const f of faces(hallD / 2, hallW / 2, -hx - hallD / 2, 0)) if (f.n[0] !== 1) {
+    const L = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]), cx = (f.a[0] + f.b[0]) / 2 - f.n[0] * 0.2, cz = (f.a[1] + f.b[1]) / 2 - f.n[1] * 0.2;
+    standing.push({ kind: "brick", certainty: "analogy", geo: f.n[0] ? box(0.4, 0.7, L, cx, wallH + 0.32, cz) : box(L, 0.7, 0.4, cx, wallH + 0.32, cz) });
+  }
   // steps up to the hall
   const nPs = Math.ceil(L0 / 0.2);
   for (let i = 0; i < nPs; i++) {
@@ -839,18 +852,59 @@ function temple3() {
     y += t.h;
     tops.push(y);
   }
-  // round drum, dome, harmikā and parasols on the core (drum attested on the plan; dome and finial conjecture)
-  const R = 11 * FT;
-  standing.push({ kind: "stucco", certainty: P, geo: cyl(R + 0.2, R + 0.35, 0.5, 0, y, 0, 40) });
-  standing.push({ kind: "stucco", certainty: P, geo: cyl(R, R, 2.0 * k, 0, y + 0.5, 0, 40) });
-  standing.push({ kind: "stucco", certainty: "conjecture", geo: cyl(R + 0.18, R + 0.18, 0.25, 0, y + 0.5 + 2.0 * k, 0, 40) });
-  const dy = y + 0.75 + 2.0 * k;
-  standing.push({ kind: "stucco", certainty: "conjecture", geo: new THREE.SphereGeometry(R, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, dy, 0) });
-  standing.push({ kind: "stucco", certainty: "conjecture", geo: box(2.2, 1.2, 2.2, 0, dy + R - 0.15, 0) });
-  standing.push({ kind: "stucco", certainty: "conjecture", geo: box(2.7, 0.25, 2.7, 0, dy + R + 1.05, 0) });
-  standing.push({ kind: "stucco", certainty: "conjecture", geo: cyl(0.12, 0.12, 4.2, 0, dy + R + 1.3, 0, 8) });
-  for (const [j, r] of [2.4, 1.9, 1.4].entries())
-    standing.push({ kind: "stucco", certainty: "conjecture", geo: cyl(r, r * 0.75, 0.22, 0, dy + R + 2.4 + j * 0.9, 0, 20) });
+  // the crowning shrine: Xuanzang saw at Nālandā "a great vihāra, in height about 300 feet, built by Bālāditya-rāja
+  // … it resembles the great vihāra built under the Bodhi tree" (Beal II p. 173–174). Which ruin it was is debated;
+  // here Site 3 is given the Mahābodhi form — a sanctum on the top terrace under a tall, slightly curved pyramidal
+  // spire of niche-bearing stages, an āmalaka and a stūpa finial, with four smaller corner spires.
+  // Identification: conjecture. Form: analogy (Mahābodhi). Height kept below the 300 ft of the text.
+  const spireCert: Certainty = "conjecture";
+  const B0 = T[3].w; // base of the sanctum = top terrace core
+  standing.push({ kind: "stucco", certainty: spireCert, geo: box(B0, 3.4, B0, 0, y, 0) });
+  for (const f of faces(B0 / 2, B0 / 2)) runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, y + 2.9, 0.5, "stucco");
+  put(standing, "door", spireCert, mat4(0, y, -B0 / 2 + 0.6, facing(0, -1), 1.4, 1.3, 1)); // the sanctum opens north, to the stair
+  const stages = 14, stageH = 2.35, topW = B0 * 0.3;
+  let yy = y + 3.4;
+  for (let i = 0; i < stages; i++) {
+    const t0 = i / stages, t1 = (i + 1) / stages;
+    // a gently convex taper (curvilinear spire)
+    const w0 = B0 * 0.86 - (B0 * 0.86 - topW) * Math.pow(t0, 1.35), w1 = B0 * 0.86 - (B0 * 0.86 - topW) * Math.pow(t1, 1.35);
+    standing.push({ kind: "stucco", certainty: spireCert, geo: frustum(w0, w0, stageH, (w0 - w1) / 2, 0, yy, 0) });
+    // a band of image niches on every face: a central niche and, lower down, two flanking ones
+    for (const f of faces(w0 / 2, w0 / 2)) {
+      runAlong(standing, "cornice_4m", "analogy", f.a, f.b, f.n, yy + stageH - 0.36, 0.32, "stucco");
+      const mid: [number, number] = [(f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2];
+      put(standing, "niche", spireCert, mat4(mid[0], yy + 0.35, mid[1], facing(f.n[0], f.n[1]), 0.5, (stageH - 0.8) / 2.1, 0.5), "stucco");
+      if (i < 8) for (const sgn of [-0.3, 0.3]) {
+        const px = mid[0] + (f.b[0] - f.a[0]) * sgn, pz = mid[1] + (f.b[1] - f.a[1]) * sgn;
+        put(standing, "niche", spireCert, mat4(px, yy + 0.35, pz, facing(f.n[0], f.n[1]), 0.4, (stageH - 0.9) / 2.1, 0.4), "stucco");
+      }
+    }
+    yy += stageH;
+  }
+  // āmalaka (ribbed crowning disc), neck, and a small stūpa finial with a spire of parasols
+  standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(topW * 0.42, topW * 0.42, 0.4, 0, yy, 0, 24) });
+  standing.push({ kind: "stucco", certainty: spireCert, geo: new THREE.SphereGeometry(topW * 0.62, 32, 10).scale(1, 0.36, 1).translate(0, yy + 0.4 + topW * 0.22, 0) });
+  const yf = yy + 0.4 + topW * 0.44;
+  standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(topW * 0.28, topW * 0.34, 0.5, 0, yf, 0, 20) });
+  standing.push({ kind: "stucco", certainty: spireCert, geo: dome(topW * 0.3, 0, yf + 0.5, 0) });
+  standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(0.06, 0.09, 3.2, 0, yf + 0.5 + topW * 0.28, 0, 8) });
+  for (const [j, r] of [0.55, 0.42, 0.3].entries())
+    standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(r, r * 0.8, 0.12, 0, yf + 1.4 + topW * 0.28 + j * 0.7, 0, 16) });
+  // four smaller corner spires on the top terrace
+  const cs = T[2].w / 2 - 2.4;
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+    let yc = tops[2]; // standing on the third terrace, at its corners
+    const cx = sx * cs, cz = sz * cs;
+    standing.push({ kind: "stucco", certainty: spireCert, geo: box(3.2, 2.2, 3.2, cx, yc, cz) });
+    yc += 2.2;
+    for (let i = 0; i < 5; i++) {
+      const w0 = 2.8 - i * 0.42, w1 = 2.8 - (i + 1) * 0.42;
+      standing.push({ kind: "stucco", certainty: spireCert, geo: frustum(w0, w0, 1.2, (w0 - w1) / 2, cx, yc, cz) });
+      yc += 1.2;
+    }
+    standing.push({ kind: "stucco", certainty: spireCert, geo: new THREE.SphereGeometry(0.55, 16, 6).scale(1, 0.4, 1).translate(cx, yc + 0.2, cz) });
+    standing.push({ kind: "stucco", certainty: spireCert, geo: cyl(0.05, 0.07, 1.2, cx, yc + 0.35, cz, 6) });
+  }
 
   // corner towers at the corners of the 2nd terrace (AR 1926-27 Pl. VI b, VII a): a square shaft with a projecting
   // central offset on each face, stacked registers of pilastered image niches between heavy moulded bands, a smaller

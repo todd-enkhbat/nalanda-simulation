@@ -55,7 +55,12 @@ export function RoomInfo() {
   const structures = useMemo(() => buildStructures(), []);
   const [zone, setZone] = useState<Zone | null>(null);
   const [now, setNow] = useState<[string, number][]>([]);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false); // folded to one line; + or I opens it
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (e.code === "KeyI") setOpen((o) => !o); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
   useEffect(() => {
     const tick = () => {
       const z = locate(structures, useStore.getState().year);
@@ -85,7 +90,7 @@ export function RoomInfo() {
     <aside className="roomleaf">
       <button className="close" onClick={() => setOpen(!open)} aria-label="Fold">{open ? "–" : "+"}</button>
       <div className="where">
-        <b><T en={zone.zone} /></b> <span>· {zone.name.replace(/\s*\(.*\)/, "")}</span>
+        <b><T en={zone.zone} /></b> <span>· {zone.name.replace(/\s*\(.*\)/, "")}{open ? "" : " · I for more"}</span>
       </div>
       {open && (
         <div className="cols">

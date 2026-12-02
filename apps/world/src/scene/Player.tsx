@@ -217,9 +217,18 @@ function Walker() {
     if (move.lengthSq()) move.normalize().multiplyScalar(speed);
 
     if (flying) {
+      // fly where you look (W/S follow the view's pitch), Space up, C / Q / Ctrl down; never below the ground
+      const look = camera.getWorldDirection(tmp.current.d);
+      move.set(0, 0, 0);
+      if (k.KeyW || k.ArrowUp) move.add(look);
+      if (k.KeyS || k.ArrowDown) move.sub(look);
+      if (k.KeyD || k.ArrowRight) move.add(right);
+      if (k.KeyA || k.ArrowLeft) move.sub(right);
+      if (move.lengthSq()) move.normalize().multiplyScalar(speed);
       camera.position.add(move);
       if (k.Space) camera.position.y += speed;
-      if (k.KeyC) camera.position.y = Math.max(EYE, camera.position.y - speed);
+      if (k.KeyC || k.KeyQ || k.ControlLeft || k.ControlRight) camera.position.y -= speed;
+      camera.position.y = Math.max(groundAt(camera.position.x, camera.position.z, camera.position.y + 0.5) + EYE * 0.6, camera.position.y);
       eye.current.copy(camera.position); lastCam.current.copy(camera.position);
       ME.eye.copy(camera.position);
       return;

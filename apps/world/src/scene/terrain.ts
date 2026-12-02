@@ -14,9 +14,13 @@ import { demAt, DEM_REF } from "./dem";
 export interface Pond { x: number; z: number; w: number; d: number; certainty: "attested" | "conjecture"; note: string }
 export const PONDS: Pond[] = [
   { x: -165, z: 0, w: 80, d: 120, certainty: "attested", note: "A pond west of Temple 3 (ASI); its extent is conjecture." },
-  { x: 245, z: -140, w: 130, d: 70, certainty: "conjecture", note: "One of 'more than ten great pools' (Xuanzang)." },
-  { x: 40, z: 150, w: 110, d: 60, certainty: "conjecture", note: "One of 'more than ten great pools' (Xuanzang)." },
-  { x: -170, z: -430, w: 90, d: 70, certainty: "conjecture", note: "One of 'more than ten great pools' (Xuanzang)." },
+  // tanks of today's landscape (OpenStreetMap water areas and the satellite map), standing in for the "more than
+  // ten great pools" Xuanzang saw; old tanks in the Gangetic plain are long-lived, but their age here is not known
+  { x: -385, z: -285, w: 90, d: 320, certainty: "conjecture", note: "The long tank west of the temple row (modern map)." },
+  { x: 843, z: -1070, w: 200, d: 800, certainty: "conjecture", note: "Large tank north-east of the site (OpenStreetMap)." },
+  { x: -77, z: 667, w: 660, d: 120, certainty: "conjecture", note: "Long tank south of the site (OpenStreetMap)." },
+  { x: -239, z: -951, w: 140, d: 128, certainty: "conjecture", note: "Tank north-west of the site (OpenStreetMap)." },
+  { x: -387, z: 741, w: 87, d: 64, certainty: "conjecture", note: "Tank south-west (OpenStreetMap)." },
 ];
 export const WATER_Y = -0.5;
 const POND_FLOOR = -1.6;
@@ -169,3 +173,13 @@ export function insideFootprint(fp: Footprint[], x: number, z: number) {
   }
   return false;
 }
+
+/** Villages round the monastery (OpenStreetMap place nodes, local metres). Xuanzang: the king remitted the revenues
+ *  of about 100 villages for its upkeep; Yijing: more than 200 villages. The villages' sites are today's. */
+export const VILLAGES: { name: string; x: number; z: number; size: number }[] = [
+  { name: "Baragaon", x: 116, z: -760, size: 40 }, { name: "Bhagwanpur", x: -1243, z: -983, size: 28 }, { name: "Kapatia", x: 257, z: 420, size: 26 },
+  { name: "Nona", x: 328, z: 1420, size: 24 }, { name: "Saril Chak", x: 914, z: 122, size: 22 }, { name: "Madhopur", x: -1908, z: 2433, size: 24 },
+  { name: "Gobindpur", x: -1660, z: 2801, size: 22 }, { name: "Paki", x: -1974, z: 3571, size: 22 }, { name: "", x: 118, z: 2815, size: 20 },
+  { name: "", x: 457, z: -3734, size: 20 }, { name: "", x: -2068, z: -4049, size: 20 }, { name: "", x: -2295, z: 1483, size: 20 },
+  { name: "", x: -3764, z: 494, size: 22 }, { name: "", x: -4338, z: -1783, size: 20 }, { name: "", x: -3238, z: -3053, size: 20 },
+];

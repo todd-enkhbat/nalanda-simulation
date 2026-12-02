@@ -19,6 +19,7 @@ import { Crowd } from "./Crowd";
 import { Avatar } from "./Avatar";
 import { Artifacts } from "./Artifacts";
 import { Animals } from "./Animals";
+import { Villages } from "./Villages";
 import { Safe } from "./Safe";
 import { Particles } from "./Particles";
 import { SparkLayer, RuinsCapture } from "./Splats";
@@ -142,6 +143,7 @@ export function World() {
       <Avatar />
       <Artifacts />
       <Safe name="animals"><Animals /></Safe>
+      <Safe name="villages"><Villages /></Safe>
       <Clock />
       <Labels />
       <Chatter />

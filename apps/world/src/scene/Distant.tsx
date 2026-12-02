@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import { demFar, DEM_REF } from "./dem";
+import { terrain } from "./terrain";
 
 /**
  * The land beyond the near ground, out to ~22 km, from real elevation (SRTM-derived terrain tiles, z11): the flat
@@ -18,6 +19,13 @@ function vnoise(x: number, z: number) {
   const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j;
   const su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
   return (hash(i, j) * (1 - su) + hash(i + 1, j) * su) * (1 - sv) + (hash(i, j + 1) * (1 - su) + hash(i + 1, j + 1) * su) * sv;
+}
+
+/** Ground height anywhere: the near terrain inside the ground square, the flattened far DEM beyond it. */
+export function groundHeight(x: number, z: number) {
+  if (Math.abs(x - 40) < 1190 && Math.abs(z + 260) < 1190) return terrain(x, z);
+  const h = demFar(x, z) - DEM_REF;
+  return h < 25 ? h * 0.25 : h;
 }
 
 export function Distant() {
