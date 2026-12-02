@@ -59,6 +59,31 @@ Clouds are drawn from the weather model; their shapes are atmosphere.
   by building.
 - Weather, trees, ponds other than the one west of Temple 3, grass, sounds: atmosphere.
 
+## Sound
+Built the way film and game worlds are (Avatar's soundscape, open-world games): **layered beds** of recorded nature
+that cross-fade with the hour, season and weather (dawn chorus, mynas, crickets, monsoon night, rain, wind); **spot
+sources placed in 3D** (HRTF) — the evening chanting comes from the court of the nearest monastery where people are
+actually chanting, the morning recitation from where they are reciting; **one-shots** at random from the groves
+(koel in spring, peafowl at dawn and dusk); a **reverb send** that opens up between walls and closes in the fields;
+and a **mix** you control (♪ next to Sound): all, chant & music, nature, and signals (gate drum, conch, the ghaṇṭī
+bell at the hours Yijing gives). The music bed is a recorded Sanskrit dhāraṇī in the Siddham chanting tradition.
+Recordings are from Wikimedia Commons under free licences (ATTRIBUTION.md).
+
+## Folios
+Nineteen palm-leaf folios lie on reading desks across the campus (entrance halls, courts, verandahs, by the temples);
+E picks one up, J opens the journal. Each carries a passage from Xuanzang, Huili, Yijing or the excavation reports,
+or a line from a text taught here, with its source.
+
+## Surroundings
+The tanks and villages round the site come from OpenStreetMap and the satellite map: the long tank west of the temple
+row, large tanks north-east and south, and the villages (Baragaon, Bhagwanpur, Kapatia, Nona, Saril Chak and more)
+as clusters of mud-walled thatched houses in their groves, with tree lines across the plain to the horizon. Xuanzang
+says about 100 villages, Yijing more than 200, supported the monastery; the villages' sites are today's.
+
+## Temple 3
+Xuanzang saw "a great vihāra, in height about 300 feet, built by Bālāditya-rāja … like the great vihāra under the
+Bodhi tree". Site 3 is given that form (conjecture for the identification, analogy with Mahābodhi for the form).
+
 ## Animals
 Zebu cattle grazing in the fields, pariah dogs on the avenue, black kites wheeling overhead (CC0 models, atmosphere).
 
