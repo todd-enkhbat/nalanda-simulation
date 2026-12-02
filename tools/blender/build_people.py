@@ -416,7 +416,7 @@ def toothwood():
         def per(f):
             t = 2 * math.pi * f / 60
             # the wrist below and in front of the chin, so the hand comes up to the mouth
-            limb("DEF-upper_arm.R", "DEF-forearm.R", (MOUTH.x - 0.07 + 0.012 * math.sin(3 * t), MOUTH.y - 0.13, MOUTH.z - 0.15), (-0.6, 0.3, -1))
+            limb("DEF-upper_arm.R", "DEF-forearm.R", (MOUTH.x - 0.07 + 0.012 * math.sin(3 * t), MOUTH.y - 0.15, MOUTH.z - 0.24), (-0.6, 0.3, -1))
         return per
     return setup
 
@@ -613,8 +613,11 @@ for a in list(bpy.data.actions):
         bpy.data.actions.remove(a)
 bpy.ops.object.mode_set(mode="OBJECT")
 
+# tools/blender/build_humans.py runs this file as its first stage (poses authored on the mannequin) and carries on
+STAGE = bool(os.environ.get("PEOPLE_STAGE"))
+
 # previews: each action at a mid frame, front three-quarter view
-if PREVIEW:
+if PREVIEW and not STAGE:
     os.makedirs(PREVIEW, exist_ok=True)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     scene.collection.objects.link(cam)
@@ -640,10 +643,11 @@ if PREVIEW:
 
 for o in scene.objects:
     o.hide_render = False
-# export: all actions as glTF animations
-rig.animation_data.action = bpy.data.actions["Idle_Loop"]
-for o in scene.objects:
-    o.select_set(o.type in ("MESH", "ARMATURE"))
-bpy.ops.export_scene.gltf(filepath=OUT, use_selection=True, export_animations=True, export_animation_mode="ACTIONS",
-                          export_skins=True, export_morph=False, export_apply=False, export_yup=True)
-print("WROTE", OUT)
+if not STAGE:
+    # export: all actions as glTF animations
+    rig.animation_data.action = bpy.data.actions["Idle_Loop"]
+    for o in scene.objects:
+        o.select_set(o.type in ("MESH", "ARMATURE"))
+    bpy.ops.export_scene.gltf(filepath=OUT, use_selection=True, export_animations=True, export_animation_mode="ACTIONS",
+                              export_skins=True, export_morph=False, export_apply=False, export_yup=True)
+    print("WROTE", OUT)

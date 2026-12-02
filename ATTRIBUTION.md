@@ -29,10 +29,16 @@ and other public DEMs. Tiles z13 x6039–6041 y3504–3505 in apps/world/public/
 precinct; SRTM records today's surface.
 
 ## People
-- Rigged mannequin and walk/idle/talk/interact animations: **Universal Animation Library** by Quaternius,
-  CC0 1.0 (https://quaternius.com/packs/universalanimationlibrary.html, via OpenGameArt). Dressed in robes, given a
-  face, and extended with seated (cross-legged, low stool), teaching and añjali poses by
-  `tools/blender/build_people.py` → `apps/world/public/people/people.glb`.
+- Bodies, faces, skin textures (young/middle-aged dark-skinned male, young Asian male), eyes, eyebrows and short
+  hair: **MakeHuman** base mesh and system assets, CC0 1.0 (Data Collection AB, Joel Palmius, Jonas Hauquier;
+  https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html), generated with **MPFB2**
+  2.0.18 (MakeHuman plugin for Blender, GPL-3.0 tool, extensions.blender.org; its output is CC0) and the
+  game-engine skeleton.
+- Walk/idle/talk/interact/kneel/crouch animations: **Universal Animation Library** by Quaternius, CC0 1.0
+  (https://quaternius.com/packs/universalanimationlibrary.html, via OpenGameArt), extended with seated, teaching,
+  añjali and daily-life poses on its mannequin by `tools/blender/build_people.py`, then retargeted onto the
+  MakeHuman bodies, dressed in robes and given props by `tools/blender/build_humans.py` →
+  `apps/world/public/people/people.glb`.
 
 ## Gaussian splats
 - Splat rendering: **Spark** (`@sparkjsdev/spark`, MIT, World Labs). Tree and palm canopies near the precinct are

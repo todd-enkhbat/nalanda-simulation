@@ -7,13 +7,47 @@ import { LIVE } from "./People";
 import { useStore } from "../store";
 
 /**
- * The people near you, as rigged and animated characters (CC0 Quaternius Universal Animation Library mannequin,
- * dressed and given seated/greeting poses by tools/blender/build_people.py). Everyone further away stays a light
- * instanced figure (People.tsx). Positions, headings, gaze and greetings come from the shared behaviour layer.
+ * The people near you, as rigged and animated human bodies: seven CC0 MakeHuman bodies (young, adult, old, heavy,
+ * labourer, East Asian, boy) with skin, eyes, brows and hair, dressed in the robes and sharing one skeleton, animated
+ * with the clips authored on the CC0 Quaternius mannequin (tools/blender/build_humans.py and build_people.py).
+ * Everyone further away stays a light instanced figure (People.tsx). Positions, headings, gaze and greetings come
+ * from the shared behaviour layer.
  */
 const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}people/people.glb`);
 const SLOTS = 40, RANGE = 45;
-const MODEL_H = 1.83; // the mannequin's height; people are scaled to their own height (~1.62 m)
+export const MODEL_H = 1.726; // the bodies' height; people are scaled to their own height (~1.62 m)
+const VARIANTS = 7;
+/** Which body a person has: boys for the lay pupils, the old for elders, East Asian faces for some pilgrims,
+ *  labourers for servants and villagers, otherwise a mix of young, adult and heavier men. */
+function bodyFor(a: { role?: string; age?: number; lay?: boolean } | undefined, i: number) {
+  const r = a?.role;
+  if (r === "manava") return 6;
+  if ((a?.age ?? 0) > 0.75 || r === "sthavira") return 2;
+  if (r === "novice") return 1;
+  if (r === "pilgrim") return i % 2 ? 0 : 5;
+  if (r === "pureMan" || r === "villager") return i % 4 ? 4 : 3;
+  if (r === "upadhyaya") return i % 2 ? 3 : 0;
+  return [0, 1, 3, 0, 1, 4][i % 6];
+}
+/** The average colour of a skin texture (linear), measured once: each person's skin colour divided by it gives the
+ *  tint that makes the textured skin come out at that person's colour, with the texture's own detail. */
+const texMeans = new Map<string, THREE.Color>();
+function texMean(tex: THREE.Texture | null): THREE.Color {
+  if (!tex) return new THREE.Color(1, 1, 1);
+  let c = texMeans.get(tex.uuid);
+  if (c) return c;
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 32;
+  const x = cv.getContext("2d")!;
+  x.drawImage(tex.image as CanvasImageSource, 0, 0, 32, 32);
+  const d = x.getImageData(0, 0, 32, 32).data;
+  let r = 0, g = 0, b = 0;
+  for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+  const n = d.length / 4;
+  c = new THREE.Color().setRGB(r / n / 255, g / n / 255, b / n / 255, THREE.SRGBColorSpace);
+  texMeans.set(tex.uuid, c);
+  return c;
+}
 
 type Clip = "Idle_Loop" | "Idle_Talking_Loop" | "Walk_Loop" | "Walk_Formal_Loop" | "Interact" | "SitCross" | "SitTalk" | "SitLow" | "Anjali"
   | "Sweep" | "WalkHeadPot" | "WalkBook" | "Toothwood" | "Write" | "Bow" | "WalkLamp" | "WalkElder" | "IdleElder" | "Fixing_Kneeling" | "Crouch_Idle_Loop";
@@ -55,8 +89,24 @@ function clipFor(pose: string, act: string, a: { lay?: boolean; role?: string; a
 export interface Slot {
   root: THREE.Object3D; mixer: THREE.AnimationMixer; actions: Map<string, THREE.AnimationAction>; current: string;
   agent: number; head: THREE.Bone | null; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
-  props: Record<string, THREE.Object3D>; hair: THREE.Object3D | null;
+  props: Record<string, THREE.Object3D>; bodies: THREE.Object3D[][]; hair: (THREE.Object3D | null)[]; skin: THREE.MeshStandardMaterial[];
   last: THREE.Vector3; sway: { uSway: { value: number }; uPhase: { value: number } };
+}
+
+/** Show one of the bodies, its skin texture tinted toward the person's own colour (East Asian skin less so); hair
+ *  for lay people only (monks and novices are shaven); the upper robe unless a working servant. */
+export function wear(s: Slot, b: number, skin: THREE.Color, lay: boolean, upper: boolean) {
+  s.bodies.forEach((list, k) => { for (const o of list) o.visible = k === b; });
+  const m = s.skin[b];
+  if (m) {
+    const mean = texMean(m.map), k = 1.15;
+    const tint = new THREE.Color(Math.min(4, (skin.r * k) / mean.r), Math.min(4, (skin.g * k) / mean.g), Math.min(4, (skin.b * k) / mean.b));
+    if (b === 5) tint.lerp(new THREE.Color(1, 1, 1), 0.65); // East Asian pilgrims keep a lighter skin
+    m.color.copy(tint);
+  }
+  for (const m of s.sash) m.visible = m.name.endsWith(`_V${b}`) && upper;
+  const h = s.hair[b];
+  if (h) h.visible = lay;
 }
 
 export function makeSlot(): Slot {
@@ -66,11 +116,14 @@ export function makeSlot(): Slot {
   const sash: THREE.Object3D[] = [];
   let head: THREE.Bone | null = null;
   const props: Record<string, THREE.Object3D> = {};
-  let hair: THREE.Object3D | null = null;
+  const bodies: THREE.Object3D[][] = Array.from({ length: VARIANTS }, () => []);
+  const hair: (THREE.Object3D | null)[] = Array(VARIANTS).fill(null);
+  const skin: THREE.MeshStandardMaterial[] = Array(VARIANTS);
   root.traverse((o) => {
     if (ALL_PROPS.includes(o.name)) { props[o.name] = o; o.visible = false; }
-    if (o.name === "Hair") { hair = o; o.visible = false; }
-    if ((o as THREE.Bone).isBone && o.name.replace(/[^a-z]/gi, "").toLowerCase() === "defhead") head = o as THREE.Bone;
+    const v = /_V(\d)$/.exec(o.name);
+    if (v && (o as THREE.Mesh).isMesh) { bodies[+v[1]].push(o); o.visible = false; if (o.name.startsWith("Hair")) hair[+v[1]] = o; }
+    if ((o as THREE.Bone).isBone && o.name === "head") head = o as THREE.Bone;
     const m = o as THREE.SkinnedMesh;
     if (!m.isMesh) return;
     m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
@@ -79,7 +132,10 @@ export function makeSlot(): Slot {
     const cloned = list.map((mm) => {
       const name = mm.name;
       const c = (mats[name] ??= (mm as THREE.MeshStandardMaterial).clone());
-      if (name === "Robe" || name === "Sash") c.roughness = 0.95;
+      if (name === "Robe" || name === "Sash") { c.roughness = 0.95; c.side = THREE.DoubleSide; }
+      // eyebrows and hair are alpha-textured cards: cut them out rather than sort them
+      if (name.startsWith("Brow") || name.startsWith("HairTex")) { c.transparent = false; c.alphaTest = 0.45; c.depthWrite = true; c.side = THREE.DoubleSide; }
+      if (name.startsWith("Skin")) { c.roughness = 0.68; c.userData.base = c.color.clone(); }
       if (name === "Robe" && !c.userData.sway) {
         // the lower robe swings at the hem with each step (bind-pose offset, carried by the skinning)
         c.userData.sway = true;
@@ -99,6 +155,7 @@ export function makeSlot(): Slot {
     });
     m.material = Array.isArray(m.material) ? cloned : cloned[0];
     if (list.some((mm) => mm.name === "Sash")) sash.push(m);
+    if (v && m.name.startsWith("Body")) skin[+v[1]] = m.material as THREE.MeshStandardMaterial;
   });
   // body, robes and props are all bound to the same rig: let them share one skeleton, so its bone matrices are
   // computed once per person per frame instead of once per mesh
@@ -114,7 +171,7 @@ export function makeSlot(): Slot {
   const mixer = new THREE.AnimationMixer(root);
   const actions = new Map(gltf.animations.map((c) => [c.name, mixer.clipAction(c)]));
   root.visible = false;
-  return { root, mixer, actions, current: "", agent: -1, head, mats, sash, last: new THREE.Vector3(), sway, props, hair };
+  return { root, mixer, actions, current: "", agent: -1, head, mats, sash, last: new THREE.Vector3(), sway, props, bodies, hair, skin };
 }
 
 export function Crowd() {
@@ -134,9 +191,7 @@ export function Crowd() {
     if (!a) return;
     s.mats.Robe?.color.copy(a.robe);
     s.mats.Sash?.color.copy(a.lay ? a.robe : a.robe.clone().multiplyScalar(0.82));
-    s.mats.Skin?.color.copy(a.skin).multiplyScalar(1.15);
-    for (const m of s.sash) m.visible = a.role !== "pureMan" && a.role !== "villager";
-    if (s.hair) s.hair.visible = !!a.lay; // monks and novices are shaven
+    wear(s, bodyFor(a, i), a.skin, !!a.lay, a.role !== "pureMan" && a.role !== "villager");
     s.root.scale.setScalar((a.height * 1.62) / MODEL_H);
     s.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.userData.agent = i; });
   };

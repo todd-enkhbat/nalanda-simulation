@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { makeSlot } from "./Crowd";
+import { makeSlot, wear, MODEL_H } from "./Crowd";
 import { ME } from "./me";
 import { useStore } from "../store";
 
@@ -17,8 +17,8 @@ export function Avatar() {
     const s = makeSlot();
     s.mats.Robe?.color.set("#b5651d");
     s.mats.Sash?.color.set("#9c4f17");
-    s.mats.Skin?.color.set("#8d5a3b");
-    s.root.scale.setScalar(1.6 / 1.83);
+    wear(s, 1, new THREE.Color("#7a5136"), false, true);
+    s.root.scale.setScalar(1.6 / MODEL_H);
     s.root.traverse((o) => { o.userData.people = false; o.userData.me = true; });
     return s;
   }, []);

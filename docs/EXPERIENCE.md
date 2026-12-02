@@ -48,14 +48,20 @@ Around that frame, the chores and habits the sources describe (each person's car
 Most cells hold two: a monk and the pupil who lives with and serves him (Yijing). About 400 people are drawn.
 
 ## People as NPCs
-The ~40 people nearest you are rigged, animated characters (walking, standing, talking, greeting with joined
+The ~40 people nearest you are rigged, animated human bodies made from the CC0 MakeHuman model: real faces with
+eyes and brows, hands with fingers, skin with its own detail tinted to each person's colour, and seven builds —
+young, adult, old, heavier, a labourer's, an East Asian face for some of the pilgrims from China, and a boy's for
+the lay pupils (all men: the monastery and its servants). Each wears the lower robe to the shins and, unless a
+working servant, the upper robe over the left shoulder. They are (walking, standing, talking, greeting with joined
 palms, sitting cross-legged at lectures and in meditation, on low stools at the meal); everyone further off is a
 lighter figure. Their work shows in the body: bent low over a short broom, a pot on the head steadied with one
 hand, a palm-leaf book held at the chest on the way to a lecture or open on the lap while listening, a twig of
 tooth-wood at the mouth, a stylus and leaf when copying, kneeling at a hearth, the tank steps or a garden bed,
 squatting by the well, a clay lamp carried at dusk, bowing at a shrine; elders walk and stand with a stoop, and
-lay people have hair where monks and novices are shaven. Build the characters with
-`Blender -b --factory-startup -P tools/blender/build_people.py -- <UAL Godot .glb> apps/world/public/people/people.glb`.
+lay people have hair where monks and novices are shaven. Build the characters with MPFB2 and the MakeHuman
+system assets installed in a private Blender resource folder (`library/private/mpfb/bres`):
+`BLENDER_USER_RESOURCES=library/private/mpfb/bres Blender -b -P tools/blender/build_humans.py -- <UAL Godot .glb> apps/world/public/people/people.glb [preview_dir]`
+(it runs `build_people.py` first to author the poses on the mannequin, then retargets them).
 People keep to the schedule above, and react to you: they turn their heads when you come within ~8 m, greet you
 with joined palms and *svāgatam* ("welcome", the greeting Yijing records), step aside instead of being walked
 through, face one another when standing together, and gesture while talking. Speech bubbles over the nearest
