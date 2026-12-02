@@ -6,7 +6,7 @@ import { useStore } from "../store";
 import { BUILT } from "../generate/chronology";
 import { CERT_COLOURS } from "../scene/World";
 
-const pretty = (v: unknown): string => {
+export const pretty = (v: unknown): string => {
   if (typeof v === "string") return v;
   if (typeof v === "number") return String(v);
   if (v && typeof v === "object" && "ft" in (v as any)) {

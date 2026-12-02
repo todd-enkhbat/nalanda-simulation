@@ -26,6 +26,7 @@ interface State {
   view: "first" | "third";
   map: boolean;
   lang: "en" | "sa";
+  artifact: string | null;
   subtitle: { who: string; text: string; sa?: string; src: string } | null;
   guide: boolean;
   setLabels: (b: boolean) => void;
@@ -67,6 +68,7 @@ export const useStore = create<State>((set) => ({
   view: "first",
   map: false,
   lang: "en",
+  artifact: null,
   subtitle: null,
   guide: false,
   setLabels: (labels) => set({ labels }),

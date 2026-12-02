@@ -17,6 +17,7 @@ import { Distant } from "./Distant";
 import { Chatter } from "./Chatter";
 import { Crowd } from "./Crowd";
 import { Avatar } from "./Avatar";
+import { Artifacts } from "./Artifacts";
 import { Particles } from "./Particles";
 import { SparkLayer, RuinsCapture } from "./Splats";
 import { sunVector } from "@nalanda/timeline";
@@ -137,6 +138,7 @@ export function World() {
       <People />
       <Crowd />
       <Avatar />
+      <Artifacts />
       <Clock />
       <Labels />
       <Chatter />

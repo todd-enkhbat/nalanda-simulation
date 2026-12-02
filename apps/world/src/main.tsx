@@ -15,6 +15,7 @@ import { PersonCard } from "./ui/PersonCard";
 import { Guide } from "./ui/Guide";
 import { Subtitle } from "./ui/Subtitle";
 import { MapView } from "./ui/MapView";
+import { RoomInfo, ArtifactCard } from "./ui/RoomInfo";
 import { buildStructures } from "./generate/structures";
 import "./styles.css";
 
@@ -54,6 +55,8 @@ function App() {
       <Guide />
       <Subtitle />
       <MapView />
+      <RoomInfo />
+      <ArtifactCard />
     </>
   );
 }

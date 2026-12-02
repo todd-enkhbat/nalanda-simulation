@@ -118,6 +118,13 @@ function Walker() {
       r.setFromCamera(new THREE.Vector2(0, 0), camera);
       if (useStore.getState().view === "third") r.ray.origin.copy(ME.eye); // aim from the avatar's eyes, not the trailing camera
       const hits = r.intersectObjects(scene.children, true);
+      const art = hits.find((h) => h.object.userData.artifact && h.distance < 12);
+      if (art && (!hits[0] || art.distance <= hits[0].distance + 0.01)) {
+        r.firstHitOnly = true;
+        useStore.setState({ artifact: art.object.userData.artifact, person: null });
+        select(null);
+        return;
+      }
       const ph = hits.find((h) => h.object.userData.people && (h.instanceId !== undefined || h.object.userData.agent !== undefined) && h.distance < 60);
       const hit = hits.find((h) => {
         let o: THREE.Object3D | null = h.object;

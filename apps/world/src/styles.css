@@ -207,3 +207,19 @@ canvas { display: block; }
 .controls .row.small { flex-wrap: wrap; row-gap: 6px; }
 .modes { flex-wrap: wrap; justify-content: flex-end; }
 .mapleaf .close { background: rgba(255,245,220,.35); color: var(--leaf-ink); border: 1px solid rgba(110,70,30,.45); border-radius: 6px; cursor: pointer; }
+.roomleaf { position: fixed; left: 20px; top: 84px; width: min(560px, 46vw); max-height: 34vh; overflow: auto; z-index: 15;
+  padding: 10px 46px 10px !important; font-size: 13px; line-height: 1.45; }
+.roomleaf, .roomleaf::before, .roomleaf::after { }
+.roomleaf { background: var(--leaf-bg) !important; color: var(--leaf-ink); border-radius: 18px 22px 20px 16px / 40px 34px 38px 42px;
+  box-shadow: inset 0 0 22px rgba(120,75,25,.45), 0 8px 22px rgba(0,0,0,.45); font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+.roomleaf::before, .roomleaf::after { content: ""; position: absolute; top: 8%; bottom: 8%; width: 16px; border-radius: 4px;
+  background: repeating-linear-gradient(180deg, transparent 0 10px, rgba(36,24,18,.85) 10px 12px, transparent 12px 22px),
+    linear-gradient(90deg, var(--leaf-red) 0 4px, var(--leaf-yellow) 4px 9px, var(--leaf-red) 9px); }
+.roomleaf::before { left: 14px; } .roomleaf::after { right: 14px; }
+.roomleaf .where { font-size: 15px; margin-bottom: 4px; } .roomleaf .where span { color: var(--leaf-faint); }
+.roomleaf p { margin: 3px 0; } .roomleaf .now b, .roomleaf .finds b { color: var(--leaf-red); }
+.roomleaf .rc i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 3px; }
+.roomleaf small { color: var(--leaf-faint); } .roomleaf em { color: var(--leaf-faint); }
+.roomleaf .close { position: absolute; right: 34px; top: 6px; background: transparent; border: 0; color: var(--leaf-ink); font-size: 16px; cursor: pointer; }
+
+.subtitle { bottom: 180px !important; }
