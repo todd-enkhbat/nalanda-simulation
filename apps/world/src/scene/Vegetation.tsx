@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { Structure } from "../generate/structures";
-import { terrain, pondAt, avenue, distToLine } from "./terrain";
+import { terrain, pondAt, avenue, distToLine, PONDS } from "./terrain";
 import { SplatCrowns } from "./Splats";
 
 /**
@@ -16,9 +16,36 @@ function rng(seed: number) {
 }
 
 /** Mango-like tree: short thick trunk, broad dense dome of a crown reaching low (Amra groves are attested). */
+/** A tapered limb from a to b (for trunks and branches that show under the canopy). */
+function limb(a: THREE.Vector3, b: THREE.Vector3, r0: number, r1: number) {
+  const d = b.clone().sub(a), L = d.length();
+  const g = new THREE.CylinderGeometry(r1, r0, L, 7).translate(0, L / 2, 0);
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
+  return g.translate(a.x, a.y, a.z).toNonIndexed();
+}
+/** Trunk with flared base, forking into 4–5 limbs that reach up into the crown; banyans add aerial prop-roots. */
+function trunkGeo(seed: number, banyan = false) {
+  const r = rng(seed * 31 + 7);
+  const parts = [limb(new THREE.Vector3(0, -0.2, 0), new THREE.Vector3(0, 3.0, 0), banyan ? 1.0 : 0.62, banyan ? 0.7 : 0.42)];
+  const n = banyan ? 6 : 4 + Math.floor(r() * 2);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + r() * 0.5, d = (banyan ? 6 : 2.6) + r() * 1.4;
+    const tip = new THREE.Vector3(Math.cos(a) * d, (banyan ? 5.2 : 5.6) + r() * 1.2, Math.sin(a) * d);
+    parts.push(limb(new THREE.Vector3(0, 2.8, 0), tip, banyan ? 0.42 : 0.3, 0.12));
+    if (banyan) {
+      // prop roots dropping from the spreading limbs to the ground
+      for (const t of [0.55, 0.85]) {
+        const p = new THREE.Vector3(0, 2.8, 0).lerp(tip, t);
+        parts.push(limb(new THREE.Vector3(p.x, -0.2, p.z), p, 0.14, 0.08));
+      }
+    }
+  }
+  return mergeGeometries(parts)!;
+}
+
 function broadleaf(seed: number) {
   const r = rng(seed);
-  const trunk = new THREE.CylinderGeometry(0.35, 0.6, 3.2, 7).translate(0, 1.6, 0);
+  const trunk = trunkGeo(seed, seed === 3);
   const blobs: THREE.BufferGeometry[] = [];
   for (let i = 0; i < 16; i++) {
     const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 4.2;
@@ -64,13 +91,29 @@ function shrub(seed: number) {
 }
 
 function palm() {
-  const trunk = new THREE.CylinderGeometry(0.18, 0.28, 9, 6).translate(0, 4.5, 0);
+  // palmyra: a straight trunk, slightly swollen, to the crown at ~10.5 m (the leaves themselves are splats near by)
+  const trunk = new THREE.LatheGeometry([[0, 0], [0.34, 0], [0.3, 0.6], [0.24, 4], [0.27, 7.5], [0.22, 10.6], [0, 10.7]].map(([r, y]) => new THREE.Vector2(r, y)), 8);
   const fronds: THREE.BufferGeometry[] = [];
-  for (let i = 0; i < 9; i++) {
-    const g = new THREE.ConeGeometry(0.6, 4.2, 3).rotateZ(Math.PI / 2.4).translate(2, 8.6, 0).rotateY((i / 9) * Math.PI * 2);
+  for (let i = 0; i < 12; i++) {
+    const g = new THREE.CircleGeometry(1.2, 8, -Math.PI / 2, Math.PI).rotateY(Math.PI / 2).rotateZ(-0.5).translate(1.6, 10.6, 0).rotateY((i / 12) * Math.PI * 2);
     fronds.push(g.index ? g.toNonIndexed() : g);
   }
   return { trunk, crown: mergeGeometries(fronds)! };
+}
+
+/** A clump of bamboo: 30–40 culms leaning out from a common root, nodes every ~0.4 m (leaves are splats). */
+export function bambooClump(seed: number) {
+  const r = rng(seed);
+  const culms: THREE.BufferGeometry[] = [];
+  const tips: { a: THREE.Vector3; b: THREE.Vector3 }[] = [];
+  for (let i = 0; i < 34; i++) {
+    const a = r() * 6.28, base = new THREE.Vector3(Math.cos(a) * r() * 1.2, 0, Math.sin(a) * r() * 1.2);
+    const lean = 0.08 + r() * 0.3, H = 8 + r() * 5;
+    const tip = base.clone().add(new THREE.Vector3(Math.cos(a) * lean * H, H, Math.sin(a) * lean * H));
+    culms.push(limb(base, tip, 0.05, 0.025));
+    tips.push({ a: base, b: tip });
+  }
+  return { geo: mergeGeometries(culms)!, tips };
 }
 
 interface Spot { x: number; z: number; s: number; r: number }
@@ -139,7 +182,17 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
     // near the precinct the canopies are Gaussian splats; the polygon crowns there only cast shadows
     const near = (t: Spot) => Math.hypot(t.x - 40, t.z + 260) < 480;
     const crowns = groups.flatMap((g, k) => g.filter(near).map((t) => ({ ...t, kind: k })));
-    return { kinds, groups, p, palms, shrub: shrub(9), shrubs, crowns, nearG: groups.map((g) => g.filter(near)), nearPalms: palms.filter(near).map((t) => ({ ...t, kind: 0 })), farPalms: palms.filter((t) => !near(t)), farG: groups.map((g) => g.filter((t) => !near(t))) };
+    // bamboo clumps along the tank banks near the precinct
+    const bam = bambooClump(5);
+    const rb = rng(88);
+    const bamboo: Spot[] = [];
+    for (const pd of PONDS.slice(0, 2)) for (let k = 0; k < 14; k++) {
+      const side = Math.floor(rb() * 4), u = rb() - 0.5;
+      const x = pd.x + (side < 2 ? u * pd.w : (side === 2 ? -1 : 1) * (pd.w / 2 + 7 + rb() * 6));
+      const z = pd.z + (side >= 2 ? u * pd.d : (side === 0 ? -1 : 1) * (pd.d / 2 + 7 + rb() * 6));
+      if (!pondAt(x, z)) bamboo.push({ x, z, s: 0.8 + rb() * 0.5, r: rb() * 6.28 });
+    }
+    return { bam, bamboo, kinds, groups, p, palms, shrub: shrub(9), shrubs, crowns, nearG: groups.map((g) => g.filter(near)), nearPalms: palms.filter(near).map((t) => ({ ...t, kind: 0 })), farPalms: palms.filter((t) => !near(t)), farG: groups.map((g) => g.filter((t) => !near(t))) };
   }, [structures]);
   const mats = useMemo(
     () => ({
@@ -149,6 +202,7 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
         new THREE.MeshStandardMaterial({ color: "#4a6c2e", roughness: 0.9, vertexColors: true }),
         new THREE.MeshStandardMaterial({ color: "#33522a", roughness: 0.9, vertexColors: true }),
       ],
+      culm: new THREE.MeshStandardMaterial({ color: "#7d8a3e", roughness: 0.6 }),
       shadowOnly: new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }),
       frond: new THREE.MeshStandardMaterial({ color: "#5a7034", roughness: 0.85, flatShading: true, side: THREE.DoubleSide }),
     }),
@@ -163,7 +217,8 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
           <Instanced geo={k.crown} mat={mats.shadowOnly} spots={data.nearG[i]} />
         </group>
       ))}
-      <SplatCrowns crowns={data.crowns} palms={data.nearPalms} />
+      <SplatCrowns crowns={data.crowns} palms={data.nearPalms} bamboo={data.bamboo} bambooTips={data.bam.tips} />
+      <Instanced geo={data.bam.geo} mat={mats.culm} spots={data.bamboo} />
       <Instanced geo={data.p.trunk} mat={mats.bark} spots={data.palms} />
       <Instanced geo={data.p.crown} mat={mats.frond} spots={data.farPalms} />
       <Instanced geo={data.shrub} mat={mats.leaf[1]} spots={data.shrubs} />
