@@ -48,6 +48,8 @@ export interface MonasteryPlan {
   doors: { x: number; z: number; nx: number; nz: number; w: number }[];
   /** floor levels of the cell storeys, cell depth, hearth positions */
   floors: number[]; cellDepth: number; hearths: { x: number; z: number }[];
+  /** the court well (local), if any */
+  well: { x: number; z: number } | null;
 }
 
 /* ───────────── helpers ───────────── */
@@ -739,10 +741,12 @@ function monastery(id: string, mapped?: [number, number]) {
   // ── court features ──
   const wellText = text(id, "wellCount");
   const wells = count(resolve(db.claimIndex, id, "wellCount")?.value) ?? (small ? 0 : 1);
+  let wellAt: { x: number; z: number } | null = null;
   if (wells > 0) {
     const centre = /centre|center/.test(wellText);
     const wx = centre ? 0 : -court.x * 0.55, wz = centre ? 0 : -court.z * 0.55; // NW quadrant (attested, Monastery 1)
     const wc: Certainty = has(id, "wellCount") ? "attested" : "analogy";
+    wellAt = { x: wx, z: wz };
     for (const out of [standing, ruin]) out.push({ kind: "brick", certainty: wc, geo: cyl(1.3, 1.4, 0.8, wx, COURT, wz, 12) });
     standing.push({ kind: "timber", certainty: "conjecture", geo: box(0.15, 2.0, 0.15, wx - 1.1, COURT, wz) });
     standing.push({ kind: "timber", certainty: "conjecture", geo: box(0.15, 2.0, 0.15, wx + 1.1, COURT, wz) });
@@ -786,6 +790,7 @@ function monastery(id: string, mapped?: [number, number]) {
     court, front: -hx - 5.5 - 2.2 - 1.5, shrineX: small ? court.x : shrineFront, doors,
     floors: Array.from({ length: n }, (_, f) => lvl(f)), cellDepth: depth,
     hearths: Array.from({ length: Math.min(ovens, 4) }, (_, i) => ({ x: court.x * 0.35, z: -3 + i * 2.2 })),
+    well: wellAt,
   };
   return { used, standing, ruin, mound: moundParts, plan };
 }

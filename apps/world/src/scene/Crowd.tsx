@@ -15,11 +15,47 @@ const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}people
 const SLOTS = 40, RANGE = 45;
 const MODEL_H = 1.83; // the mannequin's height; people are scaled to their own height (~1.62 m)
 
-type Clip = "Idle_Loop" | "Idle_Talking_Loop" | "Walk_Loop" | "Walk_Formal_Loop" | "Interact" | "SitCross" | "SitTalk" | "SitLow" | "Anjali";
+type Clip = "Idle_Loop" | "Idle_Talking_Loop" | "Walk_Loop" | "Walk_Formal_Loop" | "Interact" | "SitCross" | "SitTalk" | "SitLow" | "Anjali"
+  | "Sweep" | "WalkHeadPot" | "WalkBook" | "Toothwood" | "Write" | "Bow" | "WalkLamp" | "WalkElder" | "IdleElder" | "Fixing_Kneeling" | "Crouch_Idle_Loop";
+/** The things a person carries in each action (meshes bound to a hand or the head in people.glb). */
+const PROPS: Partial<Record<Clip, string[]>> = {
+  Sweep: ["Broom"], WalkHeadPot: ["HeadPot"], WalkBook: ["Book"], Toothwood: ["Stick"], Write: ["Leaf", "Stylus"], WalkLamp: ["Lamp", "LampFlame"],
+};
+const ALL_PROPS = ["Broom", "HeadPot", "Book", "Stick", "Leaf", "Stylus", "Lamp", "LampFlame", "LapBook"];
+const STUDY = new Set(["rest", "forenoonLecture", "afternoonLecture", "vinayaExam"]);
+const KNEEL = new Set(["cooking", "washRobes", "fieldWork"]);
+
+/** What a person is doing, as an animation clip: by activity first, then by role, age and pose. */
+function clipFor(pose: string, act: string, a: { lay?: boolean; role?: string; age?: number } | undefined, greeting: boolean, talking: boolean): Clip {
+  const old = (a?.age ?? 0) > 0.75;
+  if (pose === "walk") {
+    if (act === "sweeping") return "Sweep";
+    if (act === "carryWater" || act === "porter") return "WalkHeadPot";
+    if (act === "lighting") return "WalkLamp";
+    if (!a?.lay && (act === "forenoonLecture" || act === "afternoonLecture" || act === "vinayaExam" || act === "rest")) return old ? "WalkElder" : "WalkBook";
+    if (old) return "WalkElder";
+    return a?.lay ? "Walk_Loop" : "Walk_Formal_Loop";
+  }
+  if (pose === "sit") {
+    if (act === "meal") return "SitLow";
+    if (act === "copying") return "Write";
+    return talking && a?.role === "upadhyaya" ? "SitTalk" : "SitCross";
+  }
+  if (greeting) return "Anjali";
+  if (act === "toothwood") return "Toothwood";
+  if (act === "sweeping") return "Sweep";
+  if (KNEEL.has(act)) return "Fixing_Kneeling";
+  if (act === "drawWater" || act === "porter") return "Crouch_Idle_Loop";
+  if (act === "worship") return "Bow";
+  if (act === "imageBathing" || act === "lighting") return "Interact";
+  if (talking) return "Idle_Talking_Loop";
+  return old ? "IdleElder" : "Idle_Loop";
+}
 
 export interface Slot {
   root: THREE.Object3D; mixer: THREE.AnimationMixer; actions: Map<string, THREE.AnimationAction>; current: string;
   agent: number; head: THREE.Bone | null; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
+  props: Record<string, THREE.Object3D>; hair: THREE.Object3D | null;
   last: THREE.Vector3; sway: { uSway: { value: number }; uPhase: { value: number } };
 }
 
@@ -29,7 +65,11 @@ export function makeSlot(): Slot {
   const sway = { uSway: { value: 0 }, uPhase: { value: 0 } };
   const sash: THREE.Object3D[] = [];
   let head: THREE.Bone | null = null;
+  const props: Record<string, THREE.Object3D> = {};
+  let hair: THREE.Object3D | null = null;
   root.traverse((o) => {
+    if (ALL_PROPS.includes(o.name)) { props[o.name] = o; o.visible = false; }
+    if (o.name === "Hair") { hair = o; o.visible = false; }
     if ((o as THREE.Bone).isBone && o.name.replace(/[^a-z]/gi, "").toLowerCase() === "defhead") head = o as THREE.Bone;
     const m = o as THREE.SkinnedMesh;
     if (!m.isMesh) return;
@@ -60,10 +100,21 @@ export function makeSlot(): Slot {
     m.material = Array.isArray(m.material) ? cloned : cloned[0];
     if (list.some((mm) => mm.name === "Sash")) sash.push(m);
   });
+  // body, robes and props are all bound to the same rig: let them share one skeleton, so its bone matrices are
+  // computed once per person per frame instead of once per mesh
+  let shared: THREE.Skeleton | null = null;
+  root.traverse((o) => {
+    const sm = o as THREE.SkinnedMesh;
+    if (!sm.isSkinnedMesh) return;
+    if (!shared) { shared = sm.skeleton; return; }
+    const sk = sm.skeleton;
+    const same = sk.bones.length === shared.bones.length && sk.bones.every((b, i) => b === shared!.bones[i]) && sk.boneInverses.every((m, i) => m.equals(shared!.boneInverses[i]));
+    if (same) sm.skeleton = shared;
+  });
   const mixer = new THREE.AnimationMixer(root);
   const actions = new Map(gltf.animations.map((c) => [c.name, mixer.clipAction(c)]));
   root.visible = false;
-  return { root, mixer, actions, current: "", agent: -1, head, mats, sash, last: new THREE.Vector3(), sway };
+  return { root, mixer, actions, current: "", agent: -1, head, mats, sash, last: new THREE.Vector3(), sway, props, hair };
 }
 
 export function Crowd() {
@@ -84,7 +135,8 @@ export function Crowd() {
     s.mats.Robe?.color.copy(a.robe);
     s.mats.Sash?.color.copy(a.lay ? a.robe : a.robe.clone().multiplyScalar(0.82));
     s.mats.Skin?.color.copy(a.skin).multiplyScalar(1.15);
-    for (const m of s.sash) m.visible = a.role !== "pureMan";
+    for (const m of s.sash) m.visible = a.role !== "pureMan" && a.role !== "villager";
+    if (s.hair) s.hair.visible = !!a.lay; // monks and novices are shaven
     s.root.scale.setScalar((a.height * 1.62) / MODEL_H);
     s.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.userData.agent = i; });
   };
@@ -126,13 +178,11 @@ export function Crowd() {
       // real ground speed this frame (the clock may run fast) sets the walk cadence
       const v = s.last.distanceTo(s.root.position) / Math.max(dt, 1e-3);
       s.last.copy(s.root.position);
-      const lay = agents?.[i]?.lay;
-      let clip: Clip;
-      if (pose === "walk") clip = lay ? "Walk_Loop" : "Walk_Formal_Loop";
-      else if (pose === "sit") clip = act === "meal" ? "SitLow" : LIVE.talking[i] && agents?.[i]?.role === "upadhyaya" ? "SitTalk" : "SitCross";
-      else if (LIVE.greeting[i]) clip = "Anjali";
-      else if (act === "imageBathing") clip = "Interact";
-      else clip = LIVE.talking[i] ? "Idle_Talking_Loop" : "Idle_Loop";
+      const ag = agents?.[i];
+      const clip = clipFor(pose, act, ag, !!LIVE.greeting[i], !!LIVE.talking[i]);
+      // props for this action; a book on the lap while studying or listening
+      const show = PROPS[clip] ?? [];
+      for (const k of ALL_PROPS) { const o = s.props[k]; if (o) o.visible = show.includes(k) || (k === "LapBook" && clip === "SitCross" && !ag?.lay && STUDY.has(act) && ag?.role !== "upadhyaya"); }
       if (clip !== s.current) {
         const next = s.actions.get(clip)!;
         const prev = s.current ? s.actions.get(s.current) : undefined;
@@ -144,10 +194,10 @@ export function Crowd() {
         s.current = clip;
       }
       const cur = s.actions.get(s.current)!;
-      cur.timeScale = pose === "walk" ? THREE.MathUtils.clamp(v / 1.25, 0.6, 3) : 1;
+      cur.timeScale = pose === "walk" && s.current !== "Sweep" ? THREE.MathUtils.clamp(v / 1.25, 0.6, 3) : 1;
       s.mixer.update(dt);
       // hem swing follows the gait; a faint stir in the breeze otherwise
-      const walking = pose === "walk";
+      const walking = pose === "walk" && s.current !== "Sweep";
       s.sway.uSway.value += ((walking ? 1 : 0.12) - s.sway.uSway.value) * Math.min(1, dt * 3);
       s.sway.uPhase.value = walking ? (cur.time / cur.getClip().duration) * Math.PI * 2 : t * 0.8 + i;
       // gaze: turn the head toward the visitor on top of the animation

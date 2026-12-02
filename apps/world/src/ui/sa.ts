@@ -69,4 +69,6 @@ export const SA_ACT: Record<string, string> = {
   vinayaExam: "vinayapāṭhaḥ parīkṣā ca", circumambulation: "pradakṣiṇā", meal: "bhaktakṛtyam", rest: "svādhyāyaḥ", afternoonLecture: "aparāhṇe vyākhyānam",
   debate: "vādaḥ", chanting: "sāyaṃ stotrapāṭhaḥ", firstWatch: "prathamayāme dhyānam", serveMeal: "bhaktapariveṣaṇam", carryWater: "jalāharaṇam",
   drum: "bherītāḍanam", procession: "stotrayātrā", gate: "dvāre praśnaḥ", pilgrimage: "tīrthayātrā", attendTeacher: "upādhyāyasevā",
+  toothwood: "dantakāṣṭhakhādanam", sweeping: "saṃmārjanam", walkingExercise: "caṅkramaṇam", cooking: "pacanam", drawWater: "kūpāj jalodvahanam",
+  copying: "pustakalekhanam", washRobes: "cīvaradhāvanam", fieldWork: "kṣetrakarma", lighting: "dīpaprajvālanam", porter: "grāmād bhārāharaṇam", worship: "caityavandanā",
 };

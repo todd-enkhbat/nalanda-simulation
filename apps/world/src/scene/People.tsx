@@ -183,7 +183,9 @@ export function People() {
         continue;
       }
       const h = a.height;
-      const sit = s.pose === "sit";
+      // kneeling or squatting at work reads, from a distance, like sitting low
+      const crouch = s.pose === "stand" && (s.act === "cooking" || s.act === "washRobes" || s.act === "fieldWork" || s.act === "drawWater" || s.act === "porter");
+      const sit = s.pose === "sit" || crouch;
       const walk = s.pose === "walk";
       // the visitor
       const dx = px - s.pos.x, dz = pz - s.pos.z, dist = Math.hypot(dx, dz);
@@ -223,7 +225,8 @@ export function People() {
       }
       const swing = walk ? Math.sin(s.walkPhase * 2.1) : 0;
       const breathe = Math.sin(t * 1.3 + i) * 0.006;
-      const bow = greeting ? 0.22 * Math.sin(Math.min(1, (t - st.greetAt[i]) / 2.6) * Math.PI) : 0;
+      const bow = greeting ? 0.22 * Math.sin(Math.min(1, (t - st.greetAt[i]) / 2.6) * Math.PI)
+        : s.act === "sweeping" ? 0.75 : s.act === "worship" ? 0.45 * Math.sin((t * 0.4 + i) % Math.PI) ** 2 : crouch ? 0.3 : (a.age ?? 0) > 0.75 ? 0.18 : 0;
       q.setFromAxisAngle(Y, heading);
       qb.copy(q).multiply(qx.setFromAxisAngle(X, bow)); // body frame, bowing forward
       const bob = walk ? Math.abs(Math.cos(s.walkPhase * 2.1)) * 0.03 : 0;
@@ -250,10 +253,10 @@ export function People() {
         o.set(side * 0.2 * h, (sit ? 0.85 : 1.37) * h, 0).applyQuaternion(qb).add(base);
         let ax = 0.04 * Math.sin(t * 0.7 + i), az = side * 0.06;
         if (greeting) { ax = -1.15; az = -side * 0.42; } // añjali: palms joined at the chest
-        else if (walk) ax = swing * 0.42 * side;
+        else if (walk && !((s.act === "carryWater" || s.act === "porter") && side === -1)) ax = swing * 0.42 * side;
         else if (sit) { ax = -0.75; az = -side * 0.35; } // hands resting in the lap
         else if (side === 1 && talking && (debateRaise || Math.sin(t * 1.7 + i) > 0.3)) { ax = debateRaise ? -1.35 - 0.15 * Math.sin(t * 2 + i) : -0.55 - 0.2 * Math.sin(t * 3 + i); az = -0.25; }
-        else if (a.lay && s.act === "carryWater" && side === -1) { ax = -0.2; az = 0.9; } // steadying the pot on the hip
+        else if ((s.act === "carryWater" || s.act === "porter") && side === -1) { ax = -0.3; az = 2.6; } // steadying the pot on the head
         e.set(ax + bow, heading, az, "YXZ");
         ref.current.setMatrixAt(i, m.compose(o, qx.setFromEuler(e), sc.set(h, h, h)));
       }
@@ -265,9 +268,9 @@ export function People() {
         e.set(-swing * 0.5 * side, heading, 0, "YXZ");
         ref.current.setMatrixAt(i, m.compose(o, qx.setFromEuler(e), sc.set(h, h, h)));
       }
-      // a water pot on the hip of a servant fetching water
-      if (a.lay && s.act === "carryWater" && !sit) {
-        o.set(-0.3 * h, 0.82 * h, 0.05).applyQuaternion(q).add(base);
+      // a water pot (or a load of grain) carried on the head
+      if ((s.act === "carryWater" || s.act === "porter") && walk) {
+        o.set(0, 1.68 * h, 0).applyQuaternion(qb).add(base);
         refs.pot.current.setMatrixAt(i, m.compose(o, q, sc.set(0.9, 0.9, 0.9)));
       } else refs.pot.current.setMatrixAt(i, ZERO);
     }

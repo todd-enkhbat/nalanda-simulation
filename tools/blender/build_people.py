@@ -13,6 +13,12 @@ Animations kept from the library: Idle, talking idle, walk, formal walk, interac
   SitTalk   — cross-legged, right hand gesturing (a teacher on the preaching seat)
   SitLow    — on a low stool, feet on the ground (the meal: 'chairs about seven inches high', Yijing)
   Anjali    — standing, palms joined at the chest (greeting)
+  Daily life (Yijing's day): Sweep (bent over a short broom), WalkHeadPot (water-pot on the head), WalkBook (a book
+  held at the chest), Toothwood (dawn), Write (incising a palm leaf), Bow (at a shrine), WalkLamp (lighting the
+  lamps), WalkElder / IdleElder (an old monk's stoop); and from the library Fixing_Kneeling (washing, cooking,
+  weeding) and Crouch_Idle_Loop (squatting at rest).
+  Props bound to one bone each and shown by the app per clip: Broom, HeadPot, Book, Stick, Leaf, Stylus, Lamp,
+  LampFlame, LapBook; Hair for lay people.
 """
 import bpy, bmesh, sys, os, math
 from mathutils import Vector, Matrix
@@ -347,12 +353,261 @@ def anjali():
 
 
 bake("SitCross", "Idle_Loop", 60, cross_legged())
-if not os.environ.get("ONLY"):
+if True:
     bake("SitTalk", "Idle_Talking_Loop", 70, cross_legged(talk=True))
     bake("SitLow", "Idle_Loop", 60, sit_low())
     bake("Anjali", "Idle_Loop", 60, anjali())
 
-KEEP = {"Idle_Loop", "Idle_Talking_Loop", "Walk_Loop", "Walk_Formal_Loop", "Interact", "SitCross", "SitTalk", "SitLow", "Anjali"}
+# ── daily-life poses (all from library actions, arms and spine re-posed and baked) ──
+def bend(angle, bones=("DEF-spine.001", "DEF-spine.002")):
+    """Bend the upper body forward (toward −Y, the way the figure faces) about each bone's own base."""
+    for b in bones:
+        hb = pb[b]
+        piv = hb.head.copy()
+        hb.matrix = Matrix.Translation(piv) @ Matrix.Rotation(angle / len(bones), 4, "X") @ Matrix.Translation(-piv) @ hb.matrix
+        bpy.context.view_layer.update()
+
+
+def clip_len(name):
+    fr = bpy.data.actions[name].frame_range
+    return int(fr[1] - fr[0])
+
+
+HEAD_TOP = hc.z + hr.z * 1.0
+MOUTH = Vector((hc.x, front - 0.01, hc.z - hr.z * 0.45))
+
+
+def sweep():
+    # bent low at the waist over a short broom (the South Asian way), the right hand swinging it side to side,
+    # the left hand resting on the knee
+    def setup():
+        def per(f):
+            set_hips(pb["DEF-hips"].head.z - 0.08, 0.04)
+            bend(0.95)
+            t = 2 * math.pi * f / 60
+            limb("DEF-upper_arm.R", "DEF-forearm.R", (-0.12 + 0.22 * math.sin(t), -0.5, 0.42 + 0.03 * math.cos(2 * t)), (-1, 0.3, 0.4))
+            limb("DEF-upper_arm.L", "DEF-forearm.L", (0.13, -0.22, 0.52), (1, 0.4, 0.2))
+        return per
+    return setup
+
+
+def head_pot(base_walk=True):
+    # a water-pot carried on the head, steadied with the left hand; the right arm swings as in the walk
+    def setup():
+        def per(f):
+            limb("DEF-upper_arm.L", "DEF-forearm.L", (0.13, -0.02, HEAD_TOP + 0.12), (1, 0.2, -0.3))
+        return per
+    return setup
+
+
+def book_walk():
+    # a palm-leaf book held in both hands at the chest
+    def setup():
+        def per(f):
+            limb("DEF-upper_arm.L", "DEF-forearm.L", (0.11, -0.24, 1.12), (1, 0.5, -0.6))
+            limb("DEF-upper_arm.R", "DEF-forearm.R", (-0.11, -0.24, 1.12), (-1, 0.5, -0.6))
+        return per
+    return setup
+
+
+def toothwood():
+    # chewing a twig of tooth-wood: right hand at the mouth, working it a little
+    def setup():
+        def per(f):
+            t = 2 * math.pi * f / 60
+            # the wrist below and in front of the chin, so the hand comes up to the mouth
+            limb("DEF-upper_arm.R", "DEF-forearm.R", (MOUTH.x - 0.07 + 0.012 * math.sin(3 * t), MOUTH.y - 0.13, MOUTH.z - 0.15), (-0.6, 0.3, -1))
+        return per
+    return setup
+
+
+def write():
+    # cross-legged, a palm leaf held in the left hand on the knee, the stylus in the right working along it
+    def setup():
+        base = cross_legged()()
+        def per(f):
+            base(f)
+            hz = pb["DEF-hips"].head.z
+            t = 2 * math.pi * f / 70
+            bend(0.25)
+            limb("DEF-upper_arm.L", "DEF-forearm.L", (0.08, -0.33, hz + 0.18), (1, 0.6, -0.2))
+            limb("DEF-upper_arm.R", "DEF-forearm.R", (-0.04 + 0.07 * math.sin(t), -0.36, hz + 0.21), (-1, 0.6, -0.2))
+        return per
+    return setup
+
+
+def bow():
+    # palms joined, bowing slowly toward the shrine and rising again
+    def setup():
+        def per(f):
+            s = math.sin(math.pi * f / 90) ** 2
+            bend(0.75 * s)
+            sh = pb["DEF-spine.003"].head
+            limb("DEF-upper_arm.L", "DEF-forearm.L", (0.025, sh.y - 0.2, sh.z - 0.12), (1, 0.4, -1))
+            limb("DEF-upper_arm.R", "DEF-forearm.R", (-0.025, sh.y - 0.2, sh.z - 0.12), (-1, 0.4, -1))
+        return per
+    return setup
+
+
+def lamp_walk():
+    # carrying a small clay lamp before the chest in the right hand, the left cupped round the flame
+    def setup():
+        def per(f):
+            limb("DEF-upper_arm.R", "DEF-forearm.R", (-0.06, -0.33, 1.08), (-1, 0.5, -0.6))
+            limb("DEF-upper_arm.L", "DEF-forearm.L", (0.05, -0.3, 1.14), (1, 0.5, -0.6))
+        return per
+    return setup
+
+
+def elder(angle):
+    def setup():
+        def per(f):
+            bend(angle, ("DEF-spine.001", "DEF-spine.002", "DEF-spine.003"))
+        return per
+    return setup
+
+
+bake("Sweep", "Idle_Loop", 60, sweep())
+bake("WalkHeadPot", "Walk_Loop", clip_len("Walk_Loop"), head_pot())
+bake("WalkBook", "Walk_Formal_Loop", clip_len("Walk_Formal_Loop"), book_walk())
+bake("Toothwood", "Idle_Loop", 60, toothwood())
+bake("Write", "Idle_Loop", 70, write())
+bake("Bow", "Idle_Loop", 90, bow())
+bake("WalkLamp", "Walk_Formal_Loop", clip_len("Walk_Formal_Loop"), lamp_walk())
+bake("WalkElder", "Walk_Formal_Loop", clip_len("Walk_Formal_Loop"), elder(0.32))
+bake("IdleElder", "Idle_Loop", 60, elder(0.28))
+
+
+# ── props: each a small mesh bound wholly to one bone, placed where it belongs in a given baked pose ──
+def pose_at(action, frame):
+    rig.animation_data.action = bpy.data.actions[action]
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+
+
+def mesh_from(bm, name, material):
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    if isinstance(material, list):
+        for m in material:
+            me.materials.append(m)
+    else:
+        me.materials.append(material)
+    return o
+
+
+def bind(o, bone, M_rest):
+    o.data.transform(M_rest)
+    o.data.update()
+    for g in body.vertex_groups:
+        o.vertex_groups.new(name=g.name)
+    o.vertex_groups[bone].add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
+    o.parent = rig
+    md = o.modifiers.new("Armature", "ARMATURE")
+    md.object = rig
+    return o
+
+
+def prop(name, build, material, bone, action, frame, place):
+    """build(bm) makes the prop around its own origin; place() gives its armature-space matrix in the pose."""
+    pose_at(action, frame)
+    B_pose = pb[bone].matrix.copy()
+    M_pose = place()
+    B_rest = rig.data.bones[bone].matrix_local.copy()
+    bm = bmesh.new()
+    build(bm)
+    o = mesh_from(bm, name, material)
+    return bind(o, bone, B_rest @ B_pose.inverted() @ M_pose)
+
+
+def frame_to(origin, z_dir, x_hint=Vector((1, 0, 0))):
+    """Matrix at `origin` whose local +Z points along z_dir, local X as close to x_hint as possible."""
+    z = z_dir.normalized()
+    x = (x_hint - z * x_hint.dot(z)).normalized()
+    y = z.cross(x)
+    M = Matrix((x, y, z)).transposed().to_4x4()
+    M.translation = origin
+    return M
+
+
+def grip(bone):
+    b = pb[bone]
+    return b.head + (b.tail - b.head) * 0.75
+
+
+STRAW, TERRA, LEAF, WOOD, FLAME, HAIR = mat("Straw", (0.62, 0.5, 0.28), 0.9), mat("Terracotta", (0.52, 0.24, 0.13), 0.6), mat("Leaf", (0.78, 0.66, 0.42), 0.7), mat("Wood", (0.25, 0.16, 0.1), 0.8), mat("Flame", (1.0, 0.6, 0.2), 0.5), mat("Hair", (0.03, 0.025, 0.02), 0.6)
+FLAME.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.55, 0.15, 1)
+FLAME.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 6.0
+
+
+def b_broom(bm):
+    # a short broom of grass stems: bound handle above, splayed bundle below (local −Z down from the grip)
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.02, radius2=0.018, depth=0.14, matrix=Matrix.Translation((0, 0, -0.04)))
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.08, radius2=0.022, depth=0.34, matrix=Matrix.Translation((0, 0, -0.28)))
+
+
+def b_pot(bm):
+    bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=0.15, matrix=Matrix.Translation((0, 0, 0.13)) @ Matrix.Diagonal((1, 1, 0.82, 1)))
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.06, radius2=0.075, depth=0.07, matrix=Matrix.Translation((0, 0, 0.28)))
+    # the cloth ring (ḍaḷī) under the pot
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.08, radius2=0.08, depth=0.03, matrix=Matrix.Translation((0, 0, 0.01)))
+
+
+def b_book(bm):
+    bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Diagonal((0.42, 0.07, 0.035, 1)))
+
+
+def b_stick(bm):
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.006, radius2=0.006, depth=0.16, matrix=Matrix.Translation((0, 0, 0.08)))
+
+
+def b_leaf(bm):
+    bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Diagonal((0.36, 0.05, 0.004, 1)))
+
+
+def b_stylus(bm):
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.004, radius2=0.0015, depth=0.14, matrix=Matrix.Translation((0, 0, -0.05)))
+
+
+def b_lamp(bm):
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.035, radius2=0.06, depth=0.03, matrix=Matrix.Translation((0, 0, 0.015)))
+
+
+def b_flame(bm):
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.01, radius2=0.0, depth=0.04, matrix=Matrix.Translation((0.03, 0, 0.05)))
+
+
+Z = Vector((0, 0, 1))
+prop("Broom", b_broom, STRAW, "DEF-hand.R", "Sweep", 15, lambda: frame_to(grip("DEF-hand.R"), Vector((0.1, 0.6, 1.0))))
+prop("HeadPot", b_pot, TERRA, "DEF-head", "WalkHeadPot", 8, lambda: frame_to(Vector((hc.x, hc.y + 0.01, HEAD_TOP - 0.01)) + (pb["DEF-head"].head - rig.data.bones["DEF-head"].head_local), Z))
+prop("Book", b_book, LEAF, "DEF-hand.R", "WalkBook", 8, lambda: frame_to((grip("DEF-hand.R") + grip("DEF-hand.L")) / 2 + Vector((0, 0.0, 0.03)), Z))
+prop("Stick", b_stick, WOOD, "DEF-hand.R", "Toothwood", 10, lambda: frame_to(grip("DEF-hand.R"), MOUTH - grip("DEF-hand.R")))
+prop("Leaf", b_leaf, LEAF, "DEF-hand.L", "Write", 10, lambda: frame_to(grip("DEF-hand.L") + Vector((-0.12, -0.02, 0.02)), Z))
+prop("Stylus", b_stylus, WOOD, "DEF-hand.R", "Write", 10, lambda: frame_to(grip("DEF-hand.R"), Vector((0.2, -0.3, 1.0))))
+prop("Lamp", b_lamp, TERRA, "DEF-hand.R", "WalkLamp", 8, lambda: frame_to(grip("DEF-hand.R") + Vector((0, 0, 0.03)), Z))
+prop("LampFlame", b_flame, FLAME, "DEF-hand.R", "WalkLamp", 8, lambda: frame_to(grip("DEF-hand.R") + Vector((0, 0, 0.03)), Z))
+prop("LapBook", b_book, LEAF, "DEF-hips", "SitCross", 10, lambda: frame_to(Vector((0, pb["DEF-hips"].head.y - 0.27, pb["DEF-hips"].head.z + 0.1)), Z))
+
+
+# hair for lay people: a close cap over the crown and back of the head, and a knot at the back
+def b_hair(bm):
+    bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=1, matrix=Matrix.Translation(hc) @ Matrix.Diagonal((hr.x * 1.07, hr.y * 1.07, hr.z * 1.06, 1)))
+    cut = [v for v in bm.verts if (v.co.z < hc.z - hr.z * 0.05) or (v.co.y < front + hr.y * 0.45 and v.co.z < hc.z + hr.z * 0.55)]
+    bmesh.ops.delete(bm, geom=cut, context="VERTS")
+    bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=6, radius=hr.x * 0.38, matrix=Matrix.Translation((hc.x, hc.y + hr.y * 1.0, hc.z + hr.z * 0.3)))
+
+
+bmh = bmesh.new()
+b_hair(bmh)
+bind(mesh_from(bmh, "Hair", HAIR), "DEF-head", Matrix.Identity(4))
+for nm in ("Broom", "HeadPot", "Book", "Stick", "Leaf", "Stylus", "Lamp", "LampFlame", "LapBook", "Hair"):
+    print("PROP", nm, len(bpy.data.objects[nm].data.vertices))
+
+KEEP = {"Idle_Loop", "Idle_Talking_Loop", "Walk_Loop", "Walk_Formal_Loop", "Interact", "SitCross", "SitTalk", "SitLow", "Anjali",
+        "Sweep", "WalkHeadPot", "WalkBook", "Toothwood", "Write", "Bow", "WalkLamp", "WalkElder", "IdleElder", "Fixing_Kneeling", "Crouch_Idle_Loop"}
 for a in list(bpy.data.actions):
     if a.name not in KEEP:
         bpy.data.actions.remove(a)
@@ -372,12 +627,19 @@ if PREVIEW:
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.display.shading.color_type = "MATERIAL"
     scene.render.resolution_x, scene.render.resolution_y = 360, 480
+    PROPS = {"Sweep": ["Broom"], "WalkHeadPot": ["HeadPot"], "WalkBook": ["Book"], "Toothwood": ["Stick"], "Write": ["Leaf", "Stylus"],
+             "WalkLamp": ["Lamp", "LampFlame"], "SitCross": ["LapBook"], "Crouch_Idle_Loop": ["Hair"]}
+    ALL = {n for v in PROPS.values() for n in v}
     for a in sorted(KEEP & set(bpy.data.actions.keys())) if not os.environ.get("ONLY") else ["SitCross"]:
+        for n in ALL:
+            bpy.data.objects[n].hide_render = n not in PROPS.get(a, [])
         rig.animation_data.action = bpy.data.actions[a]
         scene.frame_set(int(bpy.data.actions[a].frame_range[0] + 10))
         scene.render.filepath = os.path.join(PREVIEW, a + os.environ.get("TAG", "") + ".png")
         bpy.ops.render.render(write_still=True)
 
+for o in scene.objects:
+    o.hide_render = False
 # export: all actions as glTF animations
 rig.animation_data.action = bpy.data.actions["Idle_Loop"]
 for o in scene.objects:

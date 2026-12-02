@@ -18,7 +18,7 @@ export function PersonCard() {
   if (!a) return null;
   sample(a, hour, tmp);
   const act = ACTIVITIES[tmp.act];
-  const home = db.places.get(a.home)?.names?.en ?? a.home;
+  const home = a.home === "village:baragaon" ? "Baragaon, a village that supplies the monastery" : db.places.get(a.home)?.names?.en ?? a.home;
   return (
     <aside className="card person">
       <button className="close" onClick={() => setPerson(null)} aria-label="Close">×</button>

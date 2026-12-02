@@ -4,6 +4,9 @@ import { Sky, Html, Environment } from "@react-three/drei";
 import { surfaces, addGrime, addWeathering, photo } from "./textures";
 import { Vegetation } from "./Vegetation";
 import { Landscape } from "./Landscape";
+import { Paths } from "./Paths";
+import { Groundcover } from "./Groundcover";
+import { CourtLife } from "./CourtLife";
 import { People } from "./People";
 import { Clock } from "./Clock";
 import { Labels } from "./Labels";
@@ -137,6 +140,9 @@ export function World() {
     <>
       <Atmosphere mats={mats} />
       <Landscape structures={structures} />
+      <Paths structures={structures} />
+      <Safe name="groundcover"><Groundcover structures={structures} /></Safe>
+      <Safe name="courtlife"><CourtLife structures={structures} /></Safe>
       <SparkLayer />
       <RuinsCapture />
       <People />

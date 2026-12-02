@@ -128,6 +128,20 @@ export function terrain(x: number, z: number) {
   return h;
 }
 
+/** The ground mesh (Landscape: 2400 m square, 600 cells, centred on (40, −260)) samples terrain() at 4 m; things laid
+ *  flat on the ground (paths) follow the mesh's own triangles so they neither sink into it nor float above it. */
+export const GROUND = { x0: 40 - 1200, z0: -260 - 1200, cell: 4, n: 600 };
+export function meshHeight(x: number, z: number) {
+  const u = (x - GROUND.x0) / GROUND.cell, v = (z - GROUND.z0) / GROUND.cell;
+  if (u < 0 || v < 0 || u >= GROUND.n || v >= GROUND.n) return terrain(x, z);
+  const ix = Math.floor(u), iy = Math.floor(v), fu = u - ix, fv = v - iy;
+  const X = (i: number) => GROUND.x0 + i * GROUND.cell, Z = (j: number) => GROUND.z0 + j * GROUND.cell;
+  const hb = terrain(X(ix), Z(iy + 1)), hd = terrain(X(ix + 1), Z(iy));
+  if (fu + fv < 1) { const ha = terrain(X(ix), Z(iy)); return ha + (hd - ha) * fu + (hb - ha) * fv; }
+  const hc = terrain(X(ix + 1), Z(iy + 1));
+  return hc + (hb - hc) * (1 - fu) + (hd - hc) * (1 - fv);
+}
+
 /** A polyline down the middle of the passage between the monastery row and the temple row. */
 export function avenue(structures: Structure[]): [number, number][] {
   const east = structures
@@ -135,7 +149,8 @@ export function avenue(structures: Structure[]): [number, number][] {
     .sort((a, b) => b.z - a.z);
   // the monastery west fronts (entrance halls) stand ~42 m west of each centre; the passage centre ~14 m beyond
   const pts = east.map((s) => [s.x - 56, s.z] as [number, number]);
-  if (pts.length) pts.unshift([pts[0][0] - 4, pts[0][1] + 40]);
+  // the south end stops short of Monastery 1A's entrance steps (its front lies ~35 m north of its centre)
+  if (pts.length) pts.unshift([pts[0][0] - 4, pts[0][1] + 7]);
   return pts;
 }
 

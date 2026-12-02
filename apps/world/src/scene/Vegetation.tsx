@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { Structure } from "../generate/structures";
 import { terrain, pondAt, avenue, distToLine, PONDS } from "./terrain";
+import { buildPaths, pathEdge } from "../sim/paths";
 import { SplatCrowns } from "./Splats";
 
 /**
@@ -116,11 +117,17 @@ export function bambooClump(seed: number) {
   return { geo: mergeGeometries(culms)!, tips };
 }
 
-interface Spot { x: number; z: number; s: number; r: number }
+interface Spot { x: number; z: number; s: number; r: number; kind?: number }
 
+/**
+ * Where trees stand: mango orchards planted in rows (Huili: "at intervals the Amra groves spread over all, their
+ * shade"), lines of palmyra palms on the tank embankments (as on every old tank in Bihar), big banyans and peepals
+ * by the tanks and the tracks, and lone trees scattered over the plain. Kinds: 0 mango, 1 peepal, 2 banyan, 3 palm.
+ */
 function scatter(structures: Structure[], n: number, seed: number): Spot[] {
   const r = rng(seed);
   const av = avenue(structures);
+  const lines = buildPaths(structures, 700);
   // keep-out discs around every structure (bounding sphere of its standing state + margin)
   const keep = structures.map((s) => {
     const sph = new THREE.Box3();
@@ -131,23 +138,50 @@ function scatter(structures: Structure[], n: number, seed: number): Spot[] {
     const size = sph.getSize(new THREE.Vector3());
     return { x: s.x, z: s.z, r: Math.hypot(size.x, size.z) / 2 + 8 };
   });
+  const ok = (x: number, z: number) =>
+    !keep.some((k) => Math.hypot(x - k.x, z - k.z) < k.r) && !pondAt(x, z) && !pondAt(x + 6, z) && !pondAt(x - 6, z) && !pondAt(x, z + 6) && !pondAt(x, z - 6) &&
+    distToLine(av, x, z) >= 14 && pathEdge(lines, x, z) > 3.5;
   const out: Spot[] = [];
+  // orchards
+  for (let g = 0; g < 16; g++) {
+    const a = r() * Math.PI * 2, d = 150 + Math.pow(r(), 0.8) * 650;
+    const cx = 20 + Math.cos(a) * d * 0.8, cz = -250 + Math.sin(a) * d;
+    const rows = 4 + Math.floor(r() * 5), cols = 5 + Math.floor(r() * 6), sp = 9 + r() * 3, rot = (r() - 0.5) * 0.4;
+    const c = Math.cos(rot), sn = Math.sin(rot);
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+      if (r() < 0.08) continue; // a tree lost here and there
+      const u = (i - rows / 2) * sp + (r() - 0.5) * 1.6, v = (j - cols / 2) * sp + (r() - 0.5) * 1.6;
+      const x = cx + u * c - v * sn, z = cz + u * sn + v * c;
+      if (ok(x, z)) out.push({ x, z, s: 0.75 + r() * 0.35, r: r() * Math.PI * 2, kind: 0 });
+    }
+  }
+  // palmyras along the tank embankments; big trees at the tank corners
+  for (const pd of PONDS.slice(0, 2)) {
+    const ring = [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].map(([sx, sz]) => [pd.x + sx * (pd.w / 2 + 11), pd.z + sz * (pd.d / 2 + 11)]);
+    for (let e = 0; e < 4; e++) {
+      const [ax, az] = ring[e], [bx, bz] = ring[e + 1], L = Math.hypot(bx - ax, bz - az);
+      for (let d = 6; d < L - 6; d += 9 + r() * 10) {
+        if (r() < 0.25) continue;
+        const x = ax + ((bx - ax) * d) / L + (r() - 0.5) * 2, z = az + ((bz - az) * d) / L + (r() - 0.5) * 2;
+        if (ok(x, z)) out.push({ x, z, s: 0.85 + r() * 0.35, r: r() * 6.28, kind: 3 });
+      }
+      const [x, z] = ring[e];
+      if (ok(x + 4, z + 4)) out.push({ x: x + 4, z: z + 4, s: 1.1 + r() * 0.4, r: r() * 6.28, kind: r() < 0.5 ? 2 : 1 });
+    }
+  }
+  // lone trees over the plain
   let tries = 0;
   while (out.length < n && tries++ < n * 30) {
-    // denser in rings around the precinct, sparse far away
     const a = r() * Math.PI * 2;
     const d = 60 + Math.pow(r(), 0.7) * 900;
     const x = 20 + Math.cos(a) * d * 0.7, z = -250 + Math.sin(a) * d;
-    if (keep.some((k) => Math.hypot(x - k.x, z - k.z) < k.r)) continue;
-    // keep the tanks and the central avenue clear
-    if (pondAt(x, z) || pondAt(x + 6, z) || pondAt(x - 6, z) || distToLine(av, x, z) < 14) continue;
-    // clump: sometimes add neighbours
-    out.push({ x, z, s: 0.7 + r() * 0.7, r: r() * Math.PI * 2 });
-    if (r() < 0.5)
-      for (let j = 0; j < 3; j++) {
+    if (!ok(x, z)) continue;
+    const q = r(), kind = q < 0.4 ? 0 : q < 0.68 ? 1 : q < 0.82 ? 2 : 3;
+    out.push({ x, z, s: 0.7 + r() * 0.7, r: r() * Math.PI * 2, kind });
+    if (kind !== 3 && r() < 0.35)
+      for (let j = 0; j < 2; j++) {
         const nx = x + (r() - 0.5) * 18, nz = z + (r() - 0.5) * 18;
-        if (pondAt(nx, nz) || keep.some((k) => Math.hypot(nx - k.x, nz - k.z) < k.r) || distToLine(av, nx, nz) < 14) continue;
-        out.push({ x: nx, z: nz, s: 0.6 + r() * 0.6, r: r() * 6.3 });
+        if (ok(nx, nz)) out.push({ x: nx, z: nz, s: 0.6 + r() * 0.6, r: r() * 6.3, kind: r() < 0.6 ? kind : 0 });
       }
   }
   return out;
@@ -173,8 +207,8 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
     const all = scatter(structures, 1700, 5);
     const kinds = [broadleaf(1), broadleaf(2), broadleaf(3)];
     const p = palm();
-    const groups = kinds.map((_, k) => all.filter((_, i) => i % 3 === k && i % 17 !== 4));
-    const palms = all.filter((_, i) => i % 17 === 4);
+    const groups = kinds.map((_, k) => all.filter((t) => t.kind === k));
+    const palms = all.filter((t) => t.kind === 3);
     // shrubs round the trees and along field margins
     const rr = rng(77);
     const shrubs = all.flatMap((t) => (rr() < 0.6 ? [{ x: t.x + (rr() - 0.5) * 12, z: t.z + (rr() - 0.5) * 12, s: 0.6 + rr() * 0.9, r: rr() * 6 }] : []))

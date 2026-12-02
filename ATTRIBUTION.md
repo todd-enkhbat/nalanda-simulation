@@ -18,7 +18,8 @@ copyrighted works are kept out of this repository.
 
 From Poly Haven (polyhaven.com), CC0 — no attribution required, credited with thanks:
 medieval_red_brick (Rob Tuytel); worn_brick_floor, patterned_clay_plaster, clay_plaster, clay_roof_tiles_02
-(Amal Kumar); leafy_grass (Charlotte Baglioni); weathered_brown_planks (Dimitrios Savva, Rico Cilliers).
+(Amal Kumar); leafy_grass and dirt (Charlotte Baglioni); dry_ground_01 (Rob Tuytel); weathered_brown_planks
+(Dimitrios Savva, Rico Cilliers).
 Files: apps/world/public/tex/*.jpg (1K maps).
 
 ## Elevation

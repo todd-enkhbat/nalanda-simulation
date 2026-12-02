@@ -56,6 +56,29 @@ const BY_ACT: Partial<Record<ActivityId, Line[]>> = {
   circumambulation: [L("(walking clockwise, keeping the shrine on the right)", "Pradakṣiṇā.", "attested")],
   vinayaExam: [L("A bhikṣu who eats after noon commits an offence…", "Rule on untimely eating (Prātimokṣa), recited daily by new monks (Yijing).", "attested")],
   imageBathing: [L("(pouring scented water over the image)", "Bathing the image with perfumed water (Yijing).", "attested")],
+  toothwood: [L("(chewing a twig of tooth-wood, then rinsing the mouth)", "Every morning one chews tooth-wood before anything else (Yijing ch. VIII).", "attested")],
+  sweeping: [
+    L("(sweeping the verandah from the cell doors outward)", "The pupil sweeps the apartment and the yard (Yijing ch. XXV).", "attested"),
+    L("The upādhyāya's floor first, then the court.", "Pupils sweep for the teacher (Yijing); the line is written for the model.", "inferred"),
+  ],
+  walkingExercise: [
+    L("(walking slowly up and down, silent)", "Walking backwards and forwards along a path, away from noise (Yijing ch. XXIII).", "attested"),
+    L("Walking settles the meal and clears the mind.", "Yijing gives health as the purpose of walking up and down; the wording is written for the model.", "inferred"),
+  ],
+  cooking: [L("Keep the fire low under the rice — the meal must be ready before noon.", "The meal is eaten before noon (Yijing); the line is written for the model.", "inferred")],
+  drawWater: [L("Strain it first — look for any living thing.", "Water is examined for insects and strained before use (Yijing ch. XXV).", "attested")],
+  copying: [
+    L("(incising a line of the Aṣṭasāhasrikā with an iron stylus)", "Pāla-period Prajñāpāramitā manuscripts on palm leaf (analogy for the work).", "analogy"),
+    L("Pass the lamp-black; this leaf is done.", "Incised leaves are rubbed with soot to show the letters (analogy); the line is written for the model.", "analogy"),
+  ],
+  washRobes: [L("Wring it well — it must dry before the evening chant.", "Robes are washed and dried on lines (Vinaya); the line is written for the model.", "analogy")],
+  fieldWork: [L("The radishes are up; the beans need water.", "The 'pure men' cultivate fields for the saṅgha (Takakusu on Yijing); the line is written for the model.", "conjecture")],
+  lighting: [L("(lighting the lamps along the verandah)", "Lamp-lighting at dusk (reconstruction).", "conjecture")],
+  porter: [
+    L("Rice from Baragaon, and a jar of ghee.", "Householders bring rice, butter and milk daily (Huili); the village name is today's.", "inferred"),
+    L("Where does the steward want the oil?", "Supplies from the villages (Xuanzang, Yijing); the line is written for the model.", "conjecture"),
+  ],
+  worship: [L("Namo buddhāya.", "Homage formula.", "attested")],
 };
 
 /** The line an agent is saying now, or null if silent. Changes every ~6 s; only some people speak at a time. */
@@ -96,6 +119,8 @@ const SA_LINES: Record<string, string> = {
   "The ghaṇṭī has sounded — to the tank.": "ghaṇṭī tāḍitā puṣkariṇīṃ gacchāmaḥ |",
   "Rice, ghee and lentils for the saṅgha.": "saṅghāya odanaṃ ghṛtaṃ sūpaś ca |",
   "Clean water for the drinking-pots.": "kuṇḍikābhyaḥ śuci jalam |",
+  "Strain it first — look for any living thing.": "pūrvaṃ parisrāvaya prāṇino 'vekṣasva |",
+  "Walking settles the meal and clears the mind.": "caṅkramaṇena bhaktaṃ jīryati cittaṃ ca prasīdati |",
   "A bhikṣu who eats after noon commits an offence…": "vikālabhojane pātayantikā |",
 };
 for (const l of [...GREETING, ...Object.values(BY_ACT).flat()]) if (l && SA_LINES[l.text]) l.sa = SA_LINES[l.text];

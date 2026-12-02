@@ -2,7 +2,8 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import type { Structure } from "../generate/structures";
-import { surfaces, addGrime, photo } from "./textures";
+import { surfaces, grime, photo } from "./textures";
+import { buildPaths, pathEdge, type PathLine } from "../sim/paths";
 import { PONDS, WATER_Y, terrain, avenue, distToLine, footprints, insideFootprint, pondAt, parcelAt, padDist, outsideSite } from "./terrain";
 import { useStore } from "../store";
 
@@ -10,25 +11,30 @@ import { useStore } from "../store";
 export function Landscape({ structures }: { structures: Structure[] }) {
   const av = useMemo(() => avenue(structures), [structures]);
   const fp = useMemo(() => footprints(structures), [structures]);
+  // worn ground follows the long-lived ways (avenue, tank and village tracks); grass keeps off this year's paths too
+  const tracks = useMemo(() => buildPaths(structures, 700).filter((l) => l.kind !== "spur" && l.kind !== "walk"), [structures]);
+  const year = useStore((s) => s.year);
+  const y5 = Math.round(year / 5);
+  const lines = useMemo(() => buildPaths(structures, y5 * 5), [structures, y5]);
   return (
     <>
-      <Ground av={av} />
+      <Ground av={av} tracks={tracks} />
       {PONDS.map((p, i) => (
         <Pond key={i} i={i} />
       ))}
-      <Grass av={av} fp={fp} />
+      <Grass av={av} fp={fp} lines={lines} />
     </>
   );
 }
 
 /* ── ground: displaced plane; earth along the avenue, grassier elsewhere ── */
-function Ground({ av }: { av: [number, number][] }) {
+function Ground({ av, tracks }: { av: [number, number][]; tracks: PathLine[] }) {
   const year = useStore((s) => s.year);
   const { geo, mat } = useMemo(() => {
     const S = 2400, N = 600;
     const g = new THREE.PlaneGeometry(S, S, N, N).rotateX(-Math.PI / 2).translate(40, 0, -260);
     const p = g.attributes.position;
-    const col = new Float32Array(p.count * 3);
+    const col = new Float32Array(p.count * 3), wear = new Float32Array(p.count), mud = new Float32Array(p.count);
     const c = new THREE.Color();
     // February (rabi season) field colours: young wheat/barley, flowering mustard, fallow and stubble (analogy, atmosphere)
     const CROPS = [new THREE.Color(0.8, 1.08, 0.62), new THREE.Color(0.72, 1.0, 0.58), new THREE.Color(1.5, 1.32, 0.42), new THREE.Color(1.25, 1.05, 0.78), new THREE.Color(1.12, 0.98, 0.72), new THREE.Color(0.9, 1.04, 0.7)];
@@ -45,23 +51,62 @@ function Ground({ av }: { av: [number, number][] }) {
         const k = THREE.MathUtils.smoothstep(out, 60, 130) * (f.edge < 1.2 ? 0.35 : 1);
         c.lerp(crop, k);
       }
-      // beaten earth along the avenue and round the buildings, where people walk
+      // beaten earth along the avenue, the tracks and round the buildings, where people walk: the grass is worn
+      // through to the soil (blended to a photo-scanned earth texture in the shader)
       const dAv = distToLine(av, x, z);
       const pd = padDist(x, z);
-      const path = Math.max(1 - THREE.MathUtils.smoothstep(dAv, 4, 10), 0.8 * (1 - THREE.MathUtils.smoothstep(pd, 0.5, 7)));
-      c.lerp(EARTH, path);
+      const pe = pathEdge(tracks, x, z);
+      const w = Math.max(1 - THREE.MathUtils.smoothstep(dAv, 3, 11), 0.85 * (1 - THREE.MathUtils.smoothstep(pd, 0.5, 6)), 0.7 * (1 - THREE.MathUtils.smoothstep(pe, -1, 3)));
+      wear[i] = w;
+      c.lerp(EARTH, w * 0.25);
+      // tank margins: the water has drawn back in the dry season, leaving cracked mud on the upper steps and bank
+      let md = 0;
+      for (const pp of PONDS) { const d = Math.max(Math.abs(x - pp.x) - pp.w / 2, Math.abs(z - pp.z) - pp.d / 2); md = Math.max(md, 1 - THREE.MathUtils.smoothstep(Math.abs(d + 1.5), 1.5, 5)); }
+      mud[i] = md;
       // slight large-scale variation so the plain is not one flat colour
       const v = 0.9 + 0.2 * Math.sin(x * 0.013 + Math.sin(z * 0.011) * 2) * Math.cos(z * 0.017);
       col.set([c.r * v, c.g * v, c.b * v], i * 3);
     }
     g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    g.setAttribute("wear", new THREE.BufferAttribute(wear, 1));
+    g.setAttribute("mud", new THREE.BufferAttribute(mud, 1));
     g.computeVertexNormals();
     const ph = photo("ground")!;
     const rep = S / ph.size;
     const [map, normal, rough] = [ph.map, ph.normal, ph.rough].map((x) => { const c = x.clone(); c.repeat.set(rep, rep); c.needsUpdate = true; return c; });
-    const m = addGrime(new THREE.MeshStandardMaterial({ map, normalMap: normal, roughnessMap: rough, roughness: 1, vertexColors: true }), 1 / 30);
+    const m = new THREE.MeshStandardMaterial({ map, normalMap: normal, roughnessMap: rough, roughness: 1, vertexColors: true });
+    const tl = new THREE.TextureLoader();
+    const ld = (n: string) => { const t = tl.load(`${import.meta.env.BASE_URL}tex/${n}.jpg`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+    const earthMap = ld("dirt_diff"), mudMap = ld("dry_ground_01_diff"), g0 = grime();
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.grimeMap = { value: g0 }; sh.uniforms.earthMap = { value: earthMap }; sh.uniforms.mudMap = { value: mudMap };
+      sh.vertexShader = sh.vertexShader
+        .replace("#include <common>", "#include <common>\nattribute float wear;\nattribute float mud;\nvarying float vWear;\nvarying float vMud;\nvarying vec2 vGW;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWear = wear; vMud = mud; vGW = position.xz;");
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", `#include <common>
+          uniform sampler2D grimeMap, earthMap, mudMap; varying float vWear; varying float vMud; varying vec2 vGW;
+          float gh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          float gn(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(mix(gh(i), gh(i + vec2(1, 0)), u.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), u.x), u.y); }`)
+        .replace("#include <map_fragment>", `#include <map_fragment>
+          #ifdef USE_MAP
+          diffuseColor.rgb *= texture2D(grimeMap, vMapUv * 0.0333).rgb;
+          float wn = gn(vGW * 0.35) * 0.65 + gn(vGW * 1.7) * 0.35;
+          // February is the dry season: the grass yellows in drifts, and thin turf shows earth through it
+          float dn = gn(vGW * 0.025) * 0.55 + gn(vGW * 0.09) * 0.3 + gn(vGW * 0.4) * 0.15;
+          diffuseColor.rgb *= mix(vec3(0.92, 1.0, 0.9), vec3(1.32, 1.14, 0.7), smoothstep(0.42, 0.72, dn));
+          float bare = smoothstep(0.7, 0.86, gn(vGW * 0.045 + 17.0) * 0.7 + gn(vGW * 0.5) * 0.3);
+          float wm = max(smoothstep(0.35, 0.75, vWear + (wn - 0.5) * 0.6), bare * 0.8);
+          vec3 earth = texture2D(earthMap, vGW / 2.2).rgb * vec3(1.5, 1.36, 1.16);
+          diffuseColor.rgb = mix(diffuseColor.rgb, earth, wm);
+          float mm = smoothstep(0.3, 0.7, vMud + (wn - 0.5) * 0.5);
+          diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(mudMap, vGW / 3.0).rgb * vec3(1.05, 1.0, 0.92), mm);
+          #endif`);
+    };
+    m.customProgramCacheKey = () => "ground-wear";
     return { geo: g, mat: m };
-  }, [av]);
+  }, [av, tracks]);
   const base = photo("ground")!.tint;
   mat.color.copy(base).multiply(new THREE.Color(year >= 1235 && year < 1900 ? "#d6e0b8" : "#ffffff"));
   return <mesh geometry={geo} material={mat} receiveShadow />;
@@ -198,7 +243,7 @@ function bladeGeometry() {
   return g;
 }
 
-function Grass({ av, fp }: { av: [number, number][]; fp: ReturnType<typeof footprints> }) {
+function Grass({ av, fp, lines }: { av: [number, number][]; fp: ReturnType<typeof footprints>; lines: PathLine[] }) {
   const camera = useThree((s) => s.camera);
   const mode = useStore((s) => s.mode);
   const ref = useRef<THREE.InstancedMesh>(null!);
@@ -248,6 +293,9 @@ function Grass({ av, fp }: { av: [number, number][]; fp: ReturnType<typeof footp
       const dAv = distToLine(av, x, z);
       if (dAv < 5 && keep > 0.01) continue; // worn avenue: bare earth
       if (dAv < 9 && keep > 0.35) continue;
+      const pe = pathEdge(lines, x, z);
+      if (pe < -0.3 && keep > 0.04) continue; // on a path: bare, a stray blade here and there
+      if (pe < 0.8 && keep > 0.5) continue; // its edge: thinned
       // trodden short between the avenue and the building fronts, longer out in the fields
       const nearBuilding = insideFootprint(fpWide, x, z);
       const h = (0.18 + r() * r() * 0.55) * (dAv < 22 || nearBuilding ? 0.38 : 1);

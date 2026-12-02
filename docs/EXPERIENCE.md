@@ -32,10 +32,29 @@ rattan chairs before the noon drum and conch → study → afternoon lectures ac
 forecourt → the precentor's chanting round hall to hall with children carrying incense → evening chanting → first watch
 by lamplight → sleep. Water-clock hours are sounded by drum and conch.
 
+Around that frame, the chores and habits the sources describe (each person's card gives the evidence):
+- before dawn the lay servants sweep the verandahs; at first light everyone chews **tooth-wood** (Yijing ch. VIII);
+  novices sweep "the apartment and the yard" for their teachers before bathing (ch. XXV);
+- servants cook at the long brick **hearths** in the courts (ASI) and draw water at the **court well** ("a fine well
+  … in a corner of the court" of every larger monastery, ASI), straining it for insects (Yijing), and carry it round
+  the cells in pots on their heads;
+- **porters from Baragaon** bring head-loads of rice, ghee and oil along the village track in the morning and
+  afternoon (Huili: householders bring rice, butter and milk daily);
+- after the meal some study at their doors, some **copy palm-leaf manuscripts**, novices **wash robes** at the tank
+  steps; in the forenoon and late afternoon monks **walk up and down** on the quiet paths behind the monasteries or
+  along the corridors ("they avoid noisy places", Yijing ch. XXIII);
+- servants work the **kitchen gardens** behind the monasteries in the afternoon and light the lamps at dusk;
+- pilgrims stop at the foot of Temple 3's great stair to **bow** with joined palms.
+Most cells hold two: a monk and the pupil who lives with and serves him (Yijing). About 400 people are drawn.
+
 ## People as NPCs
 The ~40 people nearest you are rigged, animated characters (walking, standing, talking, greeting with joined
 palms, sitting cross-legged at lectures and in meditation, on low stools at the meal); everyone further off is a
-lighter figure. Build the characters with
+lighter figure. Their work shows in the body: bent low over a short broom, a pot on the head steadied with one
+hand, a palm-leaf book held at the chest on the way to a lecture or open on the lap while listening, a twig of
+tooth-wood at the mouth, a stylus and leaf when copying, kneeling at a hearth, the tank steps or a garden bed,
+squatting by the well, a clay lamp carried at dusk, bowing at a shrine; elders walk and stand with a stoop, and
+lay people have hair where monks and novices are shaven. Build the characters with
 `Blender -b --factory-startup -P tools/blender/build_people.py -- <UAL Godot .glb> apps/world/public/people/people.glb`.
 People keep to the schedule above, and react to you: they turn their heads when you come within ~8 m, greet you
 with joined palms and *svāgatam* ("welcome", the greeting Yijing records), step aside instead of being walked
@@ -79,6 +98,16 @@ The tanks and villages round the site come from OpenStreetMap and the satellite 
 row, large tanks north-east and south, and the villages (Baragaon, Bhagwanpur, Kapatia, Nona, Saril Chak and more)
 as clusters of mud-walled thatched houses in their groves, with tree lines across the plain to the horizon. Xuanzang
 says about 100 villages, Yijing more than 200, supported the monastery; the villages' sites are today's.
+
+## Paths and ground
+The ways people walk are drawn as worn earth, and the people walk on them: the avenue between the monastery row and
+the temple row, a spur from every entrance and shrine, tracks round the buildings down to the bathing steps of the
+tanks and out to Baragaon and Kapatia, and short walking-paths behind the monasteries. Tracks are routed round the
+buildings (A* on a 3 m grid) and wander a little where the ground is open. In February the grass is drying in drifts,
+with bare earth showing; the tank margins are cracked mud where the water has drawn back. Along walls and paths grow
+oleander, jasmine and ākanda; coarse kuśa grass stands in clumps; palāśa trees by the tanks are leafless and in full
+orange-red flower (Huili's "kanaka flowers of deep red colour", Butea); mango orchards are planted in rows, and
+palmyras line the tank embankments. Water-pots and sandals stand at the cell doors and robes dry on lines in the courts.
 
 ## Temple 3
 Xuanzang saw "a great vihāra, in height about 300 feet, built by Bālāditya-rāja … like the great vihāra under the
