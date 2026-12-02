@@ -4,6 +4,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { PointerLockControls, OrbitControls } from "@react-three/drei";
 import { computeBoundsTree, acceleratedRaycast } from "three-mesh-bvh";
 import { useStore } from "../store";
+import { ME } from "./me";
 import { terrain } from "./terrain";
 import { buildStructures } from "../generate/structures";
 
@@ -74,7 +75,8 @@ function Walker() {
   const solids = useRef<THREE.Mesh[]>([]);
   const frame = useRef(0);
 
-  if (import.meta.env.DEV) (window as any).__camera = camera; // for scripted checks in development
+  const glr = useThree((st) => st.gl);
+  if (import.meta.env.DEV) { (window as any).__camera = camera; (window as any).__gl = glr; } // for scripted checks in development
 
   const flyTo = useStore((s) => s.flyTo);
   const started = useRef(false);
@@ -102,6 +104,8 @@ function Walker() {
         vy.current = 0;
       }
       if (e.code === "Space" && !useStore.getState().flying && grounded.current) vy.current = JUMP;
+      if (e.code === "KeyV") { const v = useStore.getState().view; useStore.setState({ view: v === "first" ? "third" : "first" }); }
+      if (e.code === "KeyM") useStore.setState({ map: !useStore.getState().map });
     };
     const up = (e: KeyboardEvent) => (keys.current[e.code] = false);
     const click = () => {
@@ -112,6 +116,7 @@ function Walker() {
       r.firstHitOnly = false;
       r.far = Infinity;
       r.setFromCamera(new THREE.Vector2(0, 0), camera);
+      if (useStore.getState().view === "third") r.ray.origin.copy(ME.eye); // aim from the avatar's eyes, not the trailing camera
       const hits = r.intersectObjects(scene.children, true);
       const ph = hits.find((h) => h.object.userData.people && (h.instanceId !== undefined || h.object.userData.agent !== undefined) && h.distance < 60);
       const hit = hits.find((h) => {
@@ -179,8 +184,16 @@ function Walker() {
 
   if (import.meta.env.DEV) (window as any).__walk = { groundAt, solids, scene };
 
+  // the body: in first person the camera is the eye; in third person the camera trails behind and above it
+  const eye = useRef(camera.position.clone());
+  const lastCam = useRef(camera.position.clone());
+  const camDist = useRef(3.6);
   useFrame((_, dtRaw) => {
     const dt = Math.min(dtRaw, 0.05);
+    const third = useStore.getState().view === "third" && !flying;
+    // anything that moved the camera from outside (Go there, scripts) moves the body too
+    if (camera.position.distanceToSquared(lastCam.current) > 1e-6) eye.current.copy(camera.position);
+    camera.position.copy(eye.current);
     if (frame.current++ % 20 === 0) solids.current = colliders(scene);
     const k = keys.current;
     const { fwd, right, move } = tmp.current;
@@ -200,6 +213,8 @@ function Walker() {
       camera.position.add(move);
       if (k.Space) camera.position.y += speed;
       if (k.KeyC) camera.position.y = Math.max(EYE, camera.position.y - speed);
+      eye.current.copy(camera.position); lastCam.current.copy(camera.position);
+      ME.eye.copy(camera.position);
       return;
     }
 
@@ -216,7 +231,24 @@ function Walker() {
       vy.current = 0;
       grounded.current = true;
     } else grounded.current = feet.y - ground < 0.05;
-    camera.position.set(feet.x, feet.y + EYE, feet.z);
+    eye.current.set(feet.x, feet.y + EYE, feet.z);
+    ME.eye.copy(eye.current);
+    ME.speed = move.length() / Math.max(dt, 1e-3);
+    if (move.lengthSq() > 1e-8) ME.heading = Math.atan2(move.x, move.z);
+    camera.position.copy(eye.current);
+    if (third) {
+      // over the shoulder: back along the view and a little up, pulled in if a wall is in the way
+      const back = tmp.current.d.copy(camera.getWorldDirection(tmp.current.fwd)).multiplyScalar(-1);
+      const from = tmp.current.o.copy(eye.current).add(right.clone().multiplyScalar(0.45)).add(new THREE.Vector3(0, 0.35, 0));
+      const r = ray.current;
+      r.set(from, back);
+      r.far = 4;
+      const h = r.intersectObjects(solids.current, false)[0];
+      const want = h ? Math.max(0.6, h.distance - 0.3) : 3.6;
+      camDist.current += (want - camDist.current) * Math.min(1, dt * (want < camDist.current ? 20 : 4));
+      camera.position.copy(from).addScaledVector(back, camDist.current);
+    }
+    lastCam.current.copy(camera.position);
   });
 
   return <PointerLockControls selector="#walk" onLock={() => setLocked(true)} onUnlock={() => setLocked(false)} />;

@@ -5,6 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { buildStructures } from "../generate/structures";
 import { buildWorld, sample, type Sample } from "../sim/routine";
 import { useStore } from "../store";
+import { ME } from "./me";
 
 /**
  * Everyone on campus, drawn as instanced figures. Dress (analogy/inferred): monks in ochre-to-maroon kāṣāya robes with
@@ -143,7 +144,7 @@ export function People() {
     const hour = hourRef.current;
     const t = clock.elapsedTime;
     const { s, m, q, qb, qx, e, v, o, sc, base, X, Y } = T;
-    const px = camera.position.x, pz = camera.position.z, py = camera.position.y;
+    const px = ME.eye.x, pz = ME.eye.z, py = ME.eye.y;
     const k = Math.min(1, dt * 4);
     // positions of everyone this frame (for pairing people who stand together)
     if (T.pos.length !== n) { T.pos = Array.from({ length: n }, () => new THREE.Vector3()); T.pose = new Array(n); T.act = new Array(n); }

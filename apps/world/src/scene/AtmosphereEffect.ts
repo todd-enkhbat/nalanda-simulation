@@ -63,18 +63,18 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
 
   // ── light shafts: march toward the sun through the sky mask ──
   if (uRays > 0.001 && uSunOnScreen > 0.0) {
-    vec2 delta = (uSunUv - uv) / 40.0;
+    vec2 delta = (uSunUv - uv) / 24.0;
     vec2 p = uv;
     float illum = 0.0, decay = 1.0;
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < 24; i++) {
       p += delta;
       if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) break;
       float d = readDepth(p);
       float s = d >= 0.99999 ? min(dot(texture2D(inputBuffer, p).rgb, vec3(0.3, 0.59, 0.11)), 4.0) : 0.0;
       illum += s * decay;
-      decay *= 0.965;
+      decay *= 0.94;
     }
-    illum /= 40.0;
+    illum /= 24.0;
     col += uSunCol * illum * uRays * uSunOnScreen;
   }
 

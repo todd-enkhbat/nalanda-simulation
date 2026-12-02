@@ -186,7 +186,7 @@ function Blooms({ pads }: { pads: [number, number, number][] }) {
 
 /* ── grass: instanced blades in a patch that follows the walker, swaying in the wind ── */
 const PATCH = 70; // metres across
-const COUNT = 140000;
+const COUNT = 90000;
 
 function bladeGeometry() {
   // tapered 3-segment blade, 1 unit tall (scaled per instance)

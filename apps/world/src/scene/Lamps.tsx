@@ -21,9 +21,9 @@ export function Lamps() {
       const w = (lx: number, lz: number, y: number) => new THREE.Vector3(s.x + lx * c + lz * sn, y, s.z - lx * sn + lz * c);
       for (const d of s.plan.doors) {
         // in the jamb niche beside the door (L-shaped jamb niches are attested in 1A)
-        out.push(w(d.x - d.nx * 0.15 + d.nz * 0.85, d.z - d.nz * 0.15 - d.nx * 0.85, s.plan.L0 + 1.0));
+        out.push(w(d.x - d.nx * 0.15 + d.nz * 0.85, d.z - d.nz * 0.15 - d.nx * 0.85, s.plan.L0 + 0.025)); // on the floor beside the door
       }
-      out.push(w(s.plan.shrineX + 1.0, -0.9, s.plan.L0 + 0.95), w(s.plan.shrineX + 1.0, 0.9, s.plan.L0 + 0.95));
+      out.push(w(s.plan.shrineX + 1.0, -0.9, s.plan.L0 + 0.925), w(s.plan.shrineX + 1.0, 0.9, s.plan.L0 + 0.925)); // on the pedestal
     }
     return out;
   }, [year]);

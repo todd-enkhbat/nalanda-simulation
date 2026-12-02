@@ -16,6 +16,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Distant } from "./Distant";
 import { Chatter } from "./Chatter";
 import { Crowd } from "./Crowd";
+import { Avatar } from "./Avatar";
 import { Particles } from "./Particles";
 import { SparkLayer, RuinsCapture } from "./Splats";
 import { sunVector } from "@nalanda/timeline";
@@ -135,6 +136,7 @@ export function World() {
       <RuinsCapture />
       <People />
       <Crowd />
+      <Avatar />
       <Clock />
       <Labels />
       <Chatter />
@@ -183,7 +185,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
   useFrame(({ camera }) => {
     const L = sunLight.current;
     if (!L) return;
-    const tex = 300 / 4096;
+    const tex = 300 / 2048;
     const cx = Math.round(camera.position.x / tex) * tex, cz = Math.round(camera.position.z / tex) * tex;
     target.current.position.set(cx, 0, cz);
     L.position.set(cx + sunDir.current.x * 600, sunDir.current.y * 600, cz + sunDir.current.z * 600);
@@ -218,7 +220,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
         target={target.current}
         intensity={2.6 * sunUp * Math.max(0.12, sunDim)}
         color={new THREE.Color().setHSL(0.09, 0.6, 0.55 + 0.4 * THREE.MathUtils.smoothstep(up, 0, 0.5))}
-        shadow-mapSize={[4096, 4096]}
+        shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0002}
         shadow-normalBias={0.05}
         shadow-camera-left={-150}

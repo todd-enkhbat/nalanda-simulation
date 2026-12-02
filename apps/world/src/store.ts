@@ -22,6 +22,10 @@ interface State {
   setWeather: (w: import("./sim/weather").WeatherKind) => void;
   /** Floating place labels and the guide panel */
   labels: boolean;
+  quality: "low" | "medium" | "high";
+  view: "first" | "third";
+  map: boolean;
+  lang: "en" | "sa";
   guide: boolean;
   setLabels: (b: boolean) => void;
   setGuide: (b: boolean) => void;
@@ -57,7 +61,11 @@ export const useStore = create<State>((set) => ({
   setSound: (sound) => set({ sound }),
   weather: "auto",
   setWeather: (weather) => set({ weather }),
-  labels: true,
+  labels: false,
+  quality: "medium",
+  view: "first",
+  map: false,
+  lang: "en",
   guide: false,
   setLabels: (labels) => set({ labels }),
   setGuide: (guide) => set({ guide }),

@@ -1,0 +1,49 @@
+import { useEffect, useMemo } from "react";
+import * as THREE from "three";
+import { useFrame } from "@react-three/fiber";
+import { makeSlot } from "./Crowd";
+import { ME } from "./me";
+import { useStore } from "../store";
+
+/**
+ * You, in third-person view: a novice (śrāmaṇera) of Nālandā in ochre robes, the upper robe over the left shoulder,
+ * shaven head. Walks, runs and stands with the same rig and clips as everyone else. V switches views.
+ */
+const EYE = 1.6;
+export function Avatar() {
+  const view = useStore((s) => s.view);
+  const flying = useStore((s) => s.flying);
+  const slot = useMemo(() => {
+    const s = makeSlot();
+    s.mats.Robe?.color.set("#b5651d");
+    s.mats.Sash?.color.set("#9c4f17");
+    s.mats.Skin?.color.set("#8d5a3b");
+    s.root.scale.setScalar(1.6 / 1.83);
+    s.root.traverse((o) => { o.userData.people = false; o.userData.me = true; });
+    return s;
+  }, []);
+  useEffect(() => () => { slot.mixer.stopAllAction(); }, [slot]);
+  const heading = useMemo(() => ({ v: 0, clip: "" }), []);
+  useFrame((_, dt) => {
+    const show = view === "third" && !flying;
+    slot.root.visible = show;
+    if (!show) return;
+    slot.root.position.set(ME.eye.x, ME.eye.y - EYE, ME.eye.z);
+    // turn smoothly toward the direction of travel
+    const d = Math.atan2(Math.sin(ME.heading - heading.v), Math.cos(ME.heading - heading.v));
+    heading.v += d * Math.min(1, dt * 10);
+    slot.root.rotation.y = heading.v;
+    const moving = ME.speed > 0.4;
+    const clip = moving ? (ME.speed > 6 ? "Walk_Loop" : "Walk_Formal_Loop") : "Idle_Loop";
+    if (clip !== heading.clip) {
+      const next = slot.actions.get(clip)!, prev = heading.clip ? slot.actions.get(heading.clip) : undefined;
+      next.reset().play();
+      if (prev) prev.crossFadeTo(next, 0.25, false);
+      heading.clip = clip;
+    }
+    const cur = slot.actions.get(heading.clip)!;
+    cur.timeScale = moving ? THREE.MathUtils.clamp(ME.speed / (ME.speed > 6 ? 3.2 : 1.25), 0.6, 2.6) : 1;
+    slot.mixer.update(dt);
+  });
+  return <primitive object={slot.root} />;
+}

@@ -46,7 +46,7 @@ export function SplatCrowns({ crowns, palms = [] }: { crowns: Crown[]; palms?: C
             const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 4.2;
             clusters.push([Math.cos(a) * d, 4.2 + (4.2 - d) * 0.7 + r() * 0.8, Math.sin(a) * d, (1.8 + r() * 1.4) * 1.05]);
           }
-          const N = 650;
+          const N = 480;
           for (let k = 0; k < N; k++) {
             const [cx, cy, cz, cr] = clusters[Math.floor(r() * clusters.length)];
             // a point near the cluster's surface

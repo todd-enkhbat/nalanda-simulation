@@ -17,13 +17,13 @@ const MODEL_H = 1.83; // the mannequin's height; people are scaled to their own 
 
 type Clip = "Idle_Loop" | "Idle_Talking_Loop" | "Walk_Loop" | "Walk_Formal_Loop" | "Interact" | "SitCross" | "SitTalk" | "SitLow" | "Anjali";
 
-interface Slot {
+export interface Slot {
   root: THREE.Object3D; mixer: THREE.AnimationMixer; actions: Map<string, THREE.AnimationAction>; current: string;
   agent: number; head: THREE.Bone | null; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
   last: THREE.Vector3; sway: { uSway: { value: number }; uPhase: { value: number } };
 }
 
-function makeSlot(): Slot {
+export function makeSlot(): Slot {
   const root = SkeletonUtils.clone(gltf.scene);
   const mats: Record<string, THREE.MeshStandardMaterial> = {};
   const sway = { uSway: { value: 0 }, uPhase: { value: 0 } };

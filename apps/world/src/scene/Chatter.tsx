@@ -5,6 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { sample, type Sample } from "../sim/routine";
 import { GREETING, lineFor, type Line } from "../sim/speech";
 import { useStore } from "../store";
+import { ME } from "./me";
 
 const tmp: Sample = { pos: new THREE.Vector3(), heading: 0, pose: "hidden", act: "sleep", walkPhase: 0 };
 const MAX = 4, RANGE = 14;
@@ -26,8 +27,8 @@ export function Chatter() {
       w.agents.forEach((a: any, i: number) => {
         sample(a, hour, tmp);
         if (tmp.pose === "hidden") return;
-        const d = Math.hypot(tmp.pos.x - camera.position.x, tmp.pos.z - camera.position.z);
-        if (d > RANGE || Math.abs(camera.position.y - 1.6 - tmp.pos.y) > 3) return;
+        const d = Math.hypot(tmp.pos.x - ME.eye.x, tmp.pos.z - ME.eye.z);
+        if (d > RANGE || Math.abs(ME.eye.y - 1.6 - tmp.pos.y) > 3) return;
         // a greeting when you come close (once per approach)
         const g = greeted.current.get(i);
         if (d < 2.6 && tmp.act !== "lastWatch" && tmp.act !== "firstWatch" && (g === undefined || t - g > 40)) greeted.current.set(i, t);
