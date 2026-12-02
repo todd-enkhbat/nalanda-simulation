@@ -106,3 +106,104 @@ canvas { display: block; }
 .bubble { position: relative; max-width: 220px; width: max-content; padding: 5px 10px; border-radius: 12px; background: rgba(252, 246, 234, .93); color: #2a1d10; font: 12px/1.35 ui-serif, Georgia, serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); white-space: normal; text-align: center; animation: bub .35s ease-out; }
 .bubble::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: rgba(252, 246, 234, .93); }
 @keyframes bub { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* ───────────── palm-leaf manuscript (pothi) styling ─────────────
+   Leaves of talipot/palmyra: warm, fibrous, ruled; painted borders in red lead, orpiment and lamp-black at the ends;
+   two string holes. Ink is dark brown-black. Modelled on Pāla-period Nālandā manuscripts. */
+@font-face { font-family: "Siddham"; src: url("/fonts/NotoSansSiddham-Regular.ttf") format("truetype"); font-display: swap; }
+:root {
+  --leaf-ink: #2a180b; --leaf-faint: #6b4a26; --leaf-red: #b8341b; --leaf-yellow: #e2a92a; --leaf-black: #241812; --leaf-green: #3f6a3a;
+  --holes:
+    radial-gradient(circle at 33% 50%, #2b190c 0 5px, rgba(60,35,10,.5) 6px, transparent 8px),
+    radial-gradient(circle at 67% 50%, #2b190c 0 5px, rgba(60,35,10,.5) 6px, transparent 8px);
+  --leaf-bg:
+    repeating-linear-gradient(0deg, rgba(110,70,25,.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(90,55,15,.06) 0 2px, transparent 2px 13px),
+    radial-gradient(ellipse 120% 90% at 50% 45%, rgba(255,240,205,.45), transparent 70%),
+    linear-gradient(180deg, #e9d19c 0%, #ddbb7b 50%, #cda262 100%);
+  --band: repeating-linear-gradient(180deg, var(--leaf-yellow) 0 6px, var(--leaf-red) 6px 9px),
+    linear-gradient(90deg, var(--leaf-red) 0 30%, var(--leaf-yellow) 30% 70%, var(--leaf-red) 70%);
+}
+.leaf, .title, .controls, .card, .warning, .walk, .flying, .legend, .subtitle, .mapleaf {
+  background: var(--leaf-bg) !important; color: var(--leaf-ink) !important;
+  border: 0 !important; border-radius: 18px 22px 20px 16px / 40px 34px 38px 42px !important;
+  box-shadow: inset 0 0 22px rgba(120,75,25,.45), inset 0 -3px 6px rgba(90,50,10,.25), 0 8px 22px rgba(0,0,0,.45) !important;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif !important;
+  backdrop-filter: none !important;
+}
+/* painted end-bands */
+.title, .controls, .card, .subtitle, .mapleaf { padding-left: 46px !important; padding-right: 46px !important; position: fixed; }
+.title::before, .controls::before, .card::before, .subtitle::before, .mapleaf::before,
+.title::after, .controls::after, .card::after, .subtitle::after, .mapleaf::after {
+  content: ""; position: absolute; top: 8%; bottom: 8%; width: 22px; border-radius: 4px; pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 10px, rgba(36,24,18,.85) 10px 12px, transparent 12px 22px),
+    linear-gradient(90deg, var(--leaf-red) 0 4px, var(--leaf-yellow) 4px 9px, var(--leaf-red) 9px 13px, var(--leaf-yellow) 13px 18px, var(--leaf-red) 18px);
+  box-shadow: inset 0 0 4px rgba(0,0,0,.35);
+}
+.title::before, .controls::before, .card::before, .subtitle::before, .mapleaf::before { left: 12px; }
+.title::after, .controls::after, .card::after, .subtitle::after, .mapleaf::after { right: 12px; }
+
+.title { padding-top: 8px !important; padding-bottom: 8px !important; }
+.title h1 { color: var(--leaf-ink); }
+.title .sub, .warning, .walk span, .card .sub, .note, .era, .controls label { color: var(--leaf-faint) !important; }
+.warning summary, .warning b, .walk b { color: var(--leaf-ink) !important; }
+.controls .big { color: var(--leaf-ink); }
+.controls input[type=range] { accent-color: var(--leaf-red); }
+.modes button, .card .close, .controls .speed, .lang button, .card .goto, .controls .play {
+  background: rgba(255,245,220,.35) !important; color: var(--leaf-ink) !important; border: 1px solid rgba(110,70,30,.45) !important;
+  border-radius: 6px !important; font-family: inherit !important;
+}
+.modes button.on, .lang button.on, .card .goto, .controls .play { background: var(--leaf-red) !important; color: #fbe9c4 !important; border-color: #7a1e0c !important; }
+
+/* the reading leaf: wide and low, text in columns along the leaf like a pothi page */
+.card {
+  top: auto !important; bottom: 118px !important; left: 50% !important; right: auto !important; transform: translateX(-50%);
+  width: min(1120px, 94vw) !important; height: min(38vh, 330px); max-height: none !important;
+  overflow-x: auto !important; overflow-y: hidden !important;
+  column-width: 300px; column-gap: 46px; column-fill: auto; column-rule: 3px double rgba(140,40,20,.55);
+  font-size: 13.5px !important; line-height: 1.5 !important;
+}
+.card.guide { bottom: auto !important; top: 76px !important; height: min(44vh, 380px); }
+.card h2 { color: var(--leaf-ink); column-span: none; break-after: avoid; font-size: 21px; }
+.card h3 { color: var(--leaf-red) !important; letter-spacing: .06em; break-after: avoid; }
+.card .claim { border-top: 1px solid rgba(110,70,30,.25) !important; break-inside: avoid; }
+.card .value { color: var(--leaf-ink); }
+.card .alts { color: #7a3b12 !important; }
+.card .evidence summary { color: #7a3b12 !important; }
+.card .evidence blockquote { color: var(--leaf-ink) !important; border-left-color: var(--leaf-red) !important; }
+.card .evidence a { color: #8a2a10 !important; }
+.badge { color: #fff8e8 !important; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.card .close { position: sticky !important; float: right; top: 0; z-index: 2; }
+.row-line { border-top: 1px solid rgba(110,70,30,.25) !important; }
+
+/* Siddham script with IAST */
+.sa { display: inline-flex; flex-direction: column; line-height: 1.15; vertical-align: middle; }
+.sa .sid { font-family: "Siddham", serif; font-size: 1.15em; letter-spacing: .02em; }
+.sa .iast { font-size: .62em; opacity: .75; font-style: italic; }
+.sa.inline { display: inline; }
+.lang { display: inline-flex; gap: 4px; }
+.lang button { padding: 3px 9px; cursor: pointer; }
+.lang button:last-child { font-family: "Siddham", serif; font-size: 15px; }
+
+/* speech: a slip of leaf near the bottom instead of floating bubbles */
+.subtitle {
+  left: 50%; transform: translateX(-50%); bottom: 118px; z-index: 18; max-width: min(760px, 86vw);
+  padding: 8px 46px; font-size: 15px; text-align: center; pointer-events: none;
+}
+.subtitle .who { display: block; font-size: 11px; color: var(--leaf-faint); letter-spacing: .05em; text-transform: uppercase; }
+.bubble { background: var(--leaf-bg) !important; color: var(--leaf-ink) !important; border-radius: 10px 12px 10px 9px / 18px 16px 18px 20px; box-shadow: inset 0 0 8px rgba(120,75,25,.45), 0 3px 8px rgba(0,0,0,.35); }
+.bubble::after { border-top-color: #d7b373 !important; }
+.plabel { background: var(--leaf-bg) !important; color: var(--leaf-ink) !important; border: 0 !important; box-shadow: inset 0 0 8px rgba(120,75,25,.45), 0 3px 8px rgba(0,0,0,.35); }
+.plabel span { color: var(--leaf-faint) !important; } .plabel em { color: #8a2a10 !important; }
+.crosshair { color: #fbe9c4; text-shadow: 0 0 3px #000; }
+.mapleaf { left: 50%; top: 50%; transform: translate(-50%, -55%); z-index: 30; padding: 12px 46px 16px; width: min(980px, 94vw); }
+.mapleaf canvas { width: 100%; height: auto; display: block; cursor: pointer; mix-blend-mode: multiply; }
+.maphead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; font-size: 13px; }
+.maphead span { color: var(--leaf-faint); font-size: 12px; }
+.maphead .close { margin-left: auto; }
+
+.card, .mapleaf { background: var(--holes), var(--leaf-bg) !important; }
+.controls .row.small { flex-wrap: wrap; row-gap: 6px; }
+.modes { flex-wrap: wrap; justify-content: flex-end; }
+.mapleaf .close { background: rgba(255,245,220,.35); color: var(--leaf-ink); border: 1px solid rgba(110,70,30,.45); border-radius: 6px; cursor: pointer; }

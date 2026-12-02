@@ -38,6 +38,12 @@ export function Chatter() {
       });
       out.sort((p, q) => p.d - q.d);
       setSaid(out.slice(0, MAX));
+      // the nearest speaker as a subtitle on a leaf (used when floating labels are off)
+      const top = out[0];
+      const role = top ? (w.agents[top.i].role as string) : "";
+      const prev = useStore.getState().subtitle;
+      const next = top ? { who: role, text: top.line.text, sa: top.line.sa, src: top.line.src } : null;
+      if ((prev?.text ?? "") !== (next?.text ?? "")) useStore.setState({ subtitle: next });
     };
     tick();
     const h = setInterval(tick, 700);

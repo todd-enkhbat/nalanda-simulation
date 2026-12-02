@@ -3,6 +3,7 @@ import { counts } from "../content";
 import { CERT_COLOURS } from "../scene/World";
 import { weatherAt, type WeatherKind } from "../sim/weather";
 import { startAudio, stopAudio } from "../sim/audio";
+import { T, LangToggle } from "./T";
 
 /** Draft periods (docs/ARCHITECTURE.md §4.1) — to be replaced by sourced period claims. */
 const PERIODS = [
@@ -27,6 +28,7 @@ const month = (d: number) => MONTHS[Math.min(11, Math.floor(((d - 1) / 365) * 12
 
 export function Hud() {
   const { year, hour, dayOfYear, mode, locked, flying, setYear, setHour, setDay, setMode, playing, setPlaying, speed, setSpeed } = useStore();
+  useStore((s) => s.view); useStore((s) => s.map); useStore((s) => s.quality); useStore((s) => s.lang);
   const modes: [Mode, string][] = [
     ["reconstruction", "Reconstruction"],
     ["evidence", "Evidence"],
@@ -35,7 +37,7 @@ export function Hud() {
   return (
     <>
       <header className="title">
-        <h1>Walk Nālandā</h1>
+        <h1><T en="Walk Nālandā" /></h1>
         <div className="sub">
           Unofficial student project · {counts.claims} claims · {counts.excerpts} excerpts · {counts.sources} sources
         </div>
@@ -51,7 +53,7 @@ export function Hud() {
       {mode !== "plan" && !locked && (
         <button id="walk" className="walk">
           <b>Click to walk</b>
-          <span>WASD move · Shift run · Space jump · F fly (Space/C up/down) · click or E to inspect · Esc for cursor</span>
+          <span>WASD move · Shift run · Space jump · V first/third person · M map · F fly · click or E to inspect · Esc for cursor</span>
         </button>
       )}
       {mode !== "plan" && locked && <div className="crosshair">+</div>}
@@ -82,9 +84,9 @@ export function Hud() {
             <option value={20}>20 min/s</option>
             <option value={60}>1 h/s</option>
           </select>
-          <label>Time {fmtHour(hour)}</label>
+          <label><T en="Time" inline /> {fmtHour(hour)}</label>
           <input type="range" min={4} max={20} step={0.05} value={hour} onChange={(e) => setHour(+e.target.value)} />
-          <label>Season {month(dayOfYear)}</label>
+          <label><T en="Season" inline /> {month(dayOfYear)}</label>
           <input type="range" min={1} max={365} step={1} value={dayOfYear} onChange={(e) => setDay(+e.target.value)} />
           <select className="speed" value={useStore.getState().weather} onChange={(e) => useStore.getState().setWeather(e.target.value as WeatherKind)} aria-label="Weather">
             <option value="auto">Weather: {weatherAt(dayOfYear, hour).label}</option>
@@ -95,12 +97,18 @@ export function Hud() {
             <option value="storm">Storm</option>
           </select>
           <div className="modes">
-            <button className={useStore.getState().sound ? "on" : ""} onClick={() => { const s = !useStore.getState().sound; useStore.getState().setSound(s); s ? startAudio() : stopAudio(); }}>Sound</button>
-            <button className={useStore.getState().labels ? "on" : ""} onClick={() => useStore.getState().setLabels(!useStore.getState().labels)}>Labels</button>
-            <button className={useStore.getState().guide ? "on" : ""} onClick={() => useStore.getState().setGuide(!useStore.getState().guide)}>Guide</button>
+            <LangToggle />
+            <button className={useStore.getState().view === "third" ? "on" : ""} title="V" onClick={() => useStore.setState({ view: useStore.getState().view === "first" ? "third" : "first" })}><T en={useStore.getState().view === "third" ? "Third person" : "First person"} inline /></button>
+            <button className={useStore.getState().map ? "on" : ""} title="M" onClick={() => useStore.setState({ map: !useStore.getState().map })}><T en="Map" inline /></button>
+            <select className="speed" value={useStore.getState().quality} onChange={(e) => useStore.setState({ quality: e.target.value as any })} aria-label="Graphics quality">
+              <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
+            </select>
+            <button className={useStore.getState().sound ? "on" : ""} onClick={() => { const s = !useStore.getState().sound; useStore.getState().setSound(s); s ? startAudio() : stopAudio(); }}><T en="Sound" inline /></button>
+            <button className={useStore.getState().labels ? "on" : ""} onClick={() => useStore.getState().setLabels(!useStore.getState().labels)}><T en="Labels" inline /></button>
+            <button className={useStore.getState().guide ? "on" : ""} onClick={() => useStore.getState().setGuide(!useStore.getState().guide)}><T en="Guide" inline /></button>
             {modes.map(([m, l]) => (
               <button key={m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>
-                {l}
+                <T en={l} inline />
               </button>
             ))}
           </div>

@@ -13,6 +13,8 @@ import { Hud } from "./ui/Hud";
 import { Card } from "./ui/Card";
 import { PersonCard } from "./ui/PersonCard";
 import { Guide } from "./ui/Guide";
+import { Subtitle } from "./ui/Subtitle";
+import { MapView } from "./ui/MapView";
 import { buildStructures } from "./generate/structures";
 import "./styles.css";
 
@@ -50,6 +52,8 @@ function App() {
       <Card usedClaims={used} />
       <PersonCard />
       <Guide />
+      <Subtitle />
+      <MapView />
     </>
   );
 }

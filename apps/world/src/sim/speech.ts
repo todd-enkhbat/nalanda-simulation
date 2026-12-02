@@ -4,7 +4,7 @@ import type { ActivityId, Agent } from "./routine";
  * What people say. Every line is either a quotation of a text in the Nālandā curriculum, a formula the sources say
  * was used (greeting, chant), or an everyday line written for the model and marked as such.
  */
-export interface Line { text: string; src: string; cert: "attested" | "inferred" | "analogy" | "conjecture" }
+export interface Line { text: string; src: string; cert: "attested" | "inferred" | "analogy" | "conjecture"; sa?: string }
 
 const L = (text: string, src: string, cert: Line["cert"]): Line => ({ text, src, cert });
 
@@ -65,3 +65,29 @@ export function lineFor(a: Agent, act: ActivityId, t: number): Line | null {
   if (act === "debate") { const topic = Math.floor(a.id / 2 + slot / 4) % (pool.length / 2); return pool[2 * topic + (slot % 2)]; }
   return pool[(slot + a.id) % pool.length];
 }
+
+/** The Sanskrit of each line, where there is one (originals for the quotations; plain renderings for the rest). */
+const SA_LINES: Record<string, string> = {
+  "Svāgatam! Welcome, friend.": "svāgatam |",
+  "Svāgatam, āyuṣman. Have you come far?": "svāgatam āyuṣman | kaccid dūrād āgato 'si |",
+  "Sound is impermanent — because it is produced — like a pot.": "anityaḥ śabdaḥ kṛtakatvāt ghaṭavat |",
+  "Your reason is inconclusive: space is unproduced, yet is it permanent?": "anaikāntiko hetuḥ |",
+  "Whatever arises dependently, that we call emptiness.": "yaḥ pratītyasamutpādaḥ śūnyatāṃ tāṃ pracakṣmahe |",
+  "If all is empty, your own words are empty too!": "sarvaṃ śūnyaṃ ced vacanam api te śūnyam |",
+  "All this is mind only.": "cittamātram idaṃ yad uta traidhātukam |",
+  "Then how do separate minds see one world?": "kathaṃ tarhi bhinnacittāḥ ekaṃ lokaṃ paśyanti |",
+  "Evaṃ mayā śrutam — thus have I heard…": "evaṃ mayā śrutam ekasmin samaye |",
+  "All conditioned things are impermanent.": "sarve saṃskārā anityāḥ |",
+  "Consciousness has three natures: imagined, dependent, perfected.": "kalpitaḥ paratantraś ca pariniṣpanna eva ca |",
+  "Neither from itself nor from another do things arise.": "na svato nāpi parato na dvābhyāṃ nāpy ahetutaḥ |",
+  "A valid cognition is one that does not deceive.": "pramāṇam avisaṃvādi jñānam |",
+  "Buddhaṃ śaraṇaṃ gacchāmi…": "buddhaṃ śaraṇaṃ gacchāmi |",
+  "Upādhyāya, here are your water-pot and tooth-wood.": "upādhyāya idaṃ kuṇḍikā dantakāṣṭhaṃ ca |",
+  "Before you enter, stranger: what is the mark of a valid reason?": "āgantuka kiṃ samyag hetor lakṣaṇam |",
+  "Namo buddhāya.": "namo buddhāya |",
+  "The ghaṇṭī has sounded — to the tank.": "ghaṇṭī tāḍitā puṣkariṇīṃ gacchāmaḥ |",
+  "Rice, ghee and lentils for the saṅgha.": "saṅghāya odanaṃ ghṛtaṃ sūpaś ca |",
+  "Clean water for the drinking-pots.": "kuṇḍikābhyaḥ śuci jalam |",
+  "A bhikṣu who eats after noon commits an offence…": "vikālabhojane pātayantikā |",
+};
+for (const l of [...GREETING, ...Object.values(BY_ACT).flat()]) if (l && SA_LINES[l.text]) l.sa = SA_LINES[l.text];

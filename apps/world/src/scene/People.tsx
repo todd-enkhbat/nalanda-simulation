@@ -127,6 +127,7 @@ export function People() {
     });
     for (const k of K) if (refs[k].current.instanceColor) refs[k].current.instanceColor!.needsUpdate = true;
     (window as any).__people = world;
+    (window as any).__live = LIVE;
   }, [world]); // eslint-disable-line
 
   useEffect(() => useStore.subscribe((s) => (hourRef.current = s.hour)), []);
