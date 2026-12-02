@@ -4,6 +4,19 @@ Run: `npm run dev` (from the repo root), open http://127.0.0.1:5199.
 
 ## Controls
 - **Click to walk**: WASD, Shift to run, Space to jump; **F** toggles flight (Space/C up/down); Esc frees the cursor.
+- **V** switches first person / third person: in third person you are a novice monk (śrāmaṇera) in ochre robes, with
+  the camera over your shoulder (pulled in when a wall is behind you).
+- **M** opens the map, drawn on a palm leaf: buildings by their state in the chosen year, the tanks, everyone on
+  campus, and you; click a building to walk there.
+- **English / Sanskrit**: every panel is a palm leaf; the toggle shows Sanskrit in Siddham script (the script Yijing's
+  pupils learnt first, from the *siddhirastu* primer) with IAST beneath. Quotations show their Sanskrit originals;
+  long evidence notes stay in English.
+- **Room panel** (top left): where you are (cell, verandah, court, shrine, entrance, temple), what the space was for,
+  what the excavators recorded there, what is happening now, and what was found there.
+- **Artifacts**: replicas of excavated finds on timber stands at their find spots, in the years they existed (the
+  Mahāvihāra seal; from the 9th century Devapāla's copper plate, a metal stūpa and bronzes; a Gāhaḍavāla gold coin).
+  E or click opens the find report with its source.
+- **Quality**: Low / Medium / High, and resolution drops automatically if frames fall.
 - **Click / E** on a building → its card: every claim, its evidence, build dates and their basis, "Go there".
 - **Click / E** on a person → who they are, what they are doing now, and the source for that activity.
 - **Year slider**: the campus grows building by building (late 5th → 9th c.), stands, is destroyed (1190–1235),
@@ -45,6 +58,9 @@ Clouds are drawn from the weather model; their shapes are atmosphere.
 - Subjects at pulpits: the curriculum is attested; which pulpit taught what is illustrative. There were no departments
   by building.
 - Weather, trees, ponds other than the one west of Temple 3, grass, sounds: atmosphere.
+
+## Animals
+Zebu cattle grazing in the fields, pariah dogs on the avenue, black kites wheeling overhead (CC0 models, atmosphere).
 
 ## Light and air
 A single atmosphere shader (`scene/AtmosphereEffect.ts`) adds ground mist with a real height profile (thick at
