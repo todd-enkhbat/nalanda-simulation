@@ -27,6 +27,9 @@ interface State {
   map: boolean;
   lang: "en" | "sa";
   artifact: string | null;
+  folio: string | null;
+  found: string[];
+  journal: boolean;
   subtitle: { who: string; text: string; sa?: string; src: string } | null;
   guide: boolean;
   setLabels: (b: boolean) => void;
@@ -69,6 +72,9 @@ export const useStore = create<State>((set) => ({
   map: false,
   lang: "en",
   artifact: null,
+  folio: null,
+  found: JSON.parse(localStorage.getItem("nalanda.found") ?? "[]"),
+  journal: false,
   subtitle: null,
   guide: false,
   setLabels: (labels) => set({ labels }),

@@ -16,6 +16,7 @@ import { Guide } from "./ui/Guide";
 import { Subtitle } from "./ui/Subtitle";
 import { MapView } from "./ui/MapView";
 import { RoomInfo, ArtifactCard } from "./ui/RoomInfo";
+import { FolioCard } from "./ui/FolioCard";
 import { buildStructures } from "./generate/structures";
 import "./styles.css";
 
@@ -57,6 +58,7 @@ function App() {
       <MapView />
       <RoomInfo />
       <ArtifactCard />
+      <FolioCard />
     </>
   );
 }

@@ -118,6 +118,16 @@ function Walker() {
       r.setFromCamera(new THREE.Vector2(0, 0), camera);
       if (useStore.getState().view === "third") r.ray.origin.copy(ME.eye); // aim from the avatar's eyes, not the trailing camera
       const hits = r.intersectObjects(scene.children, true);
+      const fol = hits.find((h) => h.object.userData.folio && h.distance < 12);
+      if (fol && (!hits[0] || fol.distance <= hits[0].distance + 0.01)) {
+        r.firstHitOnly = true;
+        const id = fol.object.userData.folio as string, st = useStore.getState();
+        const found = st.found.includes(id) ? st.found : [...st.found, id];
+        localStorage.setItem("nalanda.found", JSON.stringify(found));
+        useStore.setState({ folio: id, found, artifact: null, person: null });
+        select(null);
+        return;
+      }
       const art = hits.find((h) => h.object.userData.artifact && h.distance < 12);
       if (art && (!hits[0] || art.distance <= hits[0].distance + 0.01)) {
         r.firstHitOnly = true;

@@ -39,6 +39,13 @@ const BY_ACT: Partial<Record<ActivityId, Line[]>> = {
   attendTeacher: [L("Upādhyāya, here are your water-pot and tooth-wood.", "Pupils bring the teacher water and tooth-wood at the start of the day (Yijing).", "attested")],
   firstWatch: [L("(meditating in silence)", "First watch: meditation (Yijing).", "attested")],
   lastWatch: [L("(meditating in silence)", "Last watch: meditation (Yijing).", "attested")],
+  rest: [
+    L("(reading the Abhidharmakośa under his breath)", "Study in the cells after the meal (reconstruction); Vasubandhu's Abhidharmakośa was a standard text.", "conjecture"),
+    L("Which commentary did the teacher follow this morning — Sthiramati's?", "Sthiramati is among Nālandā's masters named by Xuanzang; the line is written for the model.", "conjecture"),
+    L("My upādhyāya says I must know the Vinaya by heart before the rains.", "New monks learn the Vinaya first (Yijing); the line is written for the model.", "inferred"),
+    L("Have you heard? A monk from China has come to hear Śīlabhadra.", "Xuanzang studied under Śīlabhadra (Huili); the line is written for the model.", "inferred"),
+    L("(copying a leaf with an iron stylus, then rubbing in lamp-black)", "Palm-leaf writing practice of the period (analogy).", "analogy"),
+  ],
   bathing: [L("The ghaṇṭī has sounded — to the tank.", "The bell calls the monks to bathe (Yijing); the wording is written for the model.", "inferred")],
   meal: [L("(eating in silence before noon)", "The meal is finished before noon (Yijing).", "attested")],
   serveMeal: [L("Rice, ghee and lentils for the saṅgha.", "Xuanzang's allowance at Nālandā included rice, ghee and other foods (Huili); the line is written for the model.", "inferred")],
@@ -60,6 +67,7 @@ export function lineFor(a: Agent, act: ActivityId, t: number): Line | null {
   if ((slot + a.id) % 2 === 1 && act !== "chanting" && act !== "procession") return null;
   // at a lecture only the teacher speaks
   if ((act === "forenoonLecture" || act === "afternoonLecture") && a.role !== "upadhyaya") return null;
+  if (act === "rest" && (slot + a.id) % 3 !== 0) return null;
   if (act === "gate" && a.role !== "gatekeeper") return null;
   // debate goes in pairs of thesis and objection, so neighbours answer each other
   if (act === "debate") { const topic = Math.floor(a.id / 2 + slot / 4) % (pool.length / 2); return pool[2 * topic + (slot % 2)]; }

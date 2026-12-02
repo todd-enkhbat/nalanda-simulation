@@ -53,7 +53,7 @@ export function Hud() {
       {mode !== "plan" && !locked && (
         <button id="walk" className="walk">
           <b>Click to walk</b>
-          <span>WASD move · Shift run · Space jump · V first/third person · M map · I room notes · F fly (Space up, C/Q down) · E inspect · Esc cursor</span>
+          <span>WASD move · Shift run · Space jump · V first/third person · M map · I room notes · J folios found · F fly (Space up, C/Q down) · E inspect · Esc cursor</span>
         </button>
       )}
       {mode !== "plan" && locked && <div className="crosshair">+</div>}

@@ -68,6 +68,11 @@ const LEG = mergeGeometries([new THREE.CapsuleGeometry(0.05, 0.48, 3, 8).transla
 const LAP = new THREE.SphereGeometry(1, 16, 10).scale(0.36, 0.13, 0.27).translate(0, 0.11, 0.08); // crossed legs under the robe
 const CHAIR = new THREE.CylinderGeometry(0.2, 0.17, 0.18, 10).translate(0, 0.09, 0);
 const PULPIT = new THREE.BoxGeometry(1.4, 0.45, 1.2).translate(0, 0.225, 0);
+/** A palm-leaf manuscript open on the lap: leaves between two painted boards, string through the holes. */
+const BOOK = mergeGeometries([
+  new THREE.BoxGeometry(0.42, 0.03, 0.07).toNonIndexed(),
+  new THREE.BoxGeometry(0.44, 0.012, 0.075).translate(0, -0.021, 0).toNonIndexed(),
+])!;
 const POT = new THREE.LatheGeometry([[0, 0], [0.1, 0.01], [0.15, 0.1], [0.13, 0.19], [0.06, 0.24], [0.06, 0.29], [0.075, 0.3]].map(([r, y]) => new THREE.Vector2(r, y)), 12);
 
 /**
@@ -90,7 +95,7 @@ export function People() {
   const mode = useStore((s) => s.mode);
   const world = useMemo(() => buildWorld(buildStructures(), year), [Math.round(year / 5)]); // eslint-disable-line
   const n = world.agents.length;
-  const K = ["chair", "robe", "sash", "lap", "head", "eyes", "armL", "armR", "legL", "legR", "pot"] as const;
+  const K = ["chair", "robe", "sash", "lap", "head", "eyes", "armL", "armR", "legL", "legR", "pot", "book"] as const;
   type Part = (typeof K)[number];
   const refs = Object.fromEntries(K.map((k) => [k, useRef<THREE.InstancedMesh>(null!)])) as Record<Part, React.MutableRefObject<THREE.InstancedMesh>>; // eslint-disable-line
   const geos = useMemo(() => ({ robe: robeGeo(), sash: sashGeo(), head: headGeo() }), []);
@@ -100,6 +105,7 @@ export function People() {
     skin: new THREE.MeshStandardMaterial({ roughness: 0.55 }),
     seat: new THREE.MeshStandardMaterial({ color: "#7a3b22", roughness: 0.8 }),
     pot: new THREE.MeshStandardMaterial({ color: "#8a4a2a", roughness: 0.7 }),
+    book: new THREE.MeshStandardMaterial({ color: "#d3b273", roughness: 0.8 }),
   }), []);
   // per-agent behaviour state
   const st = useMemo(() => ({
@@ -119,6 +125,7 @@ export function People() {
       refs.pot.current.setColorAt(i, new THREE.Color("#ffffff"));
       refs.head.current.setColorAt(i, a.skin);
       refs.eyes.current.setColorAt(i, new THREE.Color("#ffffff"));
+      refs.book.current.setColorAt(i, new THREE.Color("#ffffff"));
       // the upper robe covers the left arm of a monk
       refs.armL.current.setColorAt(i, a.lay ? a.skin : sash);
       refs.armR.current.setColorAt(i, a.skin);
@@ -204,8 +211,13 @@ export function People() {
 
       LIVE.x[i] = s.pos.x; LIVE.y[i] = s.pos.y; LIVE.z[i] = s.pos.z; LIVE.heading[i] = heading; LIVE.headYaw[i] = st.headYaw[i];
       LIVE.greeting[i] = greeting ? 1 : 0; LIVE.talking[i] = talking ? 1 : 0;
+      // a palm-leaf book open on the lap while studying (rest hours) or attending a lecture
+      if (sit && (s.act === "rest" || s.act === "afternoonLecture" || s.act === "forenoonLecture") && a.role !== "upadhyaya" && !a.lay) {
+        const fx = Math.sin(heading), fz = Math.cos(heading);
+        refs.book.current.setMatrixAt(i, m.compose(v.set(s.pos.x + fx * 0.3 * h, s.pos.y + 0.36 * h, s.pos.z + fz * 0.3 * h), q.setFromAxisAngle(Y, heading), sc.set(1, 1, 1)));
+      } else refs.book.current.setMatrixAt(i, ZERO);
       if (LIVE.detailed.has(i)) {
-        for (const kk of K) if (kk !== "chair") refs[kk].current.setMatrixAt(i, ZERO);
+        for (const kk of K) if (kk !== "chair" && kk !== "book") refs[kk].current.setMatrixAt(i, ZERO);
         refs.chair.current.setMatrixAt(i, s.act === "meal" && sit ? m.compose(v.set(s.pos.x, s.pos.y, s.pos.z), q.setFromAxisAngle(Y, heading), sc.set(1, 1, 1)) : ZERO);
         continue;
       }
@@ -288,6 +300,7 @@ export function People() {
       <instancedMesh ref={refs.legL} args={[LEG, mats.skin, n]} {...common} />
       <instancedMesh ref={refs.legR} args={[LEG, mats.skin, n]} {...common} />
       <instancedMesh ref={refs.pot} args={[POT, mats.pot, n]} {...common} />
+      <instancedMesh ref={refs.book} args={[BOOK, mats.book, n]} {...common} />
     </group>
   );
 }
