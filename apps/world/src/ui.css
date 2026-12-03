@@ -1,0 +1,251 @@
+/* ───────────── Walk Nālandā — interface design system ─────────────
+   Lacquer and gold: every panel is a dark, warm lacquered surface (as the painted wooden covers that held
+   Pāla-period palm-leaf manuscripts), edged with a fine gold hairline, with ivory text set in EB Garamond for
+   reading and the system sans for small controls. Vermilion marks only what is chosen or primary.
+   One surface, one radius, one type scale, so the world stays the subject. */
+
+@font-face { font-family: "Siddham"; src: url("/fonts/NotoSansSiddham-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Garamond"; src: url("/fonts/EBGaramond.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Garamond"; src: url("/fonts/EBGaramond-Italic.ttf") format("truetype"); font-weight: 400 800; font-style: italic; font-display: swap; }
+
+:root {
+  --serif: "Garamond", "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --sans: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --surface: rgb(24 17 12 / 0.80);
+  --surface-strong: rgb(20 14 10 / 0.94);
+  --surface-raised: rgb(255 240 210 / 0.06);
+  --surface-hover: rgb(255 240 210 / 0.10);
+  --hair: rgb(214 176 106 / 0.26);
+  --hair-strong: rgb(214 176 106 / 0.5);
+  --text: #f3e9d6;
+  --text-2: #cdbd9c;
+  --text-3: #9d8c70;
+  --gold: #d8b06a;
+  --vermilion: #c64a2b;
+  --vermilion-hi: #dc6340;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 0 rgb(255 236 200 / 0.05) inset, 0 10px 30px rgb(0 0 0 / 0.38), 0 2px 6px rgb(0 0 0 / 0.25);
+  --blur: saturate(1.1) blur(14px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* type scale: size / line-height pairs by role */
+  --t-display: 600 1.75rem/1.12 var(--serif);
+  --t-title: 600 1.3rem/1.2 var(--serif);
+  --t-body: 400 1.02rem/1.55 var(--serif);
+  --t-ui: 500 0.8125rem/1.35 var(--sans);
+  --t-caption: 400 0.75rem/1.4 var(--sans);
+  --t-overline: 600 0.6875rem/1.3 var(--sans);
+}
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+:root, button, select, input { font-family: var(--serif); }
+
+/* the shared surface */
+.field-mast, .field-dock, .settings-pop, .field-sheet, .card, .roomleaf, .subtitle, .field-flight, .field-legend,
+.legend, .warning, .mapleaf, .plabel, .bubble, .label, .field-context, .meet-resident, .field-bearing, .resident-card,
+.survey-controls, .walk, .flying {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--hair) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  text-shadow: none !important;
+}
+.card::before, .card::after, .subtitle::before, .subtitle::after, .roomleaf::before, .roomleaf::after,
+.mapleaf::before, .mapleaf::after, .title::before, .title::after { content: none !important; }
+
+/* ── the masthead: name, date and hour ── */
+.field-mast { left: 20px !important; top: 18px !important; padding: 9px 16px 9px 18px !important; gap: 14px !important; border-left: 1px solid var(--hair) !important; }
+.field-mast h1 { font: 600 1.3rem/1 var(--serif) !important; letter-spacing: 0.01em; color: var(--text); }
+.field-mast .mast-date { font: var(--t-ui); color: var(--gold); background: none; border: 0; padding: 2px 0; cursor: pointer; pointer-events: auto;
+  border-bottom: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
+.field-mast span { font: var(--t-ui) !important; color: var(--text-2) !important; font-variant-numeric: tabular-nums; }
+
+/* ── the dock ── */
+.field-dock { padding: 5px !important; gap: 4px !important; border-radius: 999px !important; bottom: max(18px, env(safe-area-inset-bottom)) !important; }
+.field-dock button { font: var(--t-ui) !important; color: var(--text-2) !important; background: transparent !important; border: 0 !important;
+  border-radius: 999px !important; padding: 8px 15px !important; cursor: pointer; transition: background 160ms var(--ease), color 160ms var(--ease); }
+.field-dock button[aria-expanded="true"], .field-dock .dock-walk { color: var(--text) !important; background: var(--surface-raised) !important; }
+.field-dock .dock-walk { color: #fff6e6 !important; background: linear-gradient(180deg, var(--vermilion-hi), var(--vermilion)) !important; }
+.field-dock .dock-gear { display: grid; place-items: center; width: 36px; padding: 0 !important; }
+@media (hover: hover) {
+  .field-dock button:hover { color: var(--text) !important; background: var(--surface-hover) !important; }
+  .field-dock .dock-walk:hover { background: linear-gradient(180deg, #e7714c, var(--vermilion-hi)) !important; }
+}
+.field-dock button:focus-visible, .settings-pop :focus-visible, .card :focus-visible, .field-sheet :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ── settings pop-out ── */
+.settings-pop {
+  position: fixed; z-index: 30; right: max(20px, calc(50vw - 360px)); bottom: 74px;
+  width: min(380px, calc(100vw - 24px)); max-height: min(72vh, 680px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface-strong) !important; padding: 0 !important;
+  transform-origin: bottom right; animation: pop-in 180ms var(--ease);
+}
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .settings-pop { animation: none; } }
+.pop-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 10px 18px;
+  background: var(--surface-strong); border-bottom: 1px solid var(--hair); font: var(--t-title); z-index: 1; }
+.pop-body { padding: 4px 18px 16px; }
+.pop-body section { padding: 12px 0 14px; border-bottom: 1px solid rgb(214 176 106 / 0.12); }
+.pop-body h3, .field-sheet h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 8px;
+  font: var(--t-overline) !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold) !important; }
+.pop-body h3 output { font: var(--t-ui); letter-spacing: 0; text-transform: none; color: var(--text); font-variant-numeric: tabular-nums; }
+.pop-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.pop-row.wrap { flex-wrap: wrap; }
+.keys { padding-top: 12px; font: var(--t-caption); color: var(--text-2); }
+.keys summary { cursor: pointer; font: var(--t-ui); color: var(--text-2); list-style: none; }
+.keys summary::before { content: "＋ "; color: var(--gold); }
+.keys[open] summary::before { content: "－ "; }
+.keys dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 10px 0 0; }
+.keys dt { font: var(--t-overline); letter-spacing: 0.04em; color: var(--text); }
+.keys dd { margin: 0; }
+
+/* segmented choices and chips */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: rgb(0 0 0 / 0.28); border: 1px solid rgb(214 176 106 / 0.14); }
+.seg button, .chip, .icon-btn, .lang button {
+  font: var(--t-ui) !important; color: var(--text-2) !important; background: transparent !important; border: 0 !important;
+  padding: 6px 10px !important; border-radius: 7px !important; cursor: pointer; white-space: nowrap;
+  transition: background 140ms var(--ease), color 140ms var(--ease); box-shadow: none !important;
+}
+.seg button[aria-checked="true"], .chip[aria-pressed="true"], .lang button.on {
+  color: var(--text) !important; background: var(--surface-hover) !important; box-shadow: inset 0 0 0 1px var(--hair-strong) !important;
+}
+.chip { border: 1px solid var(--hair) !important; }
+.icon-btn { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0 !important; font-size: 1rem !important; }
+@media (hover: hover) { .seg button:hover, .chip:hover, .icon-btn:hover, .lang button:hover { color: var(--text) !important; background: var(--surface-hover) !important; } }
+.lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgb(0 0 0 / 0.28); }
+.lang button:last-child { font-family: "Siddham", serif !important; font-size: 0.95rem !important; }
+.vol { display: grid; gap: 4px; margin: 8px 0; font: var(--t-caption); color: var(--text-2); }
+
+/* sliders: a gold thread with a bead */
+.settings-pop input[type=range], .field-sheet input[type=range], .mixpanel input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; accent-color: var(--gold); }
+.settings-pop input[type=range]::-webkit-slider-runnable-track, .field-sheet input[type=range]::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--gold), rgb(214 176 106 / 0.35)); }
+.settings-pop input[type=range]::-webkit-slider-thumb, .field-sheet input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%;
+  background: #f6ead2; border: 0; box-shadow: 0 0 0 3px rgb(214 176 106 / 0.35), 0 1px 3px rgb(0 0 0 / 0.5); cursor: grab; }
+.settings-pop input[type=range]::-moz-range-thumb, .field-sheet input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #f6ead2; border: 0; }
+.settings-pop input[type=range]::-moz-range-track, .field-sheet input[type=range]::-moz-range-track { height: 2px; background: var(--gold); }
+
+/* ── side sheets: the student's journal and research ── */
+.field-sheet { background: var(--surface-strong) !important; top: 74px !important; right: 20px !important; bottom: 84px !important;
+  width: min(460px, calc(100vw - 40px)) !important; overflow-y: auto; overscroll-behavior: contain; padding: 0 22px 22px !important; }
+.field-sheet .sheet-head { position: sticky; top: 0; z-index: 1; margin: 0 -22px 6px; padding: 12px 14px 10px 22px; background: var(--surface-strong);
+  border-bottom: 1px solid var(--hair); color: var(--text-3); font: var(--t-overline); letter-spacing: 0.08em; text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: center; }
+.field-sheet .sheet-head button { background: transparent !important; color: var(--text-2) !important; border: 0 !important; font-size: 1.1rem !important; cursor: pointer; }
+.field-sheet h2 { font: var(--t-display) !important; color: var(--text) !important; margin: 14px 0 6px !important; text-wrap: balance; letter-spacing: -0.01em; }
+.field-sheet p, .field-sheet li { font: var(--t-body); color: var(--text-2); text-wrap: pretty; }
+.field-sheet a { color: var(--gold) !important; }
+.field-sheet .field-kicker { font: var(--t-overline) !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold) !important; }
+.field-sheet .field-muted, .field-sheet small { color: var(--text-3) !important; }
+.field-sheet button, .field-sheet select, .field-sheet input[readonly] {
+  font: var(--t-ui) !important; color: var(--text) !important; background: var(--surface-raised) !important;
+  border: 1px solid var(--hair) !important; border-radius: var(--radius-sm) !important; padding: 7px 12px !important;
+}
+.field-sheet .field-primary, .field-sheet button[aria-pressed="true"], .field-sheet button.on, .field-sheet button[aria-current="step"] {
+  background: linear-gradient(180deg, var(--vermilion-hi), var(--vermilion)) !important; color: #fff6e6 !important; border-color: transparent !important;
+}
+@media (hover: hover) { .field-sheet button:hover { background: var(--surface-hover) !important; } }
+
+/* ── the reading card: a folio that opens at the side, read top to bottom ── */
+.card {
+  position: fixed !important; z-index: 20; top: 74px !important; right: 20px !important; left: auto !important; bottom: 84px !important;
+  transform: none !important; width: min(440px, calc(100vw - 40px)) !important; height: auto !important; max-height: none !important;
+  overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: contain;
+  columns: auto !important; column-width: auto !important; column-rule: none !important;
+  padding: 18px 22px 22px !important; background: var(--surface-strong) !important;
+  font: var(--t-body) !important; animation: card-in 220ms var(--ease);
+}
+@keyframes card-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+.card h2 { font: var(--t-display) !important; color: var(--text) !important; margin: 2px 40px 8px 0 !important; text-wrap: balance; letter-spacing: -0.01em; }
+.card h3 { font: var(--t-overline) !important; letter-spacing: 0.1em !important; text-transform: uppercase; color: var(--gold) !important;
+  margin: 22px 0 10px !important; padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
+.card .sub, .card .note, .card .empty { font: italic 400 0.95rem/1.5 var(--serif) !important; color: var(--text-2) !important; }
+.card .close { position: absolute !important; float: none !important; top: 14px !important; right: 14px !important; width: 32px; height: 32px;
+  display: grid; place-items: center; padding: 0 !important; border-radius: 50% !important; color: var(--text-2) !important;
+  background: var(--surface-raised) !important; border: 1px solid var(--hair) !important; font: 1.1rem/1 var(--sans) !important; cursor: pointer; }
+.card .goto { font: var(--t-ui) !important; color: #fff6e6 !important; background: linear-gradient(180deg, var(--vermilion-hi), var(--vermilion)) !important;
+  border: 0 !important; border-radius: 999px !important; padding: 8px 16px !important; margin: 6px 0 12px !important; cursor: pointer;
+  box-shadow: 0 2px 8px rgb(198 74 43 / 0.35) !important; }
+.card .claim { padding: 12px 0 !important; border-top: 1px solid rgb(214 176 106 / 0.12) !important; }
+.card .claim:first-of-type { border-top: 0 !important; }
+.card .claim-head { gap: 8px !important; align-items: center !important; }
+.card .value { font: 500 1.02rem/1.5 var(--serif) !important; color: var(--text) !important; }
+.card .alts { color: #e0b98a !important; font: var(--t-caption); }
+.card .evidence { margin-top: 6px; font: var(--t-caption) !important; color: var(--text-2) !important; }
+.card .evidence summary { cursor: pointer; color: var(--text-2) !important; font: var(--t-caption) !important; }
+.card .evidence blockquote, .card blockquote.folio { margin: 8px 0 4px; padding: 2px 0 2px 12px; border-left: 2px solid var(--gold) !important;
+  color: var(--text) !important; font: italic 400 0.98rem/1.55 var(--serif) !important; }
+.card a, .card .linkish { color: var(--gold) !important; text-decoration: underline; text-decoration-color: var(--hair-strong);
+  text-underline-offset: 3px; text-decoration-thickness: from-font; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.badge { display: inline-flex; align-items: center; font: var(--t-overline) !important; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 8px !important; border-radius: 999px !important; color: #fffaf0 !important; text-shadow: none !important;
+  filter: saturate(0.7) brightness(0.88); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+.badge.used { background: transparent !important; color: var(--text-2) !important; box-shadow: inset 0 0 0 1px var(--hair-strong); filter: none; }
+.row-line { border-top: 1px solid rgb(214 176 106 / 0.12) !important; }
+
+/* ── small surfaces: room notes, speech, labels, flight ── */
+.roomleaf { left: 20px !important; top: 72px !important; width: min(480px, calc(100vw - 40px)) !important; padding: 12px 18px !important; font: var(--t-body) !important; }
+.roomleaf .where { font: var(--t-title); }
+.roomleaf .where span, .roomleaf small, .roomleaf em { color: var(--text-2) !important; }
+.roomleaf .now b, .roomleaf .finds b { color: var(--gold) !important; }
+.roomleaf .close { color: var(--text-2) !important; }
+.subtitle { bottom: 88px !important; padding: 8px 20px 10px !important; font: italic 400 1.05rem/1.45 var(--serif) !important; max-width: min(720px, 86vw); }
+.subtitle .who { display: block; font: var(--t-overline) !important; font-style: normal !important; letter-spacing: 0.1em; color: var(--gold) !important; margin-bottom: 2px; }
+.plabel { padding: 5px 12px !important; border-radius: 10px !important; font: var(--t-caption) !important; }
+.plabel b { font: 600 0.95rem/1.2 var(--serif) !important; color: var(--text) !important; }
+.plabel span { color: var(--text-2) !important; } .plabel em { color: var(--gold) !important; }
+.label { font: var(--t-ui) !important; padding: 3px 10px !important; border-radius: 999px !important; }
+.label.sel { background: linear-gradient(180deg, var(--vermilion-hi), var(--vermilion)) !important; color: #fff6e6 !important; border-color: transparent !important; }
+.bubble { font: italic 400 0.92rem/1.4 var(--serif) !important; padding: 6px 12px !important; }
+.bubble::after { border-top-color: rgb(24 17 12 / 0.8) !important; }
+.field-flight, .flying { font: var(--t-caption) !important; padding: 6px 12px !important; color: var(--text-2) !important; }
+.field-context, .meet-resident { font: var(--t-ui) !important; padding: 9px 14px !important; cursor: pointer; }
+.crosshair { color: #fff8ea; text-shadow: 0 0 4px #000; }
+
+/* map */
+.mapleaf { background: var(--surface-strong) !important; padding: 14px 18px 18px !important; border-radius: 16px !important; }
+.mapleaf canvas { border-radius: 8px; mix-blend-mode: normal !important; }
+.maphead { font: var(--t-title); color: var(--text); }
+.maphead span { font: var(--t-caption); color: var(--text-2); }
+.maphead .close { background: var(--surface-raised) !important; color: var(--text-2) !important; border: 1px solid var(--hair) !important; border-radius: 50% !important; width: 30px; height: 30px; cursor: pointer; }
+
+/* Siddham with IAST */
+.sa { display: inline-flex; flex-direction: column; line-height: 1.15; vertical-align: middle; }
+.sa .sid { font-family: "Siddham", serif; font-size: 1.12em; letter-spacing: 0.02em; }
+.sa .iast { font-size: 0.66em; opacity: 0.8; font-style: italic; }
+.sa.inline { display: inline; }
+
+/* narrow screens: sheets and the card rise from the bottom */
+@media (max-width: 720px) {
+  .card, .field-sheet { top: auto !important; left: 10px !important; right: 10px !important; width: auto !important; bottom: 74px !important; max-height: 62vh !important; }
+  .settings-pop { right: 10px; left: 10px; width: auto; }
+  .field-mast { left: 10px !important; top: 10px !important; }
+}
+
+/* segmented rows fill the pop-out's width */
+.pop-body .seg { display: flex; flex-wrap: wrap; width: 100%; }
+.pop-body .seg button { flex: 1 1 auto; text-align: center; }
+.pop-row .seg { flex: 1; width: auto; }
+
+/* the era timeline inside settings */
+.settings-pop .campus-year { font: var(--t-ui); color: var(--text-2); }
+.settings-pop .campus-year output, .settings-pop .campus-year strong, .settings-pop .campus-year b { font: var(--t-title) !important; color: var(--text) !important; }
+.settings-pop .time-limits { font: var(--t-caption); color: var(--text-3); }
+.settings-pop .era-choice { display: grid; gap: 6px; margin-top: 12px; font: var(--t-ui); color: var(--text-2); }
+.settings-pop select {
+  -webkit-appearance: none; appearance: none; width: 100%; font: var(--t-ui); color: var(--text); padding: 8px 32px 8px 10px;
+  border-radius: var(--radius-sm); border: 1px solid var(--hair); cursor: pointer;
+  background: var(--surface-raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d8b06a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+.settings-pop select option { color: #1a120c; }
+.settings-pop .era-record { margin-top: 12px; padding: 10px 0 2px 12px; border-left: 2px solid var(--gold); font: var(--t-body); color: var(--text-2); }
+.settings-pop .era-record p { margin: 6px 0; }
+.settings-pop .era-count { font: var(--t-caption) !important; color: var(--text-3) !important; }
+.settings-pop .campus-time button, .settings-pop .era-record ~ button, .settings-pop section > button:not(.chip):not(.icon-btn) {
+  font: var(--t-ui); color: var(--text); background: var(--surface-raised); border: 1px solid var(--hair); border-radius: var(--radius-sm);
+  padding: 7px 12px; cursor: pointer; margin-top: 8px;
+}
+.settings-pop summary { cursor: pointer; }
+.settings-pop a { color: var(--gold); }

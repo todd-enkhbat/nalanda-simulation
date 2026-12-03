@@ -41,6 +41,8 @@ export interface Structure {
   templePanels?: TemplePanels;
   usedClaims: string[];
   states: Record<"standing" | "ruin" | "mound", Mesh[]>;
+  /** Buddha images seated in the standing building's kit niches (scans placed by scene/NicheImages). */
+  images?: NicheImage[];
 }
 
 export interface TempleAccess {
@@ -167,9 +169,24 @@ const mat4 = (x: number, y: number, z: number, ry = 0, sx = 1, sy = 1, sz = 1) =
 
 /** Put one kit piece; `kind` overrides the piece's own surface (e.g. a brick-built version of a stucco form). */
 let pieceId = 0;
+/** An image in a niche, in the building's own frame: which scan, its finish, and where it sits. */
+export interface NicheImage { pose: "seated" | "standing"; finish: "stucco" | "stone"; m: THREE.Matrix4 }
+/** Niches put while a building is assembled, with the part list they went into (only the standing state's are shown). */
+let niches: { out: Part[]; image: NicheImage }[] = [];
 function put(out: Part[], piece: string, certainty: Certainty, m: THREE.Matrix4, kind?: Kind) {
   const group = ++pieceId; // the parts of one kit piece stand or fall together
   for (const p of kit.get(piece) ?? []) out.push({ kind: kind ?? p.kind, certainty, geo: p.geo.clone().applyMatrix4(m), group });
+  if (piece === "niche" || piece === "standing") {
+    // the image sits on the niche's sill against its back, scaled evenly (the niche itself may be stretched)
+    const t = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+    m.decompose(t, q, sc);
+    const standingImg = piece === "standing";
+    const u = Math.min(sc.x * (standingImg ? 1.0 : 0.9), sc.y) * (standingImg ? 1.72 : 1.12);
+    const sill = (standingImg ? 0.12 : 0.16) * sc.y;
+    const at = t.clone().add(new THREE.Vector3(0, sill, 0));
+    niches.push({ out, image: { pose: standingImg ? "standing" : "seated", finish: kind === "stone" ? "stone" : "stucco",
+      m: new THREE.Matrix4().compose(at, q, new THREE.Vector3().setScalar(u)) } });
+  }
 }
 
 /** Facing angle so the piece's +z points along the outward normal (nx, nz). */
@@ -1271,6 +1288,7 @@ let cache: Structure[] | undefined;
 export function buildStructures(): Structure[] {
   return (cache ??= db.layout.structures.map((s) => {
     const place = db.places.get(s.id);
+    niches = [];
     let g;
     if (s.id === "place:temple-3") g = buildTemple3();
     else if (s.id === "place:temple-12") g = shrineTemple(s.id, { platform: 30, height: 4.6, corner: true });
@@ -1294,6 +1312,8 @@ export function buildStructures(): Structure[] {
         .filter(([k]) => !id || k === id).map(([k, v]) => [k, overhangs(v.standing)]));
     }
     const unexcavated = s.id === "place:monastery-12";
+    const images = niches.filter((n) => n.out === g.standing).map((n) => n.image);
+    niches = [];
     return {
       id: s.id,
       name: place?.names?.en ?? s.id,
@@ -1307,6 +1327,7 @@ export function buildStructures(): Structure[] {
       templePanels: (g as {templePanels?: TemplePanels}).templePanels,
       usedClaims: g.used,
       states: { standing: mergeParts(g.standing), ruin: mergeParts(g.ruin), mound: mergeParts(g.mound) },
+      images,
     };
   }));
 }

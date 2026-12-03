@@ -40,6 +40,12 @@ precinct; SRTM records today's surface.
   MakeHuman bodies, dressed in robes and given props by `tools/blender/build_humans.py` →
   `apps/world/public/people/people.glb`.
 
+## Buddha images (museum scans, CC0)
+The images in the niches are 3D scans released CC0 by the [Cleveland Museum of Art Open Access](https://openaccess-api.clevelandart.org/), reduced for the web by `tools/blender/build_images.py` → `apps/world/public/sculpture/images.glb`:
+- seated: *Buddha Calling on Earth to Witness*, Northeastern India, Bihar, Tetravan, Pāla period, 800s, chloritic schist — accession 1935.146 ([object page](https://clevelandart.org/art/1935.146));
+- standing: *Standing Buddha*, India, Kashmir, c. 900, brass — accession 1966.30 ([object page](https://clevelandart.org/art/1966.30)).
+Neither comes from Nālandā itself. They stand in, by analogy, for the stucco and stone images recorded in its niches; in façade niches they are finished as lime stucco, keeping the scanned carving.
+
 ## Trees and garden vegetation
 
 Nearby broadleaf trees use Daniel Greenheck’s [EZ-Tree](https://github.com/dgreenheck/ez-tree) (MIT), with locally adjusted crown forms, branch habit and seasonal colours. The mango leaf card is an original drawing based on the narrow, oblong-lanceolate shape in [Kew’s botanical description](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A69913-1/general-information). Other leaf cards use illustrative library shapes. The wet-bank grass clumps and blue water-lily flower and leaf meshes are original procedural geometry. Banyan root columns connect sampled spreading branches to local ground heights. Planting density, exact beds and seasonal colour transitions are reconstructions. For the historical description of the groves, see `excerpt:beal-1911-life.11` and its dated landscape claim.
@@ -53,6 +59,7 @@ Nearby broadleaf trees use Daniel Greenheck’s [EZ-Tree](https://github.com/dgr
 The asset build retains source GLBs and texture plates in the project. It uses [glTF Transform](https://gltf-transform.dev/) and [meshoptimizer](https://github.com/zeux/meshoptimizer) to compress the delivery copy of the student and crowd rig and checks its animation, node, material and joint names after decoding. Production JPEG derivatives use [sharp](https://sharp.pixelplumbing.com/). [Recast Navigation](https://github.com/isaac-mason/recast-navigation-js) supplies the WebAssembly navigation pilot on the western bathing track.
 
 ## Animals and type
+- Interface type: **EB Garamond** (Georg Duffner and Octavio Pardo, SIL Open Font License 1.1; `apps/world/public/fonts/OFL-EBGaramond.txt`).
 - Cattle (retinted as zebu), dog, eagle (as black kite), horse: **Farm Animals** and **Animal Pack Vol. 2** by
   Quaternius, CC0 1.0 (OpenGameArt); converted by `tools/blender/build_animals.py`.
 - **Noto Sans Siddham**, © The Noto Project Authors, SIL Open Font License 1.1 (`apps/world/public/fonts`).

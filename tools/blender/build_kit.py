@@ -178,7 +178,7 @@ def pilaster():
 
 
 def niche():
-    """Image niche 1.5 m wide × 2.1 m high with pilasters, a trefoil-ish arch and a seated Buddha in stucco."""
+    """Image niche 1.5 m wide × 2.1 m high with pilasters and a trefoil-ish arch (the seated image is placed by the app)."""
     p = Piece("niche")
     W, H = 0.75, 2.1
     # frame: sill, pilasters, lintel band
@@ -195,14 +195,7 @@ def niche():
     p.box(-0.18, 0.18, -0.28, 0, 2.02, 2.16, "stucco")  # kirttimukha boss
     # recessed back panel
     p.box(-W + 0.16, W - 0.16, 0.0, 0.06, 0.16, 2.0, "stucco")
-    # seated Buddha (dhyana pose): lotus seat, crossed legs, torso, head with usnisa, halo
-    p.cyl(0.40, 0.46, 0.16, 0.34, y=-0.10, seg=20, kind="stucco")       # lotus pedestal
-    p.box(-0.40, 0.40, -0.30, 0.0, 0.34, 0.54, "stucco")                 # crossed legs
-    p.cyl(0.24, 0.20, 0.54, 1.02, y=-0.12, seg=12, kind="stucco")        # torso
-    p.box(-0.30, 0.30, -0.16, 0.0, 0.58, 0.86, "stucco")                 # arms/shoulders
-    p.dome(0.15, 1.00, y=-0.12, squash=1.9, kind="stucco")               # head
-    p.dome(0.07, 1.27, y=-0.12, squash=1.2, kind="stucco")               # usnisa
-    p.cyl(0.42, 0.42, 0.95, 0.99, y=0.02, seg=24, kind="stucco", rot=0)  # halo rim (flat ring seen as disc)
+    # the image itself is a museum scan placed in the app (scene/sculpture.ts), not modelled here
     return p.finish()
 
 
@@ -385,7 +378,7 @@ def votive_round():
 
 def niche_standing():
     """Tall image niche 1.5 m wide × 2.7 m (AR 1926-27 Pl. VII b): heavy pilasters with base and capital blocks,
-    deep recess with a trefoil head, standing Buddha on a lotus pedestal with an oval halo."""
+    deep recess with a trefoil head (the standing image is placed by the app)."""
     p = Piece("standing")
     W, H = 0.75, 2.7
     for sx in (-1, 1):
@@ -405,16 +398,7 @@ def niche_standing():
         p.box(-W + 0.26, -gap, -0.18, 0, z0, z1, "stucco")
     p.box(-W + 0.26, W - 0.26, 0.0, 0.12, 0.0, 2.42, "stucco")        # back of the recess (deep)
     p.box(-W + 0.26, W - 0.26, -0.24, 0.0, 0.0, 0.12, "stucco")       # sill
-    # standing figure: lotus pedestal, robe (tapering), torso, arms, head with usnisa, halo
-    p.cyl(0.24, 0.3, 0.12, 0.28, y=-0.06, seg=16, kind="stucco")
-    p.cyl(0.24, 0.17, 0.28, 1.15, y=-0.06, seg=14, kind="stucco")
-    p.cyl(0.17, 0.2, 1.15, 1.62, y=-0.06, seg=12, kind="stucco")
-    p.box(-0.26, -0.18, -0.14, 0.0, 1.05, 1.58, "stucco")
-    p.box(0.18, 0.26, -0.18, 0.0, 1.2, 1.58, "stucco")
-    p.box(0.12, 0.26, -0.26, -0.12, 1.18, 1.26, "stucco")              # forearm raised (abhaya)
-    p.dome(0.12, 1.66, y=-0.06, squash=1.9, kind="stucco")
-    p.dome(0.06, 1.86, y=-0.06, squash=1.2, kind="stucco")
-    p.cyl(0.33, 0.33, 1.55, 1.6, y=0.1, seg=20, kind="stucco")          # halo rim behind head
+    # the image itself is a museum scan placed in the app (scene/sculpture.ts), not modelled here
     return p.finish()
 
 

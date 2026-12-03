@@ -23,6 +23,7 @@ import { FolioCard } from "./ui/FolioCard";
 import { buildStructures } from "./generate/structures";
 import "./styles.css";
 import "./field.css";
+import "./ui.css";
 import { enterArchive, useArchive } from "./library/roomPlan";
 import { useVisit } from "./sim/visit";
 import { goStop } from "./ui/StudentDay";
@@ -55,10 +56,11 @@ function App() {
         <EffectComposer multisampling={0}>
           {quality !== "low" ? <N8AO aoRadius={0.85} intensity={1.05} distanceFalloff={1} quality={quality === "high" ? "medium" : "performance"} halfRes={quality !== "high"} /> : <></>}
           <AtmosPass />
-          <Bloom intensity={0.25} luminanceThreshold={1.6} luminanceSmoothing={0.4} mipmapBlur />
-          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-          <HueSaturation saturation={0.025} />
-          <BrightnessContrast contrast={0.025} />
+          <Bloom intensity={0.3} luminanceThreshold={1.3} luminanceSmoothing={0.5} mipmapBlur />
+          {/* Khronos PBR Neutral keeps brick, skin and robes at their own colour (ACES pushes them toward yellow) */}
+          <ToneMapping mode={ToneMappingMode.NEUTRAL} />
+          <HueSaturation saturation={0.06} />
+          <BrightnessContrast brightness={-0.02} contrast={0.1} />
           <Vignette offset={0.3} darkness={0.22} />
           <SMAA />
         </EffectComposer>

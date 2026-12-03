@@ -18,6 +18,7 @@ import { weatherAt } from "../sim/weather";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Distant } from "./Distant";
 import { TempleReliefs, templeSurfaces } from "./TempleReliefs";
+import { NicheImages } from "./NicheImages";
 import { Chatter } from "./Chatter";
 import { Crowd } from "./Crowd";
 import { Avatar } from "./Avatar";
@@ -135,6 +136,7 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
           userData={{ entityId: s.id, certainty: m.certainty }}
         />
       ))}
+      {s.images && state === "standing" && <NicheImages images={s.images} evidence={mode === "evidence" ? mats.evidence.get("analogy") : undefined} />}
       {s.templePanels && state === "standing" && <TempleReliefs panels={s.templePanels} materials={surfaces}
         evidence={mode === "evidence" ? mats.evidence.get("inferred") : undefined}/>}
       {mode === "plan" && (
@@ -205,6 +207,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
   const turbidity = 2 + 5 * w.haze + 3 * w.cloud;
   const target = useRef<THREE.Object3D>(new THREE.Object3D());
   const sunLight = useRef<THREE.DirectionalLight>(null!);
+  const quality = useStore((st) => st.quality);
   // the analytic sky stays faintly grey after dusk; dim it toward a true night sky (stars and the Milky Way show)
   const skyRef = useRef<THREE.Mesh>(null!);
   const skyDim = useRef({ value: 1 });
@@ -280,13 +283,13 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
         target={target.current}
         intensity={2.4 * sunUp * Math.max(0.12, sunDim)}
         color={sunTint}
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={quality === "high" ? [4096, 4096] : [2048, 2048]}
         shadow-bias={-0.000055}
         shadow-normalBias={0.018}
-        shadow-camera-left={-48}
-        shadow-camera-right={48}
-        shadow-camera-top={48}
-        shadow-camera-bottom={-48}
+        shadow-camera-left={quality === "high" ? -70 : -48}
+        shadow-camera-right={quality === "high" ? 70 : 48}
+        shadow-camera-top={quality === "high" ? 70 : 48}
+        shadow-camera-bottom={quality === "high" ? -70 : -48}
         shadow-camera-near={1}
         shadow-camera-far={1400}
       />

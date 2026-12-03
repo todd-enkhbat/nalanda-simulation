@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import { devotionalPanel, distantSculpture, type PanelPose, type TemplePanels } from "../generate/templeFabric";
+import { devotionalPanel, type PanelPose, type TemplePanels } from "../generate/templeFabric";
+import { imageGeometry, imageMaterial, type ImagePose } from "./sculpture";
 import { addGrime, addWeathering, photo } from "./textures";
 import type { Kind } from "../generate/structures";
 
@@ -55,10 +56,15 @@ export function TempleReliefs({panels,materials,evidence}:{
     shaded.vertexColors=true;
     for(const pose of Object.keys(panels) as PanelPose[]) {
       const panel=devotionalPanel(pose), transforms=panels[pose];
-      for(const [kind,geometry] of [["earth",panel.clay],["brick",panel.frame],["stucco",panel.sculpture]] as const) {
-        const surface=evidence??(kind==="stucco"?shaded:materials.get(kind)!);
+      // the image in each panel is a museum scan of a real Buddha (scene/sculpture.ts), seated on the panel's
+      // lotus ledge against its clay backing, finished in lime stucco as Site 3's images were
+      const scanPose:ImagePose=pose==="standing"?"standing":"seated";
+      const fit=new THREE.Matrix4().compose(new THREE.Vector3(0,.154,.03),new THREE.Quaternion(),new THREE.Vector3().setScalar(scanPose==="standing"?1.04:.98));
+      const scan={near:imageGeometry(scanPose,"near").clone().applyMatrix4(fit),far:imageGeometry(scanPose,"far").clone().applyMatrix4(fit)};
+      for(const [kind,geometry] of [["earth",panel.clay],["brick",panel.frame],["stucco",scan.near]] as const) {
+        const surface=evidence??(kind==="stucco"?imageMaterial(scanPose,"stucco"):materials.get(kind)!);
         for(const group of [near,distant]) {
-          const geo=group===distant&&kind==="stucco"?distantSculpture(pose):geometry;
+          const geo=group===distant&&kind==="stucco"?scan.far:geometry;
           const instances=new THREE.InstancedMesh(geo,surface,transforms.length);
           transforms.forEach((m,i)=>instances.setMatrixAt(i,m));
           instances.instanceMatrix.needsUpdate=true; instances.computeBoundingSphere();

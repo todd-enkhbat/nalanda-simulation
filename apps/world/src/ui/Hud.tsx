@@ -1,5 +1,5 @@
 import { useStore, WALKING_CLOCK, type Mode } from "../store";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useVisit, type Panel } from "../sim/visit";
 import { StudentDay, goStop } from "./StudentDay";
 import { WalkingBearing } from "./WalkingBearing";
@@ -15,68 +15,90 @@ const fmtHour = (h: number) => `${String(Math.floor(h)).padStart(2, "0")}:${Stri
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const month = (d: number) => MONTHS[Math.min(11, Math.floor(((d - 1) / 365) * 12))];
 
-function Settings() {
-  const { hour, dayOfYear, mode, setYear, setHour, setDay, setMode, playing, setPlaying, speed, setSpeed } = useStore();
-  useStore((s) => s.view); useStore((s) => s.map); useStore((s) => s.quality); useStore((s) => s.lang);
-  const modes: [Mode, string][] = [
-    ["reconstruction", "Reconstruction"],
-    ["evidence", "Evidence"],
-    ["plan", "Plan"],
-  ];
-  return <>
-      <div className="field-settings">
-        <CampusTimeline change={setYear} />
-        <div className="row small">
-          <button className="play" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause time" : "Play time"}>{playing ? "❚❚" : "▶"}</button>
-          <select className="speed" value={speed} onChange={(e) => setSpeed(+e.target.value)} aria-label="Time speed">
-            <option value={WALKING_CLOCK}>Real time · walking pace</option>
-            <option value={1}>1 min/s</option>
-            <option value={5}>5 min/s</option>
-            <option value={20}>20 min/s</option>
-            <option value={60}>1 h/s</option>
-          </select>
-          <label><T en="Time" inline /> {fmtHour(hour)}</label>
-          <input aria-label="Time of day" type="range" min={0} max={23.95} step={0.05} value={hour} onChange={(e) => setHour(+e.target.value)} />
-          <label><T en="Season" inline /> {month(dayOfYear)}</label>
-          <input aria-label="Day of year" type="range" min={1} max={365} step={1} value={dayOfYear} onChange={(e) => setDay(+e.target.value)} />
-          <select className="speed" value={useStore.getState().weather} onChange={(e) => useStore.getState().setWeather(e.target.value as WeatherKind)} aria-label="Weather">
-            <option value="auto">Weather: {weatherAt(dayOfYear, hour).label}</option>
-            <option value="clear">Clear</option>
-            <option value="mist">Morning mist</option>
-            <option value="overcast">Overcast</option>
-            <option value="rain">Monsoon rain</option>
-            <option value="storm">Storm</option>
-          </select>
-          <div className="modes">
-            <LangToggle />
-            <button className={useStore.getState().view === "third" ? "on" : ""} title="V" onClick={() => useStore.setState({ view: useStore.getState().view === "first" ? "third" : "first" })}><T en={useStore.getState().view === "third" ? "Third person" : "First person"} inline /></button>
-            <button className={useStore.getState().map ? "on" : ""} title="M" onClick={() => {useVisit.setState({panel:null});useStore.setState({map:true});}}><T en="Map" inline /></button>
-            <select className="speed" value={useStore.getState().quality} onChange={(e) => useStore.setState({ quality: e.target.value as any })} aria-label="Graphics quality">
-              <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
-            </select>
-            <button className={useStore.getState().sound ? "on" : ""} onClick={() => { const s = !useStore.getState().sound; useStore.getState().setSound(s); s ? startAudio() : stopAudio(); }}><T en="Sound" inline /></button>
-            <details className="mixer">
-              <summary title="Volume">♪</summary>
-              <div className="mixpanel">
-                {([["master", "All"], ["music", "Chant & music"], ["nature", "Nature"], ["signals", "Drums, conch, bells"]] as const).map(([k, l]) => (
-                  <label key={k}>{l}<input type="range" min={0} max={1} step={0.01} defaultValue={volumes()[k]} onChange={(e) => setVolume(k, +e.target.value)} /></label>
-                ))}
-              </div>
-            </details>
-            <button className={useStore.getState().labels ? "on" : ""} onClick={() => useStore.getState().setLabels(!useStore.getState().labels)}><T en="Labels" inline /></button>
-            <button className={useStore.getState().guide ? "on" : ""} onClick={() => {useVisit.setState({panel:null});useStore.getState().setGuide(true);}}><T en="Guide" inline /></button>
-            {modes.map(([m, l]) => (
-              <button key={m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>
-                <T en={l} inline />
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-<p className="field-muted">WASD moves · arrow keys turn · Shift runs · Space jumps · F flies · V changes perspective · M opens the map · I opens room notes · J opens collected folios · E inspects.</p></>;
+/** A row of mutually exclusive choices (a segmented control) instead of a native dropdown. */
+function Choice<T extends string | number>({ label, value, options, set }: { label: string; value: T; options: [T, string][]; set: (v: T) => void }) {
+  return <div className="seg" role="radiogroup" aria-label={label}>
+    {options.map(([v, l]) => <button key={String(v)} role="radio" aria-checked={v === value} onClick={() => set(v)}>{l}</button>)}
+  </div>;
 }
 
-const titles = { day: "Student’s journal", research: "Research", settings: "Controls" };
+/** World settings, in a pop-out that stays closed until asked for: era, time, weather, view, graphics, sound. */
+function Settings() {
+  const { hour, dayOfYear, mode, setYear, setHour, setDay, setMode, playing, setPlaying, speed, setSpeed } = useStore();
+  const view = useStore((s) => s.view), quality = useStore((s) => s.quality), sound = useStore((s) => s.sound);
+  const weather = useStore((s) => s.weather), labels = useStore((s) => s.labels);
+  useStore((s) => s.lang);
+  return <div className="pop-body">
+    <section>
+      <h3>Era</h3>
+      <CampusTimeline change={setYear} />
+    </section>
+    <section>
+      <h3>Time of day <output>{fmtHour(hour)}</output></h3>
+      <input aria-label="Time of day" type="range" min={0} max={23.95} step={0.05} value={hour} onChange={(e) => setHour(+e.target.value)} />
+      <div className="pop-row">
+        <button className="icon-btn" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause time" : "Let time pass"}>{playing ? "❚❚" : "▶"}</button>
+        <Choice label="Time passing per second" value={speed} set={setSpeed}
+          options={[[WALKING_CLOCK, "Real time"], [1, "1 min"], [5, "5 min"], [20, "20 min"], [60, "1 hour"]]} />
+      </div>
+      <h3>Season <output>{month(dayOfYear)}</output></h3>
+      <input aria-label="Day of year" type="range" min={1} max={365} step={1} value={dayOfYear} onChange={(e) => setDay(+e.target.value)} />
+      <h3>Weather <output>{weather === "auto" ? weatherAt(dayOfYear, hour).label : ""}</output></h3>
+      <Choice label="Weather" value={weather} set={(w) => useStore.getState().setWeather(w as WeatherKind)}
+        options={[["auto", "As the season"], ["clear", "Clear"], ["mist", "Mist"], ["overcast", "Overcast"], ["rain", "Rain"], ["storm", "Storm"]]} />
+    </section>
+    <section>
+      <h3>View</h3>
+      <Choice label="What the buildings show" value={mode} set={setMode}
+        options={[["reconstruction", "Reconstruction"], ["evidence", "Evidence"], ["plan", "Plan"]] as [Mode, string][]} />
+      <div className="pop-row wrap">
+        <Choice label="Camera" value={view} set={(v) => useStore.setState({ view: v })} options={[["first", "First person"], ["third", "Third person"]]} />
+        <button className="chip" aria-pressed={labels} onClick={() => useStore.getState().setLabels(!labels)}>Labels</button>
+        <button className="chip" onClick={() => { useVisit.setState({ panel: null }); useStore.setState({ map: true }); }}>Map</button>
+        <button className="chip" onClick={() => { useVisit.setState({ panel: null }); useStore.getState().setGuide(true); }}>Guide</button>
+      </div>
+      <h3>Language</h3>
+      <LangToggle />
+    </section>
+    <section>
+      <h3>Graphics</h3>
+      <Choice label="Graphics quality" value={quality} set={(q) => useStore.setState({ quality: q as never })} options={[["low", "Light"], ["medium", "Balanced"], ["high", "Finest"]]} />
+      <h3>Sound <button className="chip" aria-pressed={sound} onClick={() => { const s = !sound; useStore.getState().setSound(s); s ? startAudio() : stopAudio(); }}>{sound ? "On" : "Off"}</button></h3>
+      {sound && ([["master", "All"], ["music", "Chant & music"], ["nature", "Nature"], ["signals", "Drums, conch, bells"]] as const).map(([k, l]) => (
+        <label key={k} className="vol">{l}<input type="range" min={0} max={1} step={0.01} defaultValue={volumes()[k]} onChange={(e) => setVolume(k, +e.target.value)} /></label>
+      ))}
+    </section>
+    <details className="keys">
+      <summary>Keyboard and mouse</summary>
+      <dl>
+        <dt>Drag</dt><dd>look around</dd><dt>Click</dt><dd>read about a person or building</dd>
+        <dt>W A S D</dt><dd>walk</dd><dt>← →</dt><dd>turn</dd><dt>Shift</dt><dd>run</dd><dt>Space</dt><dd>jump</dd>
+        <dt>F</dt><dd>fly (Space up, C down)</dd><dt>V</dt><dd>first / third person</dd><dt>M</dt><dd>map</dd>
+        <dt>I</dt><dd>room notes</dd><dt>J</dt><dd>folios found</dd>
+      </dl>
+    </details>
+  </div>;
+}
+
+/** The settings pop-out above the dock: closes on Escape, on a click outside it, or from its own button. */
+function SettingsPop({ close }: { close: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); close(); } };
+    const click = (e: PointerEvent) => { const t = e.target as Node; if (ref.current && !ref.current.contains(t) && !(t as HTMLElement).closest?.(".dock-gear")) close(); };
+    window.addEventListener("keydown", key);
+    window.addEventListener("pointerdown", click);
+    return () => { window.removeEventListener("keydown", key); window.removeEventListener("pointerdown", click); };
+  }, [close]);
+  return <div ref={ref} tabIndex={-1} className="settings-pop" role="dialog" aria-label="Settings" id="settings-pop">
+    <div className="pop-head"><span>Settings</span><button className="icon-btn" aria-label="Close settings" onClick={close}>×</button></div>
+    <Settings />
+  </div>;
+}
+
+const titles: Record<Exclude<Panel, null>, string> = { day: "Student’s journal", research: "Research", settings: "Settings" };
+const DOCK = ["day", "research"] as const;
 function TouchWalk() {
   const move = (forward:number, side:number) => window.dispatchEvent(new CustomEvent("nalanda:walk",{detail:{forward,side}}));
   return <div className="touch-walk" aria-label="Walking controls">{([["↑",1,0,"forward"],["←",0,-1,"left"],["↓",-1,0,"backward"],["→",0,1,"right"]] as const).map(([icon,f,s,label]) =>
@@ -90,6 +112,7 @@ export function Hud() {
   const mode = useStore(s => s.mode), locked = useStore(s => s.locked), flying = useStore(s => s.flying);
   const other = useStore(s => !!(s.map || s.selected || s.artifact || s.guide || s.journal || s.folio || s.person !== null));
   const trigger = useRef<HTMLButtonElement | null>(null);
+  const [settings, setSettings] = useState(false);
   const heading = useRef<HTMLDivElement>(null);
   function close() {
     useVisit.setState({panel:null,treeInspection:null});
@@ -119,8 +142,13 @@ export function Hud() {
     {survey && <SurveyControls/>}
     <nav hidden={survey} className="field-dock" aria-label="World navigation">
       <button id="walk" hidden={locked || mode === "plan" || !!panel} className="dock-walk" onClick={() => {if(useStore.getState().sound)startAudio();}}>Walk freely</button>
-      {(Object.keys(titles) as (keyof typeof titles)[]).map(key => <button key={key} aria-expanded={key === panel} aria-controls="field-workspace" onClick={e => open(key,e.currentTarget)}>{titles[key]}</button>)}
+      {DOCK.map(key => <button key={key} aria-expanded={key === panel} aria-controls="field-workspace" onClick={e => open(key,e.currentTarget)}>{titles[key]}</button>)}
+      <button className="dock-gear" aria-label="Settings" aria-expanded={settings} aria-controls="settings-pop" title="Settings"
+        onClick={() => { if (document.pointerLockElement) document.exitPointerLock(); setSettings(!settings); }}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
+      </button>
     </nav>
+    {settings && !survey && <SettingsPop close={() => setSettings(false)} />}
     {!survey && !panel && !other && mode !== "plan" && <TouchWalk/>}
     {!survey && !panel && !other && mode !== "plan" && <div className="field-context-actions">
       <MeetResident/>
@@ -131,7 +159,7 @@ export function Hud() {
     </div>}
     {panel && <aside id="field-workspace" className="field-sheet" aria-label={titles[panel]}>
       <div className="sheet-head" tabIndex={-1} ref={heading}><span>Nālandā Mahāvihāra</span><button aria-label="Close workspace" onClick={close}>×</button></div>
-      {panel === "day" ? <StudentDay/> : panel === "research" ? <FieldResearch/> : <><div className="field-kicker">World settings</div><h2>Controls</h2><Settings/></>}
+      {panel === "day" ? <StudentDay/> : <FieldResearch/>}
     </aside>}
   </>;
 }
