@@ -1,0 +1,21 @@
+{
+  "id": "source:cma-1982-132",
+  "type": "dataset",
+  "citation": {
+    "title": "Miniature Votive Stupa",
+    "authors": [
+      "Cleveland Museum of Art"
+    ],
+    "year": "collection record",
+    "url": "https://www.clevelandart.org/art/1982.132"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "cc0",
+    "allowed": "full-text"
+  },
+  "access": {
+    "online": "https://www.clevelandart.org/art/1982.132",
+    "status": "extracted"
+  }
+}

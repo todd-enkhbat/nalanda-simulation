@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-5.annexe-location.asi-ar-1930-34",
+  "subject": "place:monastery-5",
+  "property": "annexeLocation",
+  "value": "The ASI campus survey places Site 5 beside the east range of Site 4.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.plate-lxxi",
+    "excerpt:asi-ar-1928-29.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

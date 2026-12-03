@@ -34,6 +34,7 @@ export const db = {
       x: number;
       z: number;
       rot: number;
+      surveyRing?: [number,number][];
       fallbackSize?: [number, number];
       footprint?: { osm: string; length: number; width: number };
       identification: { certainty: string; reasoning: string };

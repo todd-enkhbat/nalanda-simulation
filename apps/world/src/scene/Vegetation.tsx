@@ -1,3 +1,5 @@
+import { marginPoint } from "./mapOutlines";
+import { pondRing } from "./terrain";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -178,16 +180,11 @@ function scatter(structures: Structure[], lines: ReturnType<typeof buildPaths>, 
   }
   // palmyras along the tank embankments; big trees at the tank corners
   for (const pd of PONDS.slice(0, 2)) {
-    const ring = [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].map(([sx, sz]) => [pd.x + sx * (pd.w / 2 + 11), pd.z + sz * (pd.d / 2 + 11)]);
-    for (let e = 0; e < 4; e++) {
-      const [ax, az] = ring[e], [bx, bz] = ring[e + 1], L = Math.hypot(bx - ax, bz - az);
-      for (let d = 6; d < L - 6; d += 9 + r() * 10) {
-        if (r() < 0.25) continue;
-        const x = ax + ((bx - ax) * d) / L + (r() - 0.5) * 2, z = az + ((bz - az) * d) / L + (r() - 0.5) * 2;
-        if (ok(x, z)) out.push({ x, z, s: 0.85 + r() * 0.35, r: r() * 6.28, kind: 3 });
-      }
-      const [x, z] = ring[e];
-      if (ok(x + 4, z + 4)) out.push({ x: x + 4, z: z + 4, s: 1.1 + r() * 0.4, r: r() * 6.28, kind: r() < 0.5 ? 2 : 1 });
+    const ring = pondRing(pd);
+    const perimeter = ring.reduce((n,[x,z],i) => n+Math.hypot(x-ring[(i+1)%ring.length][0],z-ring[(i+1)%ring.length][1]),0);
+    for (let d=6;d<perimeter;d+=10+r()*12) {
+      const [x,z]=marginPoint(ring,d/perimeter,8+r()*5);
+      if(ok(x,z)) out.push({x,z,s:0.85+r()*0.35,r:r()*6.28,kind:r()<0.8?3:2});
     }
   }
   // Uneven stands and gaps on the shores across the water from the student landing.
@@ -301,9 +298,7 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
     const rb = rng(88);
     const bamboo: Spot[] = [];
     for (const pd of PONDS.slice(0, 2)) for (let k = 0; k < 14; k++) {
-      const side = Math.floor(rb() * 4), u = rb() - 0.5;
-      const x = pd.x + (side < 2 ? u * pd.w : (side === 2 ? -1 : 1) * (pd.w / 2 + 7 + rb() * 6));
-      const z = pd.z + (side >= 2 ? u * pd.d : (side === 0 ? -1 : 1) * (pd.d / 2 + 7 + rb() * 6));
+      const [x,z]=marginPoint(pondRing(pd),rb(),7+rb()*6);
       if (!pondAt(x, z) && !insideFootprint(plantedClearance, x, z) && pathEdge(lines, x, z) > 2.8) bamboo.push({ x, z, s: 0.8 + rb() * 0.5, r: rb() * 6.28 });
     }
     return { bam, bamboo, kinds, groups, p, palms, shrub: shrub(9), shrubs };

@@ -31,9 +31,9 @@ export function CoverageMap({ structures, year, dating, selected, choose }: {
   const shapes = useMemo(() => structures.map(s => {
     const item = db.layout.structures.find(l => l.id === s.id)!;
     const mapped = db.footprints.find(f => f.osm === item.footprint?.osm);
-    const points = mapped?.points ?? modelOutline(s);
+    const points = item.surveyRing ?? mapped?.points ?? modelOutline(s);
     const short = s.id.replace("place:monastery-","M").replace("place:temple-","T").toUpperCase();
-    return { s, mapped, points: points.map(([x,z]) => `${z},${x}`).join(" "), short, certainty: item.identification.certainty };
+    return { s, mapped: Boolean(item.surveyRing || mapped), points: points.map(([x,z]) => `${z},${x}`).join(" "), short, certainty: item.identification.certainty };
   }), [structures]);
   const active = shapes.filter(({s}) => stateAt(s,year,dating).state !== "absent");
   const mapped = active.filter(p => p.mapped);
@@ -68,7 +68,7 @@ export function CoverageMap({ structures, year, dating, selected, choose }: {
         {mapped.length > 0 && <span><i/> {mapped.length} mapped footprints · {identification(mapped)} identification</span>}
         {working.length > 0 && <span><i className="working"/> {working.length} working envelopes · {identification(working)} identification</span>}
       </figcaption>
-      <p>Labels identify monasteries (M) and temples (T). Select a footprint to inspect its identification and sources. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></p>
+      <p>Labels identify monasteries (M) and temples (T). Select a footprint to inspect its identification and sources. {String(db.claimsById.get("claim:monastery-5.annexe-location.asi-ar-1930-34")!.value)} <a href="https://ignca.gov.in/Asi_data/21780.pdf#page=192" target="_blank" rel="noreferrer">Survey plate LXXI ↗</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></p>
     </figure>
   );
 }

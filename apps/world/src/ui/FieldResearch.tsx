@@ -1,3 +1,4 @@
+import { MuseumStudies } from "./MuseumStudies";
 import { FieldNotebook } from "./FieldNotebook";
 import { StudyCatalogue } from "./StudyCatalogue";
 import { useMemo, useState } from "react";
@@ -77,6 +78,7 @@ export function FieldResearch() {
       <h2>Read the landscape</h2>
       <DeclineInquiry />
       <FieldNotebook />
+      <MuseumStudies />
       <section className="field-article">
         <h3>A place through time</h3>
         <CampusTimeline change={y => pin ? compare(y) : setYear(y)} />

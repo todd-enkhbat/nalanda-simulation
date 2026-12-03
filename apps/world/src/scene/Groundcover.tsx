@@ -1,3 +1,5 @@
+import { marginPoint } from "./mapOutlines";
+import { pondRing } from "./terrain";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -127,7 +129,7 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
     for (let n = 0, tries = 0; n < 90 && tries < 9000; tries++) {
       const pd = PONDS[Math.floor(r() * 2)];
       let x: number, z: number;
-      if (r() < 0.55) { const side = Math.floor(r() * 4), u = r() - 0.5; x = pd.x + (side < 2 ? u * pd.w : (side === 2 ? -1 : 1) * (pd.w / 2 + 5 + r() * 12)); z = pd.z + (side >= 2 ? u * pd.d : (side === 0 ? -1 : 1) * (pd.d / 2 + 5 + r() * 12)); }
+      if (r() < 0.55) [x,z]=marginPoint(pondRing(pd),r(),5+r()*12);
       else { x = X0 + r() * (X1 - X0); z = Z0 + r() * (Z1 - Z0); const pe = pathEdge(lines, x, z); if (!(pe > 3 && pe < 12) && r() < 0.8) continue; }
       if (!free(x, z, 3) || insideFootprint(fpNear, x, z)) continue;
       palash[n % 2].push({ x, z, s: 0.8 + r() * 0.5, r: r() * 6.28 });

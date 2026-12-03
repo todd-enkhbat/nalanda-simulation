@@ -33,6 +33,7 @@ export interface Agent {
   age: number;
   /** Companion in a staged cohort, indexed in this same world. */
   companion?: number;
+  galleryHome?: Structure;
   segs: Seg[];
 }
 
@@ -114,7 +115,7 @@ export function exitPath(s: Structure, ringPt: THREE.Vector2) {
 export interface Place { id: string; front: THREE.Vector2; s: Structure }
 
 /** Outdoor route between two world points: out along the spur to the avenue, along it, and in by the other spur. */
-function outdoor(av: [number, number][], a: THREE.Vector2, b: THREE.Vector2) {
+function avenueRoute(av: [number, number][], a: THREE.Vector2, b: THREE.Vector2) {
   const pa = project(av, a.x, a.y), pb = project(av, b.x, b.y);
   const pts = [a];
   if (pa.d > 1) pts.push(new THREE.Vector2(pa.x, pa.z));
@@ -160,6 +161,15 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
   MONS = standing.filter((s) => s.plan);
   const paths = buildPaths(structures, year, dating);
   const av = paths.find(p => p.kind === "avenue")?.pts ?? [];
+  const spurs=paths.filter(p=>p.kind==="spur" && p.pts.length>2);
+  const access=(v:THREE.Vector2)=>{
+    const line=spurs.find(p=>Math.hypot(p.pts[0][0]-v.x,p.pts[0][1]-v.y)<0.1);
+    return line ? line.pts.map(([x,z])=>new THREE.Vector2(x,z)) : [v];
+  };
+  function outdoor(line:[number,number][],a:THREE.Vector2,b:THREE.Vector2) {
+    const from=access(a), to=access(b);
+    return [...from.slice(0,-1),...avenueRoute(line,from.at(-1)!,to.at(-1)!),...to.slice(0,-1).reverse()];
+  }
   const places = new Map<string, Place>();
   for (const s of standing) places.set(s.id, { id: s.id, front: frontOf(s), s });
   const temple3 = places.get("place:temple-3");
@@ -579,6 +589,41 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
       });
     }
   }
+  // Staged residents share the existing stair and floor datum. Only occupied, standing
+  // monasteries with a modelled upper storey can host them.
+  for (const m of MONS) {
+    const plan=m.plan!, stair=plan.galleryStair, top=plan.floors[1];
+    if (top===undefined || stair.centre===undefined) continue;
+    const point=(x:number,z:number,y:number)=>{
+      const w=toWorld(m,x,z);
+      return new THREE.Vector3(w.x,y,w.y);
+    };
+    const x=stair.centre;
+    const doors=plan.doors.filter(d=>d.nz < -0.9).sort((a,b)=>a.x-b.x);
+    if (!doors.length) continue;
+    for (const k of [0,1]) {
+      const door=doors[Math.floor((k+1)*doors.length/3)];
+      const base=point(x,stair.north-0.75-k*0.65,plan.L0);
+      const landing=point(x,plan.ring.z,top);
+      const desk=point(door.x,plan.ring.z,top);
+      const room=point(door.x,door.z-door.nz*1.25,top);
+      const up=[base,point(x,stair.north,plan.L0),point(x,stair.south,top),landing,desk];
+      const down=[...up].reverse();
+      const hour=5.7+k*0.35;
+      const homeRoute=[desk,room], outside=[...homeRoute].reverse();
+      agents.push({
+        id:agents.length,role:k?"novice":"bhiksu",home:m.id,galleryHome:m,lay:false,age:k?0.15:0.51,
+        height:k?0.94:1,speed:0.86+0.09*k,robe:ROBES[(agents.length+k)%ROBES.length],skin:SKINS[(agents.length+k)%SKINS.length],
+        segs:[
+          {from:0,to:hour,act:"sleep",route:[room],pose:"hidden"},
+          {from:hour,to:8.4+k*0.4,act:"walkingExercise",route:[...outside,...down.slice(1)],pose:"stand"},
+          {from:8.4+k*0.4,to:12.1,act:"copying",route:up,pose:"sit",face:m.rot*Math.PI/180+Math.PI},
+          {from:12.1,to:14,act:"rest",route:homeRoute,pose:"sit"},
+          {from:14,to:18.2,act:"rest",route:outside,pose:"sit",face:m.rot*Math.PI/180+Math.PI},
+          {from:18.2,to:24,act:"sleep",route:homeRoute,pose:"hidden"}
+        ]});
+    }
+  }
   return { agents, places, lectureSpots, pulpits };
 }
 
@@ -655,6 +700,15 @@ export function sample(a: Agent, hour: number, out: Sample) {
     out.heading = seg.face ?? 0;
     out.pose = seg.pose;
     out.walkPhase = 0;
+  }
+  if (a.galleryHome) {
+    const p=a.galleryHome.plan!, stair=p.galleryStair;
+    const local=toLocal(a.galleryHome,out.pos.x,out.pos.z);
+    if (Math.abs(local.x-stair.centre!)<0.25 && local.y>=stair.north && local.y<stair.south) {
+      const step=1+Math.floor((local.y-stair.north)/(stair.south-stair.north)*stair.treads!);
+      out.pos.y=p.L0+(p.floors[1]-p.L0)*step/stair.treads!;
+    }
+    return out;
   }
   out.pos.y = heightAt(out.pos.x, out.pos.z) + (out.pose === "sit" && t >= travel ? seg.lift ?? 0 : 0);
   return out;

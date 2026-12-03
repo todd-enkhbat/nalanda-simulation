@@ -8,7 +8,7 @@ import { bankFrame } from "../sim/shore";
 import { grassFan } from "./grassGeometry";
 import { monthOf } from "../sim/weather";
 import { BankPlants } from "./BankPlants";
-import { PONDS, WATER_Y, GROUND, groundVertex, meshHeight, distToLine, footprints, insideFootprint, pondAt, parcelAt, outsideSite } from "./terrain";
+import { PONDS, nearPond, pondDist, WATER_Y, GROUND, groundVertex, meshHeight, distToLine, footprints, insideFootprint, pondAt, parcelAt, outsideSite } from "./terrain";
 import { groundTiles } from "./groundTiles";
 import { paintGroundWear, type WearRange } from "./groundWear";
 import { useStore } from "../store";
@@ -63,7 +63,7 @@ function Ground({ fp, lines }: { fp: ReturnType<typeof footprints>; lines: PathL
       }
       // tank margins: the water has drawn back in the dry season, leaving cracked mud on the upper steps and bank
       let md = 0;
-      for (const pp of PONDS) { const d = Math.max(Math.abs(x - pp.x) - pp.w / 2, Math.abs(z - pp.z) - pp.d / 2); md = Math.max(md, 1 - THREE.MathUtils.smoothstep(Math.abs(d + 1.5), 1.5, 5)); }
+      for (const pp of PONDS) { if (!nearPond(pp,x,z,8)) continue; const d = pondDist(pp,x,z); md = Math.max(md, 1 - THREE.MathUtils.smoothstep(Math.abs(d + 1.5), 1.5, 5)); }
       mud[i] = md;
       // slight large-scale variation so the plain is not one flat colour
       const v = 0.9 + 0.2 * Math.sin(x * 0.013 + Math.sin(z * 0.011) * 2) * Math.cos(z * 0.017);
@@ -169,10 +169,10 @@ function useWater() {
       normalMap: nm, normalScale: new THREE.Vector2(0.35, 0.35), clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6,
     });
   }
-  useFrame((_, dt) => {
+  useFrame(({clock}) => {
     const nm = waterMat!.normalMap!;
-    nm.offset.x += dt * 0.012;
-    nm.offset.y += dt * 0.007;
+    nm.offset.x = clock.elapsedTime * 0.012;
+    nm.offset.y = clock.elapsedTime * 0.007;
   });
   return waterMat;
 }
@@ -181,6 +181,13 @@ function useWater() {
 function Pond({ i, entry, occupied }: { i: number; entry?: [number, number]; occupied: boolean }) {
   const p = PONDS[i];
   const bank = useMemo(() => entry ? bankFrame(p, new THREE.Vector2(...entry)) : undefined, [p, entry]);
+  const sheet = useMemo(() => {
+    if (!p.outline) return new THREE.PlaneGeometry(p.w-1,p.d-1);
+    const geometry=new THREE.ShapeGeometry(new THREE.Shape(p.outline.map(([x,z])=>new THREE.Vector2(x-p.x,p.z-z))));
+    const uv=geometry.attributes.uv;
+    for(let j=0;j<uv.count;j++) uv.setXY(j,uv.getX(j)/80,uv.getY(j)/80);
+    return geometry;
+  },[p]);
   const water = useWater();
   const lotus = useRef<THREE.InstancedMesh>(null!);
   const pads = useMemo(() => {
@@ -193,7 +200,7 @@ function Pond({ i, entry, occupied }: { i: number; entry?: [number, number]; occ
       const u = (r() - 0.5) * (p.w - 8), v = (r() - 0.5) * (p.d - 8);
       const x = edge ? Math.sign(u) * (p.w / 2 - 4 - r() * 10) : u, z = edge ? v : (r() - 0.5) * (p.d - 8);
       const wx = p.x + x, wz = p.z + z, scale = 0.4 + r() * 0.5;
-      if (meshHeight(wx, wz) > WATER_Y - 0.10 || (bank && Math.hypot(wx-bank.lip.x, wz-bank.lip.y) < 10)) continue;
+      if (pondDist(p,wx,wz)>-1 || meshHeight(wx, wz) > WATER_Y - 0.10 || (bank && Math.hypot(wx-bank.lip.x, wz-bank.lip.y) < 10)) continue;
       out.push([wx, wz, scale]);
     }
     return out;
@@ -212,6 +219,7 @@ function Pond({ i, entry, occupied }: { i: number; entry?: [number, number]; occ
     return new THREE.MeshStandardMaterial({ color:"#9f8d77", map, bumpMap: bump, bumpScale: 0.5, roughness: 0.91 });
   }, []);
   const rims = useMemo(() => {
+    if (p.outline) return []; // The modern shoreline gives no evidence for a continuous brick kerb.
     const sides = [[p.x, p.z - p.d / 2, p.w + 0.8, 0.8], [p.x, p.z + p.d / 2, p.w + 0.8, 0.8],
       [p.x - p.w / 2, p.z, 0.8, p.d - 0.8], [p.x + p.w / 2, p.z, 0.8, p.d - 0.8]];
     // Leave a worn opening through the coping at the walking route's actual landing.
@@ -239,9 +247,7 @@ function Pond({ i, entry, occupied }: { i: number; entry?: [number, number]; occ
   }, [p, bank]);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[p.x, WATER_Y, p.z]} material={water}>
-        <planeGeometry args={[p.w - 1, p.d - 1]} />
-      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[p.x, WATER_Y, p.z]} material={water} geometry={sheet} />
       {/* brick coping round the rim */}
       {occupied && rims.map((geo, k) => <mesh key={k} geometry={geo} material={ghat} receiveShadow castShadow />)}
       <instancedMesh ref={lotus} args={[PAD, undefined, pads.length]} receiveShadow>

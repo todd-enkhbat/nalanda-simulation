@@ -684,3 +684,11 @@ body:has(.field-sheet) .subtitle {
 @media (pointer:coarse) and (max-width:650px) {
   .field-context-actions { bottom:max(123px,calc(env(safe-area-inset-bottom) + 110px)); }
 }
+
+.museum-object { margin-block: 1.4rem 2rem; }
+.museum-object h4 { margin-bottom: .15rem; }
+.museum-meta { font-size: .86em; }
+.museum-photo, .museum-view { width: 100%; height: clamp(13rem,32vh,21rem); display: block; background: #e6ddc9; }
+.museum-photo { object-fit: contain; background: #27251f; }
+.museum-view canvas { display: block; touch-action: none; }
+.museum-object .field-actions { margin-block: .6rem; }

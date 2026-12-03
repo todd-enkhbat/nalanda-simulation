@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-3.spire-comparison.cma-1982-132",
+  "subject": "place:temple-3",
+  "property": "spireComparison",
+  "value": {
+    "accession": "1982.132",
+    "title": "Miniature Votive Stupa",
+    "date": "c. 1000s",
+    "comparison": "Follow the diminishing discs above the dome. This later devotional miniature offers a regional comparison for a crowning element."
+  },
+  "evidence": [
+    "excerpt:cma-1982-132.01"
+  ],
+  "certainty": "analogy",
+  "status": "accepted",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

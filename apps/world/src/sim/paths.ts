@@ -1,3 +1,4 @@
+import { nearestBank } from "../scene/mapOutlines";
 import type { Dating } from "../generate/chronology";
 import * as THREE from "three";
 import { stateAt, type Structure } from "../generate/structures";
@@ -87,6 +88,9 @@ function wander(a: [number, number], b: [number, number], seed: number, amp = 6,
 
 /** Where a tank's bathing steps are, nearest a point (the middle of the side that faces it). */
 export function landing(p: (typeof PONDS)[number], x: number, z: number): [number, number] {
+  if (p.outline) {
+    const b=nearestBank(p.outline,x,z); return [b.x-1.5*b.nx,b.z-1.5*b.nz];
+  }
   const sx = Math.sign(x - p.x) || 1, sz = Math.sign(z - p.z) || 1;
   const facesX = Math.abs(x - p.x) / p.w > Math.abs(z - p.z) / p.d;
   return facesX
@@ -190,14 +194,14 @@ export function buildPaths(structures: Structure[], year: number, dating: Dating
   }
   if (av.length < 2) { layouts.set(key, lines); return lines; }
   lines.push({ kind: "avenue", pts: av, w: 7 });
+  const fp = footprints(standing, 2.5);
   // spurs: every entrance and shrine front to the avenue (the short way)
   for (const s of standing) {
     const f = frontOf(s), p = project(av, f.x, f.y);
     if (p.d < 3) continue;
-    lines.push({ kind: "spur", pts: [[f.x, f.y], [p.x, p.z]], w: s.plan ? 3.6 : 2.6 });
+    lines.push({ kind: "spur", pts: navPath([f.x,f.y],[p.x,p.z],fp.filter(obstacle=>obstacle.s!==s)), w: s.plan ? 3.6 : 2.6 });
   }
   // tanks: from the avenue to the bathing steps of the two near tanks, round any building in the way
-  const fp = footprints(standing, 2.5);
   const north = av[av.length - 1], south = av[0];
   PONDS.slice(0, 2).forEach((pd, k) => {
     const from = project(av, pd.x, pd.z);
@@ -206,8 +210,8 @@ export function buildPaths(structures: Structure[], year: number, dating: Dating
   });
   // villages: Baragaon to the north, Kapatia to the south; the carts and porters bringing grain and oil
   const bar = VILLAGES.find((v) => v.name === "Baragaon"), kap = VILLAGES.find((v) => v.name === "Kapatia");
-  if (bar) lines.push({ kind: "village", pts: wanderRoute(navPath(north, [bar.x, bar.z + bar.size], fp), 11, 9, fp), w: 2.6 });
-  if (kap) lines.push({ kind: "village", pts: wanderRoute(navPath(south, [kap.x - kap.size, kap.z], fp), 17, 9, fp), w: 2.6 });
+  if (bar) lines.push({ kind: "village", pts: wanderRoute(navPath(north, [bar.x, bar.z], fp), 11, 9, fp), w: 2.6 });
+  if (kap) lines.push({ kind: "village", pts: wanderRoute(navPath(south, [kap.x, kap.z], fp), 17, 9, fp), w: 2.6 });
   // walking paths behind each monastery (east, away from the noise of the avenue), parallel to its long side,
   // where the ground there is clear
   for (const s of standing) {

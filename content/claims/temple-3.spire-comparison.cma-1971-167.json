@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-3.spire-comparison.cma-1971-167",
+  "subject": "place:temple-3",
+  "property": "spireComparison",
+  "value": {
+    "accession": "1971.167",
+    "title": "Portable Buddhist Temple",
+    "date": "900s",
+    "comparison": "Turn the tower to follow its tiers on all four sides. Its silhouette offers one comparison for a temple superstructure."
+  },
+  "evidence": [
+    "excerpt:cma-1971-167.01"
+  ],
+  "certainty": "analogy",
+  "status": "accepted",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

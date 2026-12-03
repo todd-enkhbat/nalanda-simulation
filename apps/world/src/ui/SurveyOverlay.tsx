@@ -1,3 +1,4 @@
+import trace from "../../../../data/geo/plates/ar-1922-23-traces.json";
 import { useEffect, useState } from "react";
 import { db } from "../content";
 import worldFile from "../../../../data/geo/plates/ar-1922-23_p336.jgw?raw";
@@ -83,6 +84,11 @@ export function SurveyOverlay() {
             strokeWidth={10}
           />
         ))}
+        {trace.features.map(row=><polygon key={row.place} fill="none" stroke="#204e44" strokeWidth={9}
+          strokeDasharray={row.partial?"24 15":undefined}
+          points={row.pixels.map(([x,y])=>[x*width/trace.pixelFrame[0],y*height/trace.pixelFrame[1]].join(",")).join(" ")}>
+          <title>{row.place.replace("place:","")} · ASI plate trace{row.partial?" (partial)":""}</title>
+        </polygon>)}
         {points.map((p) => (
           <g key={p.place}>
             <circle cx={p.x} cy={p.y} r={24} fill="#3b5549" />
@@ -92,6 +98,7 @@ export function SurveyOverlay() {
           </g>
         ))}
       </svg>
+      <p>Green follows the excavation plate. Dashes mark the partly exposed range at Monastery 4. Ochre follows the modern mapped outlines.</p>
       <label>
         Load your local Plate XVIII scan{" "}
         <input

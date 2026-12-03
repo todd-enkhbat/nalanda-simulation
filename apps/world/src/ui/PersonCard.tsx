@@ -68,6 +68,7 @@ function Conversation({id}: { id: number }) {
     </div>
     <details className="resident-evidence"><summary>Evidence for this encounter</summary>
       <p>This resident’s identity, schedule and words are reconstructed. The source below describes the underlying practice.</p>
+      {agent.galleryHome && <p>The upper gallery, chosen cell and stair journey are an illustrative assignment in this reconstruction.</p>}
       <ActivityEvidence id={activity} year={year} role={agent.role}/>
       {line && <p><em>{line.form === "action" ? "Modeled action" : "Overheard in the scene"}</em> · {line.text}<br/>{line.src}</p>}
       {pulpit && <p><em>Teaching seat</em> · {pulpit.subject}. The model assigns this subject to the seat.</p>}

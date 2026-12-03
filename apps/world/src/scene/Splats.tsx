@@ -1,3 +1,4 @@
+import { db } from "../content";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -140,7 +141,12 @@ export function SurveySplat({ capture }: { capture: SurveyCapture }) {
     useStore.setState({surveyStatus:"loading"});
     survey.initialized.then(() => { if(active) useStore.setState({surveyStatus:"ready"}); }, () => { if(active) useStore.setState({surveyStatus:"failed"}); });
     survey.position.fromArray(capture.position ?? [0, 0, 0]);
-    if (capture.gradeAnchor) survey.position.y += meshHeight(...capture.gradeAnchor);
+    if (capture.gradeAnchor) {
+      const temple=db.layout.structures.find(s=>s.id==="place:temple-3")!;
+      survey.position.x+=temple.x-capture.gradeAnchor[0];
+      survey.position.z+=temple.z-capture.gradeAnchor[1];
+      survey.position.y+=meshHeight(temple.x,temple.z);
+    }
     survey.rotation.y = THREE.MathUtils.degToRad(capture.rotationY ?? 0);
     survey.scale.setScalar(capture.scale ?? 1);
     group.add(renderer, survey);

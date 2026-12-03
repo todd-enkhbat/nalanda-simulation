@@ -1,3 +1,4 @@
+import { signedDistance, bounds, type Point } from "./mapOutlines";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -39,12 +40,19 @@ export function Villages() {
       const r = rng(vi * 977 + 3);
       const R = 18 + v.size * 1.6;
       const lanes = r() * Math.PI;
-      for (let i = 0; i < v.size; i++) {
+      const area=v.core && bounds(v.core), occupied: Point[]=[];
+      for (let i = 0, tries=0; i < v.size && tries < v.size*80; tries++) {
         // houses face onto lanes: jittered positions along two crossing lanes
         const along = (r() - 0.5) * R * 2, off = (r() < 0.5 ? -1 : 1) * (5 + r() * 4);
         const lane = i % 2 ? lanes : lanes + Math.PI / 2;
-        const x = v.x + Math.cos(lane) * along - Math.sin(lane) * off, z = v.z + Math.sin(lane) * along + Math.cos(lane) * off;
-        if (pondAt(x, z)) continue;
+        let x = v.x + Math.cos(lane) * along - Math.sin(lane) * off, z = v.z + Math.sin(lane) * along + Math.cos(lane) * off;
+        if (v.core && v.outline && area) {
+          x=area.x+(r()-0.5)*area.w; z=area.z+(r()-0.5)*area.d;
+          if (Math.hypot(x-v.x,z-v.z)<9 || signedDistance(v.core,x,z)>-5 || signedDistance(v.outline,x,z)>-5) continue;
+        }
+        if (pondAt(x,z) || occupied.some(([px,pz])=>Math.hypot(x-px,z-pz)<8)) continue;
+        occupied.push([x,z]);
+        i++;
         const s = 0.8 + r() * 0.5;
         const angle = -lane + (off > 0 ? Math.PI : 0);
         // Seat the broad plinth at its lowest footprint contact on sloping ground.

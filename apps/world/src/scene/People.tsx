@@ -1,3 +1,4 @@
+import { farResidents } from "./farResidents";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -139,6 +140,8 @@ export function People() {
   const K = ["chair", "robe", "sash", "lap", "head", "eyes", "armL", "armR", "legL", "legR", "pot", "book"] as const;
   type Part = (typeof K)[number];
   const refs = Object.fromEntries(K.map((k) => [k, useRef<THREE.InstancedMesh>(null!)])) as Record<Part, React.MutableRefObject<THREE.InstancedMesh>>; // eslint-disable-line
+  const far=useMemo(()=>farResidents(Math.max(1,n)),[n]);
+  useEffect(()=>()=>{far.mesh.dispose();far.mesh.geometry.dispose();(far.mesh.material as THREE.Material).dispose();},[far]);
   const geos = useMemo(() => ({ robe: robeGeo(), sash: sashGeo(), head: headGeo() }), []);
   const mats = useMemo(() => ({
     cloth: new THREE.MeshStandardMaterial({ roughness: 0.95, map: clothTexture() }),
@@ -156,6 +159,7 @@ export function People() {
     delay: new Float64Array(n), previousHour: NaN, engaged: -1, encounterStart: 0,
   }), [world]);
 
+  const palettes=useRef<Partial<Record<Part,Float32Array>>>({});
   // colours per instance
   useEffect(() => {
     const dark = new THREE.Color();
@@ -175,7 +179,7 @@ export function People() {
       refs.legL.current.setColorAt(i, a.skin);
       refs.legR.current.setColorAt(i, a.skin);
     });
-    for (const k of K) if (refs[k].current.instanceColor) refs[k].current.instanceColor!.needsUpdate = true;
+    for (const k of K) palettes.current[k]=refs[k].current.instanceColor?.array.slice() as Float32Array;
     (window as any).__people = world;
     (window as any).__live = LIVE;
     residentWorld = world;
@@ -252,6 +256,7 @@ export function People() {
       }
     }
     if (LIVE.n !== n) Object.assign(LIVE, { n, x: new Float32Array(n), y: new Float32Array(n), z: new Float32Array(n), heading: new Float32Array(n), headYaw: new Float32Array(n), pose: new Array(n), act: new Array(n), greeting: new Uint8Array(n), talking: new Uint8Array(n) });
+    let farCount=0;
     for (let i = 0; i < n; i++) {
       const a = world.agents[i];
       const current = T.samples[i];
@@ -277,7 +282,7 @@ export function People() {
       const pass = walk ? st.pass[i]*0.26 : 0;
       st.yieldX[i] += (-dx*space + Math.cos(s.heading)*pass - st.yieldX[i]) * k;
       st.yieldZ[i] += (-dz*space - Math.sin(s.heading)*pass - st.yieldZ[i]) * k;
-      if (Math.abs(st.yieldX[i]) + Math.abs(st.yieldZ[i]) > 0.003 && !sit) {
+      if (Math.abs(st.yieldX[i]) + Math.abs(st.yieldZ[i]) > 0.003 && !sit && !a.galleryHome) {
         s.pos.x += st.yieldX[i];
         s.pos.z += st.yieldZ[i];
         s.pos.y = heightAt(s.pos.x, s.pos.z);
@@ -312,6 +317,18 @@ export function People() {
       if (LIVE.detailed.has(i)) {
         for (const kk of K) if (kk !== "chair" && kk !== "book") refs[kk].current.setMatrixAt(i, ZERO);
         refs.chair.current.setMatrixAt(i, s.act === "meal" && sit ? m.compose(v.set(s.pos.x, s.pos.y, s.pos.z), q.setFromAxisAngle(Y, heading), sc.set(1, 1, 1)) : ZERO);
+        continue;
+      }
+      if (dist>45) {
+        for(const part of K) if(part!=="book") refs[part].current.setMatrixAt(i,ZERO);
+        const gait=0.5+0.5*Math.sin(s.walkPhase*2.1);
+        const weights=far.pose.morphTargetInfluences!;
+        weights[0]=sit?1:0; weights[1]=walk?gait:0; weights[2]=walk?1-gait:0;
+        far.mesh.setMorphAt(farCount,far.pose);
+        far.mesh.setMatrixAt(farCount,m.compose(v.copy(s.pos),q.setFromAxisAngle(Y,heading),sc.setScalar(h)));
+        far.mesh.setColorAt(farCount,a.robe);
+        far.mesh.geometry.attributes.skinTone.setXYZ(farCount,a.skin.r,a.skin.g,a.skin.b);
+        farCount++;
         continue;
       }
       const swing = walk ? Math.sin(s.walkPhase * 2.1) : 0;
@@ -365,7 +382,27 @@ export function People() {
         refs.pot.current.setMatrixAt(i, m.compose(o, q, sc.set(0.9, 0.9, 0.9)));
       } else refs.pot.current.setMatrixAt(i, ZERO);
     }
-    for (const kk of K) refs[kk].current.instanceMatrix.needsUpdate = true;
+    far.mesh.count=farCount;
+    far.mesh.instanceMatrix.needsUpdate=true;
+    far.mesh.instanceColor!.needsUpdate=true;
+    far.mesh.morphTexture!.needsUpdate=true;
+    far.mesh.geometry.attributes.skinTone.needsUpdate=true;
+    // Compact active parts after every agent has written its original slot. This keeps the
+    // hidden detailed and far figures out of the middle-distance draw entirely.
+    for(const part of K) {
+      const mesh=refs[part].current, matrices=mesh.instanceMatrix.array;
+      const palette=palettes.current[part], colours=mesh.instanceColor;
+      let count=0;
+      for(let i=0;i<n;i++) {
+        const start=i*16;
+        if(!matrices[start] && !matrices[start+1] && !matrices[start+2]) continue;
+        if(count!==i) matrices.copyWithin(count*16,start,start+16);
+        if(palette && colours) colours.setXYZ(count,palette[i*3],palette[i*3+1],palette[i*3+2]);
+        count++;
+      }
+      mesh.count=count;mesh.instanceMatrix.needsUpdate=true;
+      if(colours) colours.needsUpdate=true;
+    }
   });
 
   const pulpit = useRef<THREE.InstancedMesh>(null!);
@@ -381,6 +418,7 @@ export function People() {
   const common = { castShadow: true, receiveShadow: true, frustumCulled: false, visible, userData: { people: true } };
   return (
     <group>
+      <primitive object={far.mesh} visible={visible} />
       {/* preaching seats: low brick-and-timber platforms with a cushion (form by analogy) */}
       <instancedMesh ref={pulpit} args={[PULPIT, mats.seat, Math.max(1, world.pulpits.length)]} castShadow receiveShadow />
       <instancedMesh ref={refs.chair} args={[CHAIR, mats.cloth, n]} {...common} />

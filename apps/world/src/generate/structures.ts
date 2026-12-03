@@ -56,7 +56,7 @@ export interface MonasteryPlan {
   /** verandah centre-line ring half-sizes */
   ring: { x: number; z: number };
   court: { x: number; z: number };
-  galleryStair: { east: number; south: number; north: number; courtWall: number };
+  galleryStair: { centre?: number; treads?: number; east: number; south: number; north: number; courtWall: number };
   /** point outside the entrance steps (west, −x) */
   front: number;
   hallFront: number; hallWidth: number; treads: Tread[];
@@ -835,7 +835,7 @@ export function buildMonastery(id: string, mapped?: [number, number]) {
     hx, hz, L0, COURT,
     ring: { x: (inner.x + court.x + PW) / 2, z: (inner.z + court.z + PW) / 2 },
     hallFront: hx0, hallWidth: hallW, treads,
-    galleryStair: { east: vMid + stairW / 2, south: stairZ1, north: stairZ0, courtWall: -court.x - PW },
+    galleryStair: { centre: vMid, treads: nSt, east: vMid + stairW / 2, south: stairZ1, north: stairZ0, courtWall: -court.x - PW },
     court, front: -hx - 5.5 - 2.2 - 1.5, shrineX: small ? court.x : shrineFront, doors,
     floors: Array.from({ length: n }, (_, f) => lvl(f)), cellDepth: depth,
     hearths,
@@ -933,7 +933,12 @@ export function buildTemple3() {
   standing.push({kind:"brick",certainty:"inferred",geo:box(door,wallH-1.96,wall,0,y+1.96,-chamber+wall/2)});
   chamberWall(2.6,.52,1.25,0,chamber-wall-.66);
   // A low stepped weathering cap is deliberately conjectural; no text securely ties a vast spire to Site 3.
-  const roofY=y+wallH;
+  // The conjectural masonry cap bears on a deck. Joist ends seat in the side walls.
+  const soffit=y+wallH, roofY=soffit+0.16;
+  for(let j=-3;j<=3;j++) {
+    standing.push({kind:"timber",certainty:"conjecture",geo:box(2*chamber-0.2,0.32,0.24,0,soffit-0.32,j*chamber/4)});
+  }
+  standing.push({kind:"roof",certainty:"conjecture",geo:box(2*chamber,0.16,2*chamber,0,soffit,0)});
   standing.push({kind:"brick",certainty:"conjecture",geo:frustum(2*chamber+.22,2*chamber+.22,.26,.07,0,roofY,0)});
   standing.push({kind:"brick",certainty:"conjecture",geo:frustum(2*chamber+.06,2*chamber+.06,1.38,1.45,0,roofY+.26,0)});
   standing.push({kind:"brick",certainty:"conjecture",geo:box(2*chamber-2.78,.22,2*chamber-2.78,0,roofY+1.64,0)});
@@ -1360,9 +1365,9 @@ export function buildStructures(): Structure[] {
     else {
       // OSM outlines over 70 m include the ~11.6 m west stair; strip it to get the quadrangle.
       const fp = s.footprint;
-      const mapped: [number, number] | undefined = fp
+      const mapped: [number, number] | undefined = s.fallbackSize ?? (fp
         ? [fp.length > 70 ? fp.length - 11.6 : fp.length, fp.width]
-        : s.fallbackSize;
+        : undefined);
       g = buildMonastery(s.id, mapped);
     }
     if (import.meta.env.DEV) {

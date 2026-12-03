@@ -22,3 +22,14 @@ describe("fitting the delivered character garment", () => {
     }
   });
 });
+
+it("pins the waist and lets the moving hem settle after a turn",async()=>{
+  const {clothStrip}=await import("./garments");
+  const s=clothStrip();
+  let row=s.advance(1/60,0,0);
+  for(let i=0;i<40;i++)row=s.advance(1/60,i*.02,1);
+  expect(row[0]).toBe(0);
+  expect(Math.abs(row[3])).toBeGreaterThan(.001);
+  for(let i=0;i<300;i++)row=s.advance(1/60,.78,0);
+  expect(Math.abs(row[3])).toBeLessThan(.001);
+});

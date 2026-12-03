@@ -309,9 +309,10 @@ function Footprints() {
   const mode = useStore((s) => s.mode);
   const lines = useMemo(
     () =>
-      db.footprints.map((f) => {
+      [...db.footprints.map(f=>({points:f.points,color:0xffffff})),
+        ...db.layout.structures.flatMap(s=>s.surveyRing?[{points:s.surveyRing,color:0xdac177}]:[])].map(f => {
         const g = new THREE.BufferGeometry().setFromPoints(f.points.map(([x, z]) => new THREE.Vector3(x, 0.4, z)));
-        return new THREE.LineLoop(g, new THREE.LineBasicMaterial({ color: "#ffffff" }));
+        return new THREE.LineLoop(g, new THREE.LineBasicMaterial({ color: f.color }));
       }),
     [],
   );

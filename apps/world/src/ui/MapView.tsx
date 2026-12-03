@@ -1,7 +1,8 @@
+import { db } from "../content";
 import { useEffect, useMemo, useRef } from "react";
 import { useStore } from "../store";
 import { buildStructures, stateAt } from "../generate/structures";
-import { PONDS } from "../scene/terrain";
+import { pondRing, PONDS } from "../scene/terrain";
 import { ME } from "../scene/me";
 import { T } from "./T";
 import { SA, siddham } from "./sa";
@@ -35,8 +36,12 @@ export function MapView() {
       // tanks
       g.fillStyle = "rgba(40,80,70,.35)"; g.strokeStyle = "rgba(42,24,11,.6)";
       for (const p of PONDS) {
-        const [a, b] = toPx(p.x - p.w / 2, p.z - p.d / 2), [c2, d] = toPx(p.x + p.w / 2, p.z + p.d / 2);
-        g.fillRect(Math.min(a, c2), Math.min(b, d), Math.abs(c2 - a), Math.abs(d - b));
+        g.beginPath();
+        pondRing(p).forEach(([x,z],i)=>{
+          const [px,py]=toPx(x,z);
+          if(!i) g.moveTo(px,py); else g.lineTo(px,py);
+        });
+        g.closePath();g.fill();
       }
       // buildings: bounding outlines in their orientation
       g.font = "12px Georgia, serif"; g.textAlign = "center";
@@ -45,7 +50,8 @@ export function MapView() {
         if (st === "absent") continue;
         const r = (s.rot * Math.PI) / 180, c3 = Math.cos(r), sn = Math.sin(r);
         const hx = s.plan?.hx ?? 14, hz = s.plan?.hz ?? 14;
-        const pts = [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]].map(([lx, lz]) => toPx(s.x + lx * c3 + lz * sn, s.z - lx * sn + lz * c3));
+        const ring=db.layout.structures.find(row=>row.id===s.id)?.surveyRing;
+        const pts = ring ? ring.map(([x,z])=>toPx(x,z)) : [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]].map(([lx, lz]) => toPx(s.x + lx * c3 + lz * sn, s.z - lx * sn + lz * c3));
         g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath();
         g.fillStyle = st === "standing" ? "rgba(184,52,27,.28)" : st === "mound" ? "rgba(110,90,50,.25)" : "rgba(90,60,30,.18)";
         g.fill(); g.lineWidth = 1.6; g.strokeStyle = "#2a180b"; g.stroke();

@@ -135,3 +135,29 @@ export function relaxSwingFeet(feet: [THREE.Bone,THREE.Bone][], v: THREE.Vector3
   const delta=q[1].setFromUnitVectors(d,to);
   ankle.quaternion.premultiply(q[2].copy(parent).invert().multiply(delta).multiply(parent));
 }
+
+/** Waist-pinned strip with three freely moving rows. Damped springs propagate the
+ * gait and turning load down the cloth; a small fixed time step bounds the hem. */
+export function clothStrip() {
+  const offset=new Float32Array(4), velocity=new Float32Array(4);
+  let heading: number|undefined, remainder=0;
+  const reset=()=>{offset.fill(0);velocity.fill(0);heading=undefined;remainder=0;};
+  function advance(dt:number, yaw:number, gait:number) {
+    if (dt>0.25) reset();
+    const turn=heading===undefined?0:THREE.MathUtils.clamp(Math.atan2(Math.sin(yaw-heading),Math.cos(yaw-heading))/Math.max(dt,0.001),-3,3);
+    heading=yaw;
+    remainder+=Math.min(dt,0.06);
+    const step=1/120;
+    while(remainder>=step) {
+      for(let j=1;j<4;j++) {
+        const neighbour=j===3?0:offset[j+1]-offset[j];
+        const spring=(offset[j-1]-offset[j])*210+neighbour*125;
+        velocity[j]+=(spring-velocity[j]*8+(gait-turn*0.3)*j*0.9)*step;
+      }
+      for(let j=1;j<4;j++) offset[j]=THREE.MathUtils.clamp(offset[j]+velocity[j]*step,-0.075,0.075);
+      remainder-=step;
+    }
+    return offset;
+  }
+  return {advance,reset};
+}

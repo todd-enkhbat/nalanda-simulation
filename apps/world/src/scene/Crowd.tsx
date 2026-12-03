@@ -1,3 +1,4 @@
+import { clothStrip } from "./garments";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useLoader } from "@react-three/fiber";
@@ -100,7 +101,7 @@ export interface Slot {
   root: THREE.Object3D; mixer: THREE.AnimationMixer; actions: Map<string, THREE.AnimationAction>; current: string;
   agent: number; head: THREE.Bone | null; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
   props: Record<string, THREE.Object3D>; bodies: THREE.Object3D[][]; hair: (THREE.Object3D | null)[]; skin: THREE.MeshStandardMaterial[];
-  last: THREE.Vector3; sway: { uSway: { value: number }; uPhase: { value: number } };
+  last: THREE.Vector3; drape: ReturnType<typeof clothStrip>; sway: { uSway: { value: number }; uPhase: { value: number }; uFold: {value:THREE.Vector3} };
   feet: [THREE.Bone,THREE.Bone][];
 }
 
@@ -123,7 +124,7 @@ export function wear(s: Slot, b: number, skin: THREE.Color, lay: boolean, upper:
 export function makeSlot(gltf: GLTF): Slot {
   const root = SkeletonUtils.clone(gltf.scene);
   const mats: Record<string, THREE.MeshStandardMaterial> = {};
-  const sway = { uSway: { value: 0 }, uPhase: { value: 0 } };
+  const sway = { uSway: { value: 0 }, uPhase: { value: 0 }, uFold:{value:new THREE.Vector3()} };
   const sash: THREE.Object3D[] = [];
   let head: THREE.Bone | null = null;
   const props: Record<string, THREE.Object3D> = {};
@@ -148,19 +149,27 @@ export function makeSlot(gltf: GLTF): Slot {
       if (name.startsWith("Brow") || name.startsWith("HairTex")) { c.transparent = false; c.alphaTest = 0.45; c.depthWrite = true; c.side = THREE.DoubleSide; }
       if (name.startsWith("Skin")) { c.roughness=0.86; c.envMapIntensity=0.45; c.userData.base=c.color.clone(); }
       if (name === "Leaf") { c.color.set("#ad8852"); c.roughness=0.96; c.envMapIntensity=0.28; }
-      if (name === "Robe" && !c.userData.sway) {
+      if ((name === "Robe" || name === "Sash") && !c.userData.sway) {
         // the lower robe swings at the hem with each step (bind-pose offset, carried by the skinning)
         c.userData.sway = true;
         c.onBeforeCompile = (sh) => {
-          sh.uniforms.uSway = sway.uSway; sh.uniforms.uPhase = sway.uPhase;
+          sh.uniforms.uSway = sway.uSway; sh.uniforms.uPhase = sway.uPhase; sh.uniforms.uFold=sway.uFold;
           sh.vertexShader = sh.vertexShader
-            .replace("#include <common>", "#include <common>\nuniform float uSway, uPhase;")
+            .replace("#include <common>", "#include <common>\nuniform float uSway, uPhase; uniform vec3 uFold; varying vec2 vWeave;")
             .replace("#include <skinning_vertex>", `
               float hem = clamp((0.8 - position.y) / 0.6, 0.0, 1.0);
+              vWeave=vec2(position.x+position.z*0.63,position.y);
               hem *= hem;
+              float row=hem*3.0;
+              transformed.x+=mix(mix(0.0,uFold.x,clamp(row,0.0,1.0)),uFold.y,clamp(row-1.0,0.0,1.0))*(1.0-clamp(row-2.0,0.0,1.0))+uFold.z*clamp(row-2.0,0.0,1.0);
               transformed.z += uSway * 0.055 * hem * sin(uPhase * 2.0 + position.x * 5.0);
               transformed.x += uSway * 0.03 * hem * sin(uPhase * 2.0 + 1.57);
               #include <skinning_vertex>`);
+          sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec2 vWeave;")
+            .replace("#include <color_fragment>",`#include <color_fragment>
+               vec2 yarn=vWeave*vec2(1100.,930.);
+               vec2 amp=1.-smoothstep(vec2(0.45),vec2(2.8),fwidth(yarn));
+               diffuseColor.rgb*=1.+dot(cos(yarn)*amp,vec2(.021,.018));`);
         };
       }
       return c;
@@ -193,7 +202,7 @@ export function makeSlot(gltf: GLTF): Slot {
     const ankle=root.getObjectByName("foot_"+side), ball=root.getObjectByName("ball_"+side);
     if (ankle instanceof THREE.Bone && ball instanceof THREE.Bone) feet.push([ankle,ball]);
   }
-  return { root, mixer, actions, current:"", agent:-1, head, mats, sash, last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet };
+  return { root, mixer, actions, current:"", agent:-1, head, mats, sash, drape:clothStrip(), last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet };
 }
 
 export function disposeSlot(slot: Slot) {
@@ -297,7 +306,7 @@ function DetailedCrowd() {
         const s = free.pop();
         if (!s) break;
         s.mixer.stopAllAction();
-        s.agent = i; s.current = ""; colour(s, i);
+        s.drape.reset(); s.agent = i; s.current = ""; colour(s, i);
         s.last.set(LIVE.x[i], LIVE.y[i], LIVE.z[i]);
       }
       LIVE.detailed = new Set(slots.filter((s) => s.agent >= 0).map((s) => s.agent));
@@ -339,6 +348,8 @@ function DetailedCrowd() {
       const walking = pose === "walk" && s.current !== "Sweep";
       s.sway.uSway.value += ((walking ? 1 : 0.12) - s.sway.uSway.value) * Math.min(1, dt * 3);
       s.sway.uPhase.value = walking ? (cur.time / cur.getClip().duration) * Math.PI * 2 : t * 0.8 + i;
+      const folds=s.drape.advance(dt,LIVE.heading[i],walking?Math.sin(s.sway.uPhase.value*2):0);
+      s.sway.uFold.value.set(folds[1],folds[2],folds[3]);
       // gaze: turn the head toward the visitor on top of the animation
       if (s.head) s.head.quaternion.multiply(yaw.setFromAxisAngle(Y, LIVE.headYaw[i] * 0.8));
     }

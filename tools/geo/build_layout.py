@@ -119,8 +119,95 @@ def main():
     structures.append({"id": "place:temple-3", "x": round(t3[0], 1), "z": round(t3[1], 1), "rot": t12["rot"],
                        "identification": {"certainty": "conjecture", "reasoning": UNMAPPED_NOTE["place:temple-3"]}})
 
+    # Register the independently traced plate corners with the published six-term world file.
+    plates = ROOT / "data/geo/plates"
+    trace = json.loads((plates / "ar-1922-23-traces.json").read_text())
+    A,D,B,E,C,F = map(float, (plates / trace["worldFile"]).read_text().split())
+    sx, sy = [a/b for a,b in zip(trace["originalFrame"], trace["pixelFrame"])]
+    features = []
+    for f in trace["features"]:
+        pixels = [((u+0.5)*sx-0.5,(v+0.5)*sy-0.5) for u,v in f["pixels"]]
+        coords = [[A*u+B*v+C,D*u+E*v+F] for u,v in pixels]
+        coords.append(coords[0])
+        s = by_id[f["place"]]
+        cx,cy,L,W,ang = measure(coords)
+        # Both positions refer to the enclosing rectangle, including any projecting stair.
+        mx,my,*_ = found[s["footprint"]["osm"]]
+        residual = math.hypot(cx-mx,cy-my)
+        partial = f.get("partial",False)
+        if not partial:
+            s["surveyRing"] = [[round((lon-LON0)*KX-ox,2),round(oy-(lat-LAT0)*KY,2)] for lon,lat in coords[:-1]]
+        s["identification"]["reasoning"] += f" Plate XVIII trace to mapped outline centre offset {residual:.1f} m."
+        if partial:
+            s["identification"]["reasoning"] += " Partial exposure; the visible range is drawn in the survey overlay only."
+        else:
+            # Retain the original origin, so saved viewpoints and imagery keep their geographic coordinates.
+            s["x"] = round(s["x"] + cx-mx,1)
+            s["z"] = round(s["z"] - (cy-my),1)
+            s["rot"] = round(ang if abs(ang)<=45 else (ang-180 if ang>0 else ang),1)
+        features.append({"type":"Feature","properties":{"place":s["id"],"partial":partial,
+            "offset_m":round(residual,1)},"geometry":{"type":"Polygon","coordinates":[coords]}})
+    for s in structures:
+        if s["id"] not in {f["place"] for f in trace["features"]}:
+            s["identification"]["reasoning"] += " No complete perimeter on plate XVIII; plate-to-outline offset unavailable."
+    (plates / "asi-1922-23.geojson").write_text(json.dumps({"type":"FeatureCollection","features":features},indent=2)+"\n")
+    campus = json.loads((plates / "asi-campus-survey.json").read_text())
+    # Least-squares similarity registration (image u right, v down; scene x east, z south).
+    controls = [(u,v,by_id[pid]["x"],by_id[pid]["z"]) for pid,u,v in campus["controls"]]
+    u0,v0,x0,z0 = [sum(c)/len(c) for c in zip(*controls)]
+    sq = sum((u-u0)**2 + (v-v0)**2 for u,v,x,z in controls)
+    a = sum((u-u0)*(x-x0)+(v-v0)*(z-z0) for u,v,x,z in controls)/sq
+    b = sum((u-u0)*(z-z0)-(v-v0)*(x-x0) for u,v,x,z in controls)/sq
+    def register(u,v):
+        return [round(x0+a*(u-u0)-b*(v-v0),2),round(z0+b*(u-u0)+a*(v-v0),2)]
+    scale = math.hypot(a,b)
+    print("Campus plate metres per pixel:", round(scale,4))
+    # Each way enclosed an entire bay. Site 5 belongs to the Site 4 bay.
+    former = {s["id"]:dict(s["footprint"]) for s in structures if "footprint" in s}
+    for s in structures:
+        pid=s["id"]
+        row=campus["structures"].get(pid)
+        if not row:
+            continue
+        s["surveyRing"]=[register(u,v) for u,v in row["ring"]]
+        if pid=="place:temple-12":
+            # Preserve the northern control.
+            pass
+        else:
+            s["x"],s["z"] = register(*row["centre"])
+        if pid.startswith("place:monastery-"):
+            n=int(pid.split("-")[-1])
+            if n>=6:
+                s["footprint"]=former["place:monastery-"+str(n-1)]
+            if n==5:
+                s.pop("footprint",None)
+            if "sizePixels" in row:
+                s["fallbackSize"]=[round(k*scale,2) for k in row["sizePixels"]]
+            if n>=4:
+                s["rot"]=round(math.degrees(math.atan2(-a,-b)),2)
+        if pid=="place:monastery-5":
+            # Open the interpretive entrance toward the perimeter, away from 4's adjoining wall.
+            s["rot"]+=180
+        fp=s.get("footprint")
+        comparison="No independent OSM way."
+        if fp:
+            cx,cy,*_=found[fp["osm"]]
+            rx,rz=register(*row["centre"])
+            comparison=f"Survey body centre to OSM envelope centre: {math.hypot(rx-(cx-ox),rz+(cy-oy)):.1f} m (envelope may include steps)."
+        note="The plan indicates the outer envelope only." if row.get("outlineOnly") else "Outer range traced from the plan."
+        if pid=="place:monastery-5":
+            note="Annexe on the east side of Site 4. Its east-facing access and interior arrangement are interpretive."
+        if pid=="place:temple-3":
+            note="Trace follows the main monument and its projection, within the larger terrace."
+        previous=s["identification"]["reasoning"] if pid in ["place:monastery-1","place:monastery-4"] else ""
+        s["identification"]={"certainty":"inferred","reasoning":(previous+" ASI survey plate LXXI. "+note+" "+comparison).strip()}
+
+    records={s["id"]:s for s in structures}
+    m10,m11,m12=[records["place:monastery-"+str(n)] for n in [10,11,12]]
+    m12.update(x=round(2*m11["x"]-m10["x"],2), z=round(2*m11["z"]-m10["z"],2),rot=m11["rot"])
+    m12["identification"]["reasoning"]="Beyond the published footprint survey. A conjectural bay beyond Site 11; no measurable registration offset."
     OUT.write_text(json.dumps({
-        "_note": "Generated by tools/geo/build_layout.py from OpenStreetMap footprints (ODbL 1.0). Positions of matched structures come from mapped outlines; which ASI number each outline is remains an inference, recorded per structure.",
+        "_note": "Generated by tools/geo/build_layout.py from OpenStreetMap footprints (ODbL 1.0). Complete southern traces use ASI AR 1922–23 plate XVIII. Other matched structures use mapped outlines; which ASI number each outline is remains an inference, recorded per structure.",
         "origin": {"lat": round(oy / KY + LAT0, 6), "lon": round(ox / KX + LON0, 6), "what": "centre of OSM way/76585091 (Monastery 1A)"},
         "structures": structures,
     }, indent=2, ensure_ascii=False) + "\n")

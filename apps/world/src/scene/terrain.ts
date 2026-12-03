@@ -1,3 +1,4 @@
+import { tanks, villageCore, bounds, signedDistance, type Point } from "./mapOutlines";
 import * as THREE from "three";
 import { buildStructures, type Structure } from "../generate/structures";
 import { farSurface } from "./farTerrain";
@@ -12,16 +13,14 @@ import { demAt, DEM_REF } from "./dem";
  * Positions and sizes of the pools other than the western one are conjecture — they are atmosphere.
  */
 
-export interface Pond { x: number; z: number; w: number; d: number; certainty: "attested" | "conjecture"; note: string }
+export interface Pond { outline?: Point[]; x: number; z: number; w: number; d: number; certainty: "attested" | "conjecture"; note: string }
 export const PONDS: Pond[] = [
   { x: -165, z: 0, w: 80, d: 120, certainty: "attested", note: "A pond west of Temple 3 (ASI); its extent is conjecture." },
-  // tanks of today's landscape (OpenStreetMap water areas and the satellite map), standing in for the "more than
-  // ten great pools" Xuanzang saw; old tanks in the Gangetic plain are long-lived, but their age here is not known
-  { x: -385, z: -285, w: 90, d: 320, certainty: "conjecture", note: "The long tank west of the temple row (modern map)." },
-  { x: 843, z: -1070, w: 200, d: 800, certainty: "conjecture", note: "Large tank north-east of the site (OpenStreetMap)." },
-  { x: -77, z: 667, w: 660, d: 120, certainty: "conjecture", note: "Long tank south of the site (OpenStreetMap)." },
-  { x: -239, z: -951, w: 140, d: 128, certainty: "conjecture", note: "Tank north-west of the site (OpenStreetMap)." },
-  { x: -387, z: 741, w: 87, d: 64, certainty: "conjecture", note: "Tank south-west (OpenStreetMap)." },
+  ...["115310970", "115310937", "115310991", "115310964", "115310910"].map(id => {
+    const outline = tanks.get("way/"+id)!;
+    return { ...bounds(outline), outline, certainty: "conjecture" as const,
+      note: "Modern OSM water outline (way/"+id+"). Its extent in the inhabited period is conjectural." };
+  }),
 ];
 export const WATER_Y = -0.5;
 const POND_FLOOR = -1.6;
@@ -41,13 +40,19 @@ function vnoise(x: number, z: number) {
 const SITE = { x0: -120, x1: 210, z0: -580, z1: 60 };
 
 /** Signed distance (metres, negative inside) to a pond's rectangle. */
-function pondDist(p: Pond, x: number, z: number) {
+export function pondDist(p: Pond, x: number, z: number) {
   const dx = Math.abs(x - p.x) - p.w / 2, dz = Math.abs(z - p.z) - p.d / 2;
-  return Math.max(dx, dz);
+  return p.outline ? signedDistance(p.outline,x,z) : Math.max(dx,dz);
 }
 
+export function nearPond(p: Pond, x: number, z: number, margin: number) {
+  return Math.abs(x-p.x) <= p.w/2+margin && Math.abs(z-p.z) <= p.d/2+margin;
+}
+export function pondRing(p: Pond): Point[] {
+  return p.outline ?? [[p.x-p.w/2,p.z-p.d/2],[p.x+p.w/2,p.z-p.d/2],[p.x+p.w/2,p.z+p.d/2],[p.x-p.w/2,p.z+p.d/2]];
+}
 export function pondAt(x: number, z: number) {
-  return PONDS.find((p) => pondDist(p, x, z) < 0);
+  return PONDS.find((p) => nearPond(p,x,z,0) && pondDist(p, x, z) < 0);
 }
 
 /* Building pads: the ground is levelled round every structure and along the avenue; relief only further off. */
@@ -119,6 +124,7 @@ export function terrain(x: number, z: number) {
   h *= level;
   // tanks: earth dug from each tank heaped in a low embankment round it, then stepped banks (ghats) down to the floor
   for (const p of PONDS) {
+    if (!nearPond(p,x,z,30)) continue;
     const d = pondDist(p, x, z);
     if (d > 0 && d < 30) h += 1.8 * Math.exp(-(((d - 11) / 6) ** 2)) * THREE.MathUtils.smoothstep(padDist(x, z), 2, 12);
     if (d < 8) {
@@ -157,10 +163,14 @@ export function meshHeight(x: number, z: number) {
 /** A polyline down the middle of the passage between the monastery row and the temple row. */
 export function avenue(structures: Structure[]): [number, number][] {
   const east = structures
-    .filter((s) => /monastery-(1|4|5|6|7|8|9|10|11|12)$/.test(s.id))
+    .filter((s) => /monastery-(1|4|6|7|8|9|10|11|12)$/.test(s.id))
     .sort((a, b) => b.z - a.z);
   // the monastery west fronts (entrance halls) stand ~42 m west of each centre; the passage centre ~14 m beyond
-  const pts = east.map((s) => [s.x - 56, s.z] as [number, number]);
+  const pts = east.map(s => {
+    const front=(s.plan?.front ?? -42)-14;
+    const r=s.rot*Math.PI/180;
+    return [s.x+front*Math.cos(r),s.z-front*Math.sin(r)] as [number,number];
+  });
   // the south end stops short of Monastery 1A's entrance steps (its front lies ~35 m north of its centre)
   if (pts.length) pts.unshift([pts[0][0] - 4, pts[0][1] + 7]);
   return pts;
@@ -203,8 +213,8 @@ export function insideFootprint(fp: Footprint[], x: number, z: number) {
 
 /** Villages round the monastery (OpenStreetMap place nodes, local metres). Xuanzang: the king remitted the revenues
  *  of about 100 villages for its upkeep; Yijing: more than 200 villages. The villages' sites are today's. */
-export const VILLAGES: { name: string; x: number; z: number; size: number }[] = [
-  { name: "Baragaon", x: 116, z: -760, size: 40 }, { name: "Bhagwanpur", x: -1243, z: -983, size: 28 }, { name: "Kapatia", x: 257, z: 420, size: 26 },
+export const VILLAGES: { name: string; x: number; z: number; size: number; core?: Point[]; outline?: Point[] }[] = [
+  { name: "Baragaon", ...villageCore("115310950",116,-760), size: 40 }, { name: "Bhagwanpur", x: -1243, z: -983, size: 28 }, { name: "Kapatia", ...villageCore("115311018",257,420), size: 26 },
   { name: "Nona", x: 328, z: 1420, size: 24 }, { name: "Saril Chak", x: 914, z: 122, size: 22 }, { name: "Madhopur", x: -1908, z: 2433, size: 24 },
   { name: "Gobindpur", x: -1660, z: 2801, size: 22 }, { name: "Paki", x: -1974, z: 3571, size: 22 }, { name: "", x: 118, z: 2815, size: 20 },
   { name: "", x: 457, z: -3734, size: 20 }, { name: "", x: -2068, z: -4049, size: 20 }, { name: "", x: -2295, z: 1483, size: 20 },

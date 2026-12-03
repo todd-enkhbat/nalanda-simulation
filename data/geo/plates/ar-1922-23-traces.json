@@ -1,0 +1,14 @@
+{
+  "source": "Archaeological Survey of India, Annual Report 1922–23, plate XVIII, scan p. 336",
+  "image": "ar-1922-23_p336.jpg",
+  "worldFile": "ar-1922-23_p336.jgw",
+  "pixelFrame": [541,850],
+  "originalFrame": [1764,2770],
+  "note": "Traced by hand from the published plate at the working frame size above. The corners describe the visible outer ranges. Modern imagery cross-check: Copernicus Sentinel-2B, S2B_45RUH_20240216_0_L2A, TCI 10 m. The row orientation is visible; individual wall faces are below that image's resolution.",
+  "features": [
+    {"place":"place:monastery-1a","pixels":[[173,583],[324,572],[337,747],[190,765]]},
+    {"place":"place:monastery-1b","pixels":[[98,595],[174,580],[181,684],[114,702]]},
+    {"place":"place:monastery-1","pixels":[[284,354],[495,359],[493,572],[282,567],[282,508],[261,508],[261,486],[222,484],[222,442],[261,441],[261,418],[284,418]]},
+    {"place":"place:monastery-4","partial":true,"pixels":[[288,174],[441,176],[421,178],[420,222],[426,225],[425,279],[418,284],[417,333],[285,332],[285,291],[268,290],[268,264],[236,264],[236,239],[269,238],[269,214],[288,214]]}
+  ]
+}
