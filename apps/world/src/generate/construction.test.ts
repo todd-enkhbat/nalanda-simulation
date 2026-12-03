@@ -4,7 +4,7 @@ import { db } from "../content";
 import { meshHeight } from "../scene/terrain";
 import { toWorld } from "./placement";
 import { folioStand, standFeet } from "./folioStand";
-import { buildMonastery, buildTemple3 } from "./structures";
+import { buildMonastery, buildTemple3, overhangs } from "./structures";
 import { chaitya, cookingPot, galleryBearing, hearthSize, potOffsets } from "./construction";
 
 // Exercise the shipping kit and wall generator with the same front-face ray hits used for walking.
@@ -80,6 +80,34 @@ it("paving continues across the full thickness of the east and west gate walls",
   for (const sign of [-1,1]) for (const inset of [0.05,1.5,3.25]) {
     expect(hit("floor", [sign * (p.hx - inset), p.L0 + 0.2, 0], [0,-1,0]).point.y).toBeCloseTo(p.L0, 5);
   }
+});
+
+it("the shrine's inner corbel courses terminate on the sanctum walls", () => {
+  const { standing, plan } = buildMonastery("place:monastery-6");
+  const boxes = standing.filter(part => part.kind === "brick").map(({geo}) => {
+    geo.computeBoundingBox();
+    return geo.boundingBox!;
+  });
+  const wall = boxes.find(b => b.min.x > plan.hx && b.min.y < 0.01 &&
+    b.max.y > 7 && b.min.z > 2 && b.max.x - b.min.x > 5)!;
+  const courses = boxes.filter(b => b.min.z <= wall.max.z && b.max.z > wall.max.z && b.max.x - b.min.x > 5 &&
+    b.min.y > 3.5 && b.max.y < 4.7 && b.max.y - b.min.y < 0.22);
+  expect(courses).toHaveLength(5);
+  for (const b of courses) {
+    expect(b.min.x).toBeCloseTo(wall.min.x, 4);
+    expect(b.max.x).toBeCloseTo(wall.max.x, 4);
+    expect(wall.max.z - b.min.z).toBeGreaterThan(0.5);
+  }
+});
+
+it("the support audit distinguishes a seated cap from a disconnected brick", () => {
+  const block = (y: number, x = 0) => ({
+    kind: "brick" as const, certainty: "conjecture" as const,
+    geo: new THREE.BoxGeometry(1, 1, 1).translate(x, y, 0),
+  });
+  const parts = [block(0.5), block(1.5), block(1.9, 3)];
+  expect(overhangs(parts).map(hit => hit.i)).toEqual([2]);
+  expect(overhangs([...parts].reverse()).map(hit => hit.i)).toEqual([0]);
 });
 
 describe("standing gallery contacts", () => {

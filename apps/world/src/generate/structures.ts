@@ -561,6 +561,11 @@ export function buildMonastery(id: string, mapped?: [number, number]) {
         standing.push({kind: "timber", certainty: "inferred", geo: blk(2 * post.x + 0.3, bearing.beam, 0.3, 0, bearing.beamBottom, sign * post.z)});
         standing.push({kind: "timber", certainty: "inferred", geo: blk(0.3, bearing.beam, 2 * post.z - 0.3, sign * post.x, bearing.beamBottom, 0)});
       }
+      // A wall plate receives the inner ends, including the joists above door openings.
+      for (const side of [-1, 1]) {
+        standing.push({kind: "timber", certainty: "inferred", geo: blk(2 * a0, bearing.beam, 0.30, 0, bearing.beamBottom, side * z0)});
+        standing.push({kind: "timber", certainty: "inferred", geo: blk(0.30, bearing.beam, 2 * z0 - 0.30, side * a0, bearing.beamBottom, 0)});
+      }
       // north and south verandahs: joists run north–south
       for (let x = -cxe + 0.4; x < cxe - 0.3; x += 0.8)
         for (const sz of [-1, 1]) standing.push({ kind: "timber", certainty: jc, geo: blk(0.18, bearing.joist, z0 - cze, x, y, sz * (z0 + cze) / 2) });
@@ -731,21 +736,25 @@ export function buildMonastery(id: string, mapped?: [number, number]) {
     standing.push({ kind: "brick", certainty: passCert, geo: box(WO, outerH, 2 * zo, xo - WO / 2, 0, 0) });
     ruin.push({ kind: "brick", certainty: passCert, geo: box(WO, Math.min(outerH, RUIN_H), 2 * zo, xo - WO / 2, 0, 0) });
     // the corbelled head: brick courses stepping in from both sides until they meet over the passage
-    const corbel = (out: Part[], alongX: boolean, c0: number, c1: number, fixedA: number, fixedB: number) => {
-      // fixedA/fixedB: the two wall faces bounding the passage (A < B), measured across it
+    // Each course keys into its own wall. The inner runs stop at the sanctum
+    // corners; extending them to the enclosure would bridge the passage ends.
+    const corbel = (alongX: boolean, start: number, end: number, face: number, dir: number) => {
+      const bed = P / 2, len = end - start, mid = (start + end) / 2;
       for (let k = 0; k < steps; k++) {
-        const pr = (k + 1) * (P / 2 / steps), y = pH + k * stepH, len = c1 - c0, mid = (c0 + c1) / 2;
-        for (const [face, dir] of [[fixedA, 1], [fixedB, -1]] as const) {
-          const cAcross = face + (dir * pr) / 2;
-          out.push({ kind: "brick", certainty: passCert, geo: alongX ? box(len, stepH, pr, mid, y, cAcross) : box(pr, stepH, len, cAcross, y, mid) });
-        }
+        const projection = (k + 1) * bed / steps;
+        const width = bed + projection, across = face + dir * (projection - bed) / 2;
+        const y = pH + k * stepH;
+        standing.push({ kind: "brick", certainty: passCert, geo: alongX
+          ? box(len, stepH, width, mid, y, across)
+          : box(width, stepH, len, across, y, mid) });
       }
     };
-    for (const sz of [-1, 1]) {
-      const A = sz < 0 ? -(zo - WO) : zs, B = sz < 0 ? -zs : zo - WO;
-      corbel(standing, true, hx, xo - WO, A, B); // north and south passages
+    for (const side of [-1, 1]) {
+      corbel(true, hx, xo - WO, side * (zo - WO), -side);
+      corbel(true, x0s, x1s, side * zs, side);
     }
-    corbel(standing, false, -(zo - WO), zo - WO, x1s, xo - WO); // east passage
+    corbel(false, -(zo - WO), zo - WO, xo - WO, -1);
+    corbel(false, -zs, zs, x1s, 1);
     standing.push({ kind: "roof", certainty: "conjecture", geo: box(xo - hx, 0.35, 2 * zo, (hx + xo) / 2, closeY, 0) });
     for (const f of faces((xo - hx) / 2, zo, (hx + xo) / 2, 0))
       if (f.n[0] !== -1) {
@@ -1230,6 +1239,9 @@ export function overhangs(parts: Part[], gap = 0.12) {
   geos.forEach((g, i) => { for (let t = 0; t < g.getAttribute("position").count / 3; t++) owner.push(i); });
   const all = mergeGeometries(geos, false)!;
   const bvh = new MeshBVH(all);
+  // BVH partitioning reorders the index buffer. Each original triangle still
+  // has three unique vertices in the merged, non-indexed source geometry.
+  const partAtFace = (face: number) => owner[Math.floor(all.index!.getX(3 * face) / 3)];
   const mesh = new THREE.Mesh(all, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
   mesh.raycast = acceleratedRaycast;
   (mesh as any).geometry.boundsTree = bvh;
@@ -1243,21 +1255,43 @@ export function overhangs(parts: Part[], gap = 0.12) {
     p.geo.computeBoundingBox();
     const bb = p.geo.boundingBox!;
     if (bb.min.y < 0.08) return; // on the ground
-    // a 5 × 5 grid over the underside (pulled in a little from its edges)
+    // Inspect both ends of a lintel and the actual post spacing along long beams.
+    // Percentage insets alone can skip the entire bearing of a long member.
+    const extent = bb.getSize(new THREE.Vector3());
+    const samples = (length: number) => {
+      const count = p.kind === "timber" ? Math.max(4, Math.ceil(length / 0.24)) : 4;
+      const inset = Math.min(0.02, length * 0.06);
+      const positions = Array.from({length: count + 1}, (_, j) => inset + j / count * (length - 2 * inset));
+      // A projecting cap can rest on a perimeter wall just inside its outer lip.
+      if (length > 4 * gap && p.kind !== "timber") positions.push(2 * gap, length - 2 * gap);
+      return positions;
+    };
+    const xs = samples(extent.x), zs = samples(extent.z);
     const pts: THREE.Vector3[] = [];
-    for (let u = 0; u < 5; u++) for (let v = 0; v < 5; v++)
-      pts.push(new THREE.Vector3(THREE.MathUtils.lerp(bb.min.x, bb.max.x, 0.06 + 0.88 * u / 4), bb.min.y, THREE.MathUtils.lerp(bb.min.z, bb.max.z, 0.06 + 0.88 * v / 4)));
+    for (const x of xs) for (const z of zs)
+      pts.push(new THREE.Vector3(bb.min.x + x, bb.min.y, bb.min.z + z));
     // only points actually under the piece (a ray up from below meets it near its underside)
-    const under = pts.filter((q) => { ray.set(q.clone().setY(q.y - 0.02), new THREE.Vector3(0, 1, 0)); ray.far = 0.15; return ray.intersectObject(mesh, false).some((h) => owner[h.faceIndex!] === i); });
+    const under = pts.filter((q) => { ray.set(q.clone().setY(q.y - 0.02), new THREE.Vector3(0, 1, 0)); ray.far = 0.15; return ray.intersectObject(mesh, false).some((h) => partAtFace(h.faceIndex!) === i); });
     if (under.length < 3) return;
     const held: THREE.Vector3[] = [];
     let free = 0;
     for (const s of under) {
       const hit = (o: THREE.Vector3, d: THREE.Vector3, far: number) => {
         ray.set(o, d); ray.far = far;
-        return ray.intersectObject(mesh, false).some((h) => owner[h.faceIndex!] !== i && (parts[owner[h.faceIndex!]].group === undefined || parts[owner[h.faceIndex!]].group !== p.group));
+        return ray.intersectObject(mesh, false).some((h) => {
+          const j = partAtFace(h.faceIndex!);
+          if (j === i) return false;
+          const other = parts[j];
+          if (p.group === undefined || other.group !== p.group) return true;
+          // A cap can bear on a lower kit member. Sideways contact between
+          // siblings cannot establish that the assembly has external support.
+          if (d !== down) return false;
+          if (!other.geo.boundingBox) other.geo.computeBoundingBox();
+          return other.geo.boundingBox!.min.y < bb.min.y - 0.01;
+        });
       };
-      const below = hit(s.clone().setY(s.y + 0.01), down, gap + 0.01);
+      // Start inside the bearing zone to catch a coping or floor bedded into its support.
+      const below = hit(s.clone().setY(s.y + gap), down, 2 * gap);
       const beside = !below && dirs.some((d) => hit(s.clone().setY(s.y + 0.05), d, gap));
       if (below || beside) held.push(s); else free++;
     }
@@ -1265,6 +1299,25 @@ export function overhangs(parts: Part[], gap = 0.12) {
     const span = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z);
     const spanning = held.some((a) => held.some((c) => a.distanceTo(c) > span * 0.6));
     if (spanning || held.length / under.length >= 0.4) return;
+    // A sloping rafter is fixed at its high end, outside the underside grid.
+    // Check real mesh vertices for contact with a different, lower-reaching
+    // member. Require contacts spaced apart across the part as above.
+    const attached: THREE.Vector3[] = [];
+    const pos = p.geo.getAttribute("position");
+    for (let v = 0; v < pos.count; v++) {
+      const q = new THREE.Vector3().fromBufferAttribute(pos, v);
+      if (!dirs.concat(down).some(d => {
+        ray.set(q.clone().addScaledVector(d, -gap), d); ray.far = 2 * gap;
+        return ray.intersectObject(mesh, false).some(h => {
+          const j = partAtFace(h.faceIndex!), other = parts[j];
+          if (i === j || (p.group !== undefined && other.group === p.group)) return false;
+          if (!other.geo.boundingBox) other.geo.computeBoundingBox();
+          return other.geo.boundingBox!.min.y < q.y - 0.02;
+        });
+      })) continue;
+      if (attached.some(a => a.distanceTo(q) > span * 0.6)) return;
+      attached.push(q);
+    }
     const pts2 = under;
     const c = bb.getCenter(new THREE.Vector3());
     out.push({ i, kind: p.kind, at: [+c.x.toFixed(1), +bb.min.y.toFixed(2), +c.z.toFixed(1)], free: +(free / pts2.length).toFixed(2) });
@@ -1317,7 +1370,7 @@ export function buildStructures(): Structure[] {
       (w.__floating ??= {})[s.id] = { standing: unsupported(g.standing), ruin: unsupported(g.ruin) };
       const gg = g;
       (w.__overhangParts ??= {})[s.id] = gg;
-      w.__overhangs ??= (id?: string) => Object.fromEntries(Object.entries(w.__overhangParts as Record<string, { standing: Part[] }>)
+      w.__overhangs = (id?: string) => Object.fromEntries(Object.entries(w.__overhangParts as Record<string, { standing: Part[] }>)
         .filter(([k]) => !id || k === id).map(([k, v]) => [k, overhangs(v.standing)]));
     }
     const unexcavated = s.id === "place:monastery-12";

@@ -52,6 +52,9 @@ local; pushed up to `33c29bb`). Read `AGENTS.md` first; its rules override anyth
 - **Do not**: change the claims' wording to something the pages do not say.
 
 ### T2. Fix the one floating piece in Monastery 6
+
+**Verified locally on 3 December 2026.** The five inner brick courses now end at the wall of the east sanctum. The final development-browser run of `window.__overhangs()` returned empty arrays for all 17 standing structures (12 monasteries and five temples). This is a geometric contact check. It skips roof, tile, paint and earth as subjects. [Matched view](media/monastery-6-support/comparison.jpg) · [Full before](media/monastery-6-support/before.jpg) · [Full after](media/monastery-6-support/after.jpg) · [Camera](media/monastery-6-support/view.json)
+
 - **Why**: the raycast support check flags one brick piece resting on nothing.
 - **How**: run `npm run dev`, open the app, in the console run `window.__overhangs("place:monastery-6")`. It returns
   `[{ i, kind, at: [x, y, z], free }]` in the building's own frame (the flagged piece was at about
