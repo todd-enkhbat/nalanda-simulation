@@ -10,7 +10,7 @@ import { inspectedMango } from "../sim/plants";
 import { useStore } from "../store";
 import { ME } from "./me";
 import { meshHeight } from "./terrain";
-import { buildStructures } from "../generate/structures";
+import { standingBounds, buildStructures } from "../generate/structures";
 import { getResidentWorld, LIVE, nearbyResidents } from "./People";
 import { quiet, useEncounter } from "../sim/encounter";
 
@@ -46,8 +46,7 @@ function PlanCamera() {
 /** A standing point ~12 m in front of the entrance of the structure nearest (x, z). */
 function approach(x: number, z: number) {
   const s = buildStructures().reduce((a, b) => (Math.hypot(a.x - x, a.z - z) < Math.hypot(b.x - x, b.z - z) ? a : b));
-  const bb = new THREE.Box3();
-  for (const m of s.states.standing) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox!); }
+  const bb = standingBounds(s);
   // entrance side in the structure's own frame: monasteries west (-x), Temples 12–14 east (+x), Temple 3 north (-z)
   let lx = bb.min.x - 12, lz = 0;
   if (/temple-1[234]$/.test(s.id)) lx = bb.max.x + 12;

@@ -14,7 +14,7 @@ import { useStore } from "../store";
 export function Lamps() {
   const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
-  const hour = useStore((s) => s.hour);
+  const hour = useStore(s => Math.floor(s.hour * 3600) / 3600);
   const day = useStore(s=>s.dayOfYear);
   const quality = useStore(s=>s.quality);
   const strength = 1-THREE.MathUtils.smoothstep(sunVector(day,hour).y,-.10,.12);
@@ -62,6 +62,8 @@ export function Lamps() {
   const camera = useThree((st) => st.camera);
   const lights = useRef<THREE.PointLight[]>([]);
   const last = useRef(-1);
+  const activeLights = useRef(0);
+  const inShrine = useRef(false);
   const bounce=useRef<THREE.PointLight>(null!);
   const flameMat = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(16, 8, 2.2), toneMapped: false }), []);
   useFrame(({ clock }) => {
@@ -77,22 +79,27 @@ export function Lamps() {
       });
       // Approximate reflected light from the open doorway and the floor below the lamps.
       // Confine this short-range fill to the occupied sanctum.
-      bounce.current.visible=!!shrine;
+      inShrine.current = !!shrine;
       if(shrine?.plan){
         const src=toWorld(shrine,shrine.plan.shrineX-2.1,.22);
         bounce.current.position.set(src.x,shrine.plan.L0+1.45,src.y);
       }
       const near = pts.filter(p=>p.distanceToSquared(camera.position)<81 && (!shrine ||
         toLocal(shrine,p.x,p.z).x>shrine.plan!.hx)).sort((a,b)=>a.distanceToSquared(camera.position)-b.distanceToSquared(camera.position));
+      activeLights.current = Math.min(near.length, budget);
       for(let i=0;i<budget;i++) {
         const light=lights.current[i], point=near[i];
         if(!light) continue;
-        light.visible=!!point;
         if(point) light.position.set(point.x+.084,point.y+.18,point.z);
       }
     }
-    bounce.current.intensity=1.3+6*(1-strength);
-    for(const l of lights.current.slice(0,budget)) if(l?.visible) {
+    // Keep the shader's light count stable when entering or leaving a room.
+    // A new light count recompiles materials on the first frame of the turn.
+    bounce.current.intensity = inShrine.current ? 1.3 + 6 * (1 - strength) : 0;
+    for (let i = 0; i < budget; i++) {
+      const l = lights.current[i];
+      if (!l) continue;
+      if (i >= activeLights.current || !lit) { l.intensity = 0; continue; }
       const seed=l.position.x*2.31+l.position.z;
       const ripple=motion.matches?0:.045*Math.sin(clock.elapsedTime*7+seed)*Math.cos(clock.elapsedTime*4-seed);
       l.intensity=4.8*strength*(1+ripple);
@@ -106,7 +113,7 @@ export function Lamps() {
       <instancedMesh ref={wick} args={[WICK,wickMat,Math.max(1,pts.length)]}/>
       <instancedMesh ref={flame} args={[FLAME, flameMat, Math.max(1, pts.length)]} visible={lit} />
       {Array.from({ length: budget }, (_, i) => (
-        <pointLight key={i} ref={(l) => { if (l) lights.current[i] = l; }} color="#ffa04a" distance={5.6} decay={1.7} intensity={lit ? undefined : 0} />
+        <pointLight key={i} ref={(l) => { if (l) lights.current[i] = l; }} color="#ffa04a" distance={5.6} decay={1.7} visible={lit} intensity={0} />
       ))}
       <instancedMesh ref={halo} args={[HALO, haloMat, Math.max(1, pts.length)]} visible={lit} renderOrder={8} />
     </>

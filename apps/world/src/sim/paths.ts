@@ -1,7 +1,7 @@
 import { nearestBank } from "../scene/mapOutlines";
 import type { Dating } from "../generate/chronology";
 import * as THREE from "three";
-import { stateAt, type Structure } from "../generate/structures";
+import { standingBounds, stateAt, type Structure } from "../generate/structures";
 import { PONDS, VILLAGES, avenue, footprints, insideFootprint, type Footprint } from "../scene/terrain";
 
 /**
@@ -27,8 +27,7 @@ export function toWorld(s: Structure, lx: number, lz: number) {
 /** The ground just outside a structure's entrance. */
 export function frontOf(s: Structure): THREE.Vector2 {
   if (s.plan) return toWorld(s, s.plan.front, 0);
-  const bb = new THREE.Box3();
-  for (const m of s.states.standing) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox!); }
+  const bb = standingBounds(s);
   if (/temple-1[234]$/.test(s.id)) return toWorld(s, bb.max.x + 2, 0);
   if (/temple-3$/.test(s.id)) return toWorld(s, 0, bb.min.z - 2);
   return toWorld(s, bb.min.x - 3, 0);

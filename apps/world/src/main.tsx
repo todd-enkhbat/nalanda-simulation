@@ -36,8 +36,10 @@ const DPR = { low: 0.85, medium: 1.15, high: 1.6 };
 function App() {
   const archive = useArchive(s => s.open);
   const quality = useStore((s) => s.quality);
-  const [dpr, setDpr] = useState(DPR[quality]);
-  useEffect(() => setDpr(Math.min(DPR[quality], window.devicePixelRatio)), [quality]);
+  const maxDpr = Math.min(DPR[quality], window.devicePixelRatio);
+  const minDpr = Math.min(0.55, maxDpr);
+  const [dpr, setDpr] = useState(maxDpr);
+  useEffect(() => setDpr(maxDpr), [maxDpr]);
   // Claims used by the generator, per structure (for the "in model" badges)
   const used = useMemo(() => new Map(buildStructures().map((s) => [s.id, s.usedClaims])), []);
   return (
@@ -49,7 +51,10 @@ function App() {
         gl={{ antialias: true, toneMapping: THREE.NoToneMapping }}
         dpr={dpr}
       >
-        <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(0.7, d - 0.15))} onIncline={() => setDpr((d) => Math.min(DPR[quality], d + 0.1))} flipflops={4} />
+        <PerformanceMonitor
+          onDecline={() => setDpr(d => Math.max(minDpr, d - 0.15))}
+          onIncline={() => setDpr(d => Math.min(maxDpr, d + 0.05))}
+        />
         <World />
         <Player />
         <FieldVisit />

@@ -1411,6 +1411,21 @@ function lateUseOf(id: string): LateUse | undefined {
   return c && end ? { until: { earliest: end.earliest, latest: end.latest }, certainty: c.certainty } : undefined;
 }
 
+const localBounds = new WeakMap<Structure, THREE.Box3>();
+/** Read-only local bounds of the finished standing geometry, shared across all years. */
+export function standingBounds(s: Structure) {
+  let box = localBounds.get(s);
+  if (!box) {
+    box = new THREE.Box3();
+    for (const { geometry } of s.states.standing) {
+      if (!geometry.boundingBox) geometry.computeBoundingBox();
+      box.union(geometry.boundingBox!);
+    }
+    localBounds.set(s, box);
+  }
+  return box;
+}
+
 let cache: Structure[] | undefined;
 export function buildStructures(): Structure[] {
   return (cache ??= db.layout.structures.map((s) => {
@@ -1432,7 +1447,13 @@ export function buildStructures(): Structure[] {
     }
     if (import.meta.env.DEV) {
       const w = window as any;
-      (w.__floating ??= {})[s.id] = { standing: unsupported(g.standing), ruin: unsupported(g.ruin) };
+      // Opening the developer audit pays for the campus-wide check.
+      const checks = w.__floating ??= {};
+      Object.defineProperty(checks, s.id, { enumerable: true, configurable: true, get() {
+        const result = { standing: unsupported(g.standing), ruin: unsupported(g.ruin) };
+        Object.defineProperty(checks, s.id, { value: result, enumerable: true, configurable: true });
+        return result;
+      } });
       const gg = g;
       (w.__overhangParts ??= {})[s.id] = gg;
       w.__overhangs = (id?: string) => Object.fromEntries(Object.entries(w.__overhangParts as Record<string, { standing: Part[] }>)

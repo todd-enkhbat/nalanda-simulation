@@ -56,7 +56,7 @@ function broadleaf(seed: number) {
   const blobs: THREE.BufferGeometry[] = [];
   for (let i = 0; i < 16; i++) {
     const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 4.2;
-    const g = new THREE.IcosahedronGeometry(1.8 + r() * 1.4, 1);
+    const g = new THREE.IcosahedronGeometry(1.8 + r() * 1.4, 0);
     // dome: lower and wider at the rim, higher in the middle
     g.scale(1, 0.8, 1).translate(Math.cos(a) * d, 4.2 + (4.2 - d) * 0.7 + r() * 0.8, Math.sin(a) * d);
     blobs.push(g);
@@ -87,7 +87,7 @@ function shrub(seed: number) {
   const r = rng(seed);
   const blobs: THREE.BufferGeometry[] = [];
   for (let i = 0; i < 6; i++) {
-    const g = new THREE.IcosahedronGeometry(0.6 + r() * 0.5, 1);
+    const g = new THREE.IcosahedronGeometry(0.6 + r() * 0.5, 0);
     g.translate((r() - 0.5) * 1.4, 0.5 + r() * 0.4, (r() - 0.5) * 1.4);
     blobs.push(g);
   }
@@ -267,7 +267,7 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
   const lines = buildPaths(structures, year, dating);
   const sp = useMemo(() => species(detailOf(quality)), [quality]);
   // grown trees follow you: everything within R of the camera is drawn in full, the rest as light far trees
-  const R = quality === "low" ? 150 : quality === "medium" ? 175 : 300;
+  const R = quality === "low" ? 72 : quality === "medium" ? 175 : 300;
   const [centre, setCentre] = useState<[number, number]>([40, -260]);
   const last = useRef<[number, number]>([40, -260]);
   const tick = useRef(0);

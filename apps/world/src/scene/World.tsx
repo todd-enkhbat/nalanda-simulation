@@ -1,8 +1,8 @@
 import {useEvening} from "../sim/evening";
-import { useEffect, useMemo, useRef } from "react";
+import { memo, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Sky, Html, Environment } from "@react-three/drei";
-import { surfaces, addGrime, addWeathering, photo } from "./textures";
+import { paintedSurface, addGrime, addWeathering, photo } from "./textures";
 import { Vegetation } from "./Vegetation";
 import { Landscape } from "./Landscape";
 import { Paths } from "./Paths";
@@ -65,7 +65,6 @@ const KIND_STYLE: Record<Kind, { tint: string; bumpScale: number }> = {
 
 function useMaterials() {
   return useMemo(() => {
-    const tex = surfaces();
     const recon = new Map<Kind, THREE.MeshStandardMaterial>();
     for (const [k, s] of Object.entries(KIND_STYLE)) {
       const ph = photo(k);
@@ -77,7 +76,7 @@ function useMaterials() {
         }), 1 / 6));
         continue;
       }
-      const t = tex[k];
+      const t = paintedSurface(k);
       const scale = k === "brick" || k === "paving" ? 0.5 : 1; // brick textures span 2 m
       const [map, bump, rough] = [t.map, t.bump, t.rough].map((x) => rep(x, scale));
       recon.set(k as Kind, addGrime(new THREE.MeshStandardMaterial({
@@ -205,8 +204,22 @@ export function World() {
   );
 }
 
+// A cube capture draws the sky six times and regenerates the reflection map.
+// Its child must remain stable while the main sky and the walking clock advance.
+const ReflectedSky = memo(function ReflectedSky({ day, hour, weather }: {
+  day: number; hour: number; weather: ReturnType<typeof useStore.getState>["weather"];
+}) {
+  const sun = sunVector(day, hour);
+  const w = weatherAt(day, hour, weather);
+  const daylight = THREE.MathUtils.smoothstep(sun.y, -0.145, 0.18);
+  return <Environment frames={1} resolution={128} environmentIntensity={0.30 * (0.25 + 0.75 * daylight)}>
+    <Sky sunPosition={[sun.x * 1000, sun.y * 1000, sun.z * 1000]}
+      turbidity={2 + 5 * w.haze + 3 * w.cloud} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
+  </Environment>;
+});
+
 function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
-  const dayOfYear = useStore((s) => s.dayOfYear), hour = useStore((s) => s.hour), wkind = useStore((s) => s.weather);
+  const dayOfYear = useStore((s) => s.dayOfYear), hour = useStore(s => Math.floor(s.hour * 3600) / 3600), wkind = useStore((s) => s.weather);
   const w = weatherAt(dayOfYear, hour, wkind);
   const sun = sunVector(dayOfYear, hour);
   (window as any).__sun = sun;
@@ -240,9 +253,19 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
   sunDir.current.set(sun.x, Math.max(sun.y, 0.02), sun.z).normalize();
   const sightline = useMemo(() => new THREE.Vector3(), []);
   // Keep a dense shadow map at walking scale and widen it for a campus survey.
-  useFrame(({ camera }) => {
+  const nextShadow = useRef(0);
+  const shadowEye = useRef(new THREE.Vector3(Infinity, Infinity, Infinity));
+  useFrame(({ camera, clock }) => {
     const L = sunLight.current;
     if (!L) return;
+    // Keep the light and its projection in step with the cached shadow map.
+    // Nearby feet still cast moving shadows on Light without redrawing the
+    // entire shadow pass at the display refresh rate.
+    if (quality === "low" && clock.elapsedTime < nextShadow.current &&
+        shadowEye.current.distanceToSquared(camera.position) < 30 * 30) return;
+    shadowEye.current.copy(camera.position);
+    nextShadow.current = clock.elapsedTime + 1 / 12;
+    L.shadow.needsUpdate = true;
     const shadow = L.shadow.camera;
     const halfWidth = camera.position.y > 40 ? 240 : 48;
     if (shadow.right !== halfWidth) {
@@ -289,11 +312,12 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
       <primitive object={target.current} />
       <directionalLight
         ref={sunLight}
-        castShadow
+        castShadow={sunUp > 0}
+        shadow-autoUpdate={quality !== "low"}
         target={target.current}
         intensity={2.4 * sunUp * Math.max(0.12, sunDim)}
         color={sunTint}
-        shadow-mapSize={quality === "high" ? [4096, 4096] : [2048, 2048]}
+        shadow-mapSize={quality === "high" ? [4096, 4096] : quality === "medium" ? [2048, 2048] : [1024, 1024]}
         shadow-bias={-0.000055}
         shadow-normalBias={0.018}
         shadow-camera-left={quality === "high" ? -70 : -48}
@@ -303,9 +327,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
         shadow-camera-near={1}
         shadow-camera-far={1400}
       />
-      <Environment key={`${Math.round(hour * 6)}-${Math.round(dayOfYear / 15)}-${wkind}`} frames={1} resolution={128} environmentIntensity={0.30 * (0.25 + 0.75 * day)}>
-        <Sky sunPosition={sunPos} turbidity={turbidity} rayleigh={1.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
-      </Environment>
+      <ReflectedSky day={dayOfYear} hour={Math.round(hour * 6) / 6} weather={wkind} />
     </>
   );
 }

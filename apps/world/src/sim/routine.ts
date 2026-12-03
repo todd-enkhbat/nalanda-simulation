@@ -2,7 +2,7 @@ import type { Dating } from "../generate/chronology";
 import * as THREE from "three";
 import { monasteryFloor, toWorld, toLocal } from "../generate/placement";
 import type { Structure } from "../generate/structures";
-import { stateAt } from "../generate/structures";
+import { standingBounds, stateAt } from "../generate/structures";
 import { SITE } from "../generate/chronology";
 import { db } from "../content";
 import { resolve } from "@nalanda/timeline";
@@ -631,8 +631,7 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
 
 /** Clockwise circuit (pradakṣiṇā) round a stūpa or temple, just outside its base. */
 function circuit(s: Structure) {
-  const bb = new THREE.Box3();
-  for (const m of s.states.standing) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox!); }
+  const bb = standingBounds(s);
   let hx = (bb.max.x - bb.min.x) / 2 - 2, hz = (bb.max.z - bb.min.z) / 2 - 2, cx = (bb.max.x + bb.min.x) / 2, cz = (bb.max.z + bb.min.z) / 2;
   if (/temple-3$/.test(s.id)) { hx = 17.3; hz = 20; cx = 0; cz = 0; } // between the first terrace and the enclosure wall
   else { hx += 3; hz += 3; }

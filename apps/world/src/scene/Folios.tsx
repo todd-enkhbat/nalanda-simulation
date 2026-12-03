@@ -4,7 +4,7 @@ import { folioStand } from "../generate/folioStand";
 import { useFrame } from "@react-three/fiber";
 import { meshHeight } from "./terrain";
 import { toWorld } from "../generate/placement";
-import { buildStructures, stateAt } from "../generate/structures";
+import { standingBounds, buildStructures, stateAt } from "../generate/structures";
 import { FOLIOS } from "../sim/folios";
 import { useStore } from "../store";
 
@@ -31,8 +31,7 @@ export function Folios() {
         else if (f.at === "verandah") { lx = p.ring.x * 0.4; lz = -p.ring.z - 0.2; y = p.L0; }
         else { lx = -p.hx - 2.6; lz = 2.4; y = p.L0; } // in the entrance hall
       } else {
-        const bb = new THREE.Box3();
-        for (const m of s.states.standing) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox!); }
+        const bb = standingBounds(s);
         const d = { north: [0, (s.templeAccess?.northZ ?? bb.min.z) - 4], south: [0, bb.max.z + 4], east: [bb.max.x + 4, 3], west: [bb.min.x - 4, 3] } as const;
         [lx, lz] = d[f.at as keyof typeof d] ?? d.east;
       }

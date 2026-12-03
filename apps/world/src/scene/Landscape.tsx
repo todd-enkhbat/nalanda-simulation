@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { stateAt, type Structure } from "../generate/structures";
-import { surfaces, grime, photo, terrainSoil } from "./textures";
+import { paintedSurface, grime, photo, terrainSoil } from "./textures";
 import { buildPaths, pathEdge, type PathLine } from "../sim/paths";
 import { bankFrame } from "../sim/shore";
 import { grassFan } from "./grassGeometry";
@@ -219,7 +219,7 @@ function Pond({ i, entry, occupied }: { i: number; entry?: [number, number]; occ
     lotus.current.instanceMatrix.needsUpdate = true;
   }, [pads,level]);
   const ghat = useMemo(() => {
-    const t = surfaces().brick;
+    const t = paintedSurface("brick");
     const [map, bump] = [t.map, t.bump].map((x) => { const c = x.clone(); c.repeat.set(0.6, 0.6); c.needsUpdate = true; return c; });
     return new THREE.MeshStandardMaterial({ color:"#9f8d77", map, bumpMap: bump, bumpScale: 0.5, roughness: 0.91 });
   }, []);

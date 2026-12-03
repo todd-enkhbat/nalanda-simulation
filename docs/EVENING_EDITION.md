@@ -53,3 +53,21 @@ In the release rehearsal all 12 median intervals were 16.7 ms. The largest incre
 The gallery walk rose 3.35 m and returned to the ground floor. Changing to 380 CE returned the visitor to terrain level. The archive return preserved position and hour, and the notebook retained the Sanskrit reason and its citation. The route worked at 390 and 1280 px widths. With the network disconnected, the saved edition reopened at the cell and loaded the archive. With a manuscript-room surface image deliberately unavailable, its reading desk still opened the text. The complete offline download is 70.9 MB.
 
 The public evening link transferred 12.42 MB before the first walkable frame in a fresh browser at the default Light setting. The public asset check matched the SHA-256 digest for every file in the edition manifest.
+
+### Walking performance update
+
+The public Light edition now builds painted materials on demand, reuses building bounds and refreshes the sky reflection at ten-minute intervals of simulated time. At walking distance it draws the detailed trees and nearby furnishings. Distant tree crowns use simpler geometry. Light refreshes daylight shadows up to twelve times per second during ordinary walking.
+
+The comparison below used fresh Chrome profiles, a local copy of each production build, the Apple M5 Pro Metal renderer, and Chrome’s sixfold CPU slowdown. Both builds used a 1440 × 900 viewport and a 1224 × 765 drawing buffer. For each stop, the tester turned left and walked backwards for 300 animation-frame intervals. The two pool runs distinguish the first approach from a revisit. Counts include all rendering passes.
+
+| Measurement | Previous edition | Updated edition |
+|---|---:|---:|
+| First walkable frame, cold local load | 15.8 s | 10.5 s |
+| Cell, 95th-percentile frame interval | 33.4 ms | 33.4 ms |
+| Bathing pool, first approach, 95th percentile | 33.4 ms | 16.8 ms |
+| Shrine, 95th percentile | 33.4 ms | 33.3 ms |
+| Bathing pool, revisit, 95th percentile | 33.3 ms | 33.3 ms |
+| Frames longer than 35 ms, all four samples | 17 of 1,200 | 9 of 1,200 |
+| Median triangles submitted per frame at the first pool approach | 21.6 million | 7.0 million |
+
+The median interval was 16.7 ms in every sample. The cell still had occasional longer frames, with an updated 99th percentile of 83.3 ms. These figures describe one matched run under simulated CPU pressure. Browser, GPU, viewport and network differences affect the visitor’s experience.

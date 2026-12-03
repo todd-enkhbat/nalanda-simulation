@@ -1,19 +1,13 @@
 import { useId, useMemo } from "react";
-import * as THREE from "three";
 import { db } from "../content";
-import { stateAt, type Structure } from "../generate/structures";
+import { standingBounds, stateAt, type Structure } from "../generate/structures";
 import type { Dating } from "../generate/chronology";
 import { toWorld } from "../generate/placement";
 
 type Point = [number, number];
 
 function modelOutline(s: Structure): Point[] {
-  const bounds = new THREE.Box3();
-  for (const part of s.states.standing) {
-    if (!part.geometry.boundingBox) part.geometry.computeBoundingBox();
-    bounds.union(part.geometry.boundingBox!);
-  }
-  const { min, max } = bounds;
+  const { min, max } = standingBounds(s);
   return [[min.x,min.z],[max.x,min.z],[max.x,max.z],[min.x,max.z]].map(([x,z]) => {
     const p = toWorld(s,x,z);
     return [p.x,p.y];

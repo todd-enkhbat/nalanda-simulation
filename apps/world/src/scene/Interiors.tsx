@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { buildStructures, stateAt } from "../generate/structures";
 import { sleepingMat, lowStand, folioPacket, flowerDish, offeringBurner, colouredSurface } from "../generate/furnishings";
@@ -103,16 +104,31 @@ export function Interiors() {
     return out;
   }, [year, dating]);
   const refs = useRef<Partial<Record<Item, THREE.InstancedMesh>>>({});
-  useLayoutEffect(() => {
+  const camera = useThree(s => s.camera);
+  const lastEye = useRef(new THREE.Vector3(Infinity, Infinity, Infinity));
+  // These small objects sit inside cells. Submit the rooms around the visitor
+  // as a compact batch, retaining their original transforms and inspection tags.
+  const updateRooms = () => {
+    const eye = camera.position;
     for (const k of Object.keys(items) as Item[]) {
-      const im = refs.current[k];
-      if (!im) continue;
-      items[k].forEach((m, i) => im.setMatrixAt(i, m));
-      im.count = items[k].length;
-      im.instanceMatrix.needsUpdate = true;
-      im.computeBoundingSphere();
+      const mesh = refs.current[k];
+      if (!mesh) continue;
+      let count = 0;
+      for (const matrix of items[k]) {
+        const e = matrix.elements;
+        const dx = e[12] - eye.x, dy = e[13] - eye.y, dz = e[14] - eye.z;
+        if (dx * dx + dy * dy + dz * dz < 64 * 64) mesh.setMatrixAt(count++, matrix);
+      }
+      mesh.count = count;
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere();
     }
-  }, [items]);
+    lastEye.current.copy(eye);
+  };
+  useLayoutEffect(updateRooms, [items, camera]);
+  useFrame(() => {
+    if (lastEye.current.distanceToSquared(camera.position) > 36) updateRooms();
+  });
   return (
     <group visible={mode !== "plan"}>
       {(Object.keys(items) as Item[]).map((k) => (

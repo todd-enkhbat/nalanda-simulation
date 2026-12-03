@@ -15,7 +15,7 @@ function subscribeMotion(change: () => void) {
 /** Cloud dome, rain, lightning and stars, driven by the weather model and the clock. */
 export function WeatherFx() {
   const day = useStore((s) => s.dayOfYear);
-  const hour = useStore((s) => s.hour);
+  const hour = useStore(s => Math.floor(s.hour * 3600) / 3600);
   const kind = useStore((s) => s.weather);
   const w = weatherAt(day, hour, kind);
   const reduceMotion = useSyncExternalStore(subscribeMotion, () => motion.matches);

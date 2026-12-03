@@ -243,27 +243,31 @@ function paving(size = 2048): Surface {
   };
 }
 
-let cache: Record<string, Surface> | null = null;
-export function surfaces() {
-  if (cache) return cache;
-  cache = {
-    brick: brick(),
-    // lime plaster and lime concrete: warm cream, never pure white
-    stucco: plain([206, 190, 160], 0.25, 31),
-    floor: plain([200, 182, 150], 0.25, 37, 512, [8, 16, 32, 64]),
-    paving: paving(),
-    // lacquered timber, "pearl-red" pillars (Xuanzang; inferred)
-    pillar: plain([138, 44, 30], 0.3, 59, 512, [2, 64, 256]),
-    // terracotta roof tiles and painted woodwork ("eaves coloured", Xuanzang; inferred)
-    tile: plain([150, 70, 44], 0.35, 73, 512, [16, 32, 128]),
-    paint: plain([120, 36, 28], 0.25, 79, 512, [4, 64, 256]),
-    stone: plain([150, 144, 132], 0.3, 41),
-    earth: plain([138, 112, 78], 0.35, 43),
-    timber: plain([96, 64, 40], 0.4, 47, 512, [2, 64, 256]),
-    roof: plain([192, 176, 148], 0.3, 53),
-    ground: ground(),
-  };
-  return cache;
+const painted: Record<string, () => Surface> = {
+  brick: () => brick(1024),
+  // lime plaster and lime concrete: warm cream, never pure white
+  stucco: () => plain([206, 190, 160], 0.25, 31),
+  floor: () => plain([200, 182, 150], 0.25, 37, 512, [8, 16, 32, 64]),
+  paving: () => paving(),
+  // lacquered timber, "pearl-red" pillars (Xuanzang; inferred)
+  pillar: () => plain([138, 44, 30], 0.3, 59, 512, [2, 64, 256]),
+  // terracotta roof tiles and painted woodwork ("eaves coloured", Xuanzang; inferred)
+  tile: () => plain([150, 70, 44], 0.35, 73, 512, [16, 32, 128]),
+  paint: () => plain([120, 36, 28], 0.25, 79, 512, [4, 64, 256]),
+  stone: () => plain([150, 144, 132], 0.3, 41),
+  earth: () => plain([138, 112, 78], 0.35, 43),
+  timber: () => plain([96, 64, 40], 0.4, 47, 512, [2, 64, 256]),
+  roof: () => plain([192, 176, 148], 0.3, 53),
+  ground: () => ground(),
+};
+const paintedCache = new Map<string, Surface>();
+export function paintedSurface(kind: string) {
+  let surface = paintedCache.get(kind);
+  if (!surface) {
+    surface = painted[kind]();
+    paintedCache.set(kind, surface);
+  }
+  return surface;
 }
 
 /**

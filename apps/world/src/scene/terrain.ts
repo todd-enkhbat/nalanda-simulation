@@ -1,6 +1,6 @@
 import { tanks, villageCore, bounds, signedDistance, type Point } from "./mapOutlines";
 import * as THREE from "three";
-import { buildStructures, type Structure } from "../generate/structures";
+import { standingBounds, buildStructures, type Structure } from "../generate/structures";
 import { farSurface } from "./farTerrain";
 import { demAt, DEM_REF } from "./dem";
 
@@ -74,8 +74,7 @@ function pads() {
   const ss = buildStructures();
   AV = avenue(ss);
   PADS = ss.map((s) => {
-    const bb = new THREE.Box3();
-    for (const m of s.states.standing) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox!); }
+    const bb = standingBounds(s);
     const r = (s.rot * Math.PI) / 180;
     return { x: s.x, z: s.z, c: Math.cos(r), sn: Math.sin(r), x0: bb.min.x, x1: bb.max.x, z0: bb.min.z, z1: bb.max.z };
   });
@@ -200,11 +199,7 @@ export function distToLine(pts: [number, number][], x: number, z: number) {
 /** Footprints of the structures (world-space oriented boxes) for keeping grass and trees off them. */
 export function footprints(structures: Structure[], margin = 1.5) {
   return structures.map((s) => {
-    const bb = new THREE.Box3();
-    for (const m of s.states.standing) {
-      m.geometry.computeBoundingBox();
-      bb.union(m.geometry.boundingBox!);
-    }
+    const bb = standingBounds(s);
     const r = (s.rot * Math.PI) / 180;
     return { s, bb, c: Math.cos(r), sn: Math.sin(r), margin };
   });
