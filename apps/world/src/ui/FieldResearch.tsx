@@ -20,6 +20,7 @@ import { SurveyOverlay } from "./SurveyOverlay";
 import { OfflineEdition } from "./OfflineEdition";
 import { ManuscriptWitness } from "./ManuscriptWitness";
 import { SourceNote } from "./StudentDay";
+import { DeclineInquiry } from "./DeclineInquiry";
 
 const section = db.claims.find(
   (c) =>
@@ -71,6 +72,7 @@ export function FieldResearch() {
     <>
       <div className="field-kicker">Research workspace</div>
       <h2>Read the landscape</h2>
+      <DeclineInquiry />
       <section className="field-article">
         <h3>A place through time</h3>
         <CampusTimeline change={y => pin ? compare(y) : setYear(y)} />

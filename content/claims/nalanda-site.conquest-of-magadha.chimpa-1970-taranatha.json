@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.conquest-of-magadha.chimpa-1970-taranatha",
+  "subject": "place:nalanda-site",
+  "property": "conquestOfMagadha",
+  "value": "In Tāranātha's history, the Turuṣkas massacred the monks of Odantapurī, destroyed it and Vikramaśīla, and built a fort on Odantapurī's ruins; the scholars scattered to Bengal, Nepal, the south and south-east Asia. Nālandā is not named.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:chimpa-1970-taranatha.02"
+  ],
+  "note": "Later tradition (1608); valuable because it agrees independently with Minhāj's 'fortress' and Dharmasvāmin's garrison at Odantapurī.",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

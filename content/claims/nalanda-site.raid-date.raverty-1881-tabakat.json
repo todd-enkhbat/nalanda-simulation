@@ -1,0 +1,25 @@
+{
+  "id": "claim:nalanda-site.raid-date.raverty-1881-tabakat",
+  "subject": "place:nalanda-site",
+  "property": "raidDate",
+  "value": "c. 1193 (before 589 H, by Raverty's reckoning)",
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:raverty-1881-tabakat.04"
+  ],
+  "alternatives": [
+    {
+      "value": "c. 1202–1203 (599 H)",
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:raverty-1881-tabakat.04"
+      ],
+      "note": "The later reckoning, which Raverty rejects as ten years too late."
+    }
+  ],
+  "note": "Minhāj gives no year for the attack itself; it is dated from the campaigns around it.",
+  "review": {
+    "state": "draft"
+  }
+}

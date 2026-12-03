@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.library-fire.chimpa-1970-taranatha",
+  "subject": "place:nalanda-site",
+  "property": "libraryFire",
+  "value": "Two non-Buddhist mendicants, insulted by novices, raised a magical fire that burnt the Dharmagañja and its library temples Ratnasāgara, Ratnodadhi and Ratnarañjaka; texts on the top floor of Ratnodadhi were saved by water; the temples were rebuilt.",
+  "certainty": "conjecture",
+  "status": "legend",
+  "evidence": [
+    "excerpt:chimpa-1970-taranatha.01"
+  ],
+  "note": "Tibetan tradition recorded in 1608, set long before the Turkic period. It is the source of the famous 'burning library of Nālandā' image, which popular accounts transfer to Bakhtyār Khalji.",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

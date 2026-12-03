@@ -1,0 +1,31 @@
+{
+  "id": "source:chimpa-1970-taranatha",
+  "type": "translation",
+  "citation": {
+    "title": "Tāranātha's History of Buddhism in India",
+    "authors": [
+      "Tāranātha"
+    ],
+    "translators": [
+      "Lama Chimpa",
+      "Chattopadhyaya, Alaka"
+    ],
+    "editors": [
+      "Chattopadhyaya, Debiprasad"
+    ],
+    "year": "1970",
+    "publisher": "Indian Institute of Advanced Study",
+    "place": "Simla",
+    "url": "https://archive.org/details/jvfp_history-of-buddhism-in-india-by-taranatha-debiprasad-chattopadhyaya-lama-ch"
+  },
+  "reliability": "later-tradition",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "online": "https://archive.org/details/jvfp_history-of-buddhism-in-india-by-taranatha-debiprasad-chattopadhyaya-lama-ch",
+    "status": "extracted"
+  },
+  "notes": "Written in Tibet in 1608, four centuries after the events, from Tibetan and Indian traditions. The library-fire story pp. 141–142; the Turuṣka conquest of Magadha, ch. 37, pp. 318–319."
+}

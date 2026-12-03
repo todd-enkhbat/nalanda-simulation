@@ -1,0 +1,29 @@
+{
+  "id": "event:turkic-raids-in-magadha",
+  "label": "Turkic raids in Magadha and the decline of Nālandā",
+  "span": {
+    "start": {
+      "earliest": 1193,
+      "latest": 1206
+    },
+    "end": {
+      "earliest": 1236,
+      "latest": 1400
+    },
+    "note": "From the first raids to the last recorded community; the end is not documented."
+  },
+  "places": [
+    "place:nalanda-site"
+  ],
+  "people": [],
+  "claims": [
+    "claim:nalanda-site.raid-on-bihar.raverty-1881-tabakat",
+    "claim:nalanda-site.raid-identification.raverty-1881-tabakat",
+    "claim:nalanda-site.raid-date.raverty-1881-tabakat",
+    "claim:nalanda-site.conquest-of-magadha.chimpa-1970-taranatha",
+    "claim:nalanda-site.state-in-1235.roerich-1959-dharmasvamin",
+    "claim:nalanda-site.raid-of-1235.roerich-1959-dharmasvamin",
+    "claim:nalanda-site.late-occupation.icomos-2016-evaluation"
+  ],
+  "sensitive": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "claim:nalanda-site.raid-on-bihar.raverty-1881-tabakat",
+  "subject": "place:nalanda-site",
+  "property": "raidOnBihar",
+  "value": "Minhāj-i-Sirāj describes Muhammad-i Bakhtyār's men storming 'the fortified city of Bihar': its shaven-headed inhabitants were killed, many books were found, and the place turned out to be a college (Persian 'Bihar', from vihāra). He does not name Nālandā.",
+  "valid": {
+    "start": {
+      "earliest": 1193,
+      "latest": 1206
+    },
+    "note": "Before Bakhtyār's move on Lakhnauti (589 H per Raverty) and his death in 602 H."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:raverty-1881-tabakat.01",
+    "excerpt:raverty-1881-tabakat.02",
+    "excerpt:raverty-1881-tabakat.03"
+  ],
+  "note": "What the text says, not where it happened. Written c. 1260 from a participant's account heard in 1243–44: the nearest thing to an eyewitness, at two removes and from the victors' side.",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

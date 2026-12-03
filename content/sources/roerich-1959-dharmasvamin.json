@@ -1,0 +1,33 @@
+{
+  "id": "source:roerich-1959-dharmasvamin",
+  "type": "translation",
+  "citation": {
+    "title": "Biography of Dharmasvāmin (Chag lo-tsa-ba Chos-rje-dpal), a Tibetan Monk Pilgrim",
+    "authors": [
+      "Chos-dpal-dar-dpyaṅ"
+    ],
+    "translators": [
+      "Roerich, George"
+    ],
+    "editors": [
+      "Altekar, A. S."
+    ],
+    "year": "1959",
+    "publisher": "K. P. Jayaswal Research Institute",
+    "place": "Patna",
+    "container": "Historical Research Series",
+    "volume": "2",
+    "url": "https://archive.org/details/iuto_biography-of-dharmasvamin-by-g.-roerich-moscow-ed-by-a.-s.-altekar-k.-p.-jayaswa"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only",
+    "notes": "1959 translation; the online scan carries a scanning organisation's stamp, not a licence for the text. Paraphrase only."
+  },
+  "access": {
+    "online": "https://archive.org/details/iuto_biography-of-dharmasvamin-by-g.-roerich-moscow-ed-by-a.-s.-altekar-k.-p.-jayaswa",
+    "status": "extracted"
+  },
+  "notes": "Dharmasvāmin (1197–1264) was at Nālandā in 1235–36. Ch. X 'Stay at Nalanda', pp. 90–95; editor's introduction pp. v–vi (itinerary) and xix–xxii (assessment)."
+}

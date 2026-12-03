@@ -1,0 +1,28 @@
+{
+  "id": "claim:nalanda-site.state-in-1235.roerich-1959-dharmasvamin",
+  "subject": "place:nalanda-site",
+  "property": "stateIn1235",
+  "value": "Still a working monastery, much reduced: the abbot Rāhula-śrībhadra (over ninety) with four paṇḍitas and about seventy monks, supported by a local raja and a lay patron; about eighty small vihāras damaged by the Turuṣkas and unattended, many still standing; two vihāras serviceable.",
+  "valid": {
+    "start": {
+      "earliest": 1235,
+      "latest": 1235
+    },
+    "end": {
+      "earliest": 1236,
+      "latest": 1236
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:roerich-1959-dharmasvamin.01",
+    "excerpt:roerich-1959-dharmasvamin.03",
+    "excerpt:roerich-1959-dharmasvamin.04"
+  ],
+  "note": "Eyewitness: Dharmasvāmin lived there about six months; his biography was written down by his disciple.",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

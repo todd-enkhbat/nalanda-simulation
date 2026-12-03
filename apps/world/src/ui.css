@@ -249,3 +249,33 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 }
 .settings-pop summary { cursor: pointer; }
 .settings-pop a { color: var(--gold); }
+
+/* ── the inquiry: how did Nālandā end? ── */
+.inquiry { margin: 8px 0 22px; padding: 16px 0 6px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.inquiry .inq-title { font: var(--t-display) !important; color: var(--text) !important; text-transform: none !important; letter-spacing: -0.01em !important; margin: 6px 0 8px !important; }
+.inquiry > p { font: var(--t-body); color: var(--text-2); }
+.inq-tabs { margin: 12px 0 10px; display: grid !important; grid-template-columns: 1fr 1fr; }
+.inq-tabs button { flex: 1 1 auto; }
+.inq-witness { padding: 4px 0 6px; }
+.inq-kind { font: var(--t-overline); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin: 6px 0; }
+.inq-claim { padding: 12px 0; border-top: 1px solid rgb(214 176 106 / 0.12); }
+.inq-claim:first-of-type { border-top: 0; }
+.inq-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.inq-when { font: var(--t-ui); color: var(--gold); font-variant-numeric: tabular-nums; }
+.inq-value { font: 500 1.02rem/1.5 var(--serif) !important; color: var(--text) !important; margin: 8px 0 4px; text-wrap: pretty; }
+.inq-note { font: italic 400 0.95rem/1.5 var(--serif) !important; color: var(--text-2) !important; }
+.inq-alts { margin: 8px 0; padding: 8px 12px; border-left: 2px solid var(--vermilion); background: rgb(198 74 43 / 0.07); border-radius: 0 6px 6px 0; }
+.inq-alts > span { font: var(--t-overline); letter-spacing: 0.08em; text-transform: uppercase; color: var(--vermilion-hi); }
+.inq-alts ul { margin: 6px 0 0; padding-left: 18px; }
+.inq-alts li { font: var(--t-body) !important; color: var(--text-2) !important; margin: 4px 0; }
+.inquiry .evidence { margin-top: 6px; font: var(--t-caption); color: var(--text-2); }
+.inquiry .evidence summary { cursor: pointer; color: var(--text-2); }
+.inquiry .evidence blockquote { margin: 8px 0 6px; padding-left: 12px; border-left: 2px solid var(--gold); font: italic 400 0.98rem/1.55 var(--serif); color: var(--text); }
+.inquiry .evidence a { color: var(--gold) !important; }
+.inq-questions { padding-left: 20px; margin: 6px 0; }
+.inq-questions li { margin: 6px 0; color: var(--text-2); }
+.field-sheet .inq-q { background: none !important; border: 0 !important; padding: 2px 0 !important; text-align: left; font: 500 1rem/1.45 var(--serif) !important;
+  color: var(--text) !important; cursor: pointer; text-decoration: underline; text-decoration-color: var(--hair-strong); text-underline-offset: 3px; }
+.inq-a { margin: 6px 0 10px; padding: 8px 12px; border-left: 2px solid var(--gold); background: var(--surface-raised); border-radius: 0 6px 6px 0; }
+.inq-a p { margin: 0 0 6px; }
+.field-sheet .inquiry .chip { padding: 5px 10px !important; }
