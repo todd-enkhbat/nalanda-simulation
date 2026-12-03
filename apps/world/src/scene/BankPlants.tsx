@@ -1,8 +1,9 @@
+import {useStore} from "../store";
 import { marginPoint } from "./mapOutlines";
 import { pondRing } from "./terrain";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { meshHeight, WATER_Y, type Pond } from "./terrain";
+import { meshHeight, waterStage, type Pond } from "./terrain";
 
 function rushBlades() {
   const vertices: number[] = [], indices: number[] = [];
@@ -28,6 +29,7 @@ const blades = rushBlades();
 
 /** Low emergent growth on the wet margin. Clumps and colours are habitat staging. */
 export function BankPlants({ pond, entry }: { pond: Pond; entry: THREE.Vector2 }) {
+  const level=useStore(s=>waterStage(s.dayOfYear));
   const ref = useRef<THREE.InstancedMesh>(null!);
   const spots = useMemo(() => {
     let seed = 734909;
@@ -38,12 +40,12 @@ export function BankPlants({ pond, entry }: { pond: Pond; entry: THREE.Vector2 }
       for (let j = 0; j < 15; j++) {
         const x = cx + (random() - 0.5) * 5, z = cz + (random() - 0.5) * 5;
         const y = meshHeight(x,z);
-        if (Math.hypot(x-entry.x,z-entry.y) < 10 || y < WATER_Y-0.28 || y > WATER_Y+0.36) continue;
+        if (Math.hypot(x-entry.x,z-entry.y) < 10 || y < level-0.28 || y > level+0.36) continue;
         out.push([x,y-0.035,z,random()*Math.PI*2,0.65+random()*0.9]);
       }
     }
     return out;
-  }, [pond, entry]);
+  }, [pond, entry,level]);
   useLayoutEffect(() => {
     const matrix = new THREE.Matrix4(), scale = new THREE.Vector3(), colour = new THREE.Color();
     spots.forEach(([x,y,z,angle,size],i) => {

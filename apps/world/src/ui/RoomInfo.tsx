@@ -96,7 +96,7 @@ export function RoomInfo() {
       </div>
       {open && (
         <div className="cols">
-          <p>{zt.en}</p>
+          <p>{zone.place === "place:temple-2" ? "The east stair leads up to the sculptured plinth. Open the building evidence to inspect its carved register and compare the earlier silhouette." : zt.en}</p>
           {zone.cell && <p><b>Model room</b> {zone.cell} · generated from the residential plan. Individual occupancy is interpretive.</p>}
           {now.length > 0 && (
             <p className="now"><b><T en="Now" inline />:</b> {now.map(([a, n]) => (lang === "sa" ? <T key={a} en={ACTIVITIES[a as keyof typeof ACTIVITIES].label} sa={SA_ACT[a]} inline /> : `${ACTIVITIES[a as keyof typeof ACTIVITIES].label} (${n})`)).map((el, k) => <span key={k}>{k ? " · " : ""}{el}</span>)}</p>

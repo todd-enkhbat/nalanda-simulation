@@ -1,0 +1,272 @@
+{
+  "baselineEdition": "92f4f917c3c18b5c",
+  "edition": "829668542e65f411",
+  "equipment": "Apple M5 Pro, Chrome headless, ANGLE Metal",
+  "quality": "Balanced",
+  "viewport": [
+    1280,
+    800
+  ],
+  "intervalsPerSample": 150,
+  "input": "backward walk",
+  "views": {
+    "shrine": {
+      "year": 680,
+      "day": 46,
+      "hour": 9,
+      "place": null,
+      "dating": "earliest",
+      "eye": [
+        82.3896957733605,
+        2.6,
+        -138.8696500800166
+      ],
+      "angles": [
+        -0.09,
+        -1.620362525406977
+      ]
+    },
+    "site2": {
+      "year": 680,
+      "day": 46,
+      "hour": 9,
+      "place": null,
+      "dating": "earliest",
+      "eye": [
+        136.51574874308125,
+        1.6,
+        -215.77880523134823
+      ],
+      "angles": [
+        -0.008,
+        1.7427815012702932
+      ]
+    },
+    "summit": {
+      "year": 680,
+      "day": 46,
+      "hour": 9,
+      "place": null,
+      "dating": "earliest",
+      "eye": [
+        -71.70364515368598,
+        12.877599563598633,
+        -17.770315034905902
+      ],
+      "angles": [
+        -0.1,
+        3.056071520242071
+      ]
+    },
+    "bank": {
+      "year": 680,
+      "day": 46,
+      "hour": 9,
+      "place": null,
+      "dating": "earliest",
+      "eye": [
+        -112,
+        3.1954934,
+        -45.37
+      ],
+      "angles": [
+        -0.18,
+        1.65
+      ]
+    }
+  },
+  "samples": [
+    {
+      "view": "shrine",
+      "hour": 9,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.8
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.8
+      }
+    },
+    {
+      "view": "shrine",
+      "hour": 18.3,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.8
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.7
+      }
+    },
+    {
+      "view": "shrine",
+      "hour": 19.5,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.8
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.7
+      }
+    },
+    {
+      "view": "site2",
+      "hour": 9,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.8
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.7
+      }
+    },
+    {
+      "view": "site2",
+      "hour": 18.3,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.7
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.7
+      }
+    },
+    {
+      "view": "site2",
+      "hour": 19.5,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.8
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.7
+      }
+    },
+    {
+      "view": "summit",
+      "hour": 9,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.8
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.7
+      }
+    },
+    {
+      "view": "summit",
+      "hour": 18.3,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.7
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.7
+      }
+    },
+    {
+      "view": "summit",
+      "hour": 19.5,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.8
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.7
+      }
+    },
+    {
+      "view": "bank",
+      "hour": 9,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.7
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.7
+      }
+    },
+    {
+      "view": "bank",
+      "hour": 18.3,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.7
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.8
+      }
+    },
+    {
+      "view": "bank",
+      "hour": 19.5,
+      "backing": [
+        1472,
+        919
+      ],
+      "beforeMs": {
+        "median": 16.7,
+        "p95": 16.7
+      },
+      "afterMs": {
+        "median": 16.7,
+        "p95": 16.8
+      }
+    }
+  ]
+}

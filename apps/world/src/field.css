@@ -692,3 +692,13 @@ body:has(.field-sheet) .subtitle {
 .museum-photo { object-fit: contain; background: #27251f; }
 .museum-view canvas { display: block; touch-action: none; }
 .museum-object .field-actions { margin-block: .6rem; }
+
+.evening-walk {position:fixed;z-index:6;right:1rem;top:4rem;width:min(20rem,calc(100vw - 2rem));max-height:56vh;overflow:auto;background:#241d16f5;color:#f5e9d7;border:1px solid #826844;border-radius:.65rem;box-shadow:0 .3rem 1.4rem #160e0a44;}
+.evening-walk .evening-title {display:flex;justify-content:space-between;align-items:center;width:100%;padding:.7rem 1rem;font:inherit;color:#e8c58a;background:transparent;border:0;text-align:left;}
+.evening-title span {font-size:.8rem;}
+.evening-walk section {padding:0 1rem .9rem;}
+.evening-walk h2 {font:1.35rem Georgia,serif;margin:.1rem 0 .45rem;}
+.evening-walk p {font-size:.92rem;line-height:1.45;margin:.4rem 0;}
+.evening-walk a {color:#eed09c;}
+.evening-walk .field-actions {margin-top:.7rem;display:flex;gap:.35rem;flex-wrap:wrap;}
+@media(max-width:660px){.evening-walk{top:auto;bottom:5.2rem;right:.65rem;width:min(19rem,calc(100vw - 1.3rem));max-height:42vh;}}

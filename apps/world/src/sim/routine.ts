@@ -156,7 +156,7 @@ const ROBES = ["#9a3b1e", "#a8471f", "#8a2f1a", "#b5562a", "#7c2a18", "#a3401c",
 const SKINS = ["#6b4630", "#7a5136", "#5a3a26", "#86593b", "#4e3322"].map((c) => new THREE.Color(c));
 const WHITE = new THREE.Color("#e8e2d2");
 
-export function buildWorld(structures: Structure[], year: number, cap = 650, bathingRoute?: PathLine, dating: Dating = "earliest"): World {
+export function buildWorld(structures: Structure[], year: number, cap = 650, bathingRoute?: PathLine, dating: Dating = "earliest", waterLevel=WATER_Y): World {
   const standing = structures.filter((s) => { const st = stateAt(s, year, dating).state; return st === "standing"; });
   MONS = standing.filter((s) => s.plan);
   const paths = buildPaths(structures, year, dating);
@@ -213,9 +213,9 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
     const end = track[track.length - 1];
     const frame = bankFrame(pd, end);
     const spread = (rr() - 0.5) * 45, lane = 0.28 + rr() * 0.28;
-    const entry = wadingPoint(pd, end, 0, 0.06, WATER_Y, meshHeight);
-    const edge = wadingPoint(pd, end, spread, 0.06, WATER_Y, meshHeight);
-    const spot = wadingPoint(pd, end, spread, inWater ? 0.20 + rr() * 0.46 : -0.03, WATER_Y, meshHeight);
+    const entry = wadingPoint(pd, end, 0, 0.06, waterLevel, meshHeight);
+    const edge = wadingPoint(pd, end, spread, 0.06, waterLevel, meshHeight);
+    const spot = wadingPoint(pd, end, spread, inWater ? 0.20 + rr() * 0.46 : -0.03, waterLevel, meshHeight);
     const approach = outdoor(av, f, track[0]);
     const trip = (offset: number) => [...approach, ...bathingLane(track, offset).slice(1), entry, edge, spot];
     return { path: trip(lane), returning: trip(-lane).reverse(), face: Math.atan2(frame.normal.x, frame.normal.y) };
@@ -610,6 +610,7 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
       const up=[base,point(x,stair.north,plan.L0),point(x,stair.south,top),landing,desk];
       const down=[...up].reverse();
       const hour=5.7+k*0.35;
+      const lamp=point(door.x+door.nz*.85,door.z-door.nx*.85+door.nz*.48,top);
       const homeRoute=[desk,room], outside=[...homeRoute].reverse();
       agents.push({
         id:agents.length,role:k?"novice":"bhiksu",home:m.id,galleryHome:m,lay:false,age:k?0.15:0.51,
@@ -620,7 +621,8 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
           {from:8.4+k*0.4,to:12.1,act:"copying",route:up,pose:"sit",face:m.rot*Math.PI/180+Math.PI},
           {from:12.1,to:14,act:"rest",route:homeRoute,pose:"sit"},
           {from:14,to:18.2,act:"rest",route:outside,pose:"sit",face:m.rot*Math.PI/180+Math.PI},
-          {from:18.2,to:24,act:"sleep",route:homeRoute,pose:"hidden"}
+          {from:18.2,to:18.6,act:"lighting",route:[desk,lamp],pose:"sit",face:m.rot*Math.PI/180},
+          {from:18.6,to:24,act:"sleep",route:[lamp,desk,room],pose:"hidden"}
         ]});
     }
   }

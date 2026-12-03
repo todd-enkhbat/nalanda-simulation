@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-9.finds-terracotta-lamp.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "findsLighting",
+  "value": "Terracotta oil lamp on a stand from Monastery 9.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.lamp-on-stand"
+  ],
+  "alternatives": [],
+  "note": "The caption identifies the excavated object. Lamp form and placement in other rooms and periods are interpretive.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,3 +1,5 @@
+import { EveningWalk, returnToApproach } from "./EveningWalk";
+import {useEvening} from "../sim/evening";
 import { useStore, WALKING_CLOCK, type Mode } from "../store";
 import { useEffect, useRef, useState } from "react";
 import { useVisit, type Panel } from "../sim/visit";
@@ -105,6 +107,7 @@ function TouchWalk() {
     <button key={label} aria-label={"Walk "+label} onPointerDown={e => {e.currentTarget.setPointerCapture(e.pointerId); move(f,s);}} onPointerUp={() => move(0,0)} onLostPointerCapture={() => move(0,0)} onPointerCancel={() => move(0,0)}>{icon}</button>)}</div>;
 }
 export function Hud() {
+  const summitReturn=useEvening(s=>s.returnView);
   const panel = useVisit(s => s.panel);
   const nearby = useVisit(s => s.nearby);
   const survey = useVisit(s => !!s.surveyReturn) && !panel;
@@ -135,6 +138,7 @@ export function Hud() {
   return <>
     <header className="field-mast"><h1><T en="Walk Nālandā"/></h1><button className="mast-date" aria-label={"Open historical timeline, "+year+" CE"} onClick={e=>open("research",e.currentTarget)}>{year} CE</button><span>{fmtHour(minute/60+0.00001)}</span></header>
     {mode === "evidence" && <div className="field-legend">{Object.entries(CERT_COLOURS).map(([key,color]) => <span key={key}><i style={{background:color}}/>{key}</span>)}</div>}
+    {!panel && !other && !survey && mode!=="plan" && <EveningWalk/>}
     <WalkingBearing/>
     {!survey && !panel && !other && <ResidentBearing/>}
     {locked && <div className="crosshair">+</div>}
@@ -151,6 +155,7 @@ export function Hud() {
     {settings && !survey && <SettingsPop close={() => setSettings(false)} />}
     {!survey && !panel && !other && mode !== "plan" && <TouchWalk/>}
     {!survey && !panel && !other && mode !== "plan" && <div className="field-context-actions">
+      {summitReturn && <button className="field-context" onClick={returnToApproach}>Return to approach</button>}
       <MeetResident/>
       {nearby && <button className="field-context" onClick={e => {
       if (nearby === "lesson" && !useVisit.getState().seated) goStop("lesson", useStore.getState().hour);

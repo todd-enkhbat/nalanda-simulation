@@ -8,7 +8,7 @@ import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
 import { Safe } from "./Safe";
 import { getResidentWorld, LIVE } from "./People";
 import { boundBook, fitGarment, leafBundleMaterial, relaxSwingFeet } from "./garments";
-import { WATER_Y } from "./terrain";
+import { waterStage } from "./terrain";
 import { useStore } from "../store";
 
 /**
@@ -222,6 +222,7 @@ export function Crowd() {
 }
 
 function DetailedCrowd() {
+  const waterLevel=useStore(s=>waterStage(s.dayOfYear));
   const gltf = usePeopleModel();
   const quality = useStore((s) => s.quality);
   const mode = useStore((s) => s.mode);
@@ -325,7 +326,7 @@ function DetailedCrowd() {
       s.last.copy(s.root.position);
       const ag = agents?.[i];
       const washing = act === "bathing" && pose === "stand" && Math.sin(t * 0.22 + i) > -0.25;
-      const clip = washing ? (WATER_Y - LIVE.y[i] < 0.38 ? "Crouch_Idle_Loop" : "Interact")
+      const clip = washing ? (waterLevel - LIVE.y[i] < 0.38 ? "Crouch_Idle_Loop" : "Interact")
         : clipFor(pose, act, ag, !!LIVE.greeting[i], !!LIVE.talking[i]);
       // props for this action; a book on the lap while studying or listening
       const show = PROPS[clip] ?? [];

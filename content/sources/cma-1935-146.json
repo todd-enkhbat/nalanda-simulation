@@ -1,0 +1,21 @@
+{
+  "id": "source:cma-1935-146",
+  "type": "image",
+  "citation": {
+    "title": "Buddha Calling on Earth to Witness",
+    "authors": [
+      "Cleveland Museum of Art"
+    ],
+    "year": "800s (museum dating)",
+    "url": "https://www.clevelandart.org/art/1935.146"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://www.clevelandart.org/art/1935.146"
+  }
+}

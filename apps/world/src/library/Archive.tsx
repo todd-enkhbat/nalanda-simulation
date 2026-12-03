@@ -244,6 +244,9 @@ export default function Archive() {
               Sastri, introduction, pp. 7–8 ↗
             </a>
           </p>
+          <h3>Writing books in the Pāla period</h3>
+          <p>{cite("excerpt:sastri-1942-epigraphy.03").text}</p>
+          <p className="archive-citation"><a href={cite("excerpt:sastri-1942-epigraphy.03").url} target="_blank" rel="noreferrer">{cite("excerpt:sastri-1942-epigraphy.03").label} ↗</a></p>
           <p>{cite("excerpt:met-37791.01").text}</p>
           <p className="archive-citation">
             <a

@@ -6,7 +6,10 @@
     "total": 211,
     "eastSide": "20 on each side of the main entrance (40)",
     "otherSides": "19 in each of three divisions (57 per side)",
-    "dividers": "pot-and-foliage pilasters"
+    "dividers": "pot-and-foliage pilasters",
+    "eastPerWing": 20,
+    "otherDivisions": 3,
+    "perDivision": 19
   },
   "certainty": "attested",
   "status": "accepted",

@@ -1,3 +1,5 @@
+import {objectNotes,type ObjectNote} from "../sim/objectNotes";
+import {useEvening} from "../sim/evening";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -209,6 +211,16 @@ function Walker() {
       r.setFromCamera(at ?? new THREE.Vector2(0, 0), camera);
       if (!at && useStore.getState().view === "third") r.ray.origin.copy(ME.eye); // aim from the avatar's eyes, not the trailing camera
       const hits = r.intersectObjects(scene.children, true);
+      const item=hits.find(h=>h.distance<7 && h.object.userData.feature in objectNotes);
+      const barrier=hits.find(h=>h.object.userData.entityId || h.object.userData.folio || h.object.userData.artifact || h.object.userData.person);
+      if(item && (!barrier || item.distance<=barrier.distance+.015)){
+        r.firstHitOnly=true;
+        if(document.pointerLockElement) document.exitPointerLock();
+        useEvening.setState({feature:item.object.userData.feature as ObjectNote});
+        useStore.setState({selected:null,person:null,artifact:null,folio:null,guide:false,map:false,journal:false});
+        useVisit.setState({panel:"research"});
+        return;
+      }
       const fol = hits.find((h) => h.object.userData.folio && h.distance < 12);
       if (fol && (!hits[0] || fol.distance <= hits[0].distance + 0.01)) {
         r.firstHitOnly = true;
@@ -367,8 +379,11 @@ function Walker() {
     const visit = useVisit.getState();
     const k = keys.current;
     const walking = k.KeyW || k.KeyS || k.KeyA || k.KeyD || k.ArrowUp || k.ArrowDown || k.Space || touchMove.current.forward || touchMove.current.side;
-    if (visit.heldView && (visit.surveyReturn || (!walking && !k.ArrowLeft && !k.ArrowRight && !flying && !third))) {
-      // A matched camera in an excavated or buried phase retains the observer's original elevation.
+    const now=useStore.getState();
+    const samePhase=visit.heldView?.year===now.year && (visit.heldView.dating ?? "earliest")===now.dating;
+    const observing=visit.surveyReturn || visit.sectionDepth!==null || visit.templeSelection!==null;
+    if (visit.heldView && (visit.surveyReturn || ((samePhase || observing) && !walking && !k.ArrowLeft && !k.ArrowRight && !flying && !third))) {
+      // A registered comparison can retain the survey camera above another period's floor.
       eye.current.fromArray(visit.heldView.eye);
       ME.eye.copy(eye.current);
       ME.speed = 0;

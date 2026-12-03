@@ -19,6 +19,7 @@ export function NicheImages({ images, evidence }: { images: NicheImage[]; eviden
       const { pose, finish } = list[0];
       for (const [group, level] of [[near, "near"], [far, "far"]] as const) {
         const inst = new THREE.InstancedMesh(imageGeometry(pose, level), evidence ?? imageMaterial(pose, finish), list.length);
+        if(pose==="seated")inst.userData.feature="seated";
         list.forEach((im, i) => inst.setMatrixAt(i, im.m));
         inst.instanceMatrix.needsUpdate = true;
         inst.computeBoundingSphere();

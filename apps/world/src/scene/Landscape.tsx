@@ -8,7 +8,7 @@ import { bankFrame } from "../sim/shore";
 import { grassFan } from "./grassGeometry";
 import { monthOf } from "../sim/weather";
 import { BankPlants } from "./BankPlants";
-import { PONDS, nearPond, pondDist, WATER_Y, GROUND, groundVertex, meshHeight, distToLine, footprints, insideFootprint, pondAt, parcelAt, outsideSite } from "./terrain";
+import { PONDS, nearPond, pondDist, waterStage, GROUND, groundVertex, meshHeight, distToLine, footprints, insideFootprint, pondAt, parcelAt, outsideSite } from "./terrain";
 import { groundTiles } from "./groundTiles";
 import { paintGroundWear, type WearRange } from "./groundWear";
 import { useStore } from "../store";
@@ -161,6 +161,7 @@ function rippleNormals(size = 512) {
 }
 let waterMat: THREE.MeshPhysicalMaterial | null = null;
 function useWater() {
+  const kind=useStore(s=>s.weather), day=useStore(s=>s.dayOfYear);
   if (!waterMat) {
     const nm = rippleNormals();
     nm.repeat.set(10, 10);
@@ -171,7 +172,10 @@ function useWater() {
   }
   useFrame(({clock}) => {
     const nm = waterMat!.normalMap!;
-    nm.offset.x = clock.elapsedTime * 0.012;
+    const rain = kind==="rain" || kind==="storm" ? 1 : kind==="auto" && day>155 && day<266 ? .4 : 0;
+    waterMat!.roughness = .14 + rain*.15;
+    waterMat!.normalScale.setScalar(.24 + rain*.32);
+    nm.offset.x = clock.elapsedTime * (.008+.012*rain);
     nm.offset.y = clock.elapsedTime * 0.007;
   });
   return waterMat;
@@ -180,6 +184,7 @@ function useWater() {
 /* ── a tank: water, brick ghat edging, blue lotus ── */
 function Pond({ i, entry, occupied }: { i: number; entry?: [number, number]; occupied: boolean }) {
   const p = PONDS[i];
+  const level=useStore(s=>waterStage(s.dayOfYear));
   const bank = useMemo(() => entry ? bankFrame(p, new THREE.Vector2(...entry)) : undefined, [p, entry]);
   const sheet = useMemo(() => {
     if (!p.outline) return new THREE.PlaneGeometry(p.w-1,p.d-1);
@@ -200,60 +205,48 @@ function Pond({ i, entry, occupied }: { i: number; entry?: [number, number]; occ
       const u = (r() - 0.5) * (p.w - 8), v = (r() - 0.5) * (p.d - 8);
       const x = edge ? Math.sign(u) * (p.w / 2 - 4 - r() * 10) : u, z = edge ? v : (r() - 0.5) * (p.d - 8);
       const wx = p.x + x, wz = p.z + z, scale = 0.4 + r() * 0.5;
-      if (pondDist(p,wx,wz)>-1 || meshHeight(wx, wz) > WATER_Y - 0.10 || (bank && Math.hypot(wx-bank.lip.x, wz-bank.lip.y) < 10)) continue;
+      if (pondDist(p,wx,wz)>-1 || meshHeight(wx, wz) > level - 0.10 || (bank && Math.hypot(wx-bank.lip.x, wz-bank.lip.y) < 10)) continue;
       out.push([wx, wz, scale]);
     }
     return out;
-  }, [i, p, bank]);
+  }, [i, p, bank,level]);
   useLayoutEffect(() => {
     const m = new THREE.Matrix4();
     pads.forEach(([x, z, s], k) => {
-      m.makeRotationY(k * 2.4).scale(new THREE.Vector3(s, 1, s)).setPosition(x, WATER_Y + 0.02, z);
+      m.makeRotationY(k * 2.4).scale(new THREE.Vector3(s, 1, s)).setPosition(x, level + 0.02, z);
       lotus.current.setMatrixAt(k, m);
     });
     lotus.current.instanceMatrix.needsUpdate = true;
-  }, [pads]);
+  }, [pads,level]);
   const ghat = useMemo(() => {
     const t = surfaces().brick;
     const [map, bump] = [t.map, t.bump].map((x) => { const c = x.clone(); c.repeat.set(0.6, 0.6); c.needsUpdate = true; return c; });
     return new THREE.MeshStandardMaterial({ color:"#9f8d77", map, bumpMap: bump, bumpScale: 0.5, roughness: 0.91 });
   }, []);
-  const rims = useMemo(() => {
-    if (p.outline) return []; // The modern shoreline gives no evidence for a continuous brick kerb.
-    const sides = [[p.x, p.z - p.d / 2, p.w + 0.8, 0.8], [p.x, p.z + p.d / 2, p.w + 0.8, 0.8],
-      [p.x - p.w / 2, p.z, 0.8, p.d - 0.8], [p.x + p.w / 2, p.z, 0.8, p.d - 0.8]];
-    // Leave a worn opening through the coping at the walking route's actual landing.
-    const runs = sides.flatMap((side) => {
-      const [x, z, w, d] = side;
-      if (!bank) return [side];
-      const alongZ = d > w;
-      if (alongZ !== bank.xFace || Math.abs(alongZ ? x - bank.lip.x : z - bank.lip.y) > 1) return [side];
-      const centre = alongZ ? z : x, length = alongZ ? d : w, gap = alongZ ? bank.lip.y : bank.lip.x;
-      return [[centre - length / 2, gap - 2.3], [gap + 2.3, centre + length / 2]].filter(([a,b]) => b > a)
-        .map(([a,b]) => alongZ ? [x,(a+b)/2,w,b-a] : [(a+b)/2,z,b-a,d]);
-    });
-    return runs.map(([cx, cz, width, depth]) => {
-      const geo = new THREE.BoxGeometry(width, 0.3, depth, Math.ceil(width / 2), 1, Math.ceil(depth / 2)).translate(cx, 0, cz);
-      const pos = geo.getAttribute("position");
-      const uv = geo.getAttribute("uv"), normal = geo.getAttribute("normal");
-      for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i), z = pos.getZ(i), y = pos.getY(i);
-        uv.setXY(i, Math.abs(normal.getX(i)) > 0.9 ? z : x, Math.abs(normal.getY(i)) > 0.9 ? z : y);
-        pos.setY(i,y + meshHeight(x,z) + 0.05);
-      }
-      geo.computeVertexNormals();
-      return geo;
-    });
-  }, [p, bank]);
+  const landing = useMemo(() => {
+    if(!bank || i!==0) return null;
+    // A short worn masonry apron. Every vertex follows the rendered ground
+    // triangles, leaving the natural margins and the wading lane open.
+    const geo=new THREE.PlaneGeometry(3.2,2.8,12,12).rotateX(-Math.PI/2);
+    const pos=geo.attributes.position, uv=geo.attributes.uv;
+    for(let k=0;k<pos.count;k++){
+      const along=pos.getX(k), inward=pos.getZ(k)-1.2;
+      const x=bank.lip.x+along*bank.tangent.x+inward*bank.normal.x;
+      const z=bank.lip.y+along*bank.tangent.y+inward*bank.normal.y;
+      pos.setXYZ(k,x,meshHeight(x,z)+.013,z);
+      uv.setXY(k,along*.9,inward*.9);
+    }
+    geo.computeVertexNormals();
+    return geo;
+  },[bank,i]);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[p.x, WATER_Y, p.z]} material={water} geometry={sheet} />
-      {/* brick coping round the rim */}
-      {occupied && rims.map((geo, k) => <mesh key={k} geometry={geo} material={ghat} receiveShadow castShadow />)}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[p.x, level, p.z]} material={water} geometry={sheet} />
+      {occupied && landing && <mesh geometry={landing} material={ghat} receiveShadow/>}
       <instancedMesh ref={lotus} args={[PAD, undefined, pads.length]} receiveShadow>
         <meshStandardMaterial color="#3e6b2e" roughness={0.6} side={THREE.DoubleSide} />
       </instancedMesh>
-      <Blooms pads={pads} />
+      <Blooms pads={pads} level={level} />
       {bank && <BankPlants pond={p} entry={bank.lip}/>}
     </group>
   );
@@ -301,17 +294,17 @@ function flower() {
 }
 
 const FLOWER = flower();
-function Blooms({ pads }: { pads: [number, number, number][] }) {
+function Blooms({ pads,level }: { pads: [number, number, number][]; level:number }) {
   const ref = useRef<THREE.InstancedMesh>(null!);
   const some = useMemo(() => pads.filter((_, k) => k % 5 === 0), [pads]);
   useLayoutEffect(() => {
     const m = new THREE.Matrix4();
     some.forEach(([x, z, size], k) => {
-      m.makeScale(0.6+size, 0.6+size, 0.6+size).setPosition(x+0.09, WATER_Y+0.035, z);
+      m.makeScale(0.6+size, 0.6+size, 0.6+size).setPosition(x+0.09, level+0.035, z);
       ref.current.setMatrixAt(k, m);
     });
     ref.current.instanceMatrix.needsUpdate = true;
-  }, [some]);
+  }, [some,level]);
   return <instancedMesh ref={ref} args={[FLOWER, undefined, some.length]}>
     <meshStandardMaterial vertexColors roughness={0.69} side={THREE.DoubleSide}/>
   </instancedMesh>;

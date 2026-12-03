@@ -14,8 +14,14 @@ import { demAt, DEM_REF } from "./dem";
  */
 
 export interface Pond { outline?: Point[]; x: number; z: number; w: number; d: number; certainty: "attested" | "conjecture"; note: string }
+// An illustrative bank around the existing west-pool anchor. The eastern straight
+// reach preserves the landing. These vertices are design coordinates in metres.
+const westernBank: Point[] = [[-125,-38],[-125,22],[-128,34],[-134,43],[-139,51],
+  [-150,57],[-162,60],[-171,59],[-180,55],[-184,48],[-194,42],[-200,34],
+  [-204,20],[-202,7],[-205,-4],[-204,-17],[-199,-29],[-198,-39],[-188,-47],
+  [-178,-55],[-164,-60],[-151,-58],[-142,-54],[-132,-51],[-127,-44]];
 export const PONDS: Pond[] = [
-  { x: -165, z: 0, w: 80, d: 120, certainty: "attested", note: "A pond west of Temple 3 (ASI); its extent is conjecture." },
+  { ...bounds(westernBank), outline: westernBank, certainty: "attested", note: "A pond west of Temple 3 (ASI); its extent is conjecture." },
   ...["115310970", "115310937", "115310991", "115310964", "115310910"].map(id => {
     const outline = tanks.get("way/"+id)!;
     return { ...bounds(outline), outline, certainty: "conjecture" as const,
@@ -23,6 +29,10 @@ export const PONDS: Pond[] = [
   }),
 ];
 export const WATER_Y = -0.5;
+/** Illustrative seasonal stage relative to the dry landing, in metres. */
+export function waterStage(day:number) {
+  return WATER_Y + .30 * Math.exp(-(((day-235)/62)**2));
+}
 const POND_FLOOR = -1.6;
 
 function hash(i: number, j: number) {
@@ -39,7 +49,7 @@ function vnoise(x: number, z: number) {
 /** Built-up precinct (world coords covering the excavated area plus a margin). Outside it: real relief and fields. */
 const SITE = { x0: -120, x1: 210, z0: -580, z1: 60 };
 
-/** Signed distance (metres, negative inside) to a pond's rectangle. */
+/** Signed distance (metres, negative inside) to the modelled bank. */
 export function pondDist(p: Pond, x: number, z: number) {
   const dx = Math.abs(x - p.x) - p.w / 2, dz = Math.abs(z - p.z) - p.d / 2;
   return p.outline ? signedDistance(p.outline,x,z) : Math.max(dx,dz);

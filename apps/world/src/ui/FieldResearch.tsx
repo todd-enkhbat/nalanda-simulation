@@ -1,3 +1,6 @@
+import {objectNotes} from "../sim/objectNotes";
+import {useEvening,facingView} from "../sim/evening";
+import {EvidenceLeaf,visitEvening} from "./EveningWalk";
 import { MuseumStudies } from "./MuseumStudies";
 import { FieldNotebook } from "./FieldNotebook";
 import { StudyCatalogue } from "./StudyCatalogue";
@@ -45,6 +48,7 @@ export function FieldResearch() {
   const [message, setMessage] = useState("");
   const [url, setUrl] = useState("");
   const [place, setPlace] = useState("place:monastery-4");
+  const feature=useEvening(s=>s.feature);
   const structures = useMemo(buildStructures, []);
   const sectionBuilding = structures.find((s) => s.id === "place:monastery-4")!;
   const building = structures.find((s) => s.id === place)!;
@@ -76,6 +80,9 @@ export function FieldResearch() {
     <>
       <div className="field-kicker">Research workspace</div>
       <h2>Read the landscape</h2>
+      {feature && <section className="field-article"><h3>{objectNotes[feature][0]}</h3><p>{objectNotes[feature][1]}</p>
+        <EvidenceLeaf id={"claim:"+objectNotes[feature][2]}/>
+        <button onClick={()=>useEvening.setState({feature:null})}>Close object note</button></section>}
       <DeclineInquiry />
       <FieldNotebook />
       <MuseumStudies />
@@ -183,6 +190,14 @@ export function FieldResearch() {
               " generated cell entrances per modeled floor."
             : "No residential cell plan."}
         </p>
+        <button onClick={()=>{
+          const p=building.plan, temple=building.templeAccess;
+          const x=p?p.front-4:temple?0:building.id==="place:temple-2"?16:27;
+          const z=p?-.5:temple?temple.northZ-temple.thresholdRun-3:-5;
+          const v=facingView(building,x,z,1.6,0,0);
+          recall({...v,year,dating,hour:useStore.getState().hour,day:useStore.getState().dayOfYear,place:null});
+          useVisit.setState({panel:null});
+        }}>View the approach at this date</button>
         <RoomCatalogue
           key={place}
           building={building}
@@ -235,6 +250,12 @@ export function FieldResearch() {
       <SourceIndex />
       <GroveTrial />
       <MangoEvidence />
+      <button onClick={()=>visitEvening()}>Begin the evening walk</button>
+      <details className="field-source"><summary>Pools and river courses</summary>
+        <p>The western bathing bank is an illustrative outline. The other five water outlines come from present-day mapping. Walk around a bank to compare the dry margin, landing and vegetation.</p>
+        <EvidenceLeaf id="claim:nalanda-site.regional-drainage.chatterjee-saha-2025"/>
+        <EvidenceLeaf id="claim:nalanda-site.pool-count.takakusu-1896-yijing"/>
+      </details>
       <Presentation />
       <OfflineEdition />
       <p className="field-muted">

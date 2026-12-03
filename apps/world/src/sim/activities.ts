@@ -43,7 +43,7 @@ export const ACTIVITIES = {
   copying: { label: "Copying a manuscript" },
   washRobes: { label: "Washing robes" },
   fieldWork: { label: "Working in the fields", claim: layService, illustrative: true },
-  lighting: { label: "Lighting lamps" },
+  lighting: { label: "Tending the lamps", claim: "claim:monastery-9.finds-terracotta-lamp.asi-ar-1930-34", illustrative:true },
   porter: { label: "Bringing provisions", claim: "claim:nalanda-site.endowed-villages.beal-1911-life", illustrative: true },
   worship: { label: "Worship at a shrine", claim: routine("chanting-time"), illustrative: true },
 } satisfies Record<string, Activity>;

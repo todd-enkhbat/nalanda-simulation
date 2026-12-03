@@ -1,3 +1,6 @@
+import { EvidenceLeaf, summitVisit } from "./EveningWalk";
+import {useEvening} from "../sim/evening";
+import {buildStructures,stateAt} from "../generate/structures";
 import { ClaimReview } from "./ClaimReview";
 import { useNotebook } from "../sim/notebook";
 import { useMemo } from "react";
@@ -65,6 +68,8 @@ function ClaimRow({ c, used }: { c: Claim; used: boolean }) {
 
 export function Card({ usedClaims }: { usedClaims: Map<string, string[]> }) {
   const selected = useStore((s) => s.selected);
+  const year=useStore(s=>s.year), dating=useStore(s=>s.dating);
+  const massing=useEvening(s=>s.massing);
   const select = useStore((s) => s.select);
   const goTo = useStore((s) => s.goTo);
   const claims = useMemo(() => (selected ? claimsAbout(db.claimIndex, selected) : []), [selected]);
@@ -83,6 +88,20 @@ export function Card({ usedClaims }: { usedClaims: Map<string, string[]> }) {
           <button className="goto" onClick={() => goTo(s.x, s.z)}>Go there</button>
         ) : null;
       })()}
+      {selected==="place:temple-2" && <section><h3>The east stair and carved plinth</h3>
+        <p>The frieze repeats illustrative reliefs. The form of the building above the plinth remains unresolved.</p>
+        <EvidenceLeaf id="claim:temple-2.entrance-facing.asi-ec-1915-16"/><EvidenceLeaf id="claim:temple-2.sculpted-panels.asi-ec-1915-16"/>
+        <EvidenceLeaf id="claim:temple-2.dating.asi-ec-1915-16"/>
+        <label><input type="checkbox" checked={massing} onChange={e=>useEvening.setState({massing:e.target.checked})}/> Compare earlier model silhouette (conjecture)</label></section>}
+      {selected==="place:monastery-6" && <section><h3>Inside the eastern shrine</h3>
+        <p>The image uses a later Bihar museum comparison. The seat, flower dishes and burner are staged on the pedestal.</p>
+        <EvidenceLeaf id="claim:nalanda-site.shrine-image-comparison.cma-1935-146"/>
+        <EvidenceLeaf id="claim:monastery-6.shrine-location.asi-ar-1927-28"/>
+        <EvidenceLeaf id="claim:daily-routine-c690.chanting-time.takakusu-1896-yijing"/>
+        <EvidenceLeaf id="claim:monastery-9.finds-terracotta-lamp.asi-ar-1930-34"/></section>}
+      {selected==="place:temple-3" && stateAt(buildStructures().find(s=>s.id===selected)!,year,dating).state==="standing" && <section><h3>The summit chamber</h3><p>Follow the north stair to the terrace. The route from there to the summit is unresolved.</p>
+        <button onClick={summitVisit}>Viewpoint jump to the summit</button>
+        <EvidenceLeaf id="claim:temple-3.shrine-location-summit.asi-ar-1925-26"/></section>}
       {selected === "place:monastery-1" && <MonasteryLevels />}
       {selected === "place:temple-3" && <SurveyComparison />}
       <div className="sub">

@@ -1,3 +1,4 @@
+import {waterStage} from "./terrain";
 import { farResidents } from "./farResidents";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -135,7 +136,8 @@ export function People() {
   const mode = useStore((s) => s.mode);
   const structures = useMemo(() => buildStructures(), []);
   const bathingRoute = useBathingRoute(structures, year, dating);
-  const world = useMemo(() => buildWorld(structures, year, undefined, bathingRoute, dating), [structures, year, dating, bathingRoute]);
+  const waterLevel=useStore(s=>waterStage(s.dayOfYear));
+  const world = useMemo(() => buildWorld(structures, year, undefined, bathingRoute, dating, waterLevel), [structures, year, dating, bathingRoute,waterLevel]);
   const n = world.agents.length;
   const K = ["chair", "robe", "sash", "lap", "head", "eyes", "armL", "armR", "legL", "legR", "pot", "book"] as const;
   type Part = (typeof K)[number];

@@ -1,3 +1,4 @@
+import {useEvening} from "../sim/evening";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Sky, Html, Environment } from "@react-three/drei";
@@ -108,6 +109,7 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
   const select = useStore((st) => st.select);
   const locked = useStore((st) => st.locked);
   const section = useVisit((st) => s.id === "place:temple-3" ? st.templeSelection : null);
+  const massing=useEvening(st=>s.id==="place:temple-2" && st.massing);
   const captured = useStore(st => s.id === "place:temple-3" && st.surveyStatus === "ready");
   if (captured && mode === "reconstruction") return null;
   if (section !== null && mode !== "plan") {
@@ -129,6 +131,10 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
         select(s.id);
       }}
     >
+      {massing && state==="standing" && <group>
+        <mesh position={[0,3.05,0]}><boxGeometry args={[18,2.5,13]}/><meshBasicMaterial color="#dcb577" wireframe/></mesh>
+        <mesh position={[0,8.8,0]}><boxGeometry args={[8,9,8]}/><meshBasicMaterial color="#dcb577" wireframe/></mesh>
+      </group>}
       {meshes.map((m, i) => (
         <mesh
           key={i}
@@ -136,7 +142,7 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
           material={mode === "evidence" ? mats.evidence.get(m.certainty) : state === "mound" ? mats.burial : surfaces.get(m.kind)}
           castShadow
           receiveShadow
-          userData={{ entityId: s.id, certainty: m.certainty }}
+          userData={{ entityId: s.id, certainty: m.certainty, feature:s.id==="place:temple-2" && m.certainty==="analogy"?"frieze":undefined }}
         />
       ))}
       {s.images && state === "standing" && <NicheImages images={s.images} evidence={mode === "evidence" ? mats.evidence.get("analogy") : undefined} />}

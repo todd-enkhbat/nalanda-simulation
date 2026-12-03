@@ -1,3 +1,4 @@
+import {enterArchive} from "../library/roomPlan";
 import { useEffect } from "react";
 import { useStore } from "../store";
 import { FOLIOS } from "../sim/folios";
@@ -40,6 +41,7 @@ export function FolioCard() {
       <h2><T en={f.title} sa={f.sa} /></h2>
       <div className="sub">Folio {FOLIOS.indexOf(f) + 1} of {FOLIOS.length} · {found.length} found · J for the journal</div>
       <blockquote className="folio">{f.quote ?? c?.text}</blockquote>
+      {f.id==="inference" && <button onClick={enterArchive}>Enter the interpretive manuscript room</button>}
       {f.context && <p>{f.context}</p>}
       <div className="note">{f.source ?? c?.label}{c?.url && <> · <a href={c.url} target="_blank" rel="noreferrer">source ↗</a></>}</div>
     </aside>

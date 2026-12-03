@@ -77,18 +77,18 @@ function Incense() {
     const out: THREE.Vector3[] = [];
     for (const s of buildStructures()) {
       const st = stateAt(s, year, dating).state;
-      if (!s.plan || st !== "standing") continue;
-      const r = (s.rot * Math.PI) / 180, lx = s.plan.shrineX + 0.2;
-      out.push(new THREE.Vector3(s.x + lx * Math.cos(r), s.plan.L0 + 0.95, s.z - lx * Math.sin(r)));
+      if (!s.plan || s.plan.shrineX <= s.plan.hx || st !== "standing") continue;
+      const r = (s.rot * Math.PI) / 180, lx = s.plan.shrineX + 0.24;
+      out.push(new THREE.Vector3(s.x + lx * Math.cos(r), s.plan.L0 + 1.01, s.z - lx * Math.sin(r)));
     }
     return out;
   }, [year, dating]);
-  const PER = 90;
+  const PER = 56;
   const { geo, mat } = useMemo(() => {
     const g = new THREE.BufferGeometry();
     const n = Math.max(1, sources.length) * PER;
     const p = new Float32Array(n * 3), s = new Float32Array(n);
-    sources.forEach((src, k) => { for (let i = 0; i < PER; i++) { p.set([src.x, src.y, src.z], (k * PER + i) * 3); s[k * PER + i] = Math.random(); } });
+    sources.forEach((src, k) => { for (let i = 0; i < PER; i++) { p.set([src.x, src.y, src.z], (k * PER + i) * 3); s[k * PER + i] = (i + k * .11) / PER; } });
     g.setAttribute("position", new THREE.BufferAttribute(p, 3));
     g.setAttribute("seed", new THREE.BufferAttribute(s, 1));
     const m = new THREE.ShaderMaterial({
@@ -100,15 +100,15 @@ function Incense() {
           float life = fract(uT * 0.06 + seed);
           vec3 p = position;
           // a thin column that wavers and spreads as it rises
-          float h = life * 3.2;
+          float h = life * 1.12;
           p.y += h;
-          p.x += sin(h * 2.1 + uT * 0.7 + seed * 3.0) * 0.12 * h + sin(seed * 91.0) * 0.05 * h * h;
-          p.z += cos(h * 1.7 + uT * 0.5 + seed * 5.0) * 0.12 * h + cos(seed * 57.0) * 0.05 * h * h;
+          p.x += sin(h * 2.1 + uT * 0.7 + seed * 3.0) * 0.055 * h + sin(seed * 91.0) * 0.05 * h * h;
+          p.z += cos(h * 1.7 + uT * 0.5 + seed * 5.0) * 0.055 * h + cos(seed * 57.0) * 0.05 * h * h;
           vec4 mv = viewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mv;
           vLife = life;
           vA = uAmt * sin(3.14159 * life) * (1.0 - life) * 0.55;
-          gl_PointSize = (0.08 + 0.55 * life) * 600.0 / max(-mv.z, 0.5);
+          gl_PointSize = (0.012 + 0.15 * life) * 600.0 / max(-mv.z, 0.5);
         }`,
       fragmentShader: soft + /* glsl */ `
         uniform vec3 uLight; varying float vA; varying float vLife;
@@ -124,7 +124,7 @@ function Incense() {
     mat.uniforms.uLight.value.setRGB(0.18 + 0.82 * day, 0.18 + 0.8 * day, 0.22 + 0.76 * day);
     // thicker at the forenoon worship and the evening service
     const h = st.hour, worship = Math.max(Math.exp(-(((h - 8) / 1.2) ** 2)), Math.exp(-(((h - 18) / 1.5) ** 2)));
-    mat.uniforms.uAmt.value = 0.45 + 0.8 * worship;
+    mat.uniforms.uAmt.value = 0.06 + 0.86 * worship;
   });
   if (!sources.length) return null;
   return <points geometry={geo} material={mat} frustumCulled={false} renderOrder={6} />;

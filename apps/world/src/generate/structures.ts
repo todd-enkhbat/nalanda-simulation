@@ -48,6 +48,8 @@ export interface Structure {
 }
 
 export interface TempleAccess {
+  summitY?: number;
+  summitSeatZ?: number;
   footZ: number; topZ: number; rise: number; steps: number; width: number; northZ: number; thresholdRun: number; courtHalfWidth: number; pavingY: number;
 }
 
@@ -766,8 +768,35 @@ export function buildMonastery(id: string, mapped?: [number, number]) {
     // the image on its pedestal against the back wall, facing west down the axis (form conjectural)
     const px = x1s - WT - 0.9;
     shrineFront = px - 0.8;
-    standing.push({ kind: "stucco", certainty: "conjecture", geo: box(1.6, 0.9, 2.6, px, L0, 0) });
-    put(standing, "niche", "conjecture", mat4(px + 0.3, L0 + 0.9, 0, facing(-1, 0), 1.6, 1.6, 1.6));
+    // The plinth has a projecting foot and a coping; its offering surface stays at L0 + .90.
+    standing.push({kind:"stone",certainty:"conjecture",geo:box(1.64,.14,2.64,px,L0,0)});
+    standing.push({kind:"brick",certainty:"conjecture",geo:box(1.53,.54,2.49,px,L0+.14,0)});
+    standing.push({kind:"stucco",certainty:"conjecture",geo:box(1.58,.09,2.55,px,L0+.68,0)});
+    standing.push({kind:"stone",certainty:"conjecture",geo:box(1.64,.13,2.64,px,L0+.77,0)});
+    // Outline the seat below the regional museum analogue. Its scan has a foot datum of zero.
+    standing.push({kind:"stone",certainty:"conjecture",geo:box(.92,.12,1.44,px+.18,L0+.9,0)});
+    standing.push({kind:"stucco",certainty:"conjecture",geo:box(.85,.08,1.36,px+.18,L0+1.02,0)});
+    // A plaster field behind the image catches light from the doorway. Profiles and
+    // finish are a display hypothesis, supported on the same pedestal as the image.
+    const backdropX=px+.72;
+    const frame=new THREE.Shape();
+    frame.moveTo(-.83,0);
+    frame.absarc(0,0,.83,Math.PI,0,true);
+    frame.lineTo(.72,0);
+    frame.absarc(0,0,.72,0,Math.PI,false);
+    frame.closePath();
+    const arch=new THREE.ExtrudeGeometry(frame,{depth:.085,curveSegments:16,bevelEnabled:false});
+    standing.push({kind:"stucco",certainty:"conjecture",geo:arch.rotateY(-Math.PI/2).translate(backdropX-.062,L0+2.22,0)});
+
+    standing.push({kind:"stucco",certainty:"conjecture",geo:box(.15,2.16,2.02,backdropX,L0+.9,0)});
+    for(const side of [-1,1]){
+      standing.push({kind:"stone",certainty:"conjecture",geo:box(.23,.12,.22,backdropX-.04,L0+.9,side*.91)});
+      standing.push({kind:"stucco",certainty:"conjecture",geo:cyl(.064,.085,1.69,backdropX-.08,L0+1.02,side*.91)});
+      standing.push({kind:"stone",certainty:"conjecture",geo:box(.22,.13,.22,backdropX-.04,L0+2.71,side*.91)});
+    }
+    standing.push({kind:"stucco",certainty:"conjecture",geo:box(.24,.13,2.10,backdropX-.045,L0+2.84,0)});
+    niches.push({out:standing,image:{pose:"seated",finish:"stucco",m:mat4(px+.40,L0+1.10,0,facing(-1,0),1.54,1.54,1.54)}});
+
   }
 
   // ── court features ──
@@ -932,6 +961,8 @@ export function buildTemple3() {
   }
   standing.push({kind:"brick",certainty:"inferred",geo:box(door,wallH-1.96,wall,0,y+1.96,-chamber+wall/2)});
   chamberWall(2.6,.52,1.25,0,chamber-wall-.66);
+  niches.push({out:standing,image:{pose:"seated",finish:"stucco",m:mat4(0,y+.52,chamber-wall-.25,Math.PI,1.22,1.22,1.22)}});
+
   // A low stepped weathering cap is deliberately conjectural; no text securely ties a vast spire to Site 3.
   // The conjectural masonry cap bears on a deck. Joist ends seat in the side walls.
   const soffit=y+wallH, roofY=soffit+0.16;
@@ -1068,7 +1099,7 @@ export function buildTemple3() {
   }
   put(standing, "shikhara", "conjecture", mat4(cx0, 3.6, cz0, 0, 0.42, 0.32, 0.42));
 
-  const templeAccess: TempleAccess = { footZ:zBot, topZ:zTop, rise, steps:nSt, width:sw, northZ, thresholdRun, courtHalfWidth:fw/2, pavingY };
+  const templeAccess: TempleAccess = { summitY:tops[3], summitSeatZ:chamber-wall-.66, footZ:zBot, topZ:zTop, rise, steps:nSt, width:sw, northZ, thresholdRun, courtHalfWidth:fw/2, pavingY };
   return { used, standing, ruin, templeAccess, templePanels, mound: [{ kind: "earth" as Kind, certainty: "conjecture" as Certainty, geo: burialRelief("place:temple-3", 24, 20, 26) }] };
 }
 
@@ -1172,18 +1203,47 @@ function shrineTemple(id: string, opts: { platform: number; height: number; corn
 }
 
 function temple2() {
-  const standing: Part[] = [
-    { kind: "stone", certainty: "attested", geo: box(20, 1.8, 15, 0, 0, 0) },
-    { kind: "earth", certainty: "inferred", geo: box(18, 2.5, 13, 0, 1.8, 0) },
-    { kind: "brick", certainty: "conjecture", geo: box(8, 9, 8, 0, 4.3, 0) },
-  ];
-  const ruin: Part[] = [{ kind: "stone", certainty: "attested", geo: box(20, 1.8, 15, 0, 0, 0) }];
-  // the plinth carries ~211 sculptured panels (all different): shown as a run of image panels
-  for (const f of faces(10, 7.5)) {
-    spaced(standing, "niche", "attested", f.a, f.b, f.n, 0.05, 1.3, [0.55, 0.8, 0.5], "stone");
-    spaced(ruin, "niche", "attested", f.a, f.b, f.n, 0.05, 1.3, [0.55, 0.8, 0.5], "stone");
+  const id = "place:temple-2";
+  const panelClaim = resolve(db.claimIndex, id, "sculptedPanels");
+  const division = panelClaim?.value as {eastPerWing:number; otherDivisions:number; perDivision:number};
+  const used = db.claims.filter(c => c.subject === id && ["entranceFacing","sculptedPanels","dating","buildingMaterial","findsSculpture"].includes(c.property)).map(c => c.id);
+  const standing: Part[] = [];
+  // Only the relative arrangement is documented. Dimensions are model decisions.
+  const course = (w:number, h:number, d:number, x:number, y:number, z:number, kind:Kind="stone") =>
+    standing.push({kind, certainty:"inferred", geo:box(w,h,d,x,y,z)});
+  course(20.2,.23,15.2,0,0,0);
+  course(19.94,.18,14.94,0,.23,0);
+  course(19.7,1.04,14.7,0,.41,0);
+  course(20.06,.16,15.06,0,1.45,0);
+  course(20.22,.09,15.22,0,1.61,0);
+  course(19.82,.09,14.82,0,1.7,0,"paving");
+  const height=1.79, run=.34, steps=9;
+  course(1,height,2.8,10.37,0,0);
+  for(let i=0;i<steps;i++) course(run,height*(i+1)/steps,2.8,10.87+(steps-i-.5)*run,0,0);
+  // Shallow relief registers. Repeated arch and geometric motifs are illustrative.
+  // The frieze bears against the core, even where the mouldings overhang it.
+  for(const face of division ? faces(9.85,7.35) : []) {
+    const east=face.n[0]===1, divisions=east?2:division.otherDivisions;
+    const count=east?division.eastPerWing:division.perDivision;
+    const length=Math.hypot(face.b[0]-face.a[0],face.b[1]-face.a[1]);
+    const span=east?(length-2.8)/2:length/divisions;
+    const yaw=Math.atan2(face.n[0],face.n[1]);
+    for(let group=0;group<divisions;group++) {
+      const start=group*span+(east && group===1?2.8:0);
+      for(let i=0;i<count;i++){
+        const t=(start+(i+.5)*span/count)/length;
+        const x=face.a[0]+(face.b[0]-face.a[0])*t, z=face.a[1]+(face.b[1]-face.a[1])*t;
+        const w=span/count;
+        const detail=[blk(w*.94,.86,.08,0,0,0),blk(w*.78,.06,.13,0,.09,0),
+          new THREE.TorusGeometry(w*.30,.023,4,10,Math.PI).translate(0,.59,.039),
+          new THREE.CircleGeometry(w*.24,6).translate(0,.42,.042),
+          cyl(.022,.04,.64,w*.41,.09,.036,6)];
+        const geo=mergeGeometries(detail.map(g=>g.index?g.toNonIndexed():g))!;
+        standing.push({kind:"stone",certainty:"analogy",geo:geo.rotateY(yaw).translate(x,.48,z)});
+      }
+    }
   }
-  return { used: [], standing, ruin, mound: [{ kind: "earth" as Kind, certainty: "conjecture" as Certainty, geo: burialRelief("place:temple-2", 14, 4, 11) }] };
+  return {used,standing,ruin:standing.map(part=>({...part,geo:part.geo.clone()})),mound:[{kind:"earth" as Kind,certainty:"conjecture" as Certainty,geo:burialRelief(id,14,4,11)}]};
 }
 
 /* ───────────── support check (development) ───────────── */

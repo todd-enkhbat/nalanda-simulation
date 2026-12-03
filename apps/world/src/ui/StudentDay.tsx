@@ -1,3 +1,4 @@
+import {useNotebook} from "../sim/notebook";
 import { FieldNotebook } from "./FieldNotebook";
 import { StudyCatalogue } from "./StudyCatalogue";
 import { useState } from "react";
@@ -108,6 +109,7 @@ export function goStop(stop: Stop, hour = hours[stop]) {
   useVisit.getState().travelTo(stop);
 }
 export function StudentDay() {
+  const broughtLine=useNotebook(s=>s.answers["Line to discuss"]);
   const v = useVisit();
   const teacherPresent = useStore(s => (s.hour >= 7.4 && s.hour < 10) || (s.hour >= 13.75 && s.hour < 16.95));
   const [feedback, setFeedback] = useState("");
@@ -188,6 +190,7 @@ export function StudentDay() {
                 >
                   Strike the pot
                 </button>
+                {v.stop==="lesson" && broughtLine && <blockquote>{broughtLine}</blockquote>}
                 <div className="field-actions">
                   {(
                     [

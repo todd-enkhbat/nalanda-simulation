@@ -7,6 +7,22 @@ local; pushed up to `33c29bb`). Read `AGENTS.md` first; its rules override anyth
 
 ---
 
+## Evening edition · T22–T30
+
+[Open the evening walk](https://walk-nalanda.vercel.app/?visit=evening) · [Reconstruction decisions, building register and rehearsal](EVENING_EDITION.md).
+
+| Task | Change in the world | Check |
+|---|---|---|
+| T22 · Inspect the campus | Each building in the coverage map has an approach viewpoint. Select furnishings in the world to open the relevant evidence. | Revisit the dated building register and share the selected camera through Research. |
+| T23 · Site 2 | The east stair rises to a moulded plinth. The carved register follows the published division counts. An optional wire outline shows the former placeholder. | Compare the east façade and read the evidence for both the panels and their possible reuse. |
+| T24 · Reach elevated spaces | Walk up and down the monastery gallery stair. At Temple 3 the intermediate stair leads to the terrace. A labeled viewpoint jump and a return control serve the summit. | Traverse the gallery on foot, then visit a date before construction and check the floor under the visitor. |
+| T25 · Furnish by activity | Cells, teaching seats, folio stands, shrines, water stations and hearths have distinct furniture and service objects. | Inspect objects at eye level. Use the archive from the inference folio or the guided visit. |
+| T26 · Shrine | A seated regional comparison rests on a tiered pedestal. Flowers sit in dishes and smoke starts at the incense vessel. | Inspect the arrangement at midday and dusk and open the object notes. |
+| T27 · Manuscripts | A selected Sanskrit line and citation travel from the archive to the notebook and the lesson. Room notes link Devapāla’s grant to copying. | Select the reason, return to campus, open the lesson and export the notebook. |
+| T28 · Water | A shared shoreline defines the western pool, wet vegetation, bathing approach and terrain. Water stage and surface respond to season or weather. | Compare the February landing and consult the regional drainage study. |
+| T29 · Light | Oil, wick and flame share a grounded bowl. Near lamps illuminate cell doors and shrines, and residents pause at gallery lamps. | Visit in reduced-motion mode and after twilight. |
+| T30 · Rehearse and release | Six evening and next-morning viewpoints, with the option to walk freely at every stop. | Compare four cameras at three times, rehearse on narrow and wide screens, and reopen the saved edition offline. |
+
 ## 0. Ground rules for every task
 
 1. **Facts live in `content/`**, never in app code. If a task needs a historical number, date or name, add or reuse

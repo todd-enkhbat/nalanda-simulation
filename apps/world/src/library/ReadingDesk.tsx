@@ -1,3 +1,5 @@
+import {useNotebook} from "../sim/notebook";
+import {useVisit} from "../sim/visit";
 import { useState } from "react";
 import { cite, db } from "../content";
 import { type Work, workLabels } from "./roomPlan";
@@ -108,6 +110,7 @@ export function ReadingDesk({
   const [opened, open] = useState(false),
     [page, setPage] = useState(0),
     [detail, enlarge] = useState(false);
+  const savedLine=useNotebook(s=>s.answers["Line to discuss"]);
   const met = db.claimsById.get(
     "claim:nalanda-site.comparison-folio.met-74903",
   );
@@ -117,6 +120,9 @@ export function ReadingDesk({
   const logic = db.claimsById.get(
     "claim:student.inference-example.dsbc-nyayapravesaka",
   );
+  const lineId="excerpt:dhruva-1930-nyayapravesa."+logicPages[page];
+  const line=cite(lineId);
+  const notebookLine=line.text ? line.text+" · "+line.label : undefined;
   const sutra = db.claimsById.get(
     "claim:student.wisdom-reading.dsbc-astasa-prathama",
   );
@@ -132,6 +138,7 @@ export function ReadingDesk({
           <p>
             <i>Aṣṭasāhasrikā Prajñāpāramitā.</i> {cite(met.evidence[0]).text}
           </p>
+          <dl className="witness-dates"><dt>Composition</dt><dd>The date of the work’s composition is unresolved in this record.</dd><dt>Presence at Nālandā</dt><dd>Unestablished for this particular leaf.</dd><dt>Surviving witness</dt><dd>{db.sources.get("source:met-74903")?.citation.year}</dd></dl>
           {!opened ? (
             <button onClick={() => open(true)}>Untie the study bundle</button>
           ) : (
@@ -237,8 +244,7 @@ export function ReadingDesk({
               </div>
               <blockquote lang="sa">
                 {
-                  cite("excerpt:dhruva-1930-nyayapravesa." + logicPages[page])
-                    .text
+                  line.text
                 }
               </blockquote>
               <p>
@@ -251,8 +257,14 @@ export function ReadingDesk({
                 }
               </p>
               <Passage
-                id={"excerpt:dhruva-1930-nyayapravesa." + logicPages[page]}
+                id={lineId}
               />
+              <button disabled={!notebookLine} onClick={()=>{
+                if(!notebookLine)return;
+                useNotebook.getState().answer("Line to discuss",notebookLine);
+                useNotebook.getState().observe(logic.id);
+                useVisit.setState({reading:true});
+              }}>{savedLine && savedLine===notebookLine?"Saved in your notebook":"Keep this line for the lesson"}</button>
             </>
           )}
           <p>{logic.note}</p>

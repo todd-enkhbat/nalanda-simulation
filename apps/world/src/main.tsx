@@ -6,6 +6,7 @@ import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
 import { EffectComposer, N8AO, Bloom, Vignette, ToneMapping, SMAA, HueSaturation, BrightnessContrast } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
+import { visitEvening } from "./ui/EveningWalk";
 import { World } from "./scene/World";
 import { AtmosPass } from "./scene/Atmos";
 import { Player } from "./scene/Player";
@@ -84,6 +85,7 @@ function App() {
 if (!new URLSearchParams(location.hash.slice(1)).has("view")) {
   const destination = new URLSearchParams(location.search).get("visit");
   if (destination === "temple" || !destination) visitTempleCourt();
+  if (destination === "evening") visitEvening();
   if (destination === "library") enterArchive();
   if (destination === "morning") {
     goStop("cell");

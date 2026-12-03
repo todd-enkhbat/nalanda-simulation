@@ -109,7 +109,8 @@ export function FieldVisit() {
         eye = toWorld(s, -p.court.x * 0.55, p.court.z * 0.55);
         floor = p.COURT;
       } else if (stop === "reading") {
-        eye = toWorld(s, p.ring.x, -p.ring.z * 0.3);
+        eye = toWorld(s, p.ring.x*.4+1.3,-p.ring.z);
+        target = toWorld(s,p.ring.x*.4,-p.ring.z-.2);
       }
       return { eye, floor, target };
     };
