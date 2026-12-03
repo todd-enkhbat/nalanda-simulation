@@ -1,3 +1,5 @@
+import { FieldNotebook } from "./FieldNotebook";
+import { StudyCatalogue } from "./StudyCatalogue";
 import { useState } from "react";
 import { db, cite } from "../content";
 import { useStore, WALKING_CLOCK } from "../store";
@@ -326,6 +328,7 @@ export function StudentDay() {
         )}
         {atStop && v.stop === "cell" && <button className="field-primary" onClick={() => walkTo("water")}>Walk to the bathing pool</button>}
         {atStop && v.stop === "water" && <button className="field-primary" onClick={() => walkTo("lesson")}>Walk back to the lesson</button>}
+        {(v.stop === "lesson" || v.stop === "reading") && <StudyCatalogue />}
         <SourceNote id={s.source} />
         {(v.stop === "lesson" || v.stop === "reading") && (
           <details className="field-source">
@@ -367,6 +370,7 @@ export function StudentDay() {
           </p>
         )}
         <QuestionJournal />
+      <FieldNotebook />
         {v.residents.length > 0 && (
           <p>Residents met · {v.residents.join(", ")}</p>
         )}

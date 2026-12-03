@@ -1,0 +1,15 @@
+{
+  "id": "claim:naropa.lineage.guenther-1963-naropa",
+  "subject": "person:naropa",
+  "property": "lineageMemory",
+  "value": "The Tibetan biography in Guenther’s translation places Nāropa at Nālandā and recounts a debate at the northern gate.",
+  "evidence": [
+    "excerpt:guenther-1963-naropa.naropa"
+  ],
+  "certainty": "inferred",
+  "status": "legend",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

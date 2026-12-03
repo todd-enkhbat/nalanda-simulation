@@ -1,0 +1,21 @@
+{
+  "id": "source:guenther-1963-naropa",
+  "type": "book",
+  "citation": {
+    "title": "The Life and Teaching of Nāropa",
+    "authors": [
+      "Herbert V. Guenther, translator"
+    ],
+    "year": "1963",
+    "url": "https://www.tibetanbuddhistencyclopedia.com/en/images/d/db/Life_and_Teaching_of_Naropa.pdf"
+  },
+  "reliability": "later-tradition",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://www.tibetanbuddhistencyclopedia.com/en/images/d/db/Life_and_Teaching_of_Naropa.pdf"
+  }
+}

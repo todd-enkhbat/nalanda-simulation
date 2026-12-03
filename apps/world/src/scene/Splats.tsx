@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
+import { useStore } from "../store";
 import { meshHeight } from "./terrain";
 import type { SurveyCapture } from "./RuinsCapture";
 
@@ -135,11 +136,17 @@ export function SurveySplat({ capture }: { capture: SurveyCapture }) {
   useEffect(() => {
     const renderer = new SparkRenderer({ renderer: gl });
     const survey = new SplatMesh({ url: `${import.meta.env.BASE_URL}${capture.url}` });
+    let active = true;
+    useStore.setState({surveyStatus:"loading"});
+    survey.initialized.then(() => { if(active) useStore.setState({surveyStatus:"ready"}); }, () => { if(active) useStore.setState({surveyStatus:"failed"}); });
     survey.position.fromArray(capture.position ?? [0, 0, 0]);
+    if (capture.gradeAnchor) survey.position.y += meshHeight(...capture.gradeAnchor);
     survey.rotation.y = THREE.MathUtils.degToRad(capture.rotationY ?? 0);
     survey.scale.setScalar(capture.scale ?? 1);
     group.add(renderer, survey);
     return () => {
+      active = false;
+      useStore.setState({surveyStatus:"idle"});
       group.remove(renderer, survey);
       survey.dispose();
       renderer.dispose();

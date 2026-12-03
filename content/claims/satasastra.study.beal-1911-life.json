@@ -1,0 +1,15 @@
+{
+  "id": "claim:satasastra.study.beal-1911-life",
+  "subject": "text:satasastra",
+  "property": "studyAtNalanda",
+  "value": "The biography lists three hearings of the Śata-śāstra during the stay.",
+  "evidence": [
+    "excerpt:beal-1911-life.19"
+  ],
+  "certainty": "attested",
+  "status": "accepted",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

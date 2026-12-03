@@ -6,6 +6,8 @@ export type Mode = "reconstruction" | "evidence" | "plan";
 export const WALKING_CLOCK = 1 / 60;
 
 interface State {
+  surveyOutline: boolean;
+  surveyStatus: "idle" | "loading" | "ready" | "failed";
   year: number;
   dating: Dating;
   dayOfYear: number;
@@ -65,6 +67,8 @@ export const useStore = create<State>((set) => ({
   dating: "earliest",
   dayOfYear: 100, // a spring morning; saved visits restore their own season
   hour: 8.5,
+  surveyOutline: false,
+  surveyStatus: "idle",
   mode: "reconstruction",
   selected: null,
   locked: false,

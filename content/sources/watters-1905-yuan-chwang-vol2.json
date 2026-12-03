@@ -1,0 +1,24 @@
+{
+  "id": "source:watters-1905-yuan-chwang-vol2",
+  "type": "translation",
+  "citation": {
+    "title": "On Yuan Chwang’s Travels in India, 629–645 A.D., vol. II",
+    "authors": [
+      "Thomas Watters"
+    ],
+    "year": "1905",
+    "publisher": "Royal Asiatic Society",
+    "place": "London",
+    "url": "https://archive.org/details/pli.kerala.rare.17899"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text"
+  },
+  "access": {
+    "online": "https://archive.org/details/pli.kerala.rare.17899",
+    "status": "extracted"
+  },
+  "notes": "Posthumously edited translation and commentary. Excerpts paraphrase the translated narrative."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "phase:monastery-1-3",
+  "place": "place:monastery-1",
+  "ordinal": 3,
+  "label": "Devapāla level and projecting platform",
+  "span": {
+    "start": {
+      "earliest": 800,
+      "latest": 900
+    }
+  },
+  "claims": [
+    "claim:monastery-1.occupation-3.asi-ar-1927-28",
+    "claim:monastery-1.phase-level-height-paving-below-devapala-court.asi-ar-1921-22"
+  ]
+}

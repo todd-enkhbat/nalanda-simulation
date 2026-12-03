@@ -1,0 +1,15 @@
+{
+  "id": "claim:santideva.lineage.dalai-lama-2001-seventeen",
+  "subject": "person:santideva",
+  "property": "lineageMemory",
+  "value": "The prayer includes Śāntideva among its seventeen Nālandā masters and remembers bodhisattva conduct.",
+  "evidence": [
+    "excerpt:dalai-lama-2001-seventeen.santideva"
+  ],
+  "certainty": "inferred",
+  "status": "legend",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

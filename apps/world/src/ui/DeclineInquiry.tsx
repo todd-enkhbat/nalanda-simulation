@@ -1,3 +1,6 @@
+import { InquiryTimeline } from "./InquiryTimeline";
+import { ClaimReview } from "./ClaimReview";
+import { useNotebook } from "../sim/notebook";
 import { useState } from "react";
 import { cite, db } from "../content";
 import { useStore } from "../store";
@@ -87,12 +90,13 @@ function Claim({ id }: { id: string }) {
     </div>}
     {c.evidence.map((e) => {
       const x = cite(e);
-      return <details className="evidence" key={e}>
+      return <details className="evidence" key={e} onToggle={event => { if (event.currentTarget.open) useNotebook.getState().observe(c.id); }}>
         <summary>{x.label}</summary>
         {x.text && <blockquote>{x.text}</blockquote>}
         {x.url && <a href={x.url} target="_blank" rel="noreferrer">Open the source ↗</a>}
       </details>;
     })}
+    <ClaimReview claim={c} />
   </article>;
 }
 
@@ -101,6 +105,7 @@ export function DeclineInquiry() {
   const [open, setOpen] = useState<number | null>(null);
   const setYear = useStore((s) => s.setYear);
   const witness = WITNESSES[w];
+  const notebook = useNotebook();
   return <section className="field-article inquiry" aria-label="How did Nālandā end?">
     <div className="field-kicker">An inquiry · sensitive history</div>
     <h3 className="inq-title">How did Nālandā end?</h3>
@@ -115,11 +120,12 @@ export function DeclineInquiry() {
       {witness.claims.map((id) => <Claim key={id} id={id} />)}
     </div>
 
+    <InquiryTimeline ids={WITNESSES.flatMap(w => w.claims)} />
     <h3>Weigh the evidence</h3>
     <ol className="inq-questions">
       {QUESTIONS.map((x, i) => <li key={i}>
         <button className="inq-q" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{x.q}</button>
-        {open === i && <div className="inq-a"><p>{x.a}</p>
+        {open === i && <div className="inq-a"><label>Your reading<textarea rows={3} maxLength={650} value={notebook.answers[x.q] ?? ""} onChange={e => notebook.answer(x.q,e.target.value)} /></label><details><summary>Compare with the evidence</summary><p>{x.a}</p></details>
           <div className="pop-row wrap"><span className="inq-kind">Look again at</span>{x.see.map((k) => {
             const j = WITNESSES.findIndex((t) => t.key === k);
             return <button key={k} className="chip" onClick={() => setW(j)}>{WITNESSES[j].title}</button>;

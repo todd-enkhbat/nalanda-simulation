@@ -10,6 +10,7 @@ export interface SurveyCapture {
   position?: [number, number, number];
   rotationY?: number;
   scale?: number;
+  gradeAnchor?: [number, number];
 }
 
 const SurveySplat = lazy(() => import("./Splats").then(({ SurveySplat }) => ({ default: SurveySplat })));

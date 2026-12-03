@@ -1,0 +1,15 @@
+{
+  "id": "claim:nyayanusara.study.beal-1911-life",
+  "subject": "text:nyayanusara",
+  "property": "studyAtNalanda",
+  "value": "The biographer lists one hearing of the Nyāya-Anusāra during Xuanzang’s stay.",
+  "evidence": [
+    "excerpt:beal-1911-life.19"
+  ],
+  "certainty": "attested",
+  "status": "accepted",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

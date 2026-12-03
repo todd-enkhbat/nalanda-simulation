@@ -1,0 +1,102 @@
+{
+  "id": "claim:temple-3.survey-registration.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "surveyRegistration",
+  "value": {
+    "label": "Two east towers and the lower sixth-stūpa stair flight",
+    "outlines": [
+      [
+        [
+          7.71,
+          15.224
+        ],
+        [
+          7.716,
+          11.03
+        ],
+        [
+          11.91,
+          11.036
+        ],
+        [
+          11.904,
+          15.231
+        ]
+      ],
+      [
+        [
+          7.824,
+          -11.376
+        ],
+        [
+          7.829,
+          -15.155
+        ],
+        [
+          11.684,
+          -15.149
+        ],
+        [
+          11.678,
+          -11.371
+        ]
+      ],
+      [
+        [
+          -1.644,
+          -22.31
+        ],
+        [
+          -1.633,
+          -30.131
+        ],
+        [
+          1.087,
+          -30.127
+        ],
+        [
+          1.076,
+          -22.306
+        ]
+      ]
+    ],
+    "controls": [
+      {
+        "name": "SE tower crown",
+        "point": [
+          9.7536,
+          8.380816566005176,
+          13.149236712731666
+        ]
+      },
+      {
+        "name": "NE tower crown",
+        "point": [
+          9.7536,
+          8.13755513373598,
+          -13.149236712731666
+        ]
+      },
+      {
+        "name": "north stair foot",
+        "point": [
+          -0.2350717931542956,
+          0.0,
+          -30.12912642512562
+        ]
+      }
+    ]
+  },
+  "unit": "m",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26-pl-xli.survey-controls",
+    "excerpt:asi-ar-1925-26-pl-xlii.survey-controls"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  },
+  "note": "Digitized from ASI plan and elevation. Local origin follows the campus model. Landmark agreement tests relative registration; the absolute campus position is estimated."
+}

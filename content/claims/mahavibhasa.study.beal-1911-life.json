@@ -1,0 +1,15 @@
+{
+  "id": "claim:mahavibhasa.study.beal-1911-life",
+  "subject": "text:mahavibhasa",
+  "property": "studyAtNalanda",
+  "value": "The biography names the Vibhāṣā among the works Xuanzang wished to study again. The linked Chinese recension is a comparative witness.",
+  "evidence": [
+    "excerpt:beal-1911-life.19"
+  ],
+  "certainty": "attested",
+  "status": "accepted",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

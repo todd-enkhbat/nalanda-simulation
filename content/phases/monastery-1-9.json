@@ -1,0 +1,19 @@
+{
+  "id": "phase:monastery-1-9",
+  "place": "place:monastery-1",
+  "ordinal": 9,
+  "label": "Uppermost stratum",
+  "span": {
+    "start": {
+      "earliest": 500,
+      "latest": 600
+    },
+    "end": {
+      "earliest": 1100,
+      "latest": 1200
+    }
+  },
+  "claims": [
+    "claim:monastery-1.occupation-9.asi-ar-1923-24"
+  ]
+}

@@ -1,6 +1,10 @@
+import { ClaimReview } from "./ClaimReview";
+import { useNotebook } from "../sim/notebook";
 import { useMemo } from "react";
 import type { Claim } from "@nalanda/schema";
 import { claimsAbout } from "@nalanda/timeline";
+import { MonasteryLevels } from "./MonasteryLevels";
+import { SurveyComparison } from "./SurveyComparison";
 import { ClaimLink } from "./ClaimLink";
 import { db, cite } from "../content";
 import { useStore } from "../store";
@@ -35,13 +39,14 @@ function ClaimRow({ c, used }: { c: Claim; used: boolean }) {
       {c.evidence.map((ev) => {
         const ci = cite(ev);
         return (
-          <details key={ev} className="evidence">
+          <details key={ev} className="evidence" onToggle={e => { if (e.currentTarget.open) useNotebook.getState().observe(c.id); }}>
             <summary>{ci.label}</summary>
             {ci.text && <blockquote>{ci.text}</blockquote>}
             {ci.url && <a href={ci.url} target="_blank" rel="noreferrer">open source ↗</a>}
           </details>
         );
       })}
+      <ClaimReview claim={c} />
       <ClaimLink claim={c.id} place={c.subject}/>
       {c.alternatives.length > 0 && (
         <div className="alts">
@@ -78,6 +83,8 @@ export function Card({ usedClaims }: { usedClaims: Map<string, string[]> }) {
           <button className="goto" onClick={() => goTo(s.x, s.z)}>Go there</button>
         ) : null;
       })()}
+      {selected === "place:monastery-1" && <MonasteryLevels />}
+      {selected === "place:temple-3" && <SurveyComparison />}
       <div className="sub">
         {claims.length} claims from {new Set(claims.flatMap((c) => c.evidence.map((e) => db.excerpts.get(e)?.source ?? e))).size} sources
       </div>

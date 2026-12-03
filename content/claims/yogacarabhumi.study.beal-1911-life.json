@@ -1,0 +1,15 @@
+{
+  "id": "claim:yogacarabhumi.study.beal-1911-life",
+  "subject": "text:yogacarabhumi",
+  "property": "studyAtNalanda",
+  "value": "The Life describes Xuanzang requesting instruction in the Yoga-śāstra from Śīlabhadra at Nālandā.",
+  "evidence": [
+    "excerpt:beal-1911-life.18"
+  ],
+  "certainty": "attested",
+  "status": "accepted",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

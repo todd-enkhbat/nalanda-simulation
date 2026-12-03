@@ -22,3 +22,6 @@ assets/dist/
 dist/
 build/
 .env
+
+# Generated from the private Temple 3 survey workspace
+/apps/world/public/splats/temple3-today.spz

@@ -1,0 +1,19 @@
+{
+  "id": "phase:monastery-1-4",
+  "place": "place:monastery-1",
+  "ordinal": 4,
+  "label": "Subsidiary courtyard shrine level",
+  "span": {
+    "start": {
+      "earliest": 500,
+      "latest": 600
+    },
+    "end": {
+      "earliest": 1100,
+      "latest": 1200
+    }
+  },
+  "claims": [
+    "claim:monastery-1.occupation-4.asi-ar-1922-23"
+  ]
+}

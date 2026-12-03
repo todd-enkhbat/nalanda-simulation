@@ -1,9 +1,12 @@
+import { FieldNotebook } from "./FieldNotebook";
+import { StudyCatalogue } from "./StudyCatalogue";
 import { useMemo, useState } from "react";
 import { db, counts } from "../content";
 import { buildStructures, stateAt } from "../generate/structures";
 import { captureView, recall } from "../scene/FieldVisit";
 import { useVisit } from "../sim/visit";
 import { useStore } from "../store";
+import { TranslationCompare } from "./TranslationCompare";
 import { SourceIndex } from "./SourceIndex";
 import { InstitutionalLife } from "./InstitutionalLife";
 import { LibraryTradition } from "./LibraryTradition";
@@ -73,6 +76,7 @@ export function FieldResearch() {
       <div className="field-kicker">Research workspace</div>
       <h2>Read the landscape</h2>
       <DeclineInquiry />
+      <FieldNotebook />
       <section className="field-article">
         <h3>A place through time</h3>
         <CampusTimeline change={y => pin ? compare(y) : setYear(y)} />
@@ -224,6 +228,8 @@ export function FieldResearch() {
       <SurveyOverlay />
       <ManuscriptWitness />
       <InstitutionalLife />
+      <StudyCatalogue lineage />
+      <TranslationCompare />
       <SourceIndex />
       <GroveTrial />
       <MangoEvidence />

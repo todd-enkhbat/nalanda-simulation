@@ -52,7 +52,7 @@ Nearby broadleaf trees use Daniel Greenheck’s [EZ-Tree](https://github.com/dgr
 
 ## Survey capture
 
-[Spark](https://sparkjs.dev/) by World Labs (MIT) displays an optional, dated survey capture. A local registration file at `public/splats/ruins-today.json` must give its asset URL relative to the app, integer `surveyYear`, `source` and `license`. Optional position in metres, rotationY in degrees and uniform scale align it with the scene. Display is restricted to the survey year in Reconstruction view. The survey layer is empty until a licensed capture is registered.
+[Spark](https://sparkjs.dev/) by World Labs (MIT) displays an optional, dated survey capture. A local registration file at `public/splats/ruins-today.json` must give its asset URL relative to the app, integer `surveyYear`, `source` and `license`. Optional position in metres, rotationY in degrees and uniform scale align it with the scene. Display is restricted to the survey year in Reconstruction view. The Temple 3 derivative is licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Its [90 photographic credits](apps/world/public/splats/temple3-today.credits.json) identify the individual creators, licences and Commons files. Changes comprise photogrammetric registration, Gaussian training, pruning, rotation and compression. Earlier BY-SA licences permit later versions with the same licence elements under [2.0 §4b](https://creativecommons.org/licenses/by-sa/2.0/legalcode.en), [2.5 §4b](https://creativecommons.org/licenses/by-sa/2.5/legalcode.en) and [3.0 §4b](https://creativecommons.org/licenses/by-sa/3.0/legalcode.en).
 
 ## Production derivatives
 

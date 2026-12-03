@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.occupation-7.asi-ar-1923-24",
+  "subject": "place:monastery-1",
+  "property": "occupationLevel",
+  "value": "Third stratum from the top",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.22",
+    "excerpt:asi-ar-1922-23.05"
+  ],
+  "certainty": "inferred",
+  "status": "accepted",
+  "review": {
+    "state": "draft"
+  },
+  "note": "Ordinal counts upward in the nine-level sequence. The broad interval bounds the whole sequence. Individual construction years are unresolved.",
+  "alternatives": []
+}

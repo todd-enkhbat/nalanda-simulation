@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.occupation-3.asi-ar-1927-28",
+  "subject": "place:monastery-1",
+  "property": "occupationLevel",
+  "value": "Devapāla level and projecting platform",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.16",
+    "excerpt:asi-ar-1922-23.05",
+    "excerpt:asi-ar-1922-23.06"
+  ],
+  "certainty": "inferred",
+  "status": "accepted",
+  "review": {
+    "state": "draft"
+  },
+  "note": "Third from the bottom in the excavation report. The copper plate dates occupation.",
+  "alternatives": []
+}

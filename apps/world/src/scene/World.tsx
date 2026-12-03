@@ -28,6 +28,7 @@ import { Villages } from "./Villages";
 import { Folios } from "./Folios";
 import { Safe } from "./Safe";
 import { Particles } from "./Particles";
+import { TempleSurveyOutline } from "./TempleSurveyOutline";
 import { RuinsCapture } from "./RuinsCapture";
 import { sunVector } from "@nalanda/timeline";
 import type { Certainty } from "@nalanda/schema";
@@ -107,6 +108,8 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
   const select = useStore((st) => st.select);
   const locked = useStore((st) => st.locked);
   const section = useVisit((st) => s.id === "place:temple-3" ? st.templeSelection : null);
+  const captured = useStore(st => s.id === "place:temple-3" && st.surveyStatus === "ready");
+  if (captured && mode === "reconstruction") return null;
   if (section !== null && mode !== "plan") {
     return <TempleSection building={s} phase={sectionPhase(section, year, dating)} brick={mats.recon.get("brick")!}/>;
   }
@@ -171,6 +174,7 @@ export function World() {
       <Safe name="groundcover"><Groundcover structures={structures} /></Safe>
       <Safe name="courtlife"><CourtLife structures={structures} /></Safe>
       <RuinsCapture />
+      <TempleSurveyOutline />
       <People />
       <Crowd />
       <Avatar />

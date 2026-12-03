@@ -1,0 +1,15 @@
+{
+  "id": "claim:santaraksita.lineage.dalai-lama-2001-seventeen",
+  "subject": "person:santaraksita",
+  "property": "lineageMemory",
+  "value": "The prayer includes Śāntarakṣita among its seventeen Nālandā masters and remembers the transmission of monastic and scholarly traditions to Tibet.",
+  "evidence": [
+    "excerpt:dalai-lama-2001-seventeen.santaraksita"
+  ],
+  "certainty": "inferred",
+  "status": "legend",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

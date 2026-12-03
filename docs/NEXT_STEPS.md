@@ -288,3 +288,44 @@ local; pushed up to `33c29bb`). Read `AGENTS.md` first; its rules override anyth
   new UI; do not reintroduce native `<select>` in panels.
 - Known noise: "createRoot() on a container that has already been passed" and "removeChild" errors appear only
   after hot reloads in dev; a fresh load is clean.
+
+## Professor demonstration edition · 3 December 2026
+
+[Open the public morning walk](https://walk-nalanda.vercel.app/?visit=morning). Edition `1735d843465b2311` contains 133 fingerprinted files. The published copy includes the generated Temple 3 scan. Vercel receives the compiled public files. Private scans and the source checkout stay on the research machine.
+
+| Stop | How to inspect it |
+| --- | --- |
+| Temple 3 | Open its place card and switch between 650 CE and the photographic composite. The image date is the median first upload year, 2020. The ASI overlay traces the two eastern towers and the sixth-stūpa stair. Two stair-edge checkpoints pass the one-metre relative tolerance. |
+| Research | Open **One account, two English readings** for four paired Beal and Watters passages. **Teachers remembered in Tibet** gives the page and status for each of six associations. |
+| Monastery 1 | Open **Nine levels of occupation**. The section draws the early paving and the later court where their vertical separation is documented. Other levels have individual references and an explicit gap for their elevation. |
+| Student’s journal | Choose the lesson or reading chapter to open **Texts at the lesson**. Five identifiable works link the testimony about study to a Chinese textual witness. |
+| Field notebook | Open a claim’s evidence, write a response in the decline inquiry, then enter an argument in the notebook. Download Markdown to keep the notes and citations outside the browser. A claim’s correction link opens an editable GitHub issue draft. |
+| Decline inquiry | The donor’s inscription includes Chakravartti’s 1908 edition, pp. 106–107. The fortified-city identification includes Truschke, p. 418 and the archaeological alternative in Rajani and Kumar, p. 1287. The timeline marks undated claims separately. |
+
+### Temple 3 registration
+
+The two [reconstruction](media/temple3-comparison/reconstruction.jpg) and [photographic](media/temple3-comparison/photographed-ruins.jpg) views use the same camera at local coordinates (−68, 5, −47). Survey controls come from the 1925–26 plan (pl. XLI, scan leaf n307) and east elevation (pl. XLII, leaf n309). These drawings distinguish the sixth-stūpa flight from its neighbors. The first fit against the reconstructed architecture missed by up to 3.06 m. The final fit uses the excavated geometry.
+
+[Control observations](../tools/splat/temple3-landmarks.json) give the digitized plate positions and photo pixels. Plate coordinates use 1600-pixel-wide inspection copies. Photo coordinates use 900-pixel-wide copies. In the plan, the scale is 30 ft between horizontal pixel positions 428 and 670. The line between east tower centres defines local north. In the elevation, the scale is 40 ft between 1061 and 1366, and the bar rises six pixels across its length. A triangulated photo landmark is fitted to its corresponding 3D plate coordinate. The endpoints of the lowest tread are held out of the fit and triangulated from photos 0175 and 0004.
+
+| Landmark | Difference in metres |
+| --- | ---: |
+| Southeast tower crown | 0.620 |
+| Northeast tower crown | 0.488 |
+| North stair foot | 0.536 |
+| East end of bottom tread, held out | 0.588 |
+| West end of bottom tread, held out | 0.538 |
+
+These checks assess relative registration at the eastern face and north stair. The campus anchor remains approximate.
+
+From the repository root, use Python with NumPy. Run these after the pruning step described in T6.
+
+```bash
+python tools/splat/level_ply.py library/private/splat/temple3/out/temple3_web.ply /tmp/temple3-level.ply > /tmp/temple3-level.json
+python tools/splat/align.py tools/splat/temple3-landmarks.json > /tmp/temple3-fit.json
+python tools/splat/check_registration.py library/private/splat/temple3/colmap/txt0 /tmp/temple3-level.json /tmp/temple3-fit.json
+python tools/splat/ply_to_spz.py /tmp/temple3-level.ply apps/world/public/splats/temple3-today.spz
+python tools/splat/capture_credits.py library/private/splat/temple3 apps/world/public/splats/temple3-today.credits.json
+```
+
+The alignment output is in the model’s local frame. Rotate its horizontal translation by the temple’s site yaw and add the site position before writing the manifest. Add the site yaw to the fitted yaw. The renderer applies the local ground height at the anchor. The generated SPZ stays outside Git.
