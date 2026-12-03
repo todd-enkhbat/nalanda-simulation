@@ -5,6 +5,8 @@ import { stateAt, type Structure } from "../generate/structures";
 import { surfaces, grime, photo, terrainSoil } from "./textures";
 import { buildPaths, pathEdge, type PathLine } from "../sim/paths";
 import { bankFrame } from "../sim/shore";
+import { grassFan } from "./grassGeometry";
+import { monthOf } from "../sim/weather";
 import { BankPlants } from "./BankPlants";
 import { PONDS, WATER_Y, GROUND, groundVertex, meshHeight, distToLine, footprints, insideFootprint, pondAt, parcelAt, outsideSite } from "./terrain";
 import { groundTiles } from "./groundTiles";
@@ -311,26 +313,18 @@ function Blooms({ pads }: { pads: [number, number, number][] }) {
 
 /* ── grass: instanced blades in a patch that follows the walker, swaying in the wind ── */
 const PATCH = 70; // metres across
-const COUNT = 90000;
-
-function bladeGeometry() {
-  // tapered 3-segment blade, 1 unit tall (scaled per instance)
-  const w = 0.018, pts = [[-w, 0], [w, 0], [-w * 0.8, 0.35], [w * 0.8, 0.35], [-w * 0.5, 0.7], [w * 0.5, 0.7], [0, 1]];
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pts.flatMap(([x, y]) => [x, y, 0]), 3));
-  g.setIndex([0, 1, 2, 2, 1, 3, 2, 3, 4, 4, 3, 5, 4, 5, 6]);
-  g.computeVertexNormals();
-  return g;
-}
+// A fan of leaves shares one transform and one terrain/path lookup.
+const CELL = 2, PER_CELL = 14, COUNT = (PATCH / CELL) ** 2 * PER_CELL;
 
 function Grass({ av, fp, lines }: { av: [number, number][]; fp: ReturnType<typeof footprints>; lines: PathLine[] }) {
   const camera = useThree((s) => s.camera);
   const mode = useStore((s) => s.mode);
+  const wetSeason = useStore(s => { const month = monthOf(s.dayOfYear); return month >= 5 && month <= 8; });
   const ref = useRef<THREE.InstancedMesh>(null!);
   const centre = useRef(new THREE.Vector2(1e9, 1e9));
   const { geo, mat, uniforms } = useMemo(() => {
     const uniforms = { uTime: { value: 0 } };
-    const m = new THREE.MeshStandardMaterial({ roughness: 0.85, side: THREE.DoubleSide });
+    const m = new THREE.MeshStandardMaterial({ roughness: 0.96, vertexColors: true, side: THREE.DoubleSide });
     m.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = uniforms.uTime;
       sh.vertexShader = sh.vertexShader
@@ -339,34 +333,31 @@ function Grass({ av, fp, lines }: { av: [number, number][]; fp: ReturnType<typeo
           "#include <begin_vertex>",
           `#include <begin_vertex>
            vec4 wp = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-           float bend = position.y * position.y;
+           float bend = position.y * position.y * instanceMatrix[1].y;
            float gust = sin(uTime * 1.7 + wp.x * 0.21 + wp.z * 0.13) + 0.5 * sin(uTime * 3.1 + wp.x * 0.7);
            transformed.x += bend * 0.18 * gust;
            transformed.z += bend * 0.08 * gust;`,
         );
-      // lighter towards the tips
-      sh.fragmentShader = sh.fragmentShader.replace(
-        "#include <color_fragment>",
-        "#include <color_fragment>\n diffuseColor.rgb *= 0.55 + 0.6 * vTipY;",
-      ).replace("#include <common>", "#include <common>\nvarying float vTipY;");
-      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vTipY;").replace(
-        "#include <begin_vertex>",
-        "#include <begin_vertex>\n vTipY = position.y;",
-      );
     };
-    return { geo: bladeGeometry(), mat: m, uniforms };
+    return { geo: grassFan(8, 23, 0.22), mat: m, uniforms };
   }, []);
 
   const fpWide = useMemo(() => fp.map((f) => ({ ...f, margin: 14 })), [fp]);
-  useLayoutEffect(() => { centre.current.set(1e9, 1e9); }, [fp, lines]);
+  useLayoutEffect(() => { centre.current.set(1e9, 1e9); }, [fp, lines, wetSeason]);
   const rebuild = (cx: number, cz: number) => {
     const im = ref.current;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
     let n = 0;
-    let s = (Math.floor(cx) * 73856093) ^ (Math.floor(cz) * 19349663);
-    const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-    for (let k = 0; k < COUNT && n < COUNT; k++) {
-      const x = cx + (r() - 0.5) * PATCH, z = cz + (r() - 0.5) * PATCH;
+    // Each two-metre cell owns its random sequence. Recentering the patch
+    // leaves clumps in overlapping cells exactly where the visitor saw them.
+    let s = 0;
+    const r = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
+    for (let k = 0; k < COUNT; k++) {
+      const cellIndex = Math.floor(k / PER_CELL);
+      const x0 = cx - PATCH / 2 + CELL * (cellIndex % (PATCH / CELL));
+      const z0 = cz - PATCH / 2 + CELL * Math.floor(cellIndex / (PATCH / CELL));
+      if (k % PER_CELL === 0) s = Math.imul(x0, 73856093) ^ Math.imul(z0, 19349663);
+      const x = x0 + CELL * r(), z = z0 + CELL * r();
       // world-stable thinning so blades don't swim as the patch moves
       const cell = Math.sin(Math.floor(x * 2) * 12.9898 + Math.floor(z * 2) * 78.233) * 43758.5;
       const keep = cell - Math.floor(cell);
@@ -379,15 +370,15 @@ function Grass({ av, fp, lines }: { av: [number, number][]; fp: ReturnType<typeo
       if (pe < 0.8 && keep > 0.5) continue; // its edge: thinned
       // trodden short between the avenue and the building fronts, longer out in the fields
       const nearBuilding = insideFootprint(fpWide, x, z);
-      const h = (0.18 + r() * r() * 0.55) * (dAv < 22 || nearBuilding ? 0.38 : 1);
-      e.set((r() - 0.5) * 0.4, r() * Math.PI, (r() - 0.5) * 0.4);
-      m.compose(new THREE.Vector3(x, meshHeight(x, z), z), q.setFromEuler(e), new THREE.Vector3(0.7 + r() * 0.8, h, 1));
+      const h = (0.20 + r() * r() * 0.53) * (dAv < 22 || nearBuilding ? 0.38 : 1);
+      e.set(0, r() * Math.PI * 2, 0);
+      const width = (0.6 + r() * 0.55) * (pe < 0.8 ? 0.65 : 1);
+      m.compose(new THREE.Vector3(x, meshHeight(x, z) - 0.008, z), q.setFromEuler(e), new THREE.Vector3(width, h, width));
       im.setMatrixAt(n, m);
-      // dry-season greens and straw
-      // February: mostly green, with straw-coloured dry tufts in patches
+      // Dry-season straw varies in drifts with some living blades below it.
       const patch = 0.5 + 0.5 * Math.sin(x * 0.11 + Math.sin(z * 0.07) * 2.0) * Math.cos(z * 0.09);
-      const dry = Math.min(1, r() * 0.6 + patch * 0.5);
-      c.setRGB(0.20 + 0.42 * dry, 0.36 + 0.2 * dry, 0.10 + 0.12 * dry);
+      const dry = (wetSeason ? 0.30 : 1) * Math.min(1, 0.12 + r() * 0.4 + patch * 0.72);
+      c.setRGB(0.11 + 0.55 * dry, 0.24 + 0.24 * dry, 0.065 + 0.15 * dry);
       im.setColorAt(n, c);
       n++;
     }

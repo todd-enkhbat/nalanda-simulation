@@ -6,6 +6,7 @@ import type { Structure } from "../generate/structures";
 import { stateAt } from "../generate/structures";
 import { buildPaths, pathEdge, walkOf, toWorld } from "../sim/paths";
 import { footprints, insideFootprint, pondAt, meshHeight, PONDS } from "./terrain";
+import { grassFan } from "./grassGeometry";
 import { shrubGeometry } from "./shrubGeometry";
 import { monthOf } from "../sim/weather";
 import { useStore } from "../store";
@@ -26,26 +27,6 @@ function vnoise(x: number, z: number) {
   const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
   return (h(i, j) * (1 - su) + h(i + 1, j) * su) * (1 - sv) + (h(i, j + 1) * (1 - su) + h(i + 1, j + 1) * su) * sv;
 }
-/** A clump of coarse grass: a fan of tapered blades, dark at the root, straw at the tips. */
-function tuftGeo(seed: number, dry: number) {
-  const r = rng(seed), pos: number[] = [], col: number[] = [];
-  const base = [0.2 + 0.3 * dry, 0.3 + 0.1 * dry, 0.1], tip = [0.55 + 0.25 * dry, 0.6 + 0.05 * dry, 0.3 + 0.1 * dry];
-  for (let k = 0; k < 11; k++) {
-    const a = r() * Math.PI * 2, lean = 0.15 + r() * 0.45, h = 0.55 + r() * 0.5, w = 0.025;
-    const ox = (r() - 0.5) * 0.12, oz = (r() - 0.5) * 0.12, tx = ox + Math.cos(a) * lean * h, tz = oz + Math.sin(a) * lean * h;
-    const px = -Math.sin(a) * w, pz = Math.cos(a) * w;
-    pos.push(ox - px, 0, oz - pz, ox + px, 0, oz + pz, tx, h, tz);
-    col.push(...base, ...base, ...tip);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  const n = new Float32Array(pos.length).fill(0);
-  for (let i = 0; i < n.length; i += 3) n[i + 1] = 1; // lit like the ground under them
-  g.setAttribute("normal", new THREE.BufferAttribute(n, 3));
-  return g;
-}
-
 interface Spot { x: number; z: number; s: number; r: number; c?: THREE.Color }
 
 function Inst({ geo, mat, spots, shadow = true, sink = 0 }: { geo: THREE.BufferGeometry; mat: THREE.Material; spots: Spot[]; shadow?: boolean; sink?: number }) {
@@ -79,7 +60,7 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
     jasmine: shrubGeometry(5, [0.071, 0.17, 0.054], [0.8, 0.77, 0.66], 18),
     akanda: shrubGeometry(7, [0.12, 0.19, 0.11], [0.57, 0.44, 0.57], 10),
     scrub: shrubGeometry(9, [0.13, 0.18, 0.060], null),
-    tuftGreen: tuftGeo(11, 0.2), tuftDry: tuftGeo(13, 0.85),
+    tuftGreen: grassFan(12, 11, 0.42), tuftDry: grassFan(13, 13, 0.58),
     veg: shrubGeometry(31, [0.11, 0.26, 0.07], null),
   }), []);
   const mats = useMemo(() => ({
@@ -139,7 +120,7 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
       const patch = vnoise(x / 14, z / 14) * 0.7 + vnoise(x / 4, z / 4) * 0.3;
       if (patch < 0.5 || !free(x, z, 0.3) || (insideFootprint(fpWide, x, z) && r() < 0.7)) continue;
       const dry = patch > 0.68 || r() < 0.3;
-      (dry ? tufts.d : tufts.g).push({ x, z, s: 0.6 + r() * 0.9 * patch, r: r() * 6.28, c: new THREE.Color(1, 1, 1).multiplyScalar(0.8 + r() * 0.4) });
+      (dry ? tufts.d : tufts.g).push({ x, z, s: 0.6 + r() * 0.9 * patch, r: r() * 6.28, c: new THREE.Color(dry ? "#bbab77" : "#8a9960").multiplyScalar(0.85 + r() * 0.3) });
     }
     // palāśa in flower: by the tanks, along the tracks, and a few by the temples
     const palash: Spot[][] = [[], []];
