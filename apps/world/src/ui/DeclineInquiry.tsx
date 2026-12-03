@@ -128,12 +128,14 @@ export function DeclineInquiry() {
     </ol>
 
     <h3>In the model</h3>
-    <p className="inq-note">The 3D reconstruction simplifies: it shows the whole site falling to ruin between 1190 and 1235,
-      while Dharmasvāmin found two vihāras still in use and a small community in 1235–36. Which two he meant is not known,
-      so the model does not single them out.</p>
+    <p className="inq-note">After the raids the model shows most of the site in ruin, with two monasteries repaired and lived
+      in by a small community, sized from Dharmasvāmin’s count. Which two vihāras he meant is not recorded: Monasteries 1
+      and 1A stand in for them, marked as conjecture in their cards. The community’s end is undated; the model lets it
+      fade between 1240 and 1400.</p>
     <div className="pop-row wrap">
       <button className="chip" onClick={() => setYear(1180)}>See it in 1180</button>
       <button className="chip" onClick={() => setYear(1236)}>See it in 1236</button>
+      <button className="chip" onClick={() => setYear(1500)}>See it in 1500</button>
       <button className="chip" onClick={() => setYear(2026)}>See it today</button>
     </div>
   </section>;

@@ -2,7 +2,8 @@ import type { Certainty } from "@nalanda/schema";
 
 /**
  * When each structure was built (the form shown in the reconstruction), with the basis for the dates.
- * The two bounds describe uncertain dating. Destruction (1190–1235) is site-wide.
+ * The two bounds describe uncertain dating. Destruction (1190–1235) is site-wide, except for the buildings with a
+ * lateUse claim, which stay in use after the raids (Dharmasvāmin found two vihāras serviceable in 1235).
  * These are the best current readings of the dating claims — see content/claims/*.dating / *.constructionPhases.
  */
 export interface Built { from: number; to: number; certainty: Certainty; basis: string }
@@ -27,6 +28,9 @@ export const BUILT: Record<string, Built> = {
   "place:monastery-12": { from: 850, to: 950, certainty: "conjecture", basis: "Unexcavated mound north of Monastery 11." },
 };
 
+/** A building kept in use after the raids, until a fuzzy end (from its lateUse claim). */
+export interface LateUse { until: { earliest: number; latest: number }; certainty: Certainty }
+
 export const DEFAULT_BUILT: Built = { from: 415, to: 455, certainty: "conjecture", basis: "Site founding (Gupta, c. 427)." };
 
 export const SITE = {
@@ -38,10 +42,17 @@ export type Dating = "earliest" | "latest";
 export type State = "absent" | "standing" | "ruin" | "mound";
 
 /** Compare the endpoints of a dating interval while keeping each inhabited phase at its physical scale. */
-export function stateAt(s: { built: Built; excavatedIn?: number }, year: number, dating: Dating = "earliest"): { state: State; uncertainDate: boolean } {
+export function stateAt(s: { built: Built; excavatedIn?: number; lateUse?: LateUse }, year: number, dating: Dating = "earliest"): { state: State; uncertainDate: boolean } {
   if (year < s.built.from) return { state: "absent", uncertainDate: false };
   if (year < s.built.to) return { state: dating === "earliest" ? "standing" : "absent", uncertainDate: true };
   if (year < SITE.destruction.earliest) return { state: "standing", uncertainDate: false };
+  if (s.lateUse) {
+    // still lived in after the raids (Dharmasvāmin, 1235): standing until the community's end, then a mound
+    const end = dating === "earliest" ? s.lateUse.until.earliest : s.lateUse.until.latest;
+    if (year < end) return { state: "standing", uncertainDate: year >= s.lateUse.until.earliest };
+    if (year < (s.excavatedIn ?? 1925)) return { state: "mound", uncertainDate: year < s.lateUse.until.latest };
+    return { state: "ruin", uncertainDate: false };
+  }
   if (year < SITE.destruction.latest) return { state: "ruin", uncertainDate: true };
   if (year < (s.excavatedIn ?? 1925)) return { state: "mound", uncertainDate: false };
   return { state: "ruin", uncertainDate: false };

@@ -3,6 +3,9 @@ import * as THREE from "three";
 import { monasteryFloor, toWorld, toLocal } from "../generate/placement";
 import type { Structure } from "../generate/structures";
 import { stateAt } from "../generate/structures";
+import { SITE } from "../generate/chronology";
+import { db } from "../content";
+import { resolve } from "@nalanda/timeline";
 import { PONDS, WATER_Y, meshHeight } from "../scene/terrain";
 import { frontOf, project, between, walkOf, buildPaths, type PathLine } from "./paths";
 import { footprints, insideFootprint } from "../scene/terrain";
@@ -179,6 +182,11 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
 
   const pulpits: World["pulpits"] = [];
   if (!MONS.length) return { agents, places, lectureSpots, pulpits };
+  // after the raids only a small community remained: its size from the 1235 claim (Dharmasvāmin), not the 7th century's
+  if (year >= SITE.destruction.earliest) {
+    const size = resolve<number>(db.claimIndex, "place:nalanda-site", "communitySize")?.claim.value;
+    if (typeof size === "number") cap = Math.min(cap, size);
+  }
   const perMonastery = Math.max(6, Math.floor(cap / MONS.length) - 3);
   let id = 0;
 

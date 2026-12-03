@@ -18,7 +18,7 @@ import { barrelVault, chaitya, chamberCentres, chamberRadius, frustum, galleryBe
 import { cornerShaft, type PanelPose, type TemplePanels, templeTerrace, terraceBatter, terraceFace, towerProjection } from "./templeFabric";
 import { monasteryTreads, type Tread } from "./placement";
 import { burialRelief } from "./burialRelief";
-import { BUILT, DEFAULT_BUILT, type Built } from "./chronology";
+import { BUILT, DEFAULT_BUILT, type Built, type LateUse } from "./chronology";
 import type { Certainty } from "@nalanda/schema";
 import { resolve, toMetres, presence } from "@nalanda/timeline";
 import { db, firstModernYear } from "../content";
@@ -35,6 +35,8 @@ export interface Structure {
   rot: number;
   excavatedIn?: number;
   built: Built;
+  /** Kept in use after the raids, from its lateUse claim (absent for most buildings). */
+  lateUse?: LateUse;
   /** Walkable layout of a monastery in its own frame (for people); absent for temples. */
   plan?: MonasteryPlan;
   templeAccess?: TempleAccess;
@@ -1284,6 +1286,13 @@ function excavationYear(id: string): number | undefined {
   return years.length ? Math.min(...years) : undefined;
 }
 
+/** A building's late use after the raids, from its lateUse claim's validity window. */
+function lateUseOf(id: string): LateUse | undefined {
+  const c = resolve(db.claimIndex, id, "lateUse")?.claim;
+  const end = c?.valid?.end;
+  return c && end ? { until: { earliest: end.earliest, latest: end.latest }, certainty: c.certainty } : undefined;
+}
+
 let cache: Structure[] | undefined;
 export function buildStructures(): Structure[] {
   return (cache ??= db.layout.structures.map((s) => {
@@ -1322,6 +1331,7 @@ export function buildStructures(): Structure[] {
       rot: s.rot,
       excavatedIn: unexcavated ? Infinity : excavationYear(s.id) ?? 1925,
       built: BUILT[s.id] ?? DEFAULT_BUILT,
+      lateUse: lateUseOf(s.id),
       plan: (g as { plan?: MonasteryPlan }).plan,
       templeAccess: (g as { templeAccess?: TempleAccess }).templeAccess,
       templePanels: (g as {templePanels?: TemplePanels}).templePanels,
