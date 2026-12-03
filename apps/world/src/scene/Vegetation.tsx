@@ -270,7 +270,7 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
   const lines = buildPaths(structures, year, dating);
   const sp = useMemo(() => species(detailOf(quality)), [quality]);
   // grown trees follow you: everything within R of the camera is drawn in full, the rest as light far trees
-  const R = quality === "low" ? 150 : quality === "medium" ? 220 : 300;
+  const R = quality === "low" ? 150 : quality === "medium" ? 175 : 300;
   const [centre, setCentre] = useState<[number, number]>([40, -260]);
   const last = useRef<[number, number]>([40, -260]);
   const tick = useRef(0);

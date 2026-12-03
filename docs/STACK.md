@@ -78,3 +78,28 @@ votive stupa, tower crown, curved śikhara) are modelled by script, so they can 
 
 This writes `apps/world/public/kit/nalanda-kit.glb`. Each piece records the evidence it is modelled on
 (`EVIDENCE` in the script, also stored as glTF extras). The generator places and certainty-tags them.
+
+## Presentation graphics benchmark
+
+Light is the initial preset. The working threshold was 45 FPS at each of the three stops. Balanced was retested after reducing its detailed-tree radius from 220 to 175 m and its leaf-detail factor from 0.70 to 0.55.
+
+Measured in headless Chrome 158 on Apple M5 Pro using ANGLE Metal, with a 1440 × 900 viewport, DPR 1 and adaptive resolution enabled. Each stationary stop used 680 CE, February, 09:00, four seconds to settle after the quality change, then ten seconds of animation-frame intervals. GPU values are median sampled WebGL elapsed-query intervals spanning rendering from the first clear. These are offscreen measurements on one machine.
+
+| Stop | Preset | FPS | Mean frame (ms) | p95 frame (ms) | GPU (ms) | Drawing buffer (px) |
+|---|---|---:|---:|---:|---:|---|
+| Court | Light | 57.3 | 17.45 | 16.8 | 16.06 | 1224x765 |
+| Court | Balanced | 40.3 | 24.79 | 33.4 | 19.90 | 1440x900 |
+| Court | Finest | 31.9 | 31.35 | 33.4 | 25.26 | 1224x765, 1007x630 |
+| Stair | Light | 53.7 | 18.62 | 33.3 | 15.92 | 1224x765 |
+| Stair | Balanced | 51.6 | 19.37 | 33.3 | 14.20 | 1440x900 |
+| Stair | Finest | 30.8 | 32.52 | 50.0 | 30.32 | 1440x900 |
+| Orchard | Light | 53.4 | 18.72 | 33.4 | 17.97 | 1224x765 |
+| Orchard | Balanced | 37.8 | 26.47 | 33.4 | 23.05 | 1440x900 |
+| Orchard | Finest | 30.2 | 33.06 | 50.0 | 32.53 | 1440x900 |
+| Court | Balanced (tuned) | 43.0 | 23.24 | 33.4 | 19.47 | 1440x900 |
+| Stair | Balanced (tuned) | 40.1 | 24.92 | 33.4 | 21.04 | 1440x900 |
+| Orchard | Balanced (tuned) | 42.3 | 23.62 | 33.4 | 21.70 | 1440x900 |
+
+Camera locations and orientations in world coordinates (pitch and yaw in radians): Court [48, 2.1, -39], [0.03, 1.3]. Stair [-74.55, 1.6, -49.05], [0.077, 3.085]. Orchard [-215.94779454325507, 3.330477184820673, -63.854838581290835], [0, 1.25].
+
+Moving-grass regression: two ten-second runs per edition, alternating original/revised/revised/original. The walker backed away from the western pool for 5.3 seconds and walked forward for the remainder. Balanced rendered at 1224 × 765 throughout. The frame-weighted mean changed from 27.02 to 26.84 ms (−0.67%). [Recorded trials](media/bathing-path-grass/frame-times.json).

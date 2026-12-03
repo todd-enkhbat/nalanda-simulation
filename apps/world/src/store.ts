@@ -79,7 +79,7 @@ export const useStore = create<State>((set) => ({
   weather: "auto",
   setWeather: (weather) => set({ weather }),
   labels: false,
-  quality: "medium",
+  quality: "low",
   view: "first",
   map: false,
   lang: "en",

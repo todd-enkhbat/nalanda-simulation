@@ -345,7 +345,7 @@ export function species(detail: number) {
   if (!s) { s = growSpecies(detail); cache.set(detail, s); }
   return s;
 }
-export const detailOf = (q: string) => (q === "low" ? 0.45 : q === "medium" ? 0.7 : 1);
+export const detailOf = (q: string) => (q === "low" ? 0.45 : q === "medium" ? 0.55 : 1);
 
 /** One species at its spots, the spots spread over its grown individuals. */
 export function Grove({ list, spots, plantClaim }: { list: Grown[]; spots: Spot[]; plantClaim?: string }) {
