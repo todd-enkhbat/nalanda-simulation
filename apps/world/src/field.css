@@ -669,6 +669,15 @@ body:has(.field-sheet) .subtitle {
 .resident-actions { display:flex; flex-wrap:wrap; gap:1px 14px; margin:8px 0; }
 .resident-actions button { padding:7px 0; min-height:38px; border:0; background:transparent; text-decoration:underline; text-underline-offset:3px; font-size:13px; }
 .resident-actions button:disabled { color:#6d6459; text-decoration:none; cursor:default; }
+.sources-say { font:15px/1.45 var(--serif,Georgia); }
+.sources-say blockquote { margin:4px 0; font-style:italic; }
+.sources-say-head { display:flex; align-items:center; gap:6px; margin:0 0 4px; color:#6e5d46; font:12px/1.4 system-ui,sans-serif; text-transform:none; }
+.sources-say footer a { color:#814019; overflow-wrap:anywhere; }
+.resident-met { margin:4px 0 0; color:#6e5d46; font:12.5px/1.45 system-ui,sans-serif; }
+.resident-profile { border-top:1px solid #cbbc9f; padding-top:8px; font-size:13px; }
+.resident-profile summary { cursor:pointer; padding:4px 0; }
+.resident-profile ul { margin:4px 0 6px; padding-left:18px; }
+.resident-profile li { margin:3px 0; }
 .resident-evidence { border-top:1px solid #cbbc9f; padding-top:8px; font-size:13px; }
 .resident-evidence summary { cursor:pointer; padding:4px 0; }
 .resident-evidence .claim-head { gap:8px; display:flex; align-items:center; flex-wrap:wrap; }

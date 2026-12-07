@@ -4,6 +4,7 @@ import { monasteryFloor, toWorld, toLocal } from "../generate/placement";
 import type { Structure } from "../generate/structures";
 import { standingBounds, stateAt } from "../generate/structures";
 import { SITE } from "../generate/chronology";
+import { hearthSize } from "../generate/construction";
 import { db } from "../content";
 import { resolve } from "@nalanda/timeline";
 import { PONDS, WATER_Y, meshHeight } from "../scene/terrain";
@@ -33,6 +34,8 @@ export interface Agent {
   age: number;
   /** Companion in a staged cohort, indexed in this same world. */
   companion?: number;
+  /** The cell (door number in its monastery) a resident sleeps in; two residents of one home may share it. */
+  cell?: number;
   galleryHome?: Structure;
   segs: Seg[];
 }
@@ -239,7 +242,7 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
     const doors = plan.doors;
     const front = places.get(m.id)!.front;
     const spots = lectureSpots.get(m.id)!;
-    // most cells hold two: a monk and his pupil (Yijing: the pupil lives with and serves his teacher)
+    // most cells hold two: a monk and his pupil (a modelling choice; Yijing describes a pupil attending and serving his teacher)
     const n = Math.min(perMonastery, Math.round(doors.length * 1.6));
     const W = (lx: number, lz: number) => toWorld(m, lx, lz);
     const courtIn = W(-plan.court.x + 0.6, 0), ringW = new THREE.Vector2(-plan.ring.x, 0);
@@ -257,7 +260,8 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
       const second = i >= doors.length;
       const role: Role = i === 0 ? "sthavira" : second ? (roll < 0.6 ? "novice" : roll < 0.85 ? "bhiksu" : "manava") : roll < 0.6 ? "bhiksu" : roll < 0.8 ? "novice" : roll < 0.87 ? "manava" : "pureMan";
       const lay = role === "manava" || role === "pureMan";
-      const door = doors[second ? Math.floor(((i - doors.length) * 1.37) % doors.length) : i];
+      const cell = second ? Math.floor(((i - doors.length) * 1.37) % doors.length) : i;
+      const door = doors[cell];
       const dLocal = new THREE.Vector2(door.x, door.z);
       const ringPt = onRing(m, dLocal);
       const lat = second ? 0.8 : 0; // the second sits beside the first at the door
@@ -266,7 +270,7 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
       const inn = [...out].reverse();
       const age = role === "sthavira" ? 0.8 + r() * 0.2 : role === "bhiksu" ? 0.2 + r() * 0.5 : role === "novice" ? 0.05 + r() * 0.12 : role === "manava" ? r() * 0.08 : 0.2 + r() * 0.5;
       const a: Agent = {
-        id: id++, role, home: m.id, lay, age,
+        id: id++, role, home: m.id, lay, age, cell,
         robe: lay ? WHITE.clone().offsetHSL(0, 0, (r() - 0.5) * 0.06) : ROBES[Math.floor(r() * ROBES.length)].clone().offsetHSL((r() - 0.5) * 0.02, 0, (r() - 0.5) * 0.06),
         skin: SKINS[Math.floor(r() * SKINS.length)].clone().offsetHSL(0, 0, (r() - 0.5) * 0.04),
         height: role === "manava" ? 0.78 + r() * 0.06 : role === "novice" ? 0.92 + r() * 0.06 : 0.96 + r() * 0.08 - (age > 0.8 ? 0.03 : 0),
@@ -317,7 +321,8 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
       if (role === "pureMan") {
         const hearth = plan.hearths.length ? plan.hearths[i % plan.hearths.length] : null;
         if (hearth && r() < 0.6) {
-          const spot = W(hearth.x + (r() - 0.5) * 2.4, hearth.z - 0.85);
+          // kneel facing the hearth with ~0.6 m clear of its edge, so knees and reaching hands stay out of the brick
+          const spot = W(hearth.x + (r() - 0.5) * 2.4, hearth.z - hearthSize.depth / 2 - 0.6);
           a.segs.push({ from: 5.9, to: 9.6, act: "cooking", route: intoCourt(spot), pose: "stand", face: Math.atan2(...dirW(m, 0, 1)) });
         } else if (well) {
           const ws = well.clone().add(new THREE.Vector2((r() - 0.5) * 0.8, (r() - 0.5) * 0.8));
