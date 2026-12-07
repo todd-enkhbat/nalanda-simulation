@@ -16,6 +16,8 @@ import {
 } from "../sim/audio";
 import { TeacherQuestions, QuestionJournal } from "./TeacherQuestions";
 import { ArgumentFolio } from "./ArgumentFolio";
+import { Checkpoint, PathGoals, ReviewDeck } from "./Checkpoint";
+import { DAY_PATH } from "../sim/studyPaths";
 
 const scenes: Record<
   Stop,
@@ -138,6 +140,8 @@ export function StudentDay() {
     <>
       <div className="field-kicker">Student’s journal · c. 680 CE</div>
       <h2>A day at Nālandā</h2>
+      <PathGoals />
+      <ReviewDeck />
       <nav className="stop-list" aria-label="Choose a chapter">
         {stops.map((stop, i) => (
           <button
@@ -332,6 +336,7 @@ export function StudentDay() {
         {atStop && v.stop === "cell" && <button className="field-primary" onClick={() => walkTo("water")}>Walk to the bathing pool</button>}
         {atStop && v.stop === "water" && <button className="field-primary" onClick={() => walkTo("lesson")}>Walk back to the lesson</button>}
         {(v.stop === "lesson" || v.stop === "reading") && <StudyCatalogue />}
+        {v.visited.includes(v.stop) && <Checkpoint key={v.stop} ids={DAY_PATH.steps.find((x) => x.stop === v.stop)?.questions ?? []} />}
         <SourceNote id={s.source} />
         {(v.stop === "lesson" || v.stop === "reading") && (
           <details className="field-source">

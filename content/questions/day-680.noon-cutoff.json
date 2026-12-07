@@ -1,0 +1,30 @@
+{
+  "id": "question:day-680.noon-cutoff",
+  "prompt": "In Yijing's account, what happened to a monk found eating after the last strokes that marked noon?",
+  "choices": [
+    {
+      "text": "He was to be expelled",
+      "correct": true
+    },
+    {
+      "text": "He paid a small fine",
+      "correct": false,
+      "why": "Yijing gives a stricter rule: anyone found eating then is to be expelled."
+    },
+    {
+      "text": "Nothing; noon was only a guide",
+      "correct": false,
+      "why": "After those strokes priests do not eat; anyone found eating is to be expelled."
+    }
+  ],
+  "claims": [
+    "claim:daily-routine-c690.meal-time.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.22",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

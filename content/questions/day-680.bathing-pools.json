@@ -1,0 +1,30 @@
+{
+  "id": "question:day-680.bathing-pools",
+  "prompt": "How many great pools near the monastery does Yijing mention?",
+  "choices": [
+    {
+      "text": "More than ten",
+      "correct": true
+    },
+    {
+      "text": "One sacred tank",
+      "correct": false,
+      "why": "He writes of more than ten great pools, to which the monks dispersed."
+    },
+    {
+      "text": "None; all bathing was indoors",
+      "correct": false,
+      "why": "Bathing indoors with poured water was the alternative; the pools came first in his account."
+    }
+  ],
+  "claims": [
+    "claim:daily-routine-c690.bathing-time.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.16",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

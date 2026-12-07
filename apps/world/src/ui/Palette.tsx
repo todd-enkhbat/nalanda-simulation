@@ -8,7 +8,9 @@ import type { Certainty, Claim } from "@nalanda/schema";
 import { CERTAINTY_MEANING } from "@nalanda/schema/certainty";
 import { db, cite } from "../content";
 import { useStore, type Mode } from "../store";
+import { useReview } from "../sim/review";
 import { useVisit } from "../sim/visit";
+import { goPlace, structureOf } from "./goPlace";
 import { pretty } from "./Card";
 import { CertaintyMark, openWelcome } from "./Welcome";
 import { closePalette, usePalette } from "./paletteState";
@@ -26,7 +28,6 @@ export function nameOf(id: string): string {
     ?? db.sources.get(id)?.citation.title ?? db.roles.get(id)?.names?.en ?? readable(id);
 }
 const property = (p: string) => p.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
-const structureOf = (id: string) => db.layout.structures.find((s) => s.id === id);
 const sourceOf = (ref: string) => db.excerpts.get(ref)?.source ?? ref;
 
 interface Command { id: string; title: string; subtitle: string; run: () => void }
@@ -41,7 +42,9 @@ const COMMANDS: Command[] = [
   { id: "cmd:plan", title: "Plan view", subtitle: "The campus from above, with survey outlines", run: setMode("plan") },
   { id: "cmd:map", title: "Open the map", subtitle: "Shortcut M", run: () => useStore.setState({ map: true }) },
   { id: "cmd:research", title: "Research", subtitle: "Timeline, sources, bibliography and corrections", run: panel("research") },
-  { id: "cmd:journal", title: "Student’s journal", subtitle: "Follow a student through the day", run: panel("day") },
+  { id: "cmd:journal", title: "Student’s journal", subtitle: "Follow a student through the day", run: () => { useReview.setState({ path: "path:day-680" }); panel("day")(); } },
+  { id: "cmd:how-we-know", title: "How do we know?", subtitle: "A path through seals, layers, inscriptions and witnesses", run: () => { useReview.setState({ path: "path:evidence" }); panel("day")(); } },
+  { id: "cmd:review", title: "Review questions", subtitle: "Questions from your paths that are due again", run: () => { useReview.setState({ reviewing: true }); panel("day")(); } },
   { id: "cmd:labels", title: "Toggle place labels", subtitle: "Names floating over the buildings", run: () => useStore.getState().setLabels(!useStore.getState().labels) },
   { id: "cmd:light", title: "Graphics: Light", subtitle: "Fastest", run: () => useStore.setState({ quality: "low" }) },
   { id: "cmd:balanced", title: "Graphics: Balanced", subtitle: "Sharper, ambient occlusion", run: () => useStore.setState({ quality: "medium" }) },
@@ -69,15 +72,6 @@ function buildIndex(): Entry[] {
 
 const KIND_LABEL: Record<Kind, string> = { command: "Command", place: "Place", claim: "Claim", person: "Person", text: "Text", source: "Source" };
 
-/** Stand at a place (and year), with its evidence card open. */
-function goPlace(id: string, year: number | null) {
-  const st = useStore.getState();
-  useVisit.setState({ panel: null });
-  if (year !== null) st.setYear(year);
-  st.select(id);
-  const s = structureOf(id);
-  if (s) st.goTo(s.x, s.z);
-}
 /** Open the card of the claim's place and bring the claim into view. */
 function openClaim(c: Claim, year: number | null) {
   goPlace(c.subject, year);

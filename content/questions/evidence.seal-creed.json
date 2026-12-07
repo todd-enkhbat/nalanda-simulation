@@ -1,0 +1,28 @@
+{
+  "id": "question:evidence.seal-creed",
+  "prompt": "In the first season, shallow digging found 603 unbroken seals and tablets in one spot. What did they almost all bear?",
+  "choices": [
+    {
+      "text": "The Buddhist creed, in a medieval script",
+      "correct": true
+    },
+    {
+      "text": "Dates in a royal era",
+      "correct": false,
+      "why": "The report says they all appear to bear the Buddhist creed; dates are not mentioned."
+    },
+    {
+      "text": "Names of individual students",
+      "correct": false,
+      "why": "The report says they all appear to bear the Buddhist creed."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.finds-seal.asi-ec-1915-16"
+  ],
+  "passage": "excerpt:asi-ec-1915-16.13",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

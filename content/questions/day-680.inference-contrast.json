@@ -1,0 +1,30 @@
+{
+  "id": "question:day-680.inference-contrast",
+  "prompt": "In the same worked argument, what illustrates the contrasting case, something neither produced nor impermanent?",
+  "choices": [
+    {
+      "text": "Space",
+      "correct": true
+    },
+    {
+      "text": "The pot",
+      "correct": false,
+      "why": "The pot is the similar example; space is the contrasting one."
+    },
+    {
+      "text": "The teacher's voice",
+      "correct": false,
+      "why": "The treatise's contrasting example is space."
+    }
+  ],
+  "claims": [
+    "claim:student.inference-example.dsbc-nyayapravesaka"
+  ],
+  "passage": "excerpt:dsbc-nyayapravesaka.01",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

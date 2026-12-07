@@ -1,0 +1,29 @@
+{
+  "id": "question:evidence.population",
+  "prompt": "Yijing says the residents exceed 3,000; Huili's biography of Xuanzang says 10,000. Which does this database lean on, and why?",
+  "choices": [
+    {
+      "text": "Yijing's figure; Huili's round “myriad” is widely considered rhetorical",
+      "correct": true
+    },
+    {
+      "text": "Huili's, because it is larger",
+      "correct": false,
+      "why": "A larger number is not better evidence; Huili's round figure is widely considered rhetorical."
+    },
+    {
+      "text": "Neither, the sources say nothing about numbers",
+      "correct": false,
+      "why": "Both give numbers; they disagree, and the database records both."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.resident-monks.takakusu-1896-yijing",
+    "claim:nalanda-site.resident-monks.beal-1911-life"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.09",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

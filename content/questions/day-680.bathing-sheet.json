@@ -1,0 +1,30 @@
+{
+  "id": "question:day-680.bathing-sheet",
+  "prompt": "What did each monk bring with him to the bath, according to Yijing?",
+  "choices": [
+    {
+      "text": "A bathing-sheet",
+      "correct": true
+    },
+    {
+      "text": "His begging bowl",
+      "correct": false,
+      "why": "Yijing says every one brings a bathing-sheet."
+    },
+    {
+      "text": "Nothing at all",
+      "correct": false,
+      "why": "Yijing says every one brings a bathing-sheet."
+    }
+  ],
+  "claims": [
+    "claim:daily-routine-c690.bathing-time.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.16",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

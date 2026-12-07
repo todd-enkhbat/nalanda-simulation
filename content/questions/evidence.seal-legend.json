@@ -1,0 +1,28 @@
+{
+  "id": "question:evidence.seal-legend",
+  "prompt": "Clay seals turn up across the excavations, stamped with a wheel emblem and a legend. What does the legend name, in Sastri's record?",
+  "choices": [
+    {
+      "text": "The monastery and its community of monks",
+      "correct": true
+    },
+    {
+      "text": "The king who paid for the building",
+      "correct": false,
+      "why": "Sastri records legends naming the monastery and the community of monks, not a donor king."
+    },
+    {
+      "text": "The potter's workshop",
+      "correct": false,
+      "why": "The legends name the monastery and its community of monks."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.institutional-seals.sastri-1942-epigraphy"
+  ],
+  "passage": "excerpt:sastri-1942-epigraphy.01",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "question:evidence.restoration-burning",
+  "prompt": "A stone inscription from year 11 of king Mahīpāla records a gift. On what occasion was it made?",
+  "choices": [
+    {
+      "text": "The restoration after a burning",
+      "correct": true
+    },
+    {
+      "text": "The founding of the monastery",
+      "correct": false,
+      "why": "The inscription says agnidāhoddhāre: on the restoration after the burning."
+    },
+    {
+      "text": "A visit by a Chinese pilgrim",
+      "correct": false,
+      "why": "The inscription says agnidāhoddhāre: on the restoration after the burning."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.fire-and-restoration.sastri-1942-epigraphy"
+  ],
+  "passage": "excerpt:sastri-1942-epigraphy.05",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

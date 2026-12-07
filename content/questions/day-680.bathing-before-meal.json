@@ -1,0 +1,31 @@
+{
+  "id": "question:day-680.bathing-before-meal",
+  "prompt": "Did Yijing advise bathing before or after the meal?",
+  "choices": [
+    {
+      "text": "Before, while hungry",
+      "correct": true
+    },
+    {
+      "text": "After a good meal",
+      "correct": false,
+      "why": "He says bathing after much eating is forbidden in the science of medicine."
+    },
+    {
+      "text": "He does not say",
+      "correct": false,
+      "why": "He says bathing should always take place when one is hungry."
+    }
+  ],
+  "claims": [
+    "claim:daily-routine-c690.bathing-time.takakusu-1896-yijing",
+    "claim:daily-routine-c690.meal-time.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.18",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

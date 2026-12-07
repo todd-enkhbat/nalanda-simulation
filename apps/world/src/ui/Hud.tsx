@@ -4,7 +4,8 @@ import { useStore, WALKING_CLOCK, type Mode } from "../store";
 import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useVisit, type Panel } from "../sim/visit";
-import { StudentDay, goStop } from "./StudentDay";
+import { goStop } from "./StudentDay";
+import { Journal } from "./Journal";
 import { WalkingBearing } from "./WalkingBearing";
 import { MeetResident, ResidentBearing } from "./ResidentBearing";
 import { CampusTimeline, SurveyControls } from "./CampusTimeline";
@@ -180,7 +181,7 @@ export function Hud() {
     </div>}
     {panel && <aside id="field-workspace" className="field-sheet" aria-label={titles[panel]}>
       <div className="sheet-head" tabIndex={-1} ref={heading}><span>Nālandā Mahāvihāra</span><button aria-label="Close workspace" onClick={close}>×</button></div>
-      {panel === "day" ? <StudentDay/> : <FieldResearch/>}
+      {panel === "day" ? <Journal/> : <FieldResearch/>}
     </aside>}
   </>;
 }
