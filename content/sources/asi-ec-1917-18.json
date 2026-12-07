@@ -1,0 +1,27 @@
+{
+  "id": "source:asi-ec-1917-18",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, Eastern Circle, for 1917-18",
+    "authors": [
+      "Spooner, D. B.",
+      "Dikshit, K. N."
+    ],
+    "year": "1918",
+    "publisher": "Superintendent Government Printing (?)",
+    "place": "Calcutta/Patna",
+    "url": "https://archive.org/details/india.history.resource.112362",
+    "container": "Archaeological Survey of India, Eastern Circle, Annual Reports"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Government of India publication, pre-1927; public domain in the US. OCR from archive.org."
+  },
+  "access": {
+    "online": "https://archive.org/details/india.history.resource.112362",
+    "status": "extracted"
+  },
+  "notes": "archive.org id india.history.resource.112362. Nalanda: Part I pp. 2 (tours, funds), 4-5 (conservation); Part II pp. 39-43 'Excavations at Nalanda, 1917-18' (Spooner) and pp. 44-45 'Epigraphical notes on Nalanda finds' (K. N. Dikshit). Drawings list Appendix G p. 35 (incl. no. 140, plan of the four stupa mounds). Publisher/place not legible in OCR; verify."
+}

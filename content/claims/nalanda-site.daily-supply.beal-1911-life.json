@@ -1,0 +1,34 @@
+{
+  "id": "claim:nalanda-site.daily-supply.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "dailySupply",
+  "value": {
+    "suppliers": "200 householders of the endowed villages",
+    "daily": [
+      "several hundred piculs of ordinary rice",
+      "several hundred catties of butter and milk"
+    ],
+    "effect": "students need not beg for the four requisites (clothes, food, bedding, medicine)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.16"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Beal's conversions (n.): 1 picul = 133 1/3 lb; 1 catty = 1 1/3 lb (the OCR of Beal's note reads '160 lbs', evidently a misread of 1 1/3 lb). Quantities are round and probably inflated, but the mechanism (village householders delivering staples in kind) is significant for simulation.",
+  "review": {
+    "state": "draft"
+  }
+}

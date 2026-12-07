@@ -1,0 +1,31 @@
+{
+  "id": "claim:karmadana.duties.beal-1911-life",
+  "subject": "role:karmadana",
+  "property": "duties",
+  "value": {
+    "atReception": "directed to sound the ghanta and proclaim the guest's rights to the community",
+    "rank": "chief officer after the superior (Yijing, Memoir abstract)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.02",
+    "excerpt:beal-1911-life.25"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Beal's note glosses weina fancifully as Vedic 'Vena'; Takakusu (p. 148 n.) corrects this.",
+  "review": {
+    "state": "draft"
+  }
+}

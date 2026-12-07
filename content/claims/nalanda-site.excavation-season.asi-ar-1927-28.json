@@ -1,0 +1,35 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ar-1927-28",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1927-28",
+    "work": "Monastery 1 completed; Monastery 6 courtyard; Monastery 7 begun; Stupa 3 finished; frontage clearance; pits in Monastery Sites 8, 9, 10",
+    "excavationSpendRs": 16006
+  },
+  "valid": {
+    "start": {
+      "earliest": 1927,
+      "latest": 1927
+    },
+    "end": {
+      "earliest": 1928,
+      "latest": 1928
+    },
+    "note": "excavation season 1927-28"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.15",
+    "excerpt:asi-ar-1927-28.16",
+    "excerpt:asi-ar-1927-28.18",
+    "excerpt:asi-ar-1927-28.23",
+    "excerpt:asi-ar-1927-28.24",
+    "excerpt:asi-ar-1927-28.29"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "method": "10-second stationary requestAnimationFrame samples, Balanced, 1440 \u00d7 900 visible Chrome on Apple M5 Pro. Compare runs at the same 1224 \u00d7 765 drawing-buffer size. All six trials included below.",
+  "meanMsAtMatchedResolution": {
+    "before": 25.805025773195883,
+    "after": 27.05279279279279
+  },
+  "runs": [
+    {
+      "edition": "before",
+      "count": 379,
+      "mean": 26.407915567282323,
+      "p50": 25.5,
+      "p95": 35.400000000001455,
+      "sizes": [
+        "1224x765"
+      ]
+    },
+    {
+      "edition": "after",
+      "count": 377,
+      "mean": 26.55570291777188,
+      "p50": 25.100000000002183,
+      "p95": 34,
+      "sizes": [
+        "1224x765"
+      ]
+    },
+    {
+      "edition": "after",
+      "count": 366,
+      "mean": 27.344808743169402,
+      "p50": 25.799999999999272,
+      "p95": 36.5,
+      "sizes": [
+        "1224x765"
+      ]
+    },
+    {
+      "edition": "before",
+      "count": 388,
+      "mean": 25.842268041237112,
+      "p50": 25.200000000000728,
+      "p95": 34.20000000000073,
+      "sizes": [
+        "1007x630"
+      ]
+    },
+    {
+      "edition": "before",
+      "count": 397,
+      "mean": 25.229471032745597,
+      "p50": 25.099999999998545,
+      "p95": 34.100000000000364,
+      "sizes": [
+        "1224x765"
+      ]
+    },
+    {
+      "edition": "after",
+      "count": 367,
+      "mean": 27.272207084468665,
+      "p50": 27.599999999998545,
+      "p95": 37.79999999999927,
+      "sizes": [
+        "1224x765"
+      ]
+    }
+  ],
+  "moving": {
+    "method": "Headless Chrome 158, hardware Metal on Apple M5 Pro. Same February camera as the still. Held S for 5.3 seconds, then W for the remainder of each ten-second trial. App share view checked before and after.",
+    "runs": [
+      {
+        "edition": "before",
+        "endEye": [
+          -109.54191027593698,
+          2.450944641157397,
+          -45.56509787000576
+        ],
+        "count": 371,
+        "mean": 26.998113207547174,
+        "p50": 33.29999999999927,
+        "p95": 33.400000000001455,
+        "sizes": [
+          "1224x765"
+        ]
+      },
+      {
+        "edition": "after",
+        "endEye": [
+          -109.54023554228993,
+          2.450433051263257,
+          -45.565230793130596
+        ],
+        "count": 377,
+        "mean": 26.61246684350133,
+        "p50": 33.29999999999927,
+        "p95": 33.400000000001455,
+        "sizes": [
+          "1224x765"
+        ]
+      },
+      {
+        "edition": "after",
+        "endEye": [
+          -109.57707967354202,
+          2.46168802619087,
+          -45.56230648509618
+        ],
+        "count": 370,
+        "mean": 27.070810810810812,
+        "p50": 33.29999999999927,
+        "p95": 33.400000000001455,
+        "sizes": [
+          "1224x765"
+        ]
+      },
+      {
+        "edition": "before",
+        "endEye": [
+          -109.55698287576618,
+          2.455548949290262,
+          -45.56390156211938
+        ],
+        "count": 371,
+        "mean": 27.043126684636114,
+        "p50": 33.29999999999927,
+        "p95": 33.400000000001455,
+        "sizes": [
+          "1224x765"
+        ]
+      }
+    ]
+  }
+}

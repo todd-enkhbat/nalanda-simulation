@@ -1,0 +1,43 @@
+{
+  "id": "claim:monastery-1.construction-phases.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "constructionPhases",
+  "value": {
+    "count": 4,
+    "description": "four successive monasteries, each built over the ruins of the previous; the second enveloping the oldest"
+  },
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.01",
+    "excerpt:asi-ec-1916-17.04",
+    "excerpt:asi-ec-1916-17.13"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "count": 5
+      },
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:asi-ec-1917-18.08"
+      ],
+      "note": "1917-18: pavement 5 ft 6 in lower in SE verandah pit."
+    },
+    {
+      "value": {
+        "count": 9,
+        "note": "7 main strata + 2 subsidiary levels in central chaitya"
+      },
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:asi-ar-1922-23.05"
+      ],
+      "note": "Page 1922-23."
+    }
+  ],
+  "note": "Count superseded by later seasons; kept for history of interpretation.",
+  "review": {
+    "state": "draft"
+  }
+}

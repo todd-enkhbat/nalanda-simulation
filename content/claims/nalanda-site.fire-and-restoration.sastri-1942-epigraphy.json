@@ -1,0 +1,24 @@
+{
+  "id": "claim:nalanda-site.fire-and-restoration.sastri-1942-epigraphy",
+  "subject": "place:nalanda-site",
+  "property": "fireAndRestoration",
+  "value": "A stone inscription records a gift made 'on the restoration after the burning' (agnidāhoddhāre) in year 11 of Mahīpāla: Nālandā was burnt and rebuilt about two centuries before the Turkic raids.",
+  "valid": {
+    "start": {
+      "earliest": 985,
+      "latest": 1050
+    },
+    "note": "Mahīpāla I's 11th regnal year; the Pāla chronology differs between scholars by a decade or more, so the window is kept wide."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:sastri-1942-epigraphy.05",
+    "excerpt:chakravartti-1908-pala.reading"
+  ],
+  "note": "Which building burned is not stated in the reading given. The excavations show burnt layers in many monasteries at different levels (see the burn-layer claims).",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-13.base-dimensions.asi-ar-1935-36",
+  "subject": "place:temple-13",
+  "property": "baseDimensions",
+  "value": "Similar to the large Chaitya at Site 12 in size and dimensions.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1935-36.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

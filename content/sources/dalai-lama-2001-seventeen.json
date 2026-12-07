@@ -1,0 +1,21 @@
+{
+  "id": "source:dalai-lama-2001-seventeen",
+  "type": "book",
+  "citation": {
+    "title": "A Prayer to Kindle the Three Kinds of Faith, Addressed to the Seventeen Great Paṇḍitas of Glorious Nālandā",
+    "authors": [
+      "Fourteenth Dalai Lama"
+    ],
+    "year": "2001",
+    "url": "https://shantidevanyc.org/wp-content/uploads/2023/02/Seventeen-Great-Pandits-of-Nalanda.pdf"
+  },
+  "reliability": "later-tradition",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://shantidevanyc.org/wp-content/uploads/2023/02/Seventeen-Great-Pandits-of-Nalanda.pdf"
+  }
+}

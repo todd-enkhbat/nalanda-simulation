@@ -1,0 +1,24 @@
+{
+  "id": "claim:temple-3.height-mound-to-foundations.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "height",
+  "value": 60,
+  "unit": "ft",
+  "valid": {
+    "start": {
+      "earliest": 1925,
+      "latest": 1925
+    },
+    "note": "condition observed at excavation, not an ancient state"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.09"
+  ],
+  "alternatives": [],
+  "note": "Trench and pit 'some 60 feet from the top' of the mound to the foundations (≈ 18.3 m).",
+  "review": {
+    "state": "draft"
+  }
+}

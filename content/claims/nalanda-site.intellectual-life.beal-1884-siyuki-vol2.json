@@ -1,0 +1,32 @@
+{
+  "id": "claim:nalanda-site.intellectual-life.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "intellectualLife",
+  "value": {
+    "discussion": "from morning till night; old and young help each other",
+    "standard": "those who cannot discuss the Tripitaka are little esteemed and hide for shame",
+    "reputation": "people falsely claim to be Nalanda students to gain honour"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.07",
+    "excerpt:beal-1884-siyuki-vol2.08"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang).",
+  "review": {
+    "state": "draft"
+  }
+}

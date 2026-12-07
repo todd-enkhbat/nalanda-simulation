@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.site-layout-west-frontage.asi-ar-1926-27",
+  "subject": "place:nalanda-site",
+  "property": "siteLayout",
+  "value": "Western frontage of the monastery range breaks forward at regular intervals round wide projecting entrance halls.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.31"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

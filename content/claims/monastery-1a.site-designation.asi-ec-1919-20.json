@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-1a.site-designation.asi-ec-1919-20",
+  "subject": "place:monastery-1a",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "Site No. Ia (south-west of Site I)",
+    "later": "Monastery No. 1-A (Page 1922-23)",
+    "modern": "Monastery 1A"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.16",
+    "excerpt:asi-ec-1919-20.17",
+    "excerpt:asi-ec-1919-20.23"
+  ],
+  "alternatives": [],
+  "note": "Located SW of Monastery 1 on Plate I (red); Page's Plate XVIII (1922-23) labels the same building 'Monastery No. 1A'.",
+  "review": {
+    "state": "draft"
+  }
+}

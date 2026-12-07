@@ -1,0 +1,51 @@
+{
+  "id": "claim:temple-3.base-dimensions-nucleus.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "baseDimensions",
+  "value": {
+    "side": {
+      "ft": 5,
+      "in": 8
+    },
+    "survivingHeight": {
+      "ft": 4,
+      "in": 6
+    }
+  },
+  "unit": "ft-in",
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "note": "earliest level; reports assign it to the 6th-7th century"
+  },
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.12"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "side": {
+          "ft": 5,
+          "in": 8
+        },
+        "survivingHeight": {
+          "ft": 4,
+          "in": 0
+        }
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:asi-ar-1926-27.20"
+      ],
+      "note": "1926-27 gives 4' 0\" high."
+    }
+  ],
+  "note": "Square, probably base of a small stupa (≈ 1.73 m side, 1.37 m high).",
+  "review": {
+    "state": "draft"
+  }
+}

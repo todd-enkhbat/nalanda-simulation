@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1a.burn-layer.asi-ec-1919-20",
+  "subject": "place:monastery-1a",
+  "property": "burnLayer",
+  "value": {
+    "evidence": "burnt wooden door sills in the rooms"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

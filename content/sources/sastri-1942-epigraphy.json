@@ -1,0 +1,22 @@
+{
+  "id": "source:sastri-1942-epigraphy",
+  "type": "report",
+  "citation": {
+    "title": "Nālandā and Its Epigraphic Material (Memoirs of the Archaeological Survey of India 66)",
+    "authors": [
+      "Sastri, Hirananda"
+    ],
+    "year": "1942",
+    "url": "https://zenodo.org/records/3363927"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://zenodo.org/records/3363927"
+  },
+  "notes": "Printed pp. 7–8 retell the library tradition. Printed p. 22 describes excavated Monastery 1 masonry, pp. 36–37 catalogue seals, and pp. 100–101 give the copper-plate translation. Public records contain project paraphrases."
+}

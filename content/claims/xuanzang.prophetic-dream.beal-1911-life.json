@@ -1,0 +1,18 @@
+{
+  "id": "claim:xuanzang.prophetic-dream.beal-1911-life",
+  "subject": "person:xuanzang",
+  "property": "propheticDream",
+  "value": {
+    "vision": "Nalanda's courts deserted and foul, with water buffaloes tethered in them; fire consuming villages outside; Manjusri warns that Siladitya will die in ten years"
+  },
+  "certainty": "conjecture",
+  "status": "legend",
+  "evidence": [
+    "excerpt:beal-1911-life.20"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Dream narrative written after Harsha's death (647). Not evidence for destruction; useful only for the 'western gate of the hall of Baladitya' and 'four-storeyed pavilion'.",
+  "review": {
+    "state": "draft"
+  }
+}

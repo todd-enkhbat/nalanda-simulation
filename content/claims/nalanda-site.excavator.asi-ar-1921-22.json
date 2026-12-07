@@ -1,0 +1,30 @@
+{
+  "id": "claim:nalanda-site.excavator.asi-ar-1921-22",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "name": "J. A. Page",
+    "role": "Archaeological Superintendent, Central Circle (Patna)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1921,
+      "latest": 1921
+    },
+    "end": {
+      "earliest": 1922,
+      "latest": 1922
+    },
+    "note": "excavation season 1921-22"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.01"
+  ],
+  "alternatives": [],
+  "note": "Nalanda work was carried out by the Archaeological Superintendent directly, not through the PWD.",
+  "review": {
+    "state": "draft"
+  }
+}

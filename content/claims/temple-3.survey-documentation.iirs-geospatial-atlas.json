@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-3.survey-documentation.iirs-geospatial-atlas",
+  "subject": "place:temple-3",
+  "property": "surveyDocumentation",
+  "value": "Published laser-survey view and digital blueprint of the surviving stūpa.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:iirs-geospatial-atlas.01"
+  ],
+  "alternatives": [],
+  "note": "The survey documents surviving surfaces. Rebuilding the seventh-century elevation requires separate archaeological evidence.",
+  "review": {
+    "state": "draft"
+  }
+}

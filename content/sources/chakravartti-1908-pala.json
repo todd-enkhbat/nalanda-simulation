@@ -1,0 +1,22 @@
+{
+  "id": "source:chakravartti-1908-pala",
+  "type": "article",
+  "citation": {
+    "title": "Pāla Inscriptions in the Indian Museum",
+    "authors": [
+      "Nilmani Chakravartti"
+    ],
+    "year": "1908",
+    "container": "Journal and Proceedings of the Asiatic Society of Bengal, new series IV",
+    "url": "https://archive.org/details/mobot31753002183793/page/107/mode/1up"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://archive.org/details/mobot31753002183793/page/107/mode/1up"
+  }
+}

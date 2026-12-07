@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.drain-location.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "drainLocation",
+  "value": {
+    "modern": "drain cut east to the fields (1920 conservation)"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.03"
+  ],
+  "alternatives": [],
+  "note": "Modern drain, not ancient.",
+  "review": {
+    "state": "draft"
+  }
+}

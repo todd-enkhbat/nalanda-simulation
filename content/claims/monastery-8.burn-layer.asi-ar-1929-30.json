@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-8.burn-layer.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "burnLayer",
+  "value": "Large quantities of ash and charcoal throughout courtyard, verandahs and cells; destroyed by fire, probably after desertion.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.06"
+  ],
+  "alternatives": [],
+  "note": "Ash/charcoal attested; desertion before fire is Kuraishi's inference.",
+  "review": {
+    "state": "draft"
+  }
+}

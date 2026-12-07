@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-13.excavation-season.asi-ar-1935-36",
+  "subject": "place:temple-13",
+  "property": "excavationSeason",
+  "value": "1935-36 (first cleared), completed 1936-37",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1935-36.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

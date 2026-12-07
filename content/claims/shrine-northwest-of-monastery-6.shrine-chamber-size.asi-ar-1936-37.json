@@ -1,0 +1,27 @@
+{
+  "id": "claim:shrine-northwest-of-monastery-6.shrine-chamber-size.asi-ar-1936-37",
+  "subject": "place:shrine-northwest-of-monastery-6",
+  "property": "shrineChamberSize",
+  "value": {
+    "length": {
+      "ft": 18,
+      "in": 0
+    },
+    "width": {
+      "ft": 12,
+      "in": 0
+    },
+    "approx": true
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.01"
+  ],
+  "alternatives": [],
+  "note": "≈ 5.49 x 3.66 m. Shrine at NW corner (west front) of Monastery 6. Place id new.",
+  "review": {
+    "state": "draft"
+  }
+}

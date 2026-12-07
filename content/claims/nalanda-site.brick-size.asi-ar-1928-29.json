@@ -1,0 +1,30 @@
+{
+  "id": "claim:nalanda-site.brick-size.asi-ar-1928-29",
+  "subject": "place:nalanda-site",
+  "property": "brickSize",
+  "value": {
+    "sizes_in": [
+      [
+        15,
+        10
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    "thickness": "not stated",
+    "label": "special large Gupta sizes"
+  },
+  "unit": "in",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.10"
+  ],
+  "alternatives": [],
+  "note": "Sizes of replica bricks made for conservation to match 'Gupta' originals: 15x10 in ≈ 0.38x0.25 m; 12x8 in ≈ 0.30x0.20 m. OCR of second size '12\"8\"'.",
+  "review": {
+    "state": "draft"
+  }
+}

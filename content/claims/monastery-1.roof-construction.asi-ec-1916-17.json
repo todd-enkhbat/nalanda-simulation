@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.roof-construction.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "roofConstruction",
+  "value": "true brick vault (stretchers with slanted sides, no keystone) over the two courtyard 'caves'",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.14"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

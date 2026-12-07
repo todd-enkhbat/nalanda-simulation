@@ -1,0 +1,26 @@
+{
+  "id": "claim:nalanda-site.raid-date.raverty-1881-tabakat",
+  "subject": "place:nalanda-site",
+  "property": "raidDate",
+  "value": "By the departure from Bihār in 589 H., following Raverty’s chronology. The assault itself is undated in this passage.",
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:raverty-1881-tabakat.04"
+  ],
+  "alternatives": [
+    {
+      "value": "Exact year of the assault undetermined",
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:raverty-1881-tabakat.01",
+        "excerpt:raverty-1881-tabakat.04"
+      ],
+      "note": "The narrative describes an assault on Bihār. The chronological correction belongs to a later episode."
+    }
+  ],
+  "note": "Raverty corrects 599 H. to 589 H. for the subsequent audience. Neither reading is an explicit date for the assault, and the account does not name Nālandā.",
+  "review": {
+    "state": "draft"
+  }
+}

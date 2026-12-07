@@ -1,0 +1,41 @@
+{
+  "id": "claim:student.translation-comparison.bodhicaryavatara",
+  "subject": "role:student",
+  "property": "comparativeTranslationReading",
+  "value": {
+    "title": "Bodhicaryāvatāra",
+    "context": "Śāntideva’s eighth-century poem follows the practice of a bodhisattva. Verse 10.55 dedicates that practice to easing suffering for as long as the world endures.",
+    "question": "In the Sanskrit, ākāśasya means “of space.” Find its counterpart in the Tibetan opening line.",
+    "choices": [
+      {
+        "word": "ji srid",
+        "meaning": "“For as long as” sets the duration of the wish."
+      },
+      {
+        "word": "nam mkha’",
+        "meaning": "“Space” is the image shared by the two passages."
+      },
+      {
+        "word": "gnas pa",
+        "meaning": "“Remaining” describes what space continues to do."
+      }
+    ],
+    "match": 1
+  },
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:gretil-bodhicaryavatara.1055",
+    "excerpt:tsadra-bca-verse.1055",
+    "excerpt:tsadra-bca-verse.reading",
+    "excerpt:tsadra-bca-verse.witness",
+    "excerpt:tsadra-bca-colophon.history",
+    "excerpt:tsadra-bca-catalogue.work",
+    "excerpt:84000-tengyur-scholars-room.01"
+  ],
+  "alternatives": [],
+  "note": "This desk is a present-day comparison across time. Its Sanskrit text comes from Vaidya’s 1960 edition. The displayed Tibetan line is a modern transcription. The colophon names successive revisions without locating the work inside a particular room at Nālandā.",
+  "review": {
+    "state": "draft"
+  }
+}

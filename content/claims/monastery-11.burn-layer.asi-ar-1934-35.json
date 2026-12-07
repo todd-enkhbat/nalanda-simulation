@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-11.burn-layer.asi-ar-1934-35",
+  "subject": "place:monastery-11",
+  "property": "burnLayer",
+  "value": "Layers of charcoal and charred beams on door-sills of almost every cell.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.03"
+  ],
+  "alternatives": [],
+  "note": "Chandra generalises: the monasteries were 'devastated by a great fire' (inferred).",
+  "review": {
+    "state": "draft"
+  }
+}

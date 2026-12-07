@@ -1,0 +1,25 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ec-1916-17",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1916-17",
+    "start": "early December 1916",
+    "end": "end of April 1917"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1916,
+      "latest": 1917
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.institutional-seals.sastri-1942-epigraphy",
+  "subject": "place:nalanda-site",
+  "property": "institutionalSeals",
+  "value": "Excavated sealings name the monastery and its community.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:sastri-1942-epigraphy.01"
+  ],
+  "alternatives": [],
+  "note": "The readings identify an institution. They do not locate a particular library or place a particular reader in a room.",
+  "review": {
+    "state": "draft"
+  }
+}

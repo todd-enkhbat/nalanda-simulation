@@ -1,0 +1,24 @@
+{
+  "id": "claim:nalanda-site.excavator.asi-ar-1915-16",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "director": "D. B. Spooner (Superintendent, Eastern Circle)",
+    "funding": "Royal Asiatic Society, £218-10-0"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1916,
+      "latest": 1916
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1915-16.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

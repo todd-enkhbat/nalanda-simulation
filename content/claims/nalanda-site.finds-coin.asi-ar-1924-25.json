@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.finds-coin.asi-ar-1924-25",
+  "subject": "place:nalanda-site",
+  "property": "findsCoin",
+  "value": "Gold coin of Sasanka of Gauda (c. 600-619) found ~3 ft below the surface in a monastery; too high to date its context.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.27"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

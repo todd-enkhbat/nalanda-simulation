@@ -1,0 +1,31 @@
+{
+  "id": "claim:great-vihara-200ft.height.beal-1884-siyuki-vol2",
+  "subject": "place:great-vihara-200ft",
+  "property": "height",
+  "value": {
+    "value": 200,
+    "qualifier": "about"
+  },
+  "unit": "ft (Chinese chi?)",
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "conjecture",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.12"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). 'Next to the east' of the tooth-stick tree; Buddha said to have stayed four months. 200 chi ~ 60 m if Tang chi (~0.30 m): an eyewitness estimate but implausibly high; treat as 'very tall'.",
+  "review": {
+    "state": "draft"
+  }
+}

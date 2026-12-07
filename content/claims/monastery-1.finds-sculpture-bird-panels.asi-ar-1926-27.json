@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.finds-sculpture-bird-panels.asi-ar-1926-27",
+  "subject": "place:monastery-1",
+  "property": "findsSculpture",
+  "value": "The bird-panels were inserted when the second porch floor was laid, not built in with the original chabutra, so they do not date it.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.25"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

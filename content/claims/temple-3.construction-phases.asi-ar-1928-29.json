@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-3.construction-phases.asi-ar-1928-29",
+  "subject": "place:temple-3",
+  "property": "constructionPhases",
+  "value": 7,
+  "unit": "superimposed stupas",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.02",
+    "excerpt:asi-ar-1928-29.03"
+  ],
+  "alternatives": [],
+  "note": "'the 5th stupa in the sequence of seven that are contained within this mound'. 4th, 5th, 6th, 7th explicitly exposed/conserved.",
+  "review": {
+    "state": "draft"
+  }
+}

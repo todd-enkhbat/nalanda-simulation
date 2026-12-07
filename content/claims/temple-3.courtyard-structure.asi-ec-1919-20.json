@@ -1,0 +1,19 @@
+{
+  "id": "claim:temple-3.courtyard-structure.asi-ec-1919-20",
+  "subject": "place:temple-3",
+  "property": "courtyardStructure",
+  "value": {
+    "cornerTowers": 4,
+    "plan": "square corner towers with circular interiors at each corner of the terrace",
+    "stair": "north"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.24"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

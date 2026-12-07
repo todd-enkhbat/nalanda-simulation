@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.stair-location.asi-ar-1928-29",
+  "subject": "place:temple-3",
+  "property": "stairLocation",
+  "value": "North front: stair of 6th stupa ascending to top, with stepped side-wall; 5th-stupa stair directly beneath it.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

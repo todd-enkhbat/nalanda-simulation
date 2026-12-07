@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1a.construction-phases.asi-ec-1919-20",
+  "subject": "place:monastery-1a",
+  "property": "constructionPhases",
+  "value": {
+    "min": 2,
+    "description": "building contemporary with B on an older structure (perhaps contemporary with A)"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

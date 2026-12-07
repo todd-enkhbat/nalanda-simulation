@@ -1,0 +1,34 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ar-1925-26",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1925-26",
+    "work": "central avenue pavement in front of 1A/1B; Stupa 3 central trench and SE tower; Monastery 1 S verandah; Monastery 4 SW quarter; Site 5; Monastery 6 begun; east-frontage trench",
+    "excavationSpendRs": 9603
+  },
+  "valid": {
+    "start": {
+      "earliest": 1925,
+      "latest": 1925
+    },
+    "end": {
+      "earliest": 1926,
+      "latest": 1926
+    },
+    "note": "excavation season 1925-26"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.07",
+    "excerpt:asi-ar-1925-26.09",
+    "excerpt:asi-ar-1925-26.22",
+    "excerpt:asi-ar-1925-26.23",
+    "excerpt:asi-ar-1925-26.24"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

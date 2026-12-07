@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.entrance-facing.asi-ar-1922-23",
+  "subject": "place:monastery-4",
+  "property": "entranceFacing",
+  "value": "west (entrance centrally in west wall; later external stair)",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

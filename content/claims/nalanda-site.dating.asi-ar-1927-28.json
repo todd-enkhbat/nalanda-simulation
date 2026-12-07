@@ -1,0 +1,29 @@
+{
+  "id": "claim:nalanda-site.dating.asi-ar-1927-28",
+  "subject": "place:nalanda-site",
+  "property": "dating",
+  "value": {
+    "from": "6th century CE",
+    "to": "12th century CE"
+  },
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "end": {
+      "earliest": 1150,
+      "latest": 1250
+    },
+    "note": "whole occupation span as stated in the report"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

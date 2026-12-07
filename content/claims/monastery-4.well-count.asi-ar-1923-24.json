@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-4.well-count.asi-ar-1923-24",
+  "subject": "place:monastery-4",
+  "property": "wellCount",
+  "value": {
+    "count": 1,
+    "location": "about the centre of the courtyard",
+    "depthToWater_ft": 33,
+    "shape": "circular, deep and narrow"
+  },
+  "unit": "wells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.18"
+  ],
+  "alternatives": [],
+  "note": "33 ft ≈ 10 m.",
+  "review": {
+    "state": "draft"
+  }
+}

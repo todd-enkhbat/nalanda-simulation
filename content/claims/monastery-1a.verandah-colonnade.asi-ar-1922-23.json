@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1a.verandah-colonnade.asi-ar-1922-23",
+  "subject": "place:monastery-1a",
+  "property": "verandahColonnade",
+  "value": "low concrete parapet around inner court with columns; positions set out from a few surviving column bases (Pl. XVIII shows stone column bases in situ)",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.16",
+    "excerpt:asi-ar-1922-23.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

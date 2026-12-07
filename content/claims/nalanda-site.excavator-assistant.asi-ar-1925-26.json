@@ -1,0 +1,30 @@
+{
+  "id": "claim:nalanda-site.excavator-assistant.asi-ar-1925-26",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "name": "Babu Hari Das",
+    "role": "Excavation Assistant to J. A. Page"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1925,
+      "latest": 1925
+    },
+    "end": {
+      "earliest": 1926,
+      "latest": 1926
+    },
+    "note": "excavation season 1925-26"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.14"
+  ],
+  "alternatives": [],
+  "note": "Said to have known the Stupa 3 mound c. 35 years earlier (c. 1890).",
+  "review": {
+    "state": "draft"
+  }
+}

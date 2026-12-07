@@ -1,0 +1,23 @@
+{
+  "id": "claim:monastery-1.finds-seal.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "findsSeal",
+  "value": {
+    "items": [
+      "Nalanda monastery seal (Wheel + two deer), >20 examples",
+      "Gupta official seal of Kumaramatya-adhikarana at Nagara-bhukti (5th-6th c.)",
+      "terracotta royal-genealogy plaques"
+    ],
+    "context": "mostly in the fill of a 'rude concrete floor' above the lowest level, not on it"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.09",
+    "excerpt:asi-ec-1916-17.10"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

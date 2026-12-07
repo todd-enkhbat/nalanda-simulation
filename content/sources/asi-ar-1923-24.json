@@ -1,0 +1,30 @@
+{
+  "id": "source:asi-ar-1923-24",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, 1923-24",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "editors": [
+      "Marshall, John"
+    ],
+    "year": "1926",
+    "publisher": "Government of India, Central Publication Branch",
+    "place": "Calcutta",
+    "container": "Annual Report of the Archaeological Survey of India",
+    "volume": "1923-24",
+    "url": "https://archive.org/details/dli.ministry.09383"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Government of India publication, Calcutta, 1926. The government-work term in India and the maximum US term for this published edition have elapsed. Plate IX(d) is reproduced from the public scan."
+  },
+  "access": {
+    "online": "https://archive.org/download/dli.ministry.09383/15274.21752_djvu.txt",
+    "status": "extracted"
+  },
+  "notes": "Internet Archive identifier dli.ministry.09383, original PDF 15274.21752.pdf. Printed pp. 72–73 and Plate IX(d) were checked on scan pages 87–88 and 270. J. A. Page contributed the Nālandā excavation account. Other OCR-derived records still require individual page-image checks."
+}

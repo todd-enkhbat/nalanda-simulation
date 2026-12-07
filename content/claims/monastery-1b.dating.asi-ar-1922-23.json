@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1b.dating.asi-ar-1922-23",
+  "subject": "place:monastery-1b",
+  "property": "dating",
+  "value": {
+    "relative": "earlier than Monastery I-A (I-A's west wall wraps I-B's SE corner)"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

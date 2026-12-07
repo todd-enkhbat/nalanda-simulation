@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1.entrance-facing.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "entranceFacing",
+  "value": "west",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.10"
+  ],
+  "alternatives": [],
+  "note": "'So far as at present appears, the west wall was the front of the monastery.'",
+  "review": {
+    "state": "draft"
+  }
+}

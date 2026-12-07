@@ -1,0 +1,45 @@
+{
+  "id": "claim:siladitya-brass-vihara.planned-size.beal-1884-siyuki-vol2",
+  "subject": "place:siladitya-brass-vihara",
+  "property": "plannedSize",
+  "value": {
+    "value": 100,
+    "dimension": "'intended measurement' - Beal: length, not height",
+    "status": "unfinished"
+  },
+  "unit": "ft (Chinese chi?)",
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.14"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "value": 100,
+        "dimension": "height ('100 feet and more')"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:beal-1911-life.17",
+        "excerpt:beal-1911-life.21"
+      ],
+      "note": "Huili."
+    }
+  ],
+  "note": "Testimony: eyewitness (Xuanzang). South of the four-Buddhas seat. Unfinished during Xuanzang's stay; completed by c. 643 per Huili.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-7.footprint-length.asi-ar-1928-29",
+  "subject": "place:monastery-7",
+  "property": "footprintLength",
+  "value": {
+    "ft": 200,
+    "in": 0
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.09"
+  ],
+  "alternatives": [],
+  "note": "≈ 60.96 m. Enclosing walls, uppermost level; orientation not stated ('one way').",
+  "review": {
+    "state": "draft"
+  }
+}

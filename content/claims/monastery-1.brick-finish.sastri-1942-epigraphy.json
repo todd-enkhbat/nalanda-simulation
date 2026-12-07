@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.brick-finish.sastri-1942-epigraphy",
+  "subject": "place:monastery-1",
+  "property": "brickFinish",
+  "value": {
+    "brick": "Red, smoothly dressed",
+    "joints": "Faint",
+    "finish": "Traces of plaster"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:sastri-1942-epigraphy.04"
+  ],
+  "alternatives": [],
+  "note": "The report concerns exposed masonry at Monastery 1. Its precise hue, the extent of its plaster at any particular date, and its transfer to the inhabited model are interpretive.",
+  "review": {
+    "state": "draft"
+  }
+}

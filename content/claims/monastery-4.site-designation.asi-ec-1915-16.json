@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-4.site-designation.asi-ec-1915-16",
+  "subject": "place:monastery-4",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "Cunningham's Quadrangle No. 1 ('northern monastery', north-west corner uncovered 1916)",
+    "probableModern": "Monastery 4 (site No. 4, immediately north of Monastery 1)"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.06",
+    "excerpt:asi-ec-1915-16.07"
+  ],
+  "alternatives": [],
+  "note": "Mapping is our inference: Spooner's trench ran NW from Quadrangle 2 into the adjoining quadrangle to the north (No. 1). asi-ar-1922-23 p. 106 places site No. 4 'immediately north of monastery site No. 1'. Verify against Cunningham ASR I pl. and modern plan.",
+  "review": {
+    "state": "draft"
+  }
+}

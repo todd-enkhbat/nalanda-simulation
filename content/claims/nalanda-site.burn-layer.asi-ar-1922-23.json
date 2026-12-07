@@ -1,0 +1,17 @@
+{
+  "id": "claim:nalanda-site.burn-layer.asi-ar-1922-23",
+  "subject": "place:nalanda-site",
+  "property": "burnLayer",
+  "value": {
+    "evidence": "coats of mail associated by Page with 'the sack of the Nalanda monastery'"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

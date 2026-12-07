@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-7.cells-per-level.asi-ar-1928-29",
+  "subject": "place:monastery-7",
+  "property": "cellsPerLevel",
+  "value": 34,
+  "unit": "cells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.09"
+  ],
+  "alternatives": [],
+  "note": "Uppermost level; 30 of them built up breast high in 1928-29.",
+  "review": {
+    "state": "draft"
+  }
+}

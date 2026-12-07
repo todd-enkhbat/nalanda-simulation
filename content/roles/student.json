@@ -1,0 +1,6 @@
+{
+  "id": "role:student",
+  "label": "student",
+  "description": "Stub — see claims with this subject.",
+  "claims": []
+}

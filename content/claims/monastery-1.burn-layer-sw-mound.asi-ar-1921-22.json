@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1.burn-layer-sw-mound.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "burnLayer",
+  "value": "Section in the SW court mound: ashes, potsherds, heavy brick debris, more ashes, then natural earth; fire, destruction, abandonment and reoccupation.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.05",
+    "excerpt:asi-ar-1921-22.14"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

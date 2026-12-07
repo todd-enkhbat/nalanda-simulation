@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.construction-phases-seventh-structure.asi-ar-1926-27",
+  "subject": "place:temple-3",
+  "property": "constructionPhases",
+  "value": "Of the 7th structure only the lower outer wall and a high wall over the 6th stupa's north stair (three moulded string-courses) survive; fragments of monolithic columns suggest a colonnade or loggia.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.22"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

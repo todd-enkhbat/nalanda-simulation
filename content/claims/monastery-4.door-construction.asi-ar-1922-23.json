@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.door-construction.asi-ar-1922-23",
+  "subject": "place:monastery-4",
+  "property": "doorConstruction",
+  "value": "corbel-headed narrow passage through wall connecting NW cell with verandah",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

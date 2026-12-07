@@ -1,0 +1,31 @@
+{
+  "id": "claim:nalanda-site.seniority-rule.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "seniorityRule",
+  "value": {
+    "rule": "members not yet fully ordained are ranked by natural age (not by years since novice ordination)",
+    "unique": true,
+    "originStory": "instituted when King Baladitya became a monk and felt degraded at the bottom of the order"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.05"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). The rule is presented as current practice; its origin story is legend (two vanishing Chinese monks).",
+  "review": {
+    "state": "draft"
+  }
+}

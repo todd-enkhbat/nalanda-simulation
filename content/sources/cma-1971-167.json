@@ -1,0 +1,21 @@
+{
+  "id": "source:cma-1971-167",
+  "type": "dataset",
+  "citation": {
+    "title": "Portable Buddhist Temple",
+    "authors": [
+      "Cleveland Museum of Art"
+    ],
+    "year": "collection record",
+    "url": "https://www.clevelandart.org/art/1971.167"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "cc0",
+    "allowed": "full-text"
+  },
+  "access": {
+    "online": "https://www.clevelandart.org/art/1971.167",
+    "status": "extracted"
+  }
+}

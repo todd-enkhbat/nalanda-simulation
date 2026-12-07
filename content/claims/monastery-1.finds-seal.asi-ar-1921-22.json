@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.finds-seal.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "findsSeal",
+  "value": "One 'Nalanda Seal' and a double-faced terracotta sealing (dharmachakra and deer) among Site I finds; depths recorded below the upper verandah level.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

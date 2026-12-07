@@ -1,0 +1,17 @@
+{
+  "id": "claim:nalanda-site.stupa-count-western-range.asi-ar-1925-26",
+  "subject": "place:nalanda-site",
+  "property": "stupaCount",
+  "value": 4,
+  "unit": "main stupas",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.23"
+  ],
+  "alternatives": [],
+  "note": "'Seemingly, there are four main stupas in the corresponding western range'.",
+  "review": {
+    "state": "draft"
+  }
+}

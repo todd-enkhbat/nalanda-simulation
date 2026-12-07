@@ -1,0 +1,34 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ar-1923-24",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1923-24",
+    "work": "trial pits Monastery 1; 1A and 1B lower levels; bulk of work on Sites 4 and 5; votive stupas S of Stupa 3"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1923,
+      "latest": 1923
+    },
+    "end": {
+      "earliest": 1924,
+      "latest": 1924
+    },
+    "note": "excavation season 1923-24"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.08",
+    "excerpt:asi-ar-1923-24.10",
+    "excerpt:asi-ar-1923-24.12",
+    "excerpt:asi-ar-1923-24.14",
+    "excerpt:asi-ar-1923-24.19",
+    "excerpt:asi-ar-1923-24.20"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

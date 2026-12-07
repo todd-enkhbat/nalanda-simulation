@@ -1,0 +1,30 @@
+{
+  "id": "source:beal-1911-life",
+  "type": "translation",
+  "citation": {
+    "title": "The Life of Hiuen-Tsiang by the Shaman Hwui Li, with an Introduction containing an Account of the Works of I-Tsing",
+    "authors": [
+      "Huili",
+      "Yancong"
+    ],
+    "translators": [
+      "Beal, Samuel"
+    ],
+    "year": "1911",
+    "publisher": "Kegan Paul, Trench, Trübner & Co.",
+    "place": "London",
+    "container": "Trübner's Oriental Series",
+    "url": "https://archive.org/details/in.ernet.dli.2015.80415"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Beal's translation first published 1888; this is the 1911 new edition (preface by L. Cranmer-Byng), same pagination as the 1914 'popular edition'. Public domain."
+  },
+  "access": {
+    "online": "https://archive.org/details/in.ernet.dli.2015.80415",
+    "status": "extracted"
+  },
+  "notes": "Nalanda: bk. III pp. 105-121 (arrival, Silabhadra, provisions, structure, 10,000 figure, endowment), bk. IV pp. 154-161 (dream, brass vihara, Lokayata debate). Beal's Introduction (pp. xxi-xli) abstracts Yijing's Memoirs of eminent monks, incl. Yijing's own description of Nalanda (pp. xxxvi-xxxviii) - treated as Yijing's testimony via Beal. OCR from DLI scan in.ernet.dli.2015.80415 (1911); cleaner OCR of the 1914 reprint lifeofhiuentsian030569mbp used for transcription after checking that pagination matches (e.g. p. 110). Huili was not an eyewitness at Nalanda; the Life was completed by Yancong in 688."
+}

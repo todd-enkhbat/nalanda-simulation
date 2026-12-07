@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.oven-count-caves-chabutra.asi-ar-1924-25",
+  "subject": "place:monastery-1",
+  "property": "ovenCount",
+  "value": {
+    "count": "a number",
+    "type": "chulhas with horizontal air flues and perforated tile bottoms"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.21"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

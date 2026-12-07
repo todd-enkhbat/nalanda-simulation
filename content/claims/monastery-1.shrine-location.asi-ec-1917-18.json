@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.shrine-location.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "shrineLocation",
+  "value": {
+    "level": "monastery B (then 'lowest')",
+    "position": "centre of east side",
+    "content": "large seated stucco Buddha (one knee survives)",
+    "front": "slight raised platform projecting into verandah"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.09"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

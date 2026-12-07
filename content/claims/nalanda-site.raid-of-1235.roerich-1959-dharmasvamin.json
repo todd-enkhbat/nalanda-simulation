@@ -1,0 +1,21 @@
+{
+  "id": "claim:nalanda-site.raid-of-1235.roerich-1959-dharmasvamin",
+  "subject": "place:nalanda-site",
+  "property": "raidOf1235",
+  "value": "From a garrison at Odantapurī, about three hundred Turuṣka soldiers came to Nālandā; the monks had fled on warning, and the old abbot hid with Dharmasvāmin at a nearby shrine.",
+  "valid": {
+    "start": {
+      "earliest": 1235,
+      "latest": 1235
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:roerich-1959-dharmasvamin.02"
+  ],
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

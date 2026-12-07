@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.stair-location-sw-corner.asi-ar-1925-26",
+  "subject": "place:monastery-4",
+  "property": "stairLocation",
+  "value": "Corner stair in the SW quarter at both a lower and an upper level; the lower has a window with a steeply inclined sill through the wall thickness.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.18"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

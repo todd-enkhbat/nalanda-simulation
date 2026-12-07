@@ -1,0 +1,22 @@
+{
+  "id": "claim:temple-3.finds-sculpture.asi-ar-1917-18",
+  "subject": "place:temple-3",
+  "property": "findsSculpture",
+  "value": {
+    "items": [
+      "Avalokitesvara No. 83 (near surface north of main stupa)",
+      "seated Buddha with inscribed halo No. 54",
+      "statuette No. 61"
+    ],
+    "plates": "AR 1917-18 Pl. XIV"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1917-18.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

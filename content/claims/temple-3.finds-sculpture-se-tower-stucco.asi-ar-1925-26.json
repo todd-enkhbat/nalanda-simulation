@@ -1,0 +1,33 @@
+{
+  "id": "claim:temple-3.finds-sculpture-se-tower-stucco.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "findsSculpture",
+  "value": {
+    "subjects": [
+      "Buddha (meditation, preaching, earth-touching)",
+      "Avalokitesvara",
+      "Tara"
+    ],
+    "heightRange": [
+      {
+        "ft": 2,
+        "in": 10
+      },
+      {
+        "ft": 1,
+        "in": 0
+      }
+    ]
+  },
+  "unit": "ft-in",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.15"
+  ],
+  "alternatives": [],
+  "note": "Stucco over clay in tiers of niches; larger figures in the drum (≈ 0.86-0.30 m).",
+  "review": {
+    "state": "draft"
+  }
+}

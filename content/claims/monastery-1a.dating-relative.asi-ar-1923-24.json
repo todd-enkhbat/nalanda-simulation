@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1a.dating-relative.asi-ar-1923-24",
+  "subject": "place:monastery-1a",
+  "property": "dating",
+  "value": "Sequence: 1B built first; 1A built between 1B and Monastery 1 (after Monastery 1's first collapse); 1B destroyed and rebuilt; 1A ruined and re-erected.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.11",
+    "excerpt:asi-ar-1923-24.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

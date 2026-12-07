@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.finds-sculpture-bird-panels.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "findsSculpture",
+  "value": "Two long low panels carved with bird-bodied human figures revering a lotus, set in the south-side chabutra; 6th-7th c. by style.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.storeys.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "storeys",
+  "value": {
+    "note": "Part I calls the topmost cells those 'of the fifth monastery'; extant cell walls max 3 ft high"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.04"
+  ],
+  "alternatives": [],
+  "note": "Extant height of top-level cell walls only 3 ft (0.91 m).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-10.footprint-length.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "footprintLength",
+  "value": {
+    "ft": 209,
+    "in": 9
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.22"
+  ],
+  "alternatives": [],
+  "note": "≈ 63.93 m. East-west.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "claim:monastery-9.shrine-chamber-size.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "shrineChamberSize",
+  "value": {
+    "length": {
+      "ft": 19,
+      "in": 5
+    },
+    "breadth": {
+      "ft": 14,
+      "in": 0
+    }
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.13"
+  ],
+  "alternatives": [],
+  "note": "≈ 5.92 x 4.27 m; main shrine in middle of east row; no image platform or pradakshina.",
+  "review": {
+    "state": "draft"
+  }
+}

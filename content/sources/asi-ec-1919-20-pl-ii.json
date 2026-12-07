@@ -1,0 +1,23 @@
+{
+  "id": "source:asi-ec-1919-20-pl-ii",
+  "type": "map-or-plan",
+  "citation": {
+    "title": "Plate II: Nalanda Excavations — Plan of Main Stupa with Subsidiary Stupas (Temple 3)",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "year": "1919-20 report",
+    "url": "https://archive.org/details/india.history.resource.112364/page/n59"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "PD in India; US status unverified for post-1926 volumes. Local scan kept in library/private/plates (git-ignored)."
+  },
+  "access": {
+    "online": "https://archive.org/download/india.history.resource.112364/page/n59.jpg",
+    "status": "in-hand"
+  },
+  "notes": "Hirananda Sastri. Scale bar 0-100 ft. Nested square stages, NE/NW corner towers, north stair, votive stupas and shrines to west and south. Part of source:asi-ec-1919-20. Local file: library/private/plates/ec-1919-20_p60.jpg."
+}

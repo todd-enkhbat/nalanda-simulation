@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-12.circumambulation-width-levels.asi-ar-1936-37",
+  "subject": "place:temple-12",
+  "property": "circumambulationWidth",
+  "value": "Upper-level pradakshiṇāpatha at level of the four corner shrines, with original stone drain lips on all four sides; latest pradakshiṇāpatha on north front.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "source:kamini-etal-2007",
+  "type": "article",
+  "citation": {
+    "title": "CARTOSAT-1 views the Nalanda Buddhist ruins",
+    "authors": [
+      "Kamini, J.",
+      "Kulkarni, Malatesh",
+      "Raghavaswamy, V.",
+      "Roy, P. S.",
+      "Mishra, P. K."
+    ],
+    "year": "2007",
+    "container": "Current Science",
+    "volume": "93(2)",
+    "pages": "136-138"
+  },
+  "reliability": "secondary-scholarly",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "to-find"
+  },
+  "notes": "Satellite imagery of buried structures. Current Science is usually free online."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "claim:temple-12.phase-level-height-upper-pradakshina.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "phaseLevelHeight",
+  "value": {
+    "upperPradakshinaAboveLower": {
+      "ft": 15,
+      "in": 0
+    }
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.10"
+  ],
+  "alternatives": [],
+  "note": "≈ 4.57 m.",
+  "review": {
+    "state": "draft"
+  }
+}

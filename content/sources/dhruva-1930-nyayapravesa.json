@@ -1,0 +1,27 @@
+{
+  "id": "source:dhruva-1930-nyayapravesa",
+  "type": "book",
+  "citation": {
+    "title": "The Nyāyapraveśa, Part I. Sanskrit Text with Commentaries",
+    "editors": [
+      "Anandshankar B. Dhruva"
+    ],
+    "year": "1930 (1968 reprint consulted)",
+    "publisher": "Oriental Institute",
+    "place": "Baroda",
+    "container": "Gaekwad’s Oriental Series",
+    "volume": "38",
+    "url": "https://east.ikga.oeaw.ac.at/bib/5098/"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "unknown",
+    "allowed": "short-quotes",
+    "notes": "Only brief readings from the ancient Sanskrit text are transcribed here. Modern editorial apparatus and scan images are excluded."
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://jainqq.org/explore/008423/44"
+  },
+  "notes": "The reprint gives the date and series of the 1930 edition in its foreword. Attribution of the ancient work is debated. The passage was compared with the Digital Sanskrit Buddhist Canon transcription. English renderings are supplied by the project."
+}

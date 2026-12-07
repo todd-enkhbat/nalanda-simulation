@@ -1,0 +1,33 @@
+{
+  "id": "claim:daily-routine-c690.chanting-time.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "chantingTime",
+  "value": {
+    "time": "late afternoon until twilight",
+    "form": "a precentor goes hall to hall (8 halls) chanting 3-5 slokas in each, preceded by lay servants and children with incense and flowers",
+    "private": "individuals praise the Buddha facing the Gandhakuti; small groups do the threefold prostration in the temple"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.28",
+    "excerpt:takakusu-1896-yijing.29",
+    "excerpt:takakusu-1896-yijing.27"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Nalanda-specific: the usual Indian evening service (assembly, 3x stupa circumambulation, hymns) is replaced at Nalanda by the roving precentor because the community is too large.",
+  "review": {
+    "state": "draft"
+  }
+}

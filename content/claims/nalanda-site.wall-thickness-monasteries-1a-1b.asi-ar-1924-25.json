@@ -1,0 +1,20 @@
+{
+  "id": "claim:nalanda-site.wall-thickness-monasteries-1a-1b.asi-ar-1924-25",
+  "subject": "place:nalanda-site",
+  "property": "wallThickness",
+  "value": {
+    "min_ft": 7,
+    "qualifier": "and more"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.10"
+  ],
+  "alternatives": [],
+  "note": "'seven feet thick and more' (≈ 2.1 m+).",
+  "review": {
+    "state": "draft"
+  }
+}

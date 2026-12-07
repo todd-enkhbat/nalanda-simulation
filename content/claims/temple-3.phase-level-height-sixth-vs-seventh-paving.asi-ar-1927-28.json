@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-3.phase-level-height-sixth-vs-seventh-paving.asi-ar-1927-28",
+  "subject": "place:temple-3",
+  "property": "phaseLevelHeight",
+  "value": 6,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.25"
+  ],
+  "alternatives": [],
+  "note": "6th-stupa chabutra paving ~6 ft below the 7th-stupa paving (≈ 1.8 m).",
+  "review": {
+    "state": "draft"
+  }
+}

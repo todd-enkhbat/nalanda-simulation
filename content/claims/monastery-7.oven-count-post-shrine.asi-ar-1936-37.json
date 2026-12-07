@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-7.oven-count-post-shrine.asi-ar-1936-37",
+  "subject": "place:monastery-7",
+  "property": "ovenCount",
+  "value": {
+    "count": 2,
+    "context": "on debris over the ruined lowest-level courtyard shrine"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "claim:nalanda-site.passage-width.asi-ar-1930-34",
+  "subject": "place:nalanda-site",
+  "property": "passageWidth",
+  "value": {
+    "site1ToSite6": {
+      "ft": 22,
+      "in": 0
+    }
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.07"
+  ],
+  "alternatives": [],
+  "note": "≈ 6.71 m. Wide passage along west of monastery row; also passage Monasteries 7-8 with original brick pavement leading from central avenue to Site 2. New property passageWidth.",
+  "review": {
+    "state": "draft"
+  }
+}

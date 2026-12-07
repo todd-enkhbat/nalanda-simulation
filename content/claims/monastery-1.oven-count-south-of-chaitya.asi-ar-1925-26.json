@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1.oven-count-south-of-chaitya.asi-ar-1925-26",
+  "subject": "place:monastery-1",
+  "property": "ovenCount",
+  "value": {
+    "count": "a row",
+    "type": "long chulas (hearths)"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.03"
+  ],
+  "alternatives": [],
+  "note": "Contemporary with the second level of the courtyard.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "claim:monastery-1.construction-phases.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "constructionPhases",
+  "value": {
+    "labels": [
+      "A (oldest then known)",
+      "B",
+      "C",
+      "D",
+      "E (top)"
+    ],
+    "rule": "each later level built over the ruins of the previous",
+    "older": "at least three foundations below A outside the chapel; lowest on virgin soil"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.06",
+    "excerpt:asi-ec-1919-20.07",
+    "excerpt:asi-ec-1919-20.08",
+    "excerpt:asi-ec-1919-20.14"
+  ],
+  "alternatives": [],
+  "note": "Hirananda's letter scheme A-E (bottom to top) is the key to cross-reading 1916-1923 reports: Spooner's 1916-17 'oldest' = B; 1917-18 'fifth' = A; 'latest/topmost' = E.",
+  "review": {
+    "state": "draft"
+  }
+}

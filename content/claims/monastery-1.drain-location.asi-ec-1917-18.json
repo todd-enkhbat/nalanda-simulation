@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1.drain-location.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "drainLocation",
+  "value": {
+    "position": "north-east corner of verandah, above the lowest (B) verandah",
+    "description": "a later and very well-built drain"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.11"
+  ],
+  "alternatives": [],
+  "note": "Position only; dimensions not given.",
+  "review": {
+    "state": "draft"
+  }
+}

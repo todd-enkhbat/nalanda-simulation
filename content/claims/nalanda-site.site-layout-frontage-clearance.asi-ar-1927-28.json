@@ -1,0 +1,22 @@
+{
+  "id": "claim:nalanda-site.site-layout-frontage-clearance.asi-ar-1927-28",
+  "subject": "place:nalanda-site",
+  "property": "siteLayout",
+  "value": "West frontage (Monastery 1 to 6) cleared to Devapala level over ~30 ft width; east frontage over ~12 ft width.",
+  "valid": {
+    "start": {
+      "earliest": 800,
+      "latest": 900
+    },
+    "note": "Devapala stratum (3rd of 9 levels from the bottom in Monastery 1). Reports date Devapala to c. 844-92 (1924-25) / 'latter half of the 9th century' (1926-27); modern chronology differs, so the window is kept wide."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.22"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-5.function-interpretation.asi-ar-1924-25",
+  "subject": "place:monastery-5",
+  "property": "functionInterpretation",
+  "value": "Monastic annex or dharmsala round three sides of a court, the fourth side being Monastery 4.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.14"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "claim:xuanzang.daily-allowance.beal-1911-life",
+  "subject": "person:xuanzang",
+  "property": "dailyAllowance",
+  "value": {
+    "daily": {
+      "jambira": 120,
+      "arecaNuts": 20,
+      "nutmegs": 20,
+      "camphor": "1 tael (ounce)",
+      "mahasaliRice": "1 sheng (peck)",
+      "butter": "as needed"
+    },
+    "monthly": {
+      "oil": "3 measures"
+    },
+    "attendants": [
+      "a 'pure man' (upasaka)",
+      "a Brahman",
+      "freed from religious duties"
+    ],
+    "conveyance": "riding elephant"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.06",
+    "excerpt:beal-1911-life.07"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). A VIP allowance, not the ordinary monk's ration. 'The abbot entertains a myriad priests after this fashion' is hyperbole.",
+  "review": {
+    "state": "draft"
+  }
+}

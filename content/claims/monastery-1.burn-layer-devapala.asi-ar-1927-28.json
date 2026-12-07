@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-1.burn-layer-devapala.asi-ar-1927-28",
+  "subject": "place:monastery-1",
+  "property": "burnLayer",
+  "value": "Devapala-level monastery destroyed suddenly in a great conflagration: masses of vitrified concrete debris and fused brick wall surfaces; earlier ruins not catastrophic.",
+  "valid": {
+    "start": {
+      "earliest": 800,
+      "latest": 900
+    },
+    "note": "Devapala stratum (3rd of 9 levels from the bottom in Monastery 1). Reports date Devapala to c. 844-92 (1924-25) / 'latter half of the 9th century' (1926-27); modern chronology differs, so the window is kept wide."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

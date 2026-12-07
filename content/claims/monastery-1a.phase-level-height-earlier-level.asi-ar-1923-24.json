@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1a.phase-level-height-earlier-level.asi-ar-1923-24",
+  "subject": "place:monastery-1a",
+  "property": "phaseLevelHeight",
+  "value": 3,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.10"
+  ],
+  "alternatives": [],
+  "note": "Earlier occupation level ~3 ft below the later brick-paved courtyard (≈ 0.9 m); brick court paving, concrete verandah paving.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1.finds-inscription-devapala-plate.asi-ar-1924-25",
+  "subject": "place:monastery-1",
+  "property": "findsInscription",
+  "value": "Copper-plate of Devapaladeva granting five villages, at the request of Balaputradeva of Suvarnadvipa, for a monastery at Nalanda.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.25"
+  ],
+  "alternatives": [],
+  "note": "Find-spot (Monastery 1) is given in 1925-26 and 1927-28; find year given as 1921 (1925-26), 'last year' relative to 1921-22, and 1919-20 (1927-28 footnote).",
+  "review": {
+    "state": "draft"
+  }
+}

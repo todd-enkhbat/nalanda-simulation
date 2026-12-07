@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.finds-coin.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "findsCoin",
+  "value": {
+    "type": "gold coin of Govindachandra (Gahadavala), c. 1112-1160",
+    "context": "just above the floor of the middle of the three upper levels"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.05"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

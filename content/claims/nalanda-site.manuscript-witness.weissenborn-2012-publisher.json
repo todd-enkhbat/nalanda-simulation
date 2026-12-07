@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.manuscript-witness.weissenborn-2012-publisher",
+  "subject": "place:nalanda-site",
+  "property": "manuscriptWitness",
+  "value": "MS Hodgson 1, Aṣṭasāhasrikā Prajñāpāramitā. The publisher attributes this copy to Nālandā and reports Govindapāla’s fourth regnal year. The Royal Asiatic Society in London preserves the manuscript.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:weissenborn-2012-publisher.01"
+  ],
+  "alternatives": [],
+  "note": "This identifies the surviving witness and its reported place of production. The work’s composition date and the room in which this copy was kept require separate evidence. This late Pāla witness is not placed in the 680 CE reading scene.",
+  "review": {
+    "state": "draft"
+  }
+}

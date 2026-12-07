@@ -1,0 +1,22 @@
+{
+  "id": "claim:temple-12.phase-level-height-earlier-level.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "phaseLevelHeight",
+  "value": {
+    "earlierWallFoundBelowShrineFloor": {
+      "ft": 20,
+      "in": 0
+    }
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.08"
+  ],
+  "alternatives": [],
+  "note": "≈ 6.1 m. Pit in shrine centre; earlier-level wall reached at ~20 ft depth.",
+  "review": {
+    "state": "draft"
+  }
+}

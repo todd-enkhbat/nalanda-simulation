@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1.verandah-colonnade.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "verandahColonnade",
+  "value": {
+    "level": "oldest (then lowest known) monastery",
+    "form": "low parapet studded with large flat stones (pillar bases) - open colonnade; columns not preserved"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.11"
+  ],
+  "alternatives": [],
+  "note": "Statues stood in the colonnade, lit from the court.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "schedule:daily-routine-c690",
+  "role": "role:bhiksu",
+  "valid": {
+    "start": {
+      "earliest": 671,
+      "latest": 680
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 695
+    },
+    "note": "Yijing's residence at Nālandā"
+  },
+  "entries": [
+    {
+      "startMin": -90,
+      "endMin": -35,
+      "activity": "Last watch · meditation and religious services",
+      "claims": [
+        "claim:daily-routine-c690.night-watches.takakusu-1896-yijing",
+        "claim:daily-routine-c690.night-watches.beal-1911-life"
+      ]
+    },
+    {
+      "startMin": -25,
+      "endMin": 0,
+      "activity": "Morning · cleaning the teeth",
+      "claims": [
+        "claim:daily-routine-c690.tooth-cleaning.takakusu-1896-yijing"
+      ]
+    },
+    {
+      "startMin": 0,
+      "endMin": 75,
+      "activity": "Morning · bathing in the pools",
+      "signal": "Ghaṇṭī for the bathing hour",
+      "claims": [
+        "claim:daily-routine-c690.bathing-time.takakusu-1896-yijing",
+        "claim:daily-routine-c690.bell-signal.takakusu-1896-yijing"
+      ]
+    },
+    {
+      "startMin": 90,
+      "endMin": 160,
+      "activity": "Forenoon · examination of a newly ordained pupil",
+      "claims": [
+        "claim:daily-routine-c690.lecture-time.takakusu-1896-yijing"
+      ]
+    },
+    {
+      "startMin": 180,
+      "endMin": 205,
+      "activity": "Forenoon · bathing an image",
+      "signal": "Ghaṇṭā in the account of Indian monasteries",
+      "claims": [
+        "claim:daily-routine-c690.image-bathing.takakusu-1896-yijing"
+      ]
+    },
+    {
+      "startMin": 265,
+      "endMin": 315,
+      "activity": "Before noon · taking the meal",
+      "signal": "Drum and conch mark the noon cutoff",
+      "claims": [
+        "claim:daily-routine-c690.meal-time.takakusu-1896-yijing",
+        "claim:daily-routine-c690.hour-signal.takakusu-1896-yijing"
+      ]
+    },
+    {
+      "startMin": 485,
+      "endMin": 545,
+      "activity": "Late afternoon · walking for exercise",
+      "claims": [
+        "claim:daily-routine-c690.walking-time.takakusu-1896-yijing"
+      ]
+    },
+    {
+      "startMin": 615,
+      "endMin": 680,
+      "activity": "Toward twilight · hearing the precentor’s round",
+      "claims": [
+        "claim:daily-routine-c690.chanting-time.takakusu-1896-yijing"
+      ]
+    },
+    {
+      "startMin": 755,
+      "endMin": 850,
+      "activity": "First watch · attending the teacher",
+      "claims": [
+        "claim:daily-routine-c690.lecture-time.takakusu-1896-yijing",
+        "claim:daily-routine-c690.night-watches.takakusu-1896-yijing"
+      ]
+    },
+    {
+      "startMin": 910,
+      "endMin": 1140,
+      "activity": "Middle watch · rest or vigil",
+      "claims": [
+        "claim:daily-routine-c690.night-watches.beal-1911-life",
+        "claim:daily-routine-c690.night-watches.takakusu-1896-yijing"
+      ]
+    }
+  ]
+}

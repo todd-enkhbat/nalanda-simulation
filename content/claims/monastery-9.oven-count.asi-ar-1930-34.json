@@ -1,0 +1,25 @@
+{
+  "id": "claim:monastery-9.oven-count.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "ovenCount",
+  "value": {
+    "sets": 3,
+    "type": "double chūlhās",
+    "spacing": {
+      "ft": 45,
+      "in": 0
+    },
+    "plus": "one small chūlhā 2 ft 6 in x 1 ft 5 in x 9 in in north verandah"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.14",
+    "excerpt:asi-ar-1930-34.19"
+  ],
+  "alternatives": [],
+  "note": "45 ft ≈ 13.72 m spacing.",
+  "review": {
+    "state": "draft"
+  }
+}

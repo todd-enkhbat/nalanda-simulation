@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-12.drain-location.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "drainLocation",
+  "value": "Corbelled channels through solid shrine walls, 8-12 in wide and high, at 2 ft 9 in and ~17 ft above shrine floor; pradakshina floors drain via stone lips at intervals.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.09",
+    "excerpt:asi-ar-1930-34.03"
+  ],
+  "alternatives": [],
+  "note": "Excavator suggests ventilation.",
+  "review": {
+    "state": "draft"
+  }
+}

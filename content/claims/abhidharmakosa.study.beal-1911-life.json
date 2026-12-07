@@ -1,0 +1,15 @@
+{
+  "id": "claim:abhidharmakosa.study.beal-1911-life",
+  "subject": "text:abhidharmakosa",
+  "property": "studyAtNalanda",
+  "value": "Xuanzang sought further study of the Kośa at the monastery after earlier instruction in Kashmir.",
+  "evidence": [
+    "excerpt:beal-1911-life.19"
+  ],
+  "certainty": "attested",
+  "status": "accepted",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

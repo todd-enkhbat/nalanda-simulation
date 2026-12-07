@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-12.construction-phases.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "constructionPhases",
+  "value": {
+    "main": 2,
+    "detail": "Earlier shrine and later shrine built directly on its ruins; the later shrine was itself thickened with a niched outer skin and then encased again (envelope), plus a final ramp."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.02",
+    "excerpt:asi-ar-1930-34.03",
+    "excerpt:asi-ar-1930-34.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

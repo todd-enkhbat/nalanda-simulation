@@ -1,0 +1,24 @@
+{
+  "id": "source:asi-ar-1936-37",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, 1936-37",
+    "authors": [
+      "Nazim, M."
+    ],
+    "year": "1936-37",
+    "container": "Annual Report of the Archaeological Survey of India",
+    "url": "https://archive.org/details/dli.ministry.09388"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "short-quotes",
+    "notes": "PD in India; US status unverified"
+  },
+  "access": {
+    "online": "https://archive.org/details/dli.ministry.09388",
+    "status": "extracted"
+  },
+  "notes": "Authors listed = authors of the Nālandā sections only (volume Director-General/editor not recorded). Year = report year, not publication year. Nālandā: Conservation (M. Nazim) pp. 22-25; 'Excavations at Nalanda' by M. Nazim pp. 42-45; Epigraphy p. 113 (dated brick from Stupa Site 3). Pl. VIII d (Chaitya Site XII conservation; and smelting furnaces N of Chaitya Site XIII), Pl. XII a (Chaitya Site XIII from NW), Pl. XII d (inscribed Gupta brick, Stupa Site 3). p. 43 checked against page image."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "claim:temple-3.base-dimensions.asi-ec-1919-20",
+  "subject": "place:temple-3",
+  "property": "baseDimensions",
+  "value": {
+    "terraceApproxEW": 128,
+    "terraceApproxNS": 141,
+    "method": "scaled from Plate II"
+  },
+  "unit": "ft",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.24"
+  ],
+  "alternatives": [],
+  "note": "Our rough scaling of Plate II (scale bar 0-100 ft): outer terrace c. 128 ft E-W x 141 ft N-S (c. 39 x 43 m) excluding the northern projection; four corner towers. Verify on full-resolution scan; do not use as primary dimension.",
+  "review": {
+    "state": "draft"
+  }
+}

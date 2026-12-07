@@ -1,0 +1,23 @@
+{
+  "id": "source:asi-ar-1925-26-pl-xlii",
+  "type": "image",
+  "citation": {
+    "title": "Plate XLII: Nalanda Excavations, Stupa Site No. 3, East Elevation (corner towers and ruined facade of the 5th stupa, facade of the 4th, cut cores and stairs of the 6th and 7th)",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "year": "1925-26 report",
+    "url": "https://archive.org/details/dli.ministry.09386/page/n309"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "PD in India; US status unverified for post-1926 volumes. Local scan kept in library/private/plates (git-ignored)."
+  },
+  "access": {
+    "online": "https://archive.org/download/dli.ministry.09386/page/n309.jpg",
+    "status": "in-hand"
+  },
+  "notes": "Measured drawing (A.R.I.B.A., Superintendent, Central Circle). Basis for the alternation of image niches and standing-figure panels and the stacked base mouldings on the 5th stupa facade. Part of source:asi-ar-1925-26. Local file: library/private/plates/ar-1925-26_n309.jpg."
+}

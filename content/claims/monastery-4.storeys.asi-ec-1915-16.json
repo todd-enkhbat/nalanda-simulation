@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-4.storeys.asi-ec-1915-16",
+  "subject": "place:monastery-4",
+  "property": "storeys",
+  "value": {
+    "min": 2,
+    "qualifier": "at least two-storeyed, unless the upper storey is a later structure over an older one"
+  },
+  "unit": "storeys",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.07"
+  ],
+  "alternatives": [],
+  "note": "Spooner's own hedge; the 1916-17 work at the southern monastery showed apparent storeys were superimposed rebuilds, so treat with caution.",
+  "review": {
+    "state": "draft"
+  }
+}

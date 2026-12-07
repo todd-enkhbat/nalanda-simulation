@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-12.excavation-status.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "excavationStatus",
+  "value": "Not complete as of 1933-34; plinth exposed by trench widened to ~30 ft and ~15 ft deep on N, W, S.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.28"
+  ],
+  "alternatives": [],
+  "note": "New property excavationStatus.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "claim:siladitya-brass-vihara.construction-status.beal-1911-life",
+  "subject": "place:siladitya-brass-vihara",
+  "property": "constructionStatus",
+  "value": {
+    "c640": "under construction (Si-yu-ki; Life p. 118)",
+    "c643": "constructed and 'renowned through all countries' (Life p. 159)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 637,
+      "latest": 643
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.21",
+    "excerpt:beal-1911-life.17",
+    "excerpt:beal-1884-siyuki-vol2.14"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). For a 650 CE reconstruction this vihara should probably be shown complete.",
+  "review": {
+    "state": "draft"
+  }
+}

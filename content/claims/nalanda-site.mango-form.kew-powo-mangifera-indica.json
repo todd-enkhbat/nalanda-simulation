@@ -1,0 +1,12 @@
+{
+  "id": "claim:nalanda-site.mango-form.kew-powo-mangifera-indica",
+  "subject": "place:nalanda-site",
+  "property": "mangoMorphologyComparison",
+  "value": "A broad crown and tapered leaves guide the appearance of the reconstructed mango.",
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": ["excerpt:kew-powo-mangifera-indica.01"],
+  "alternatives": [],
+  "note": "A modern taxonomic and morphological comparison. The particular tree, planting pattern, age, cultivar and exact position at ancient Nālandā are interpretive.",
+  "review": { "state": "draft" }
+}

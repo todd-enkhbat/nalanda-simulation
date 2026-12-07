@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-5.cell-fittings.asi-ar-1925-26",
+  "subject": "place:monastery-5",
+  "property": "cellFittings",
+  "value": "Brick cornice over the cell doorways (found nowhere else on the site); rough stone column bases from the earliest verandah parapet.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.20"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "claim:monastery-1.courtyard-structure.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "courtyardStructure",
+  "value": {
+    "name": "central chaitya",
+    "integuments": 3,
+    "latestIntegument": "contemporaneous with 3rd stratum from top; projects c. 12 in beyond earlier structure",
+    "courtExcavatedDepth": 18,
+    "other": "projecting chabutra on east side of court; structural 'caves' against north wall of court (4th stratum)"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.04",
+    "excerpt:asi-ar-1922-23.06"
+  ],
+  "alternatives": [],
+  "note": "12 in = 0.30 m; 18 ft = 5.49 m.",
+  "review": {
+    "state": "draft"
+  }
+}

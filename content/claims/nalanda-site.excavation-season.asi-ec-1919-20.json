@@ -1,0 +1,26 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ec-1919-20",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1919-20",
+    "start": "late Feb / early Mar 1920",
+    "end": "end of June 1920"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1920,
+      "latest": 1920
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.01",
+    "excerpt:asi-ec-1919-20.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

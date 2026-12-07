@@ -1,0 +1,31 @@
+{
+  "id": "claim:sthavira.function.beal-1911-life",
+  "subject": "role:sthavira",
+  "property": "function",
+  "value": {
+    "atNalanda": "presiding priest; honoured guest seated beside him",
+    "rule": "Sthavira = monk of 10+ rains; given better rooms in the annual allocation"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.02",
+    "excerpt:takakusu-1896-yijing.12"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Yijing (p. 86) for room allocation.",
+  "review": {
+    "state": "draft"
+  }
+}

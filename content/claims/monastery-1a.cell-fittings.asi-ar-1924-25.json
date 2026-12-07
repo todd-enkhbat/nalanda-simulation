@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1a.cell-fittings.asi-ar-1924-25",
+  "subject": "place:monastery-1a",
+  "property": "cellFittings",
+  "value": "Cell doors: double sill; single-leaf door opening inwards, fastened by a sliding wooden bar in an ~8 in square, 20 in deep slot in one jamb; L-shaped corbelled niche in the opposite jamb; square niche in the side wall.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.04",
+    "excerpt:asi-ar-1924-25.05"
+  ],
+  "alternatives": [],
+  "note": "8 in ≈ 20 cm; 20 in ≈ 51 cm.",
+  "review": {
+    "state": "draft"
+  }
+}

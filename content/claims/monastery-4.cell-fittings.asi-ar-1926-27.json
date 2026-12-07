@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.cell-fittings.asi-ar-1926-27",
+  "subject": "place:monastery-4",
+  "property": "cellFittings",
+  "value": "Bed recesses in the thickness of the cell back walls (uppermost level, south side).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

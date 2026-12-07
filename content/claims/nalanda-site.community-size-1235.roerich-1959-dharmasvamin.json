@@ -1,0 +1,27 @@
+{
+  "id": "claim:nalanda-site.community-size-1235.roerich-1959-dharmasvamin",
+  "subject": "place:nalanda-site",
+  "property": "communitySize",
+  "value": 75,
+  "unit": "people",
+  "valid": {
+    "start": {
+      "earliest": 1235,
+      "latest": 1235
+    },
+    "end": {
+      "earliest": 1236,
+      "latest": 1236
+    }
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:roerich-1959-dharmasvamin.01"
+  ],
+  "note": "The abbot, four other paṇḍitas and 'about seventy' monks; the total is approximate.",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

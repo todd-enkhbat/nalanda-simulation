@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-3.construction-phases-corner-towers.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "constructionPhases",
+  "value": "Earliest large stupa known in 1925-26 had stucco-covered corner towers at NE, NW and SE: square shafts topped by a circular drum, dome lost, joined to the core by a high stucco terrace.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.08",
+    "excerpt:asi-ar-1925-26.15",
+    "excerpt:asi-ar-1925-26.16"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

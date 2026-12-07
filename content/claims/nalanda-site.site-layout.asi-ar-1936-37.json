@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.site-layout.asi-ar-1936-37",
+  "subject": "place:nalanda-site",
+  "property": "siteLayout",
+  "value": "Open space between the monastery range (east) and stupa/temple range (west) was filled with shrines and votive stupas of different periods.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

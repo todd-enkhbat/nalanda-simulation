@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-5.phase-level-height-second-stratum.asi-ar-1925-26",
+  "subject": "place:monastery-5",
+  "property": "phaseLevelHeight",
+  "value": 4,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.21"
+  ],
+  "alternatives": [],
+  "note": "Next stratum ~4 ft higher (≈ 1.2 m).",
+  "review": {
+    "state": "draft"
+  }
+}

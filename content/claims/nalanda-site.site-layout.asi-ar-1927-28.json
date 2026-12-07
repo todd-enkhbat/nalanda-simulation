@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.site-layout.asi-ar-1927-28",
+  "subject": "place:nalanda-site",
+  "property": "siteLayout",
+  "value": "Continuous range of monasteries on the east, range of detached stupas on the west, two connecting monasteries (1A, 1B) on the south, central approach avenue.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

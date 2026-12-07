@@ -1,0 +1,23 @@
+{
+  "id": "source:franz-1961",
+  "type": "article",
+  "citation": {
+    "title": "Die Ausgrabungen in Nālandā und die Baukunst des späten Buddhismus in Indien",
+    "authors": [
+      "Franz, Heinrich Gerhard"
+    ],
+    "year": "1961",
+    "container": "Ars Orientalis",
+    "volume": "4",
+    "pages": "187-205"
+  },
+  "reliability": "secondary-scholarly",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "to-find"
+  },
+  "notes": "German. Architecture of the excavated structures."
+}

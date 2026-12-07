@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-13.stair-location.asi-ar-1937-38",
+  "subject": "place:temple-13",
+  "property": "stairLocation",
+  "value": "Grand staircase east of the main structure, almost entirely lost (a few steps rebuilt 1937-38); portico with original drains either side of entrance.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1937-38.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

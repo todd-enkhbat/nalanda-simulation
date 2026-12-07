@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-9.well-count.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "wellCount",
+  "value": 1,
+  "unit": "wells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.14",
+    "excerpt:asi-ar-1930-34.18"
+  ],
+  "alternatives": [],
+  "note": "Octagonal, 7 ft wide inside (≈ 2.13 m), brick in horizontal and vertical courses; nearer east than usual.",
+  "review": {
+    "state": "draft"
+  }
+}

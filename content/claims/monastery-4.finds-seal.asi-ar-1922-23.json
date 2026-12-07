@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-4.finds-seal.asi-ar-1922-23",
+  "subject": "place:monastery-4",
+  "property": "findsSeal",
+  "value": "Several 'Nalanda seals with Dharmachakra' (the monastery's own seal type) and other round, oval and personal seals among the Site 4 finds.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.21"
+  ],
+  "alternatives": [],
+  "note": "Find depths in Appendix C are illegible in the OCR; check page images.",
+  "review": {
+    "state": "draft"
+  }
+}

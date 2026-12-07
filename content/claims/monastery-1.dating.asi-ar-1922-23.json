@@ -1,0 +1,27 @@
+{
+  "id": "claim:monastery-1.dating.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "dating",
+  "value": {
+    "range": "c. 6th to 12th century CE across 9 levels"
+  },
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 600
+    },
+    "end": {
+      "earliest": 1100,
+      "latest": 1200
+    }
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.05"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

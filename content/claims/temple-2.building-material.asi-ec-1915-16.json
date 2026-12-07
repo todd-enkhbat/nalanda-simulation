@@ -1,0 +1,17 @@
+{
+  "id": "claim:temple-2.building-material.asi-ec-1915-16",
+  "subject": "place:temple-2",
+  "property": "buildingMaterial",
+  "value": "stone plinth with sculptured stone frieze over a solid brick core",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.14",
+    "excerpt:asi-ec-1915-16.15"
+  ],
+  "alternatives": [],
+  "note": "Interior 'a solid mass or core of brick'; 1916-17 found a solid stone basement and fallen stones inside.",
+  "review": {
+    "state": "draft"
+  }
+}

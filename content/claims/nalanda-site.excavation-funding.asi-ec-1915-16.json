@@ -1,0 +1,28 @@
+{
+  "id": "claim:nalanda-site.excavation-funding.asi-ec-1915-16",
+  "subject": "place:nalanda-site",
+  "property": "excavationFunding",
+  "value": {
+    "rasFundGBP": "218-10-0",
+    "spent1915_16": "Rs. 2,591-2-8",
+    "balance": "Rs. 1,049-14-9",
+    "landAcquisition": "Rs. 1,762-6-0",
+    "acquiredAcres": 41.48
+  },
+  "valid": {
+    "start": {
+      "earliest": 1916,
+      "latest": 1916
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.03",
+    "excerpt:asi-ec-1915-16.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

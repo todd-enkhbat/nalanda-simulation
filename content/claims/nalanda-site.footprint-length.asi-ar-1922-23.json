@@ -1,0 +1,17 @@
+{
+  "id": "claim:nalanda-site.footprint-length.asi-ar-1922-23",
+  "subject": "place:nalanda-site",
+  "property": "footprintLength",
+  "value": 1600,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.10"
+  ],
+  "alternatives": [],
+  "note": "Extent of acquired/excavation area N-S: 1,600 ft = 488 m.",
+  "review": {
+    "state": "draft"
+  }
+}

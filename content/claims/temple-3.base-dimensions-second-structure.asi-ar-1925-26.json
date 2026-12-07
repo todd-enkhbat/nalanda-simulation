@@ -1,0 +1,33 @@
+{
+  "id": "claim:temple-3.base-dimensions-second-structure.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "baseDimensions",
+  "value": {
+    "cornerToCorner_ft": 9
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.10"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "side": {
+          "ft": 9,
+          "in": 8
+        }
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:asi-ar-1926-27.20"
+      ],
+      "note": "1926-27: 'some 9'-8\" a side'."
+    }
+  ],
+  "note": "Plastered outer wall round the nucleus, ~2 ft high (≈ 2.7 m).",
+  "review": {
+    "state": "draft"
+  }
+}

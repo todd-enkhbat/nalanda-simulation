@@ -1,0 +1,23 @@
+{
+  "id": "source:asi-ar-1926-27-pl-vii",
+  "type": "image",
+  "citation": {
+    "title": "Plate VII: Nalanda, Stupa Site 3 S.-E. corner tower and stair of the 5th stupa with empanelled Buddhas and Bodhisattvas (a, b); Monastery Site 1 main entrance stair (c-e)",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "year": "1926-27 report",
+    "url": "https://archive.org/details/dli.ministry.09385/page/n293"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "PD in India; US status unverified for post-1926 volumes. Local scan kept in library/private/plates (git-ignored)."
+  },
+  "access": {
+    "online": "https://archive.org/download/dli.ministry.09385/page/n293.jpg",
+    "status": "in-hand"
+  },
+  "notes": "Photographs. Basis for the standing-figure niches (pilasters, trefoil heads, dentilled cornice, seated figures above) and the flat-topped side walls of the monastery entrance stair. Panel (c) notes the stepped side-wall of the stair was an incorrect PWD repair; (d) shows the reconstruction of the original treads and side-walls. Local file: library/private/plates/ar-1926-27_n293.jpg. Part of source:asi-ar-1926-27."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "source:asi-ar-1927-28-pl-vii",
+  "type": "image",
+  "citation": {
+    "title": "Plate VII: Nalanda, Monastery 4: corbel-headed passage around east sanctum as excavated and after repair (a, b); west front and entrance gateway as excavated and after repair (c, d)",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "year": "1927-28 report",
+    "url": "https://archive.org/details/dli.ministry.09389/page/n323"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "PD in India; US status unverified for post-1926 volumes. Local scan kept in library/private/plates (git-ignored)."
+  },
+  "access": {
+    "online": "https://archive.org/download/dli.ministry.09389/page/n323.jpg",
+    "status": "in-hand"
+  },
+  "notes": "Photographs (page scanned rotated). Basis for the corbel-headed passage round the east sanctum: brick courses stepping inward until they meet. Part of source:asi-ar-1927-28. Local file: library/private/plates/ar-1927-28_n323.jpg."
+}

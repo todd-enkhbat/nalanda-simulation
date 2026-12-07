@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-13.finds-sculpture-colossal-buddha.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "findsSculpture",
+  "value": "Colossal seated Buddha nearly 14 ft from knee to knee.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.11"
+  ],
+  "alternatives": [],
+  "note": "≈ 4.27 m knee-to-knee.",
+  "review": {
+    "state": "draft"
+  }
+}

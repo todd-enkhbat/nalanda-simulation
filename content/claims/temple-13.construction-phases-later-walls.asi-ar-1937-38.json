@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-13.construction-phases-later-walls.asi-ar-1937-38",
+  "subject": "place:temple-13",
+  "property": "constructionPhases",
+  "value": "Later plain brick walls built directly on ruins of earlier moulded walls.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1937-38.03"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

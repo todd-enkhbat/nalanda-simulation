@@ -1,0 +1,27 @@
+{
+  "id": "claim:daoxi.presence.beal-1911-life",
+  "subject": "person:daoxi",
+  "property": "presence",
+  "value": {
+    "place": "place:nalanda-site",
+    "duration": "some years",
+    "activity": "studied Mahayana; copied c. 400 chapters (juan) of sutras and sastras"
+  },
+  "valid": {
+    "start": {
+      "earliest": 640,
+      "latest": 680
+    },
+    "note": "Before Yijing's arrival; exact dates unknown."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.28"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing (eyewitness), but known here only through Beal's 1888 English abstract of Yijing's Memoirs (Datang Xiyu qiufa gaoseng zhuan); check Chavannes 1894 / Lahiri 1986. Evidence for copying/scriptorium activity by foreign monks.",
+  "review": {
+    "state": "draft"
+  }
+}

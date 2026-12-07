@@ -1,0 +1,26 @@
+{
+  "id": "source:asi-ar-1916-17",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, 1916-17",
+    "authors": [
+      "Marshall, John"
+    ],
+    "year": "1918",
+    "publisher": "Superintendent Government Printing, India",
+    "place": "Calcutta",
+    "url": "https://archive.org/details/dli.ministry.09380",
+    "container": "Archaeological Survey of India, Annual Reports"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Government of India publication, pre-1927; public domain in the US. OCR from archive.org."
+  },
+  "access": {
+    "online": "https://archive.org/details/dli.ministry.09380",
+    "status": "extracted"
+  },
+  "notes": "archive.org id dli.ministry.09380. Nalanda: Part I pp. 16-17 (summary quoting Spooner) and p. 21 (seals). No Nalanda plates found in OCR."
+}

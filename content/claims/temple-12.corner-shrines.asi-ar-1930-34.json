@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-12.corner-shrines.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "cornerShrines",
+  "value": 4,
+  "unit": "shrines",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.04",
+    "excerpt:asi-ar-1930-34.35"
+  ],
+  "alternatives": [],
+  "note": "Each with a stucco cult image. New property cornerShrines.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.well-count.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "wellCount",
+  "value": {
+    "count": 1,
+    "position": "NW quadrant of court (plan)"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.23"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

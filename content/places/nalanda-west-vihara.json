@@ -1,0 +1,9 @@
+{
+  "id": "place:nalanda-west-vihara",
+  "type": "temple",
+  "names": {
+    "en": "Vihāra west of the monastery (textual)"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

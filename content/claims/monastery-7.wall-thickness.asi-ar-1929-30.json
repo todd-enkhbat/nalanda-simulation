@@ -1,0 +1,26 @@
+{
+  "id": "claim:monastery-7.wall-thickness.asi-ar-1929-30",
+  "subject": "place:monastery-7",
+  "property": "wallThickness",
+  "value": {
+    "min": {
+      "ft": 8,
+      "in": 0
+    },
+    "max": {
+      "ft": 10,
+      "in": 0
+    }
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.13"
+  ],
+  "alternatives": [],
+  "note": "Enclosing walls ≈ 2.44-3.05 m. 1928-29 report gives 8 ft.",
+  "review": {
+    "state": "draft"
+  }
+}

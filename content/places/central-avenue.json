@@ -1,0 +1,9 @@
+{
+  "id": "place:central-avenue",
+  "type": "passage",
+  "names": {
+    "en": "Central avenue"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

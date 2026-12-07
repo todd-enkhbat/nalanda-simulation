@@ -1,0 +1,23 @@
+{
+  "id": "claim:monastery-1.dating-early-paving.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "dating",
+  "value": "Early brick paving c. 6th-7th century, from 200-300 years of accumulation below the early-9th-century court; possibly linked to Baladitya / Buddhagupta (late 5th c.).",
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "note": "earliest level; reports assign it to the 6th-7th century"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.02",
+    "excerpt:asi-ar-1921-22.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

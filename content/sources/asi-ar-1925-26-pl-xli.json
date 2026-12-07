@@ -1,0 +1,23 @@
+{
+  "id": "source:asi-ar-1925-26-pl-xli",
+  "type": "image",
+  "citation": {
+    "title": "Nālandā excavations, Stūpa Site No. 3: plan showing position of earliest stūpas inside mound",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "year": "1925-26 report",
+    "url": "https://archive.org/download/dli.ministry.09386/page/n307.jpg"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "PD in India; US status unverified for post-1926 volumes. Local scan kept in library/private/plates (git-ignored)."
+  },
+  "access": {
+    "online": "https://archive.org/download/dli.ministry.09386/page/n307.jpg",
+    "status": "in-hand"
+  },
+  "notes": "Plate XLI. Distinguishes the stair flights of successive structures and shows the outlines of the towers. Scale bar in feet."
+}

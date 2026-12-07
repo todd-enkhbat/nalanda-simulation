@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-7.construction-phases.asi-ar-1929-30",
+  "subject": "place:monastery-7",
+  "property": "constructionPhases",
+  "value": 3,
+  "unit": "monasteries",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.01",
+    "excerpt:asi-ar-1929-30.02"
+  ],
+  "alternatives": [],
+  "note": "Plus an intermediate level between 1st (topmost) and 2nd (Devapāla) with chulhas and a portico base.",
+  "review": {
+    "state": "draft"
+  }
+}

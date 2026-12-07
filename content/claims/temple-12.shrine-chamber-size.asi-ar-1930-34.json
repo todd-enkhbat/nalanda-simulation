@@ -1,0 +1,24 @@
+{
+  "id": "claim:temple-12.shrine-chamber-size.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "shrineChamberSize",
+  "value": {
+    "interior": {
+      "ft": 21,
+      "in": 0
+    },
+    "shape": "square",
+    "state": "as found, before later N/S lining walls"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.03"
+  ],
+  "alternatives": [],
+  "note": "≈ 6.4 m. 21 ft square internally (upper-level shrine). New property shrineChamberSize.",
+  "review": {
+    "state": "draft"
+  }
+}

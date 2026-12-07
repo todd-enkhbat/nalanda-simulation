@@ -1,0 +1,9 @@
+{
+  "id": "place:nalanda-south-gate-well",
+  "type": "well",
+  "names": {
+    "en": "Well inside the south gate (textual)"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

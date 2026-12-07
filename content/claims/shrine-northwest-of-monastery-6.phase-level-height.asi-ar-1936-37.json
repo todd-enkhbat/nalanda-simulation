@@ -1,0 +1,22 @@
+{
+  "id": "claim:shrine-northwest-of-monastery-6.phase-level-height.asi-ar-1936-37",
+  "subject": "place:shrine-northwest-of-monastery-6",
+  "property": "phaseLevelHeight",
+  "value": {
+    "laterEntranceAboveLowestFloor": {
+      "ft": 9,
+      "in": 9
+    }
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.02"
+  ],
+  "alternatives": [],
+  "note": "≈ 2.97 m.",
+  "review": {
+    "state": "draft"
+  }
+}

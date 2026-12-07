@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-7.phase-level-height.asi-ar-1928-29",
+  "subject": "place:monastery-7",
+  "property": "phaseLevelHeight",
+  "value": {
+    "level": "topmost courtyard",
+    "depthBelowModernSurface": "not much more than 1 ft"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.16"
+  ],
+  "alternatives": [],
+  "note": "≈ 0.3 m below 1920s ground surface.",
+  "review": {
+    "state": "draft"
+  }
+}

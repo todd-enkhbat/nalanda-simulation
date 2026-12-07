@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1a.foundation-depth.asi-ec-1919-20",
+  "subject": "place:monastery-1a",
+  "property": "foundationDepth",
+  "value": {
+    "outhouseFoundations": 19
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.16"
+  ],
+  "alternatives": [],
+  "note": "19 ft = 5.79 m.",
+  "review": {
+    "state": "draft"
+  }
+}

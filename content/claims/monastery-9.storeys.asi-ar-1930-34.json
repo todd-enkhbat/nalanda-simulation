@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-9.storeys.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "storeys",
+  "value": {
+    "min": 2
+  },
+  "unit": "storeys",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.17"
+  ],
+  "alternatives": [],
+  "note": "Roof over cells/verandah 'very likely served as a floor' for a first floor reached by the stair.",
+  "review": {
+    "state": "draft"
+  }
+}

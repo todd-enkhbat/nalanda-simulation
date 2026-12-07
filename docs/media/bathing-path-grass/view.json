@@ -1,0 +1,14 @@
+{
+  "viewport": [1440, 900],
+  "terrainY": 1.595493401288986,
+  "eyeHeight": 1.6,
+  "view": {
+    "eye": [-112, 3.195493401288986, -45.37],
+    "angles": [-0.32, 1.65],
+    "year": 680,
+    "hour": 9,
+    "day": 46,
+    "place": null,
+    "dating": "earliest"
+  }
+}

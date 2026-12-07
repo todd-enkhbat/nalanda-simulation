@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-11.stair-location.asi-ar-1930-34",
+  "subject": "place:monastery-11",
+  "property": "stairLocation",
+  "value": "SW corner of verandah, with window in west wall; wooden plank treads.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.27"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

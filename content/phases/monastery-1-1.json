@@ -1,0 +1,20 @@
+{
+  "id": "phase:monastery-1-1",
+  "place": "place:monastery-1",
+  "ordinal": 1,
+  "label": "Earliest brick courtyard paving",
+  "span": {
+    "start": {
+      "earliest": 500,
+      "latest": 600
+    },
+    "end": {
+      "earliest": 1100,
+      "latest": 1200
+    }
+  },
+  "claims": [
+    "claim:monastery-1.occupation-1.asi-ar-1926-27",
+    "claim:monastery-1.phase-level-height-paving-below-devapala-court.asi-ar-1921-22"
+  ]
+}

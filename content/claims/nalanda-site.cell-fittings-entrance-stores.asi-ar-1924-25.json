@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.cell-fittings-entrance-stores.asi-ar-1924-25",
+  "subject": "place:nalanda-site",
+  "property": "cellFittings",
+  "value": "Two deep doorless cells flank every typical monastery entrance; probably stores (grain).",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

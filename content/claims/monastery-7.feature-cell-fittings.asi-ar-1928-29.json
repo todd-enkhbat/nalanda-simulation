@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-7.feature-cell-fittings.asi-ar-1928-29",
+  "subject": "place:monastery-7",
+  "property": "featureCellFittings",
+  "value": "Uppermost cells: door jambs with joinery traces, L-planned niches, door-bar slots, bed-recesses in back walls.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.09"
+  ],
+  "alternatives": [],
+  "note": "New property featureCellFittings.",
+  "review": {
+    "state": "draft"
+  }
+}

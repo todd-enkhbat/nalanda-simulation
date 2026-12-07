@@ -1,0 +1,44 @@
+{
+  "id": "claim:temple-3.base-dimensions-later-chamber.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "baseDimensions",
+  "value": {
+    "ns": {
+      "ft": 9,
+      "in": 0
+    },
+    "ew": {
+      "ft": 12,
+      "in": 0
+    }
+  },
+  "unit": "ft-in",
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.12"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "ew": {
+          "ft": 11,
+          "in": 6
+        },
+        "ns": {
+          "ft": 5,
+          "in": 6
+        }
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:asi-ar-1926-27.20"
+      ],
+      "note": "Possibly the same structure remeasured in 1926-27 as structure 3."
+    }
+  ],
+  "note": "Chamber with chabutra and stucco torsos on its south side (≈ 2.7 x 3.7 m).",
+  "review": {
+    "state": "draft"
+  }
+}

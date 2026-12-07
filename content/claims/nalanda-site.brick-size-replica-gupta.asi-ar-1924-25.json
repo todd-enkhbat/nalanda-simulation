@@ -1,0 +1,21 @@
+{
+  "id": "claim:nalanda-site.brick-size-replica-gupta.asi-ar-1924-25",
+  "subject": "place:nalanda-site",
+  "property": "brickSize",
+  "value": {
+    "l_in": 15,
+    "w_in": 10,
+    "t_in": 3
+  },
+  "unit": "in",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.12"
+  ],
+  "alternatives": [],
+  "note": "Average size of the ~100,000 'Gupta' bricks made on site to match originals (≈ 38 x 25 x 7.6 cm).",
+  "review": {
+    "state": "draft"
+  }
+}

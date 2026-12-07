@@ -1,0 +1,20 @@
+{
+  "id": "source:gretil-bodhicaryavatara",
+  "type": "book",
+  "citation": {
+    "title": "Bodhicaryāvatāra of Śāntideva, ed. P. L. Vaidya, Buddhist Sanskrit Texts 12",
+    "year": "1960, electronic version 2020",
+    "publisher": "Mithila Institute, Darbhanga and GRETIL, SUB Göttingen",
+    "url": "https://hdl.handle.net/21.11113/0000-0016-CD88-8"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "unknown",
+    "allowed": "short-quotes"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://hdl.handle.net/21.11113/0000-0016-CD88-8"
+  },
+  "notes": "Sanskrit entered by the Digital Sanskrit Buddhist Canon Input Project. The GRETIL electronic edition identifies CC BY-NC-SA 4.0. Only a short cited extract is used."
+}

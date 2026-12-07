@@ -1,0 +1,20 @@
+{
+  "id": "claim:nalanda-site.name-origin.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "nameOrigin",
+  "value": {
+    "tradition": "named after the Naga of a pool in an Amra garden south of the convent; also called the 'charity without intermission' monastery",
+    "yijingVariant": "Sri Nalanda Vihara, after the Naga called Nanda"
+  },
+  "certainty": "conjecture",
+  "status": "legend",
+  "evidence": [
+    "excerpt:beal-1911-life.08",
+    "excerpt:beal-1911-life.26"
+  ],
+  "alternatives": [],
+  "note": "Testimony: hearsay / local tradition reported by the pilgrim, not observed. Huili: 'The tradition of the old people'. Yijing (Memoir abstract) gives a Naga 'Nanda'.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-10.stair-location.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "stairLocation",
+  "value": "Original staircase at SW corner (later blocked); later brick stair in SW corner of courtyard with steps on its north front.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.25"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

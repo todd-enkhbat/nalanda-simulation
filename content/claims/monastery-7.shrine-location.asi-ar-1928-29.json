@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-7.shrine-location.asi-ar-1928-29",
+  "subject": "place:monastery-7",
+  "property": "shrineLocation",
+  "value": "Main shrine at centre of east side; foundation of solid brick hearting with large stones near the bottom.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

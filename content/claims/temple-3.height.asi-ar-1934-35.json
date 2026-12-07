@@ -1,0 +1,23 @@
+{
+  "id": "claim:temple-3.height.asi-ar-1934-35",
+  "subject": "place:temple-3",
+  "property": "height",
+  "value": {
+    "min": {
+      "ft": 40,
+      "in": 0
+    },
+    "what": "rebuilt cut east facade of 5th-level stupa"
+  },
+  "unit": "ft",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.11"
+  ],
+  "alternatives": [],
+  "note": "≥ 12.2 m. Implies the 5th-level stupa's exposed east face stands over 40 ft; not a measured total height.",
+  "review": {
+    "state": "draft"
+  }
+}

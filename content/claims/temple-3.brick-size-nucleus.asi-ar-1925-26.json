@@ -1,0 +1,28 @@
+{
+  "id": "claim:temple-3.brick-size-nucleus.asi-ar-1925-26",
+  "subject": "place:temple-3",
+  "property": "brickSize",
+  "value": {
+    "l_in": 18,
+    "w_in": 13,
+    "t_in": 4.5
+  },
+  "unit": "in",
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "note": "earliest level; reports assign it to the 6th-7th century"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.11"
+  ],
+  "alternatives": [],
+  "note": "≈ 46 x 33 x 11.4 cm; under-burnt centres tempered with straw and rice husk; '4½' read from OCR '43'.",
+  "review": {
+    "state": "draft"
+  }
+}

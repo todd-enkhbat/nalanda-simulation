@@ -1,0 +1,21 @@
+{
+  "id": "claim:monastery-1.phase-level-height.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": {
+    "brickPavementBelowBParapetCorner": 5.5,
+    "pitDepth": 12,
+    "walling ends below B court": 14
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.12"
+  ],
+  "alternatives": [],
+  "note": "5½ ft = 1.68 m (matches Spooner's 5 ft 6 in of 1917-18); 12 ft = 3.66 m; 14 ft = 4.27 m.",
+  "review": {
+    "state": "draft"
+  }
+}

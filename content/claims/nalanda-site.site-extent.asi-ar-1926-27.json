@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.site-extent.asi-ar-1926-27",
+  "subject": "place:nalanda-site",
+  "property": "siteExtent",
+  "value": "Monastery range continues north beyond the acquired area into Burgaon village, where a high mound lines up with the stupa range; early Nalanda probably included the village.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.15",
+    "excerpt:asi-ar-1926-27.31"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

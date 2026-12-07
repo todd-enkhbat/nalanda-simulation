@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.cell-fittings-upper-level.asi-ar-1923-24",
+  "subject": "place:monastery-1",
+  "property": "cellFittings",
+  "value": "Recessed concrete couches (beds) and small corner niches in the angles of the cells (uppermost level, north range).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

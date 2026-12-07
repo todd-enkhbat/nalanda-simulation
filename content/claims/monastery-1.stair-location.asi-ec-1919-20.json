@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.stair-location.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "stairLocation",
+  "value": {
+    "entrance": "broad stair projecting west from centre of west range (between rooms 1 and 36)",
+    "internal": "stair in SW corner room 33"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.23"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.enclosure-wall.asi-ar-1922-23",
+  "subject": "place:nalanda-site",
+  "property": "enclosureWall",
+  "value": "no massive enclosing wall found west of stupa site 3 at the pond; southern monasteries themselves bound a larger enclosure",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.11"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

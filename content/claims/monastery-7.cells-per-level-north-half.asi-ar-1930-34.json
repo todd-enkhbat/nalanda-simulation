@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-7.cells-per-level-north-half.asi-ar-1930-34",
+  "subject": "place:monastery-7",
+  "property": "cellsPerLevel",
+  "value": {
+    "northHalf": 16
+  },
+  "unit": "cells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.12"
+  ],
+  "alternatives": [],
+  "note": "Cells in north half dug to lowest level and refilled 1931-32.",
+  "review": {
+    "state": "draft"
+  }
+}

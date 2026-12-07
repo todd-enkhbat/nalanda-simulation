@@ -1,0 +1,29 @@
+{
+  "id": "claim:vihara-svamin.definition.takakusu-1896-yijing",
+  "subject": "role:vihara-svamin",
+  "property": "definition",
+  "value": {
+    "value": "'owner of the monastery' - the one who builds (founds) a monastery"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.26"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing (Memoirs) via Takakusu's note.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-10.foundation.asi-ar-1934-35",
+  "subject": "place:monastery-10",
+  "property": "foundation",
+  "value": "Alternate layers of sand and bricks.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

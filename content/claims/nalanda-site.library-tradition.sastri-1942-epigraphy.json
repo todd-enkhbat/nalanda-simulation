@@ -1,0 +1,19 @@
+{
+  "id": "claim:nalanda-site.library-tradition.sastri-1942-epigraphy",
+  "subject": "place:nalanda-site",
+  "property": "libraryLiteraryTradition",
+  "value": {
+    "collection": "Dharmagañja",
+    "buildings": [
+      { "name": "Ratnasāgara" },
+      { "name": "Ratnodadhi", "reportedStoreys": 9, "reportedTexts": ["Prajñāpāramitā-sūtra", "Samājaguhya"] },
+      { "name": "Ratnarañjaka" }
+    ]
+  },
+  "certainty": "conjecture",
+  "status": "legend",
+  "evidence": ["excerpt:sastri-1942-epigraphy.02"],
+  "alternatives": [],
+  "note": "A later Tibetan literary tradition as summarized by Sastri. The dates of these buildings, their dimensions, their relative positions and their identification with excavated remains are unresolved.",
+  "review": { "state": "draft" }
+}

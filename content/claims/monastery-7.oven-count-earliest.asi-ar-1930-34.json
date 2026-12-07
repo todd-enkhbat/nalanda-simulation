@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-7.oven-count-earliest.asi-ar-1930-34",
+  "subject": "place:monastery-7",
+  "property": "ovenCount",
+  "value": {
+    "count": 2,
+    "level": "earliest courtyard, near middle towards east",
+    "size": "7 ft 2 in x 1 ft x 1 ft deep"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.34"
+  ],
+  "alternatives": [],
+  "note": "≈ 2.18 x 0.30 x 0.30 m.",
+  "review": {
+    "state": "draft"
+  }
+}

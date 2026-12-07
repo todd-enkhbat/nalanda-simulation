@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-13.construction-phases.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "constructionPhases",
+  "value": "Outer facing of original chaitya collapsed; walls rebuilt directly over the earlier ruins while the original shrine served as altar; SW corner projection plinth misaligned.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.04",
+    "excerpt:asi-ar-1936-37.12"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

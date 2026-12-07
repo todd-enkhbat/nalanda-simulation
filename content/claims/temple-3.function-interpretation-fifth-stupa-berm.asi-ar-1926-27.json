@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.function-interpretation-fifth-stupa-berm.asi-ar-1926-27",
+  "subject": "place:temple-3",
+  "property": "functionInterpretation",
+  "value": "East front of the stucco (5th) stupa is its lowest storey, a berm/terrace used as a pradakshina path.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

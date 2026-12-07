@@ -1,0 +1,9 @@
+{
+  "id": "place:nalanda-residential-courts",
+  "type": "monastery",
+  "names": {
+    "en": "Residential courts (textual)"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

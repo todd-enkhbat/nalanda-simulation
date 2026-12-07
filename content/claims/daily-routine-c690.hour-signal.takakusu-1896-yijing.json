@@ -1,0 +1,33 @@
+{
+  "id": "claim:daily-routine-c690.hour-signal.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "hourSignal",
+  "value": {
+    "perImmersion": "1, 2, 3 drum strokes for immersions 1-3",
+    "endOfHour1": "4 drum strokes + 2 conch blasts + 1 drum stroke",
+    "endOfHour2Noon": "4 drum strokes + conch + 2 drum strokes",
+    "afternoonAndNight": "announced the same way"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.22",
+    "excerpt:takakusu-1896-yijing.23"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Nalanda regulation.",
+  "review": {
+    "state": "draft"
+  }
+}

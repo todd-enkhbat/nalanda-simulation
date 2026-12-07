@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.construction-phases-central-chaitya.asi-ar-1924-25",
+  "subject": "place:monastery-1",
+  "property": "constructionPhases",
+  "value": {
+    "facings": 3,
+    "withinHeight_ft": 2,
+    "core": "brick-in-mud with four concrete layers"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.17"
+  ],
+  "alternatives": [],
+  "note": "Three chaityas one over another within ~2 ft (≈ 0.6 m); no relic casket.",
+  "review": {
+    "state": "draft"
+  }
+}

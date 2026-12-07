@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1a.stair-location.asi-ar-1924-25",
+  "subject": "place:monastery-1a",
+  "property": "stairLocation",
+  "value": "Dog-legged stair east of the main entrance with a crawl passage from its landing into the flanking store cell (entered ~12 ft above its floor); straight stair at the N end of a passage in the 1A/1B party-wall up to the shared roofs.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.06",
+    "excerpt:asi-ar-1924-25.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

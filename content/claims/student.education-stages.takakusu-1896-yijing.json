@@ -1,0 +1,55 @@
+{
+  "id": "claim:student.education-stages.takakusu-1896-yijing",
+  "subject": "role:student",
+  "property": "educationStages",
+  "value": [
+    {
+      "age": 6,
+      "text": "Siddham primer",
+      "duration": "6 months"
+    },
+    {
+      "age": 8,
+      "text": "Panini's Sutra (1,000 slokas)",
+      "duration": "8 months"
+    },
+    {
+      "text": "Dhatu (1,000 slokas)"
+    },
+    {
+      "age": 10,
+      "text": "three Khilas",
+      "duration": "3 years"
+    },
+    {
+      "age": 15,
+      "text": "Kasika-vrtti (18,000 slokas)",
+      "duration": "5 years"
+    },
+    {
+      "then": "composition, hetuvidya, Abhidharma; then 2-3 years at Nalanda or Valabhi"
+    }
+  ],
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.31",
+    "excerpt:takakusu-1896-yijing.32"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing eyewitness, but describing Indian monasteries generally or another monastery; applied to Nalanda by analogy. General Indian (Sanskrit) education, incl. lay students.",
+  "review": {
+    "state": "draft"
+  }
+}

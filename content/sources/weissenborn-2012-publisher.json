@@ -1,0 +1,26 @@
+{
+  "id": "source:weissenborn-2012-publisher",
+  "type": "website",
+  "citation": {
+    "title": "Buchkunst aus Nālandā (publisher’s summary of WSTB 77)",
+    "authors": [
+      "Weissenborn, Karen"
+    ],
+    "year": "2012",
+    "url": "https://wstb.univie.ac.at/product/wstb-no-77/"
+  },
+  "reliability": "secondary-scholarly",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://wstb.univie.ac.at/product/wstb-no-77/",
+    "clio": {
+      "bibId": "10281768",
+      "url": "https://clio.columbia.edu/catalog/10281768"
+    }
+  },
+  "notes": "Extraction is limited to the publisher’s bilingual synopsis. The full monograph and manuscript images were not inspected."
+}

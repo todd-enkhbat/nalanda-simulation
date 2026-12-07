@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-5.stair-location.asi-ar-1925-26",
+  "subject": "place:monastery-5",
+  "property": "stairLocation",
+  "value": "Second stratum: wide stair along the north front of the south cells up to an upper level of Monastery 4.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.21"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

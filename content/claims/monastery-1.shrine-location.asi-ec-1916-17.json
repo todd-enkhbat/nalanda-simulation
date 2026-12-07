@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1.shrine-location.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "shrineLocation",
+  "value": {
+    "level": "topmost (latest) monastery",
+    "position": "central shrine on east side, with porch"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.23"
+  ],
+  "alternatives": [],
+  "note": "From photograph caption 1413 only.",
+  "review": {
+    "state": "draft"
+  }
+}

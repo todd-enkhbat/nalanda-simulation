@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-12.circumambulation-width.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "circumambulationWidth",
+  "value": {
+    "ft": 9,
+    "in": 6
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.03"
+  ],
+  "alternatives": [],
+  "note": "≈ 2.9 m. Final reduced width each side (lower/upper-level pradakshina at the shrine). p. 133 mentions 10 ft for the same reduced stage. New property circumambulationWidth.",
+  "review": {
+    "state": "draft"
+  }
+}

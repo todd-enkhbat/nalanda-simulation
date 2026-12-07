@@ -1,0 +1,68 @@
+{
+  "id": "claim:nalanda-site.resident-monks.beal-1911-life",
+  "subject": "place:nalanda-site",
+  "property": "residentMonks",
+  "value": {
+    "min": 10000,
+    "max": 10000,
+    "qualifier": "'always reach' 10,000, including strangers"
+  },
+  "unit": "people",
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "conjecture",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1911-life.13",
+    "excerpt:beal-1911-life.07"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "qualifier": "several thousands"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:beal-1884-siyuki-vol2.07"
+      ],
+      "note": "Xuanzang, Si-yu-ki."
+    },
+    {
+      "value": {
+        "min": 3000,
+        "qualifier": "more than"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:takakusu-1896-yijing.09",
+        "excerpt:takakusu-1896-yijing.28"
+      ],
+      "note": "Yijing, c. 675-685."
+    },
+    {
+      "value": {
+        "min": 3500,
+        "max": 3500,
+        "qualifier": "about"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:beal-1911-life.27"
+      ],
+      "note": "Yijing's Memoirs (Beal's abstract)."
+    }
+  ],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Round 'myriad' (wan) figure; also 'the abbot entertains a myriad priests' (p. 110). Widely considered rhetorical exaggeration.",
+  "review": {
+    "state": "draft"
+  }
+}

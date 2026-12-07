@@ -1,0 +1,23 @@
+{
+  "id": "claim:monastery-4.phase-level-height-court-pavements.asi-ar-1923-24",
+  "subject": "place:monastery-4",
+  "property": "phaseLevelHeight",
+  "value": {
+    "belowTopConcrete_ft": [
+      10,
+      16,
+      18
+    ]
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.15"
+  ],
+  "alternatives": [],
+  "note": "Earlier brick court pavements 10, 16 and 18 ft below the topmost concrete paving (≈ 3.0, 4.9, 5.5 m).",
+  "review": {
+    "state": "draft"
+  }
+}

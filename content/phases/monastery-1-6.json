@@ -1,0 +1,19 @@
+{
+  "id": "phase:monastery-1-6",
+  "place": "place:monastery-1",
+  "ordinal": 6,
+  "label": "Fourth stratum from the top",
+  "span": {
+    "start": {
+      "earliest": 500,
+      "latest": 600
+    },
+    "end": {
+      "earliest": 1100,
+      "latest": 1200
+    }
+  },
+  "claims": [
+    "claim:monastery-1.occupation-6.asi-ar-1922-23"
+  ]
+}

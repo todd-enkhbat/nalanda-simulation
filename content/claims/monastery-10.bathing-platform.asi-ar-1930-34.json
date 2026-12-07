@@ -1,0 +1,21 @@
+{
+  "id": "claim:monastery-10.bathing-platform.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "bathingPlatform",
+  "value": {
+    "size": "12 ft x 7 ft",
+    "curb": "stone, 9 in high",
+    "drain": true,
+    "position": "outside, south end of east front"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.26"
+  ],
+  "alternatives": [],
+  "note": "Function 'probably a bathing platform' is inference. ≈ 3.66 x 2.13 m. New property bathingPlatform.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:atisa.lineage.dalai-lama-2001-seventeen",
+  "subject": "person:atisa",
+  "property": "lineageMemory",
+  "value": "The prayer includes Atiśa among its seventeen Nālandā masters and remembers the transmission of teachings to Tibet.",
+  "evidence": [
+    "excerpt:dalai-lama-2001-seventeen.atisa"
+  ],
+  "certainty": "inferred",
+  "status": "legend",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

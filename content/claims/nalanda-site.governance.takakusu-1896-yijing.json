@@ -1,0 +1,34 @@
+{
+  "id": "claim:nalanda-site.governance.takakusu-1896-yijing",
+  "subject": "place:nalanda-site",
+  "property": "governance",
+  "value": {
+    "model": "decisions by the assembly (sangha); no single principal office; a monk who decides alone is expelled as a 'kulapati'",
+    "registers": "monastery keeps its own register of residents",
+    "disputes": "settled internally, not in state courts"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.06",
+    "excerpt:takakusu-1896-yijing.07",
+    "excerpt:takakusu-1896-yijing.08",
+    "excerpt:takakusu-1896-yijing.12"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing eyewitness, but describing Indian monasteries generally or another monastery; applied to Nalanda by analogy. Observed at the Bharaha monastery, Tamralipti; Yijing says Nalanda's rites are 'still more strict'. At Nalanda the great assembly assigns rooms annually (p. 86). Note Nalanda did have a superior and Karmadana (LF Memoir).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.shrine-image-comparison.cma-1935-146",
+  "subject": "place:nalanda-site",
+  "property": "shrineImageComparison",
+  "value": "A seated Buddha from Tetravan provides a regional comparison for the shrine image.",
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:cma-1935-146.01"
+  ],
+  "alternatives": [],
+  "note": "The figure, its modeled finish and its placement inside a seventh-century room are interpretive.",
+  "review": {
+    "state": "draft"
+  }
+}

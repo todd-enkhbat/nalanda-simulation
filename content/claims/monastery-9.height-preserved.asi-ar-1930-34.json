@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-9.height-preserved.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "height",
+  "value": {
+    "ft": 6,
+    "in": 0
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.13"
+  ],
+  "alternatives": [],
+  "note": "≈ 1.83 m. Average surviving wall height when excavated.",
+  "review": {
+    "state": "draft"
+  }
+}

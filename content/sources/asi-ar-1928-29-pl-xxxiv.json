@@ -1,0 +1,23 @@
+{
+  "id": "source:asi-ar-1928-29-pl-xxxiv",
+  "type": "map-or-plan",
+  "citation": {
+    "title": "Plate XXXIV: Nalanda Excavations 1928-29 — Monastery No. 7, Topmost Level (plan and section A-B)",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "year": "1928-29 report",
+    "url": "https://archive.org/details/dli.ministry.09390/page/n265"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "PD in India; US status unverified for post-1926 volumes. Local scan kept in library/private/plates (git-ignored)."
+  },
+  "access": {
+    "online": "https://archive.org/download/dli.ministry.09390/page/n265.jpg",
+    "status": "in-hand"
+  },
+  "notes": "Plan with section looking north; main entrance west, main shrine east, Monastery 6 adjoining to the south. North arrow is rotated relative to the plan grid (site 'twist'). Part of source:asi-ar-1928-29. Local file: library/private/plates/ar-1928-29_n265.jpg."
+}

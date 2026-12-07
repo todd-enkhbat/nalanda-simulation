@@ -1,0 +1,23 @@
+{
+  "id": "source:unesco-1502-nomination",
+  "type": "report",
+  "citation": {
+    "title": "Nomination file 1502: Archaeological Site of Nalanda Mahavihara (Nalanda University) at Nalanda, Bihar",
+    "authors": [
+      "Government of India"
+    ],
+    "year": "2016",
+    "url": "https://whc.unesco.org/uploads/nominations/1502.pdf"
+  },
+  "reliability": "tertiary",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only",
+    "notes": "© UNESCO / State Party"
+  },
+  "access": {
+    "online": "https://whc.unesco.org/uploads/nominations/1502.pdf",
+    "status": "to-find"
+  },
+  "notes": "65 MB PDF. Site plans, boundaries, per-structure descriptions. Download needs permission."
+}

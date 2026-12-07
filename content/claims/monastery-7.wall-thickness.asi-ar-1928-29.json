@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-7.wall-thickness.asi-ar-1928-29",
+  "subject": "place:monastery-7",
+  "property": "wallThickness",
+  "value": {
+    "ft": 8,
+    "in": 0
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.09"
+  ],
+  "alternatives": [],
+  "note": "≈ 2.44 m. Enclosing walls, uppermost level.",
+  "review": {
+    "state": "draft"
+  }
+}

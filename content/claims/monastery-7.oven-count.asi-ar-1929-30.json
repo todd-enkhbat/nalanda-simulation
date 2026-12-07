@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-7.oven-count.asi-ar-1929-30",
+  "subject": "place:monastery-7",
+  "property": "ovenCount",
+  "value": {
+    "count": 2,
+    "level": "intermediate, east end of courtyard",
+    "type": "cooking chulhas"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

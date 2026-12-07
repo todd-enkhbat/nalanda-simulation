@@ -1,0 +1,37 @@
+{
+  "id": "claim:nalanda-site.raid-identification.raverty-1881-tabakat",
+  "subject": "place:nalanda-site",
+  "property": "raidIdentification",
+  "value": "The 'fortified city of Bihar' in Minhāj is most likely Odantapurī (at Bihar Sharif, about a day's march east of Nālandā), not Nālandā itself.",
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:raverty-1881-tabakat.01",
+    "excerpt:chimpa-1970-taranatha.02",
+    "excerpt:roerich-1959-dharmasvamin.02",
+    "excerpt:rajani-kumar-2021-odantapuri.reading",
+    "excerpt:truschke-2018-islamic-sword.fortified-city"
+  ],
+  "alternatives": [
+    {
+      "value": "It was Nālandā: the popular account that Bakhtyār Khalji burnt Nālandā and its library in one raid.",
+      "certainty": "conjecture",
+      "evidence": [
+        "excerpt:raverty-1881-tabakat.01"
+      ],
+      "note": "No source of the period names Nālandā as the place of this raid; the identification is modern."
+    },
+    {
+      "value": "The raid on Odantapurī was one of a series of Turuṣka attacks in Magadha that also damaged Nālandā, without destroying it at once.",
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:roerich-1959-dharmasvamin.01",
+        "excerpt:roerich-1959-dharmasvamin.04"
+      ]
+    }
+  ],
+  "note": "Tāranātha says the Turuṣkas built a fort on the ruins of Odantapurī, matching Minhāj's 'fortress'; Dharmasvāmin found a Turuṣka garrison quartered at Odantapurī in 1235 and calls Nālandā 'damaged by the Turuṣkas'. Truschke discusses the reading of the chronicle. Rajani and Kumar separately propose Begampur as an archaeological candidate for the monastery.",
+  "review": {
+    "state": "draft"
+  }
+}

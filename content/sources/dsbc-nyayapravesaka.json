@@ -1,0 +1,22 @@
+{
+  "id": "source:dsbc-nyayapravesaka",
+  "type": "website",
+  "citation": {
+    "title": "Nyāyapraveśakasūtram, romanized electronic text",
+    "authors": [
+      "Digital Sanskrit Buddhist Canon"
+    ],
+    "year": "2007 (electronic input)",
+    "url": "https://www.dsbcproject.org/canon-text/content/77/634"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "status": "extracted",
+    "online": "https://www.dsbcproject.org/canon-text/content/77/634"
+  },
+  "notes": "Nagarjuna Institute of Exact Methods supplied the text; University of the West sponsored the edition. Original paraphrase of the argument only. The version date dates electronic input."
+}

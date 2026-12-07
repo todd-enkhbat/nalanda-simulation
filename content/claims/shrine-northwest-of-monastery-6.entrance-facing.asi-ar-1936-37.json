@@ -1,0 +1,16 @@
+{
+  "id": "claim:shrine-northwest-of-monastery-6.entrance-facing.asi-ar-1936-37",
+  "subject": "place:shrine-northwest-of-monastery-6",
+  "property": "entranceFacing",
+  "value": "south",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.01"
+  ],
+  "alternatives": [],
+  "note": "Later entrance 4 ft 5 in wide (≈ 1.35 m); stone sill 5 ft 7 in x 17 in x 7½ in.",
+  "review": {
+    "state": "draft"
+  }
+}

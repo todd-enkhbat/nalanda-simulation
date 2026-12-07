@@ -1,0 +1,80 @@
+/**
+ * Loads the evidence database (content/*.json) at build time and indexes it.
+ * Everything historical the app shows comes through here.
+ */
+import type { Claim, Excerpt, Schedule, Source } from "@nalanda/schema";
+import { indexClaims } from "@nalanda/timeline";
+import layoutJson from "../../../data/layout/site-local.json";
+import osmJson from "../../../data/geo/osm-nalanda-ruins.geojson?raw";
+
+type Json = Record<string, any>;
+const load = (mods: Record<string, unknown>) => Object.values(mods).map((m: any) => (m.default ?? m) as Json);
+
+const claims = load(import.meta.glob("../../../content/claims/*.json", { eager: true })) as Claim[];
+const excerpts = load(import.meta.glob("../../../content/excerpts/*.json", { eager: true })) as Excerpt[];
+const sources = load(import.meta.glob("../../../content/sources/*.json", { eager: true })) as Source[];
+const places = load(import.meta.glob("../../../content/places/*.json", { eager: true }));
+
+const schedules = load(import.meta.glob("../../../content/schedules/*.json", { eager: true })) as Schedule[];
+const roles = load(import.meta.glob("../../../content/roles/*.json", { eager: true }));
+
+export const db = {
+  schedules,
+  roles: new Map(roles.map((r) => [r.id as string, r])),
+  claims,
+  claimIndex: indexClaims(claims),
+  claimsById: new Map(claims.map((claim) => [claim.id, claim])),
+  excerpts: new Map(excerpts.map((e) => [e.id as string, e])),
+  sources: new Map(sources.map((s) => [s.id as string, s])),
+  places: new Map(places.map((p) => [p.id as string, p])),
+  layout: layoutJson as {
+    origin: { lat: number; lon: number };
+    structures: {
+      id: string;
+      x: number;
+      z: number;
+      rot: number;
+      surveyRing?: [number,number][];
+      fallbackSize?: [number, number];
+      footprint?: { osm: string; length: number; width: number };
+      identification: { certainty: string; reasoning: string };
+    }[];
+  },
+  /** OSM ruin outlines in local metres (x east, z south), for comparison overlays. */
+  footprints: toLocal(JSON.parse(osmJson), layoutJson.origin),
+};
+
+function toLocal(gj: any, origin: { lat: number; lon: number }) {
+  const ky = 111320, kx = 111320 * Math.cos((origin.lat * Math.PI) / 180);
+  return (gj.features as any[])
+    .filter((f) => f.properties.historic === "ruins")
+    .map((f) => ({
+      osm: f.properties.osm_id as string,
+      points: (f.geometry.coordinates[0] as [number, number][]).map(
+        ([lon, lat]) => [(lon - origin.lon) * kx, -(lat - origin.lat) * ky] as [number, number],
+      ),
+    }));
+}
+
+export const counts = {
+  claims: claims.length,
+  excerpts: excerpts.length,
+  sources: sources.length,
+};
+
+/** Short "Author, Title (Year), locator" citation for an excerpt or source id. */
+export function cite(id: string): { label: string; text?: string; url?: string } {
+  const ex = db.excerpts.get(id);
+  const src = db.sources.get(ex ? ex.source : id);
+  if (!src) return { label: id };
+  const c = src.citation;
+  const who = c.translators?.length ? `${c.authors?.[0] ?? ""}, tr. ${c.translators[0]}` : c.authors?.[0] ?? "";
+  const label = `${who ? who + ", " : ""}${c.title} (${c.year})${ex ? `, ${ex.locator}` : ""}`;
+  return { label, text: ex?.text, url: ex?.url ?? src.access?.online ?? c.url };
+}
+
+/** First 4-digit year (1800–2100) appearing anywhere in a claim value. */
+export function firstModernYear(v: unknown): number | undefined {
+  const m = JSON.stringify(v ?? "").match(/\b(18|19|20)\d{2}\b/);
+  return m ? Number(m[0]) : undefined;
+}

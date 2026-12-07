@@ -1,0 +1,30 @@
+{
+  "id": "source:raverty-1881-tabakat",
+  "type": "translation",
+  "citation": {
+    "title": "Ṭabakāt-i-Nāṣirī: A General History of the Muhammadan Dynasties of Asia, including Hindūstān, vol. I",
+    "authors": [
+      "Minhāj-i-Sirāj Jūzjānī"
+    ],
+    "translators": [
+      "Raverty, H. G."
+    ],
+    "year": "1881",
+    "publisher": "Gilbert & Rivington for the Asiatic Society of Bengal",
+    "place": "London",
+    "volume": "I",
+    "container": "Bibliotheca Indica",
+    "url": "https://archive.org/details/in.ernet.dli.2015.23988"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "19th-century translation. Extracted from the archive.org OCR (Digital Library of India scan 2015.23988)."
+  },
+  "access": {
+    "online": "https://archive.org/details/in.ernet.dli.2015.23988",
+    "status": "extracted"
+  },
+  "notes": "Minhāj wrote c. 1259–60 at Delhi; his account of the raid on 'Bihar' (pp. 551–552) comes from a participant he met at Lakhnauti in 641 H (1243–44). Raverty's footnotes (pp. 552–553) discuss the word Bihar and the date."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.footprint-length.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "footprintLength",
+  "value": {
+    "approx": 203,
+    "method": "scaled from Plate I"
+  },
+  "unit": "ft",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.23"
+  ],
+  "alternatives": [],
+  "note": "Our measurement of the plate (scale bar 0-96 ft): outer E-W c. 203 ft, N-S c. 171 ft; court inside the verandah parapet very roughly 134 x 105 ft (c. 40.8 x 32 m). Use only as a check on Spooner's 203 x 168 ft.",
+  "review": {
+    "state": "draft"
+  }
+}

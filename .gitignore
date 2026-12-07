@@ -11,7 +11,17 @@ __pycache__/
 # Node (harmless if unused)
 node_modules/
 
+# Private research files (scans/PDFs of copyrighted sources) and large binaries
+library/private/
+assets/raw/
+assets/dist/
+*.blend
+*.blend1
+
 # Build output and local env
 dist/
 build/
 .env
+
+# Generated from the private Temple 3 survey workspace
+/apps/world/public/splats/temple3-today.spz

@@ -1,0 +1,21 @@
+{
+  "id": "claim:monastery-6.well-count.asi-ar-1926-27",
+  "subject": "place:monastery-6",
+  "property": "wellCount",
+  "value": {
+    "count": 1,
+    "location": "NW corner of court",
+    "shape": "octagonal above, circular below",
+    "fittings": "remains of wooden well-head framework"
+  },
+  "unit": "wells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.30"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

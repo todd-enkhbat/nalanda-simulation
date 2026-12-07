@@ -1,0 +1,32 @@
+{
+  "id": "claim:nalanda-site.excavator.asi-ec-1919-20",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "director": "Hirananda Sastri (Assistant Superintendent)",
+    "planning": "D. B. Spooner (Deputy DG)",
+    "assistants": [
+      "Hari Das",
+      "Bihari Lal Ghose",
+      "Mani Lal Ghose",
+      "Narendra Nath Bose",
+      "Uma Shankar Varma"
+    ]
+  },
+  "valid": {
+    "start": {
+      "earliest": 1920,
+      "latest": 1920
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.01",
+    "excerpt:asi-ec-1919-20.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

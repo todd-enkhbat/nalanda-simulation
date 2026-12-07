@@ -1,0 +1,27 @@
+{
+  "id": "source:sankalia-1972",
+  "type": "book",
+  "citation": {
+    "title": "The University of Nalanda",
+    "authors": [
+      "Sankalia, Hasmukhlal Dhirajlal"
+    ],
+    "year": "1972",
+    "publisher": "Oriental Publishers",
+    "place": "Delhi",
+    "pages": "reprint of 1934 ed."
+  },
+  "reliability": "secondary-scholarly",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "clio": {
+      "callNumber": "BQ5275.I43 B377 1972",
+      "location": "Butler Stacks (on shelf)"
+    },
+    "status": "to-find"
+  },
+  "notes": "Available on the shelf in Butler — can be borrowed today."
+}

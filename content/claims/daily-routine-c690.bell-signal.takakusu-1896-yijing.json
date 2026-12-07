@@ -1,0 +1,32 @@
+{
+  "id": "claim:daily-routine-c690.bell-signal.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "bellSignal",
+  "value": {
+    "activity": "bathing",
+    "signal": "ghanti (gong/bell)",
+    "time": "every morning",
+    "purpose": "remind the priests of the bathing-hour"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.16"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Nalanda-specific. Ringer not stated (Karmadana normally strikes the ghanta).",
+  "review": {
+    "state": "draft"
+  }
+}

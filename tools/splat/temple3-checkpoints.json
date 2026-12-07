@@ -1,0 +1,12 @@
+[
+  {
+    "name": "East end of bottom tread",
+    "observations": [["0175", 322, 420], ["0004", 473, 430]],
+    "model": [1.09, 0, -30.129]
+  },
+  {
+    "name": "West end of bottom tread",
+    "observations": [["0175", 447, 420], ["0004", 593, 432]],
+    "model": [-1.63, 0, -30.129]
+  }
+]

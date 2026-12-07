@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-7.shrine-location.asi-ar-1927-28",
+  "subject": "place:monastery-7",
+  "property": "shrineLocation",
+  "value": "east",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.23"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

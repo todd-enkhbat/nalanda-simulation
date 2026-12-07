@@ -1,0 +1,15 @@
+{
+  "id": "claim:dharmakirti.lineage.dalai-lama-2001-seventeen",
+  "subject": "person:dharmakirti",
+  "property": "lineageMemory",
+  "value": "The prayer includes Dharmakīrti among its seventeen Nālandā masters and remembers reasoning.",
+  "evidence": [
+    "excerpt:dalai-lama-2001-seventeen.dharmakirti"
+  ],
+  "certainty": "inferred",
+  "status": "legend",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

@@ -1,0 +1,32 @@
+{
+  "id": "claim:bhiksu.dress-in-monastery.takakusu-1896-yijing",
+  "subject": "role:bhiksu",
+  "property": "dressInMonastery",
+  "value": {
+    "insideMonastery": "robe bands need not be worn; shoulder need not be bared",
+    "outside": "bands worn when leaving the monastery or entering a lay house",
+    "bathing": "bathing-sheet 5 ft x 1.5 ft worn over/under the under-garment"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.11",
+    "excerpt:takakusu-1896-yijing.17"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing eyewitness, but describing Indian monasteries generally or another monastery; applied to Nalanda by analogy. Vinaya rules as Yijing saw them practised in India.",
+  "review": {
+    "state": "draft"
+  }
+}

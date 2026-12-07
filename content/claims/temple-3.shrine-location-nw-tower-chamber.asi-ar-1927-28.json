@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-3.shrine-location-nw-tower-chamber.asi-ar-1927-28",
+  "subject": "place:temple-3",
+  "property": "shrineLocation",
+  "value": "North-west corner tower of the 5th stupa contains a square chamber with deep niches in each face and a small east doorway.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.05",
+    "excerpt:asi-ar-1927-28.24",
+    "excerpt:asi-ar-1927-28.29"
+  ],
+  "alternatives": [],
+  "note": "The excavation section prints 'N-E'; the conservation and survey sections indicate the NW tower.",
+  "review": {
+    "state": "draft"
+  }
+}

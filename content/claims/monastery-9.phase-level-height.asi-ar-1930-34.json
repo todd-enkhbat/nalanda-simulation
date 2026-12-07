@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-9.phase-level-height.asi-ar-1930-34",
+  "subject": "place:monastery-9",
+  "property": "phaseLevelHeight",
+  "value": {
+    "earlierShrineFloorBelowTop": {
+      "ft": 3,
+      "in": 3
+    }
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.19"
+  ],
+  "alternatives": [],
+  "note": "≈ 0.99 m. Earlier concrete floor beneath main shrine floor.",
+  "review": {
+    "state": "draft"
+  }
+}

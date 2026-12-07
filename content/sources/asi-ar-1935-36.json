@@ -1,0 +1,24 @@
+{
+  "id": "source:asi-ar-1935-36",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India for the year 1935-36",
+    "authors": [
+      "Chandra, G. C."
+    ],
+    "year": "1935-36",
+    "container": "Annual Report of the Archaeological Survey of India",
+    "url": "https://archive.org/details/dli.ministry.09393"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "short-quotes",
+    "notes": "PD in India; US status unverified"
+  },
+  "access": {
+    "online": "https://archive.org/details/dli.ministry.09393",
+    "status": "extracted"
+  },
+  "notes": "Authors listed = authors of the Nālandā sections only (volume Director-General/editor not recorded). Year = report year, not publication year. Nālandā: Conservation pp. 21-22; 'Excavations at Nalanda' by G. C. Chandra pp. 50-52; Pl. XVII (finds)."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "source:beal-1884-siyuki-vol2",
+  "type": "translation",
+  "citation": {
+    "title": "Si-yu-ki: Buddhist Records of the Western World, vol. II",
+    "authors": [
+      "Xuanzang"
+    ],
+    "translators": [
+      "Beal, Samuel"
+    ],
+    "year": "1884",
+    "publisher": "Trübner",
+    "place": "London",
+    "url": "https://archive.org/details/siyukibuddhistre02hsua",
+    "volume": "II",
+    "container": "Trübner's Oriental Series"
+  },
+  "reliability": "primary-textual",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "19th-century translation, public domain. Extracted from the archive.org OCR (siyukibuddhistre02hsua_djvu.txt, 1884 Trübner printing, University of Toronto scan); OCR is generally good but footnotes interleave with text - check quotes against page images."
+  },
+  "access": {
+    "online": "https://archive.org/details/siyukibuddhistre02hsua",
+    "status": "extracted"
+  },
+  "notes": "Nalanda section: bk. IX, pp. 167-176 (with Rajagriha context pp. 149-167); Silabhadra biography bk. VIII, p. 110. Earlier placeholder URL (DLI 2015.84923, a 1906 reprint) replaced by the 1884 printing. Extraction notes: research_notes/CLIO research sprint/pilgrim_texts.md."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.burn-layer.asi-ar-1935-36",
+  "subject": "place:nalanda-site",
+  "property": "burnLayer",
+  "value": "Many monastic cells destroyed by fire; sealings found well-burnt, half-burnt or unburnt.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1935-36.04"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

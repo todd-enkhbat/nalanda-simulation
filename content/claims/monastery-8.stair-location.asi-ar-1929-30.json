@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-8.stair-location.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "stairLocation",
+  "value": "Stair to roof of earlier (Devapāla) monastery near SW corner; lowest step overbuilt by later SW-corner room.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.08"
+  ],
+  "alternatives": [],
+  "note": "Position inferred from the room 'in the south-west corner' whose west wall passes over the stair's lowest step.",
+  "review": {
+    "state": "draft"
+  }
+}

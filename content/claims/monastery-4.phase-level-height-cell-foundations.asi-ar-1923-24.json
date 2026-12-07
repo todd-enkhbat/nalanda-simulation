@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-4.phase-level-height-cell-foundations.asi-ar-1923-24",
+  "subject": "place:monastery-4",
+  "property": "phaseLevelHeight",
+  "value": 34,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.16"
+  ],
+  "alternatives": [],
+  "note": "East cells cleared to foundations ~34 ft below the topmost verandah paving (≈ 10.4 m).",
+  "review": {
+    "state": "draft"
+  }
+}

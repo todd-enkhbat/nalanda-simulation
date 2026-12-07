@@ -1,0 +1,9 @@
+{
+  "id": "place:hair-nail-stupa",
+  "type": "stupa",
+  "names": {
+    "en": "Hair-and-nail stupa (textual)"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

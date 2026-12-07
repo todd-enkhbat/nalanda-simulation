@@ -1,0 +1,34 @@
+{
+  "id": "claim:nalanda-site.site-donation-legend.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-site",
+  "property": "siteDonationLegend",
+  "value": {
+    "originalUse": "Amra garden",
+    "buyers": "500 merchants",
+    "price": "10 kotis of gold pieces",
+    "donee": "the Buddha",
+    "buddhaPreached": "3 months"
+  },
+  "certainty": "conjecture",
+  "status": "legend",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.02"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "price": "ten lacs of gold pieces",
+        "owner": "the lord (shresthin) Amra"
+      },
+      "certainty": "conjecture",
+      "evidence": [
+        "excerpt:beal-1911-life.08"
+      ],
+      "note": "Huili's version."
+    }
+  ],
+  "note": "Testimony: hearsay / local tradition reported by the pilgrim, not observed. Foundation legend set in the Buddha's lifetime. Huili (Life p. 110) repeats it with 'ten lacs of gold pieces'.",
+  "review": {
+    "state": "draft"
+  }
+}

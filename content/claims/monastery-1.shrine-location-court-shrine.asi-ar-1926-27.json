@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.shrine-location-court-shrine.asi-ar-1926-27",
+  "subject": "place:monastery-1",
+  "property": "shrineLocation",
+  "value": "Small square shrine on the south-side chabutra of the court (earliest group of levels), image pedestal on its east side, entered from the north through a porch; three shrines one over another.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.25",
+    "excerpt:asi-ar-1926-27.06",
+    "excerpt:asi-ar-1926-27.33"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

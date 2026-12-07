@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-12.detached-shrines.asi-ar-1935-36",
+  "subject": "place:temple-12",
+  "property": "detachedShrines",
+  "value": "Two brick shrines at SW corner of the Chaitya area; compound wall projects north to enclose another Buddha shrine north of the Chaitya; open area terraced with thick concrete.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1935-36.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

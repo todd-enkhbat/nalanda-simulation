@@ -1,0 +1,24 @@
+{
+  "id": "claim:monastery-1.finds-sculpture.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "findsSculpture",
+  "value": {
+    "level": "lowest verandah",
+    "items": [
+      "rows of empty pedestals along whole verandah",
+      "large Bodhisattva (shattered)",
+      "lower half of colossal Trailokyavijaya in situ, SE",
+      "hand and foot of nearly life-size metal Buddha"
+    ]
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.07",
+    "excerpt:asi-ec-1916-17.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ar-1921-22",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1921-22",
+    "work": "conservation only; incidental clearance in Monasteries 1 and 1A; work began late December 1921",
+    "conservationCostRs": 2859
+  },
+  "valid": {
+    "start": {
+      "earliest": 1921,
+      "latest": 1921
+    },
+    "end": {
+      "earliest": 1922,
+      "latest": 1922
+    },
+    "note": "excavation season 1921-22"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.01",
+    "excerpt:asi-ar-1921-22.12"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

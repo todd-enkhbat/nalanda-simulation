@@ -1,0 +1,30 @@
+{
+  "id": "claim:monastery-1.storeys.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "storeys",
+  "value": {
+    "value": 2,
+    "qualifier": "apparent; possibly two superimposed monasteries"
+  },
+  "unit": "storeys",
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.12"
+  ],
+  "alternatives": [
+    {
+      "value": "superimposed single-storey basements of successive monasteries (3-4 levels)",
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:asi-ec-1916-17.04",
+        "excerpt:asi-ec-1916-17.12"
+      ],
+      "note": "Spooner's own 1916-17 revision."
+    }
+  ],
+  "note": "Spooner flags the conflict himself (outside looks like one two-storey building, inside like two monasteries one on the other).",
+  "review": {
+    "state": "draft"
+  }
+}

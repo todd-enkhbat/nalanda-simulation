@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.construction-phases.asi-ar-1927-28",
+  "subject": "place:monastery-1",
+  "property": "constructionPhases",
+  "value": {
+    "levels": 9,
+    "groups": 2,
+    "devapalaLevel": "3rd from the bottom"
+  },
+  "unit": "levels",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.16"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

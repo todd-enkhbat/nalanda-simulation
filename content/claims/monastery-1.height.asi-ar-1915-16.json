@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.height.asi-ar-1915-16",
+  "subject": "place:monastery-1",
+  "property": "height",
+  "value": 24,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1915-16.01"
+  ],
+  "alternatives": [],
+  "note": "'something like 24 feet' (7.3 m) of standing masonry.",
+  "review": {
+    "state": "draft"
+  }
+}

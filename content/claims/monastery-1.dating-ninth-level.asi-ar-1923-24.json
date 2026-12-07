@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-1.dating-ninth-level.asi-ar-1923-24",
+  "subject": "place:monastery-1",
+  "property": "dating",
+  "value": "Courtyard brick paving (9th level) is the earliest building, about the 7th century.",
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 700
+    },
+    "note": "earliest level; reports assign it to the 6th-7th century"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "claim:nalanda-site.comparison-folio.met-74903",
+  "subject": "place:nalanda-site",
+  "property": "comparisonFolio",
+  "value": "A late Pāla painted palm leaf in The Met collection provides a regional comparison for a manuscript display.",
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": ["excerpt:met-74903.01"],
+  "alternatives": [],
+  "note": "The Met proposes a regional attribution. The precise scriptorium is unknown. Its use here illustrates a later manuscript tradition and does not place this object in the seventh-century monastery.",
+  "review": {"state": "draft"}
+}

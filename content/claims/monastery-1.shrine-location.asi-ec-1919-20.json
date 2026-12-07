@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-1.shrine-location.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "shrineLocation",
+  "value": {
+    "level": "B",
+    "position": "east side chapel",
+    "content": "large terracotta Buddha",
+    "decoration": "more elaborate ornamentation from the chapel's SE angle; plain band all round the outer wall"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.09",
+    "excerpt:asi-ec-1919-20.14"
+  ],
+  "alternatives": [],
+  "note": "1917-18 calls the image stucco; 1919-20 terra-cotta.",
+  "review": {
+    "state": "draft"
+  }
+}

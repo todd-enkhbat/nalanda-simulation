@@ -1,0 +1,19 @@
+{
+  "id": "claim:temple-3.finds-sculpture.asi-ec-1916-17",
+  "subject": "place:temple-3",
+  "property": "findsSculpture",
+  "value": {
+    "item": "black-stone standing Bodhisattva, more than life-size, inscribed (early medieval)",
+    "findspot": "in situ in detached chapel at the north / north-east of the stupa"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.20"
+  ],
+  "alternatives": [],
+  "note": "Same image later called Padmapani (1917-18) and Avalokitesvara (1919-20).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-8.construction-phases.asi-ar-1929-30",
+  "subject": "place:monastery-8",
+  "property": "constructionPhases",
+  "value": "Main Devapāla-level monastery; only scanty topmost remains above (concrete pavement over south-row cells, SW-corner room). No regular later monastery.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1929-30.07",
+    "excerpt:asi-ar-1929-30.08"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-7.construction-phases.asi-ar-1928-29",
+  "subject": "place:monastery-7",
+  "property": "constructionPhases",
+  "value": 3,
+  "unit": "main structures",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.16"
+  ],
+  "alternatives": [],
+  "note": "Plus 4-5 courtyard pavement levels; middle structure = Deva-Pāla stratum.",
+  "review": {
+    "state": "draft"
+  }
+}

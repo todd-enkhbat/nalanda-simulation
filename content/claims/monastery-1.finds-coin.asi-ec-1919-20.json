@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.finds-coin.asi-ec-1919-20",
+  "subject": "place:monastery-1",
+  "property": "findsCoin",
+  "value": {
+    "type": "gold coin of Pratapaditya (c. 700 CE per Hirananda)",
+    "findspot": "SE corner outside main monastery, 24 ft below top of extant basement / c. 12 ft below present ground level of B"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.05",
+    "excerpt:asi-ec-1919-20.22"
+  ],
+  "alternatives": [],
+  "note": "24 ft = 7.32 m; 12 ft = 3.66 m. Dating of 'Pratapaditya' coins is Hirananda's; later numismatics may differ.",
+  "review": {
+    "state": "draft"
+  }
+}

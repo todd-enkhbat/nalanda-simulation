@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-4.roof-construction.asi-ar-1922-23",
+  "subject": "place:monastery-4",
+  "property": "roofConstruction",
+  "value": "timber-framed verandah roof with concrete upper surface edged by a semi-segmental low parapet",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.14"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "claim:monastery-1.dating.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "dating",
+  "value": {
+    "evidence": "Harsha (r. 606-647) and Maukhari royal sealings from the north-west verandah area",
+    "implication": "7th-century activity on the site"
+  },
+  "valid": {
+    "start": {
+      "earliest": 590,
+      "latest": 700
+    }
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.16",
+    "excerpt:asi-ec-1917-18.17"
+  ],
+  "alternatives": [],
+  "note": "Our inference: sealings date the documents, not the building; 1916-17 notes many seals came from concrete-floor fill above the lowest level.",
+  "review": {
+    "state": "draft"
+  }
+}

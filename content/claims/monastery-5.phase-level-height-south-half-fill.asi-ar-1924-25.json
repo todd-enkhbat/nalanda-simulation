@@ -1,0 +1,24 @@
+{
+  "id": "claim:monastery-5.phase-level-height-south-half-fill.asi-ar-1924-25",
+  "subject": "place:monastery-5",
+  "property": "phaseLevelHeight",
+  "value": 18,
+  "unit": "ft",
+  "valid": {
+    "start": {
+      "earliest": 1924,
+      "latest": 1924
+    },
+    "note": "condition observed at excavation, not an ancient state"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.14"
+  ],
+  "alternatives": [],
+  "note": "No structure in the southern half until ~18 ft down (≈ 5.5 m).",
+  "review": {
+    "state": "draft"
+  }
+}

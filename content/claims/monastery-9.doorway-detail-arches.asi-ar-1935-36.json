@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-9.doorway-detail-arches.asi-ar-1935-36",
+  "subject": "place:monastery-9",
+  "property": "doorwayDetail",
+  "value": "True arches over doorways of two cells in SW corner and one in NE corner, recessed ~10 in on both faces where wooden lintels rested; first true arches noted at Nālandā (per this report).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1935-36.06"
+  ],
+  "alternatives": [],
+  "note": "Contradicts 1930-34 report (p. 137), which already describes brick arches over cell doors in Monastery 10 and vaults in Monastery 1.",
+  "review": {
+    "state": "draft"
+  }
+}

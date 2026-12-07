@@ -1,0 +1,27 @@
+{
+  "id": "claim:monastery-10.shrine-location.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "shrineLocation",
+  "value": {
+    "position": "east end of courtyard (separate later construction)",
+    "length_NS": {
+      "ft": 44,
+      "in": 2
+    },
+    "breadth": {
+      "ft": 24,
+      "in": 0
+    },
+    "stair": "4 steps on west front"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.25"
+  ],
+  "alternatives": [],
+  "note": "≈ 13.46 x 7.32 m.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.function-interpretation.asi-ar-1922-23",
+  "subject": "place:nalanda-site",
+  "property": "functionInterpretation",
+  "value": "central N-S avenue separates a western range of stupas from an eastern line of monasteries",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.10"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

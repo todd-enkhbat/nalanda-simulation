@@ -1,0 +1,15 @@
+{
+  "id": "claim:kamalasila.lineage.dalai-lama-2001-seventeen",
+  "subject": "person:kamalasila",
+  "property": "lineageMemory",
+  "value": "The prayer includes Kamalaśīla among its seventeen Nālandā masters and remembers stages of meditation.",
+  "evidence": [
+    "excerpt:dalai-lama-2001-seventeen.kamalasila"
+  ],
+  "certainty": "inferred",
+  "status": "legend",
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

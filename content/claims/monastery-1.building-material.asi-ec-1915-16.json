@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-1.building-material.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "buildingMaterial",
+  "value": "fired brick of light yellowish tint, very fine joints, originally plastered",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.09"
+  ],
+  "alternatives": [],
+  "note": "No brick dimensions recorded in this report.",
+  "review": {
+    "state": "draft"
+  }
+}

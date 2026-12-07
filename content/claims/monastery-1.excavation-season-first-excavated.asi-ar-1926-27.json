@@ -1,0 +1,27 @@
+{
+  "id": "claim:monastery-1.excavation-season-first-excavated.asi-ar-1926-27",
+  "subject": "place:monastery-1",
+  "property": "excavationSeason",
+  "value": 1915,
+  "unit": "year",
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.35"
+  ],
+  "alternatives": [
+    {
+      "value": 1916,
+      "certainty": "attested",
+      "evidence": [
+        "source:asi-ar-1922-23",
+        "excerpt:asi-ar-1925-26.07"
+      ],
+      "note": "1922-23 and 1925-26 say 1916."
+    }
+  ],
+  "note": "1926-27 says Spooner began at Nalanda in 1915.",
+  "review": {
+    "state": "draft"
+  }
+}

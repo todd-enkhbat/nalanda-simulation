@@ -1,0 +1,19 @@
+{
+  "id": "phase:monastery-1-2",
+  "place": "place:monastery-1",
+  "ordinal": 2,
+  "label": "Wall beneath the projecting platform",
+  "span": {
+    "start": {
+      "earliest": 500,
+      "latest": 600
+    },
+    "end": {
+      "earliest": 1100,
+      "latest": 1200
+    }
+  },
+  "claims": [
+    "claim:monastery-1.occupation-2.asi-ar-1927-28"
+  ]
+}

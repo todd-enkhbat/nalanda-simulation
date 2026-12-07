@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-12.base-dimensions.asi-ar-1930-34",
+  "subject": "place:temple-12",
+  "property": "baseDimensions",
+  "value": "Square plan with rectangular projections at the corners; broad flight of steps in middle of east side (both levels).",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.02"
+  ],
+  "alternatives": [],
+  "note": "Overall dimensions not stated in text; see Pl. LXIX.",
+  "review": {
+    "state": "draft"
+  }
+}

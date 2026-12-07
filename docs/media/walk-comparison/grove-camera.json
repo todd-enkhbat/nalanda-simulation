@@ -1,0 +1,31 @@
+{
+  "title": "Grove path at the western pool",
+  "viewport": [
+    1280,
+    760
+  ],
+  "devicePixelRatio": 1,
+  "archivedEdition": "efaefe710556e11d",
+  "view": {
+    "eye": [
+      -110,
+      2.596317793428897,
+      -45.37
+    ],
+    "cameraEye": [
+      -110,
+      2.596317793428897,
+      -45.37
+    ],
+    "seated": false,
+    "angles": [
+      -0.082,
+      2.225
+    ],
+    "year": 680,
+    "hour": 8.1,
+    "day": 100,
+    "place": null,
+    "dating": "earliest"
+  }
+}

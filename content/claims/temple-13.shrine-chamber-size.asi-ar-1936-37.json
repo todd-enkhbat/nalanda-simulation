@@ -1,0 +1,23 @@
+{
+  "id": "claim:temple-13.shrine-chamber-size.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "shrineChamberSize",
+  "value": {
+    "interior": {
+      "ft": 21,
+      "in": 0
+    },
+    "shape": "square"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.11"
+  ],
+  "alternatives": [],
+  "note": "≈ 6.4 m.",
+  "review": {
+    "state": "draft"
+  }
+}

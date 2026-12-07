@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-1.site-designation.asi-ec-1917-18",
+  "subject": "place:monastery-1",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "Site I ('the southern monastery at Nalanda, now denominated Site I')",
+    "modern": "Monastery 1"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

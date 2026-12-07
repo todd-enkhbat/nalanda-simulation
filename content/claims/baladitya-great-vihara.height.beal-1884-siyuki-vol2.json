@@ -1,0 +1,53 @@
+{
+  "id": "claim:baladitya-great-vihara.height.beal-1884-siyuki-vol2",
+  "subject": "place:baladitya-great-vihara",
+  "property": "height",
+  "value": {
+    "value": 300,
+    "qualifier": "about"
+  },
+  "unit": "ft (Chinese chi?)",
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "conjecture",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.13"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "value": 200,
+        "qualifier": "about"
+      },
+      "certainty": "conjecture",
+      "evidence": [
+        "excerpt:beal-1911-life.17"
+      ],
+      "note": "Huili gives ~200 ft and places it NW of the convent."
+    },
+    {
+      "value": {
+        "qualifier": "higher than the 100-ft Mulagandhakuti stupa"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:beal-1911-life.26"
+      ],
+      "note": "Yijing (Memoir abstract): Baladitya's 'great stupa', 50 paces north of the Mulagandhakuti, with a Buddha turning the wheel."
+    }
+  ],
+  "note": "Testimony: eyewitness (Xuanzang). North of the 200-ft vihara; built by Baladitya; image and dimensions said to match the Mahabodhi temple at Bodh Gaya. 300 chi ~ 90 m would exceed the Mahabodhi (~55 m): rhetorical or unit problem. Candidate for identification with an excavated temple (Temple 3? 12?) - do NOT map yet.",
+  "review": {
+    "state": "draft"
+  }
+}

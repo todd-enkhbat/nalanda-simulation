@@ -1,0 +1,8 @@
+{
+  "id": "place:temple-14",
+  "type": "temple",
+  "names": { "en": "Temple 14" },
+  "asiDesignation": "Temple 14",
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

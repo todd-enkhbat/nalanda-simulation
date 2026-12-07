@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.enclosure-wall.asi-ec-1916-17",
+  "subject": "place:nalanda-site",
+  "property": "enclosureWall",
+  "value": "Xuanzang's 'south gate' passage refers to the Tara temple wall, not a precinct wall; position of any single main entrance is not indicated by the text",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

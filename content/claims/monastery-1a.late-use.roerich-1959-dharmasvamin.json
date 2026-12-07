@@ -1,0 +1,28 @@
+{
+  "id": "claim:monastery-1a.late-use.roerich-1959-dharmasvamin",
+  "subject": "place:monastery-1a",
+  "property": "lateUse",
+  "value": "Shown as the second vihāra still serviceable in 1235. Which two Dharmasvāmin meant is not recorded; Monastery 1A, next to Monastery 1, is chosen because the excavators found it fell to ruin and was re-erected.",
+  "valid": {
+    "start": {
+      "earliest": 1190,
+      "latest": 1235
+    },
+    "end": {
+      "earliest": 1240,
+      "latest": 1400
+    },
+    "note": "From the raids to the last of the community: Dharmasvāmin attests 1235–36; ICOMOS describes modest patronage until about the fourteenth century."
+  },
+  "certainty": "conjecture",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:roerich-1959-dharmasvamin.01",
+    "excerpt:asi-ar-1923-24.13",
+    "excerpt:icomos-2016-evaluation.01"
+  ],
+  "review": {
+    "state": "draft"
+  },
+  "alternatives": []
+}

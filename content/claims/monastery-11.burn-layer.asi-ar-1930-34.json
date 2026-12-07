@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-11.burn-layer.asi-ar-1930-34",
+  "subject": "place:monastery-11",
+  "property": "burnLayer",
+  "value": "Charred wood in stair and on cell door sills; destroyed by fire.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.27"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

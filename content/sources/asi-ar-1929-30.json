@@ -1,0 +1,24 @@
+{
+  "id": "source:asi-ar-1929-30",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, 1929-30",
+    "authors": [
+      "Kuraishi, M. H."
+    ],
+    "year": "1929-30",
+    "container": "Annual Report of the Archaeological Survey of India",
+    "url": "https://archive.org/details/dli.ministry.09387"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "short-quotes",
+    "notes": "PD in India; US status unverified"
+  },
+  "access": {
+    "online": "https://archive.org/details/dli.ministry.09387",
+    "status": "extracted"
+  },
+  "notes": "Authors listed = authors of the Nālandā sections only (volume Director-General/editor not recorded). Year = report year, not publication year. Nālandā: Conservation pp. 37-41; 'Excavations at Nalanda' by M. H. Kuraishi pp. 135-137; summary p. 3; Museum p. 201. Pl. IX a-c (conservation), Pl. XXXII (plan of Monastery 8, confirmed on page image p. 136), Pl. XXXIII? (bronzes; number from OCR plate list, unverified). OCR quality poor; pp. 136-137 checked against page images."
+}

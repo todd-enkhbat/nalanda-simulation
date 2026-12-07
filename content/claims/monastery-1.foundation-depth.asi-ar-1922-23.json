@@ -1,0 +1,22 @@
+{
+  "id": "claim:monastery-1.foundation-depth.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "foundationDepth",
+  "value": {
+    "eastVerandahRearWall": 12.5,
+    "crossWalls": 5.75,
+    "frontParapet": 12.5,
+    "reference": "below the 7th-level verandah paving"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.07"
+  ],
+  "alternatives": [],
+  "note": "12 ft 6 in = 3.81 m; 5 ft 9 in = 1.75 m. Page attributes the deep footings to nearby ponds/high water-table.",
+  "review": {
+    "state": "draft"
+  }
+}

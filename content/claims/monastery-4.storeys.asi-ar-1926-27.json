@@ -1,0 +1,26 @@
+{
+  "id": "claim:monastery-4.storeys.asi-ar-1926-27",
+  "subject": "place:monastery-4",
+  "property": "storeys",
+  "value": {
+    "min": 2
+  },
+  "unit": "storeys",
+  "valid": {
+    "start": {
+      "earliest": 800,
+      "latest": 900
+    },
+    "note": "Devapala stratum (3rd of 9 levels from the bottom in Monastery 1). Reports date Devapala to c. 844-92 (1924-25) / 'latter half of the 9th century' (1926-27); modern chronology differs, so the window is kept wide."
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.28"
+  ],
+  "alternatives": [],
+  "note": "Stone column base lying on the collapsed burnt roof concrete ~3 ft above the lower verandah parapet (≈ 0.9 m).",
+  "review": {
+    "state": "draft"
+  }
+}

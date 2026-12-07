@@ -1,0 +1,51 @@
+{
+  "edition": "2026-12-02.2",
+  "corrections": [
+    {
+      "id": "2026-12-02-sweeping",
+      "date": "2026-12-02",
+      "title": "Whose daily duty was sweeping?",
+      "previous": "The activity card labelled sweeping at Nālandā as attested for every actor performing it.",
+      "revision": "Yijing describes a pupil serving a teacher in India generally. The novice’s sweeping scene at Nālandā is an analogy. Assigning sweeping to a lay worker is conjectural.",
+      "evidence": [
+        "excerpt:takakusu-1896-yijing.34"
+      ],
+      "claims": [
+        "claim:upadhyaya.duties.takakusu-1896-yijing"
+      ]
+    },
+    {
+      "id": "2026-12-02-plate-ix-d",
+      "date": "2026-12-02",
+      "title": "What does Plate IX(d) show?",
+      "previous": "A shared excerpt gave the same locator to the east-wall drains and the courtyard pavement measurements.",
+      "revision": "Plate IX(d) photographs three successive drains. The survey’s text describes a fourth drain lower and slightly north. Printed p. 73 gives the four pavement levels from the north-east test pit. The display now cites the photograph and the depths separately.",
+      "evidence": [
+        "excerpt:asi-ar-1923-24.23",
+        "excerpt:asi-ar-1923-24.24",
+        "excerpt:asi-ar-1923-24.15"
+      ],
+      "claims": [
+        "claim:monastery-4.drain-location-stacked-east-drains.asi-ar-1923-24",
+        "claim:monastery-4.phase-level-height-court-pavements.asi-ar-1923-24"
+      ]
+    },
+    {
+      "id": "2026-12-02-temple-3-summit",
+      "date": "2026-12-02",
+      "title": "What height does the excavation record actually describe?",
+      "previous": "The generator could select the height lost through modern brick removal as a measurement for Temple 3. The summit carried a high spire identified with Bālāditya’s shrine.",
+      "revision": "The spout-to-ground observation now supplies a named scale reference. The separately excavated summit chamber informs the room at the top. The model assigns the terrace intervals and proposes a roof for this edition.",
+      "evidence": [
+        "excerpt:asi-ar-1925-26.14",
+        "excerpt:asi-ar-1927-28.01",
+        "excerpt:asi-ar-1925-26.13"
+      ],
+      "claims": [
+        "claim:temple-3.height-c1890-loss.asi-ar-1925-26",
+        "claim:temple-3.height-spout-drop.asi-ar-1927-28",
+        "claim:temple-3.shrine-location-summit.asi-ar-1925-26"
+      ]
+    }
+  ]
+}

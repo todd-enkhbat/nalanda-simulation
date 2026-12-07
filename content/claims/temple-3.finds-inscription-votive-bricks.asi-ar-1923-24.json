@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.finds-inscription-votive-bricks.asi-ar-1923-24",
+  "subject": "place:temple-3",
+  "property": "findsInscription",
+  "value": "Inscribed deposited bricks inside two small votive stupas on the south side of the main stupa.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.20"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

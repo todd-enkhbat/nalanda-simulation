@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.phase-level-height-second-parapet.asi-ar-1924-25",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": {
+    "ft": 6,
+    "in": 6
+  },
+  "unit": "ft-in",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.19"
+  ],
+  "alternatives": [],
+  "note": "Second colonnade parapet ~6' 6\" above the earliest paving, after court and verandah rose ~3 ft on debris (≈ 1.98 m).",
+  "review": {
+    "state": "draft"
+  }
+}

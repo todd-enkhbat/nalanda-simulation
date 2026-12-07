@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-4.site-designation.asi-ar-1922-23",
+  "subject": "place:monastery-4",
+  "property": "siteDesignation",
+  "value": {
+    "thisReport": "site No. 4 / Monastery No. 4, immediately north of Monastery 1",
+    "cunningham": "identified by Cunningham as Buddhagupta's monastery"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.12"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

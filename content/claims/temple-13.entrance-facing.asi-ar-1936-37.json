@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-13.entrance-facing.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "entranceFacing",
+  "value": "east",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.11",
+    "excerpt:asi-ar-1936-37.07"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

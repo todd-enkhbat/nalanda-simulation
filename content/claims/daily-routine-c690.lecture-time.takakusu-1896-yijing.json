@@ -1,0 +1,33 @@
+{
+  "id": "claim:daily-routine-c690.lecture-time.takakusu-1896-yijing",
+  "subject": "schedule:daily-routine-c690",
+  "property": "lectureTime",
+  "value": {
+    "teacherPupil": "pupil attends the teacher at the first and last watches of the night",
+    "vinayaStudy": "new monks read the Vinaya daily and are examined every morning",
+    "lecturers": "learned monks who give daily lectures are freed from monastery chores (Tamralipti)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "analogy",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.34",
+    "excerpt:takakusu-1896-yijing.14",
+    "excerpt:takakusu-1896-yijing.07"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing eyewitness, but describing Indian monasteries generally or another monastery; applied to Nalanda by analogy. Combine with Huili's ~100 daily lecture seats (c. 640) for lecture density.",
+  "review": {
+    "state": "draft"
+  }
+}

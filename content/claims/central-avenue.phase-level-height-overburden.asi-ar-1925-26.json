@@ -1,0 +1,24 @@
+{
+  "id": "claim:central-avenue.phase-level-height-overburden.asi-ar-1925-26",
+  "subject": "place:central-avenue",
+  "property": "phaseLevelHeight",
+  "value": 11,
+  "unit": "ft",
+  "valid": {
+    "start": {
+      "earliest": 1925,
+      "latest": 1925
+    },
+    "note": "condition observed at excavation, not an ancient state"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.07"
+  ],
+  "alternatives": [],
+  "note": "Average depth of earth removed above the earliest avenue pavement (about 94,000 cu ft in all).",
+  "review": {
+    "state": "draft"
+  }
+}

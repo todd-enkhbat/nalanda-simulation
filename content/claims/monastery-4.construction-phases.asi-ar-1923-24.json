@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-4.construction-phases.asi-ar-1923-24",
+  "subject": "place:monastery-4",
+  "property": "constructionPhases",
+  "value": {
+    "max": 4
+  },
+  "unit": "structures",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.14"
+  ],
+  "alternatives": [],
+  "note": "Page's estimate in 1923-24 ('did not exceed four'); 1924-25 counts 6 levels (some floors within one building); 1926-27 says four structures.",
+  "review": {
+    "state": "draft"
+  }
+}

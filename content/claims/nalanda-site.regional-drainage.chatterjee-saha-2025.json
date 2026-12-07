@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.regional-drainage.chatterjee-saha-2025",
+  "subject": "place:nalanda-site",
+  "property": "regionalDrainage",
+  "value": "Seasonal rivers and abandoned channels in the wider Nālandā landscape.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:chatterjee-saha-2025.01"
+  ],
+  "alternatives": [],
+  "note": "The regional map does not establish a surveyed river course through the campus at the selected date.",
+  "review": {
+    "state": "draft"
+  }
+}

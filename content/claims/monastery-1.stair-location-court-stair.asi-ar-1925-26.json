@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.stair-location-court-stair.asi-ar-1925-26",
+  "subject": "place:monastery-1",
+  "property": "stairLocation",
+  "value": "Original stair ascends against the west wall of the court to the upper group of levels.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

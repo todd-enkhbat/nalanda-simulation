@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.burn-layer.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "burnLayer",
+  "value": {
+    "location": "earth mound in SW corner of the court (preserved)",
+    "sequence": "ash, potsherds, heavy brick debris, more ash, natural earth accumulation",
+    "interpretation": "fire and destruction, abandonment, reoccupation"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.03"
+  ],
+  "alternatives": [],
+  "note": "Key burn evidence; the mound was left standing and capped in concrete in 1922-23 (Pl. XX d).",
+  "review": {
+    "state": "draft"
+  }
+}

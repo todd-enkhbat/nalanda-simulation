@@ -1,0 +1,34 @@
+{
+  "id": "claim:vihara-pala.duties.takakusu-1896-yijing",
+  "subject": "role:vihara-pala",
+  "property": "duties",
+  "value": {
+    "includes": [
+      "the keeper (of the monastery)",
+      "the warder of the gate",
+      "he who announces the affairs of the Sangha"
+    ],
+    "chinese": "'protectors of the house'"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.26"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Yijing (Memoirs) quoted in Takakusu's note via Chavannes p. 89; general Indian usage.",
+  "review": {
+    "state": "draft"
+  }
+}

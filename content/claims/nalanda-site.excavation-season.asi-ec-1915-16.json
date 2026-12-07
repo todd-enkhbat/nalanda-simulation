@@ -1,0 +1,28 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ec-1915-16",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1915-16",
+    "start": "end of March 1916",
+    "funding": "Royal Asiatic Society Exploration Fund (£218-10) plus Eastern Circle budget"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1916,
+      "latest": 1916
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.04",
+    "excerpt:asi-ec-1915-16.03",
+    "excerpt:asi-ec-1915-16.02"
+  ],
+  "alternatives": [],
+  "note": "First ASI season at Nalanda (Bargaon). Preliminary visit Nov 1915.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.phase-level-height-external-stair-base.asi-ar-1927-28",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": 10,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.10"
+  ],
+  "alternatives": [],
+  "note": "Later approach stair rises from a level ~10 ft above the next earlier level (≈ 3 m).",
+  "review": {
+    "state": "draft"
+  }
+}

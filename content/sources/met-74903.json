@@ -1,0 +1,22 @@
+{
+  "id": "source:met-74903",
+  "type": "image",
+  "citation": {
+    "title": "Leaves from an Ashtasahasrika Prajnaparamita Sutra",
+    "authors": ["Mahavihara Master"],
+    "year": "early 12th century (museum dating)",
+    "publisher": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/74903"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "citation-and-paraphrase-only",
+    "notes": "The Met marks this artwork image Public Domain and makes it available through Open Access. The project paraphrases the modern curatorial description separately."
+  },
+  "access": {
+    "online": "https://www.metmuseum.org/art/collection/search/74903",
+    "status": "extracted"
+  },
+  "notes": "Object 74903, accession 2001.445c. Purchase, Lila Acheson Wallace Gift, 2001. Pala period. Culture in the Met catalogue: India, West Bengal or Bangladesh. This comparison object is distinct from Royal Asiatic Society MS Hodgson 1."
+}

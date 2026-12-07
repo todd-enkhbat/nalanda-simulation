@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-10.doorway-detail.asi-ar-1930-34",
+  "subject": "place:monastery-10",
+  "property": "doorwayDetail",
+  "value": "Some cell doorways spanned by true arches of carved bricks in mud mortar instead of wooden lintels.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1930-34.23"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

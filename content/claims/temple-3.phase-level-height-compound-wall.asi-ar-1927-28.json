@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-3.phase-level-height-compound-wall.asi-ar-1927-28",
+  "subject": "place:temple-3",
+  "property": "phaseLevelHeight",
+  "value": {
+    "ft": 3,
+    "in": 0
+  },
+  "unit": "ft-in",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.06"
+  ],
+  "alternatives": [],
+  "note": "Lower of two superimposed compound walls starts ~3' 0\" above the 6th-stupa chabutra (≈ 0.9 m).",
+  "review": {
+    "state": "draft"
+  }
+}

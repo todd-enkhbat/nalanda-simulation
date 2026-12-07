@@ -1,0 +1,23 @@
+{
+  "id": "source:asi-ar-1925-26-pl-viii",
+  "type": "image",
+  "citation": {
+    "title": "Plate VIII: Conservation, Nalanda: Monastery Site 1 east verandah before and after opening up later levels (a, b); Monastery Site 4 north verandah as excavated to the Devapala level and after repair (c, d)",
+    "authors": [
+      "Archaeological Survey of India"
+    ],
+    "year": "1925-26 report",
+    "url": "https://archive.org/details/dli.ministry.09386/page/n241"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "PD in India; US status unverified for post-1926 volumes. Local scan kept in library/private/plates (git-ignored)."
+  },
+  "access": {
+    "online": "https://archive.org/download/dli.ministry.09386/page/n241.jpg",
+    "status": "in-hand"
+  },
+  "notes": "Photographs. Show plain brick verandah walls, tall narrow cell doorways and a row of beam holes high on the wall (b, d): basis for timber joists under the verandah floors. Part of source:asi-ar-1925-26. Local file: library/private/plates/ar-1925-26_n241.jpg."
+}

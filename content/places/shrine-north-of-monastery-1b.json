@@ -1,0 +1,9 @@
+{
+  "id": "place:shrine-north-of-monastery-1b",
+  "type": "temple",
+  "names": {
+    "en": "Shrine north of Monastery 1B"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

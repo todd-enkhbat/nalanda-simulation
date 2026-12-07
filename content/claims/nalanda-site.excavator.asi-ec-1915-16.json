@@ -1,0 +1,28 @@
+{
+  "id": "claim:nalanda-site.excavator.asi-ec-1915-16",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "director": "D. B. Spooner (Superintendent, Eastern Circle)",
+    "assistants": [
+      "Hari Das Dutta (draftsman)",
+      "Narendra Nath Bose"
+    ]
+  },
+  "valid": {
+    "start": {
+      "earliest": 1916,
+      "latest": 1916
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.01",
+    "excerpt:asi-ec-1915-16.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

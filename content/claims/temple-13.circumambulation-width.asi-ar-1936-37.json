@@ -1,0 +1,20 @@
+{
+  "id": "claim:temple-13.circumambulation-width.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "circumambulationWidth",
+  "value": {
+    "ft": 25,
+    "in": 0
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.06"
+  ],
+  "alternatives": [],
+  "note": "≈ 7.62 m. 'about'; cross walls at ~24 ft intervals tie basement to outer walls.",
+  "review": {
+    "state": "draft"
+  }
+}

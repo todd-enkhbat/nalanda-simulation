@@ -1,0 +1,37 @@
+{
+  "id": "claim:xuanzang.studies-at-nalanda.beal-1911-life",
+  "subject": "person:xuanzang",
+  "property": "studiesAtNalanda",
+  "value": {
+    "underSilabhadra": "Yoga-sastra x3",
+    "others": [
+      "Nyayanusara x1",
+      "Hetuvidya, Sabdavidya and related x2",
+      "Mulamadhyamaka-tika and Sata-sastra x3",
+      "Kosha, Vibhasha, Satpadabhidharma (review)"
+    ],
+    "alsoStudied": "Brahmanical books and Vyakarana (Sanskrit grammar)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.19",
+    "excerpt:beal-1911-life.18"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong).",
+  "review": {
+    "state": "draft"
+  }
+}

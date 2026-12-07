@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-2.base-dimensions.asi-ec-1919-20",
+  "subject": "place:temple-2",
+  "property": "baseDimensions",
+  "value": {
+    "form": "high terrace without doorways; brick-faced, filled with undressed stone blocks"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1919-20.20",
+    "excerpt:asi-ec-1919-20.21"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "claim:temple-2.dating.asi-ar-1915-16",
+  "subject": "place:temple-2",
+  "property": "dating",
+  "value": "6th century CE (tentative, from sculptural style)",
+  "valid": {
+    "start": {
+      "earliest": 500,
+      "latest": 600
+    }
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1915-16.02"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

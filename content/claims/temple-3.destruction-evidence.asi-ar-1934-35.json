@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-3.destruction-evidence.asi-ar-1934-35",
+  "subject": "place:temple-3",
+  "property": "destructionEvidence",
+  "value": "Earthquake of 15 January 1934 caused 'great havoc' (modern damage) to east wall of 5th-level stupa, SE tower of 4th-level stupa, votive stupas.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.11"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

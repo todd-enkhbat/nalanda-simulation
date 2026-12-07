@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-4.construction-phases.asi-ar-1922-23",
+  "subject": "place:monastery-4",
+  "property": "constructionPhases",
+  "value": {
+    "min": 2,
+    "evidence": "early paving 11 ft 6 in below upper paving; later external stair"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.13",
+    "excerpt:asi-ar-1922-23.12"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

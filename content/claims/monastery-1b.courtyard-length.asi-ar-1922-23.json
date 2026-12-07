@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1b.courtyard-length.asi-ar-1922-23",
+  "subject": "place:monastery-1b",
+  "property": "courtyardLength",
+  "value": 26,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.08"
+  ],
+  "alternatives": [],
+  "note": "Court N-S 26 ft = 7.92 m.",
+  "review": {
+    "state": "draft"
+  }
+}

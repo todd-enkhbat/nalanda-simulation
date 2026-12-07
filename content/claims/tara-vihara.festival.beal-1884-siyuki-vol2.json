@@ -1,0 +1,33 @@
+{
+  "id": "claim:tara-vihara.festival.beal-1884-siyuki-vol2",
+  "subject": "place:tara-vihara",
+  "property": "festival",
+  "value": {
+    "when": "every fast-day of the year",
+    "duration": "7 days",
+    "participants": "kings, ministers and great people of neighbouring countries",
+    "offerings": "perfumes, flowers, gem-covered flags and canopies",
+    "music": "metal and stone instruments, flutes and harps"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.16"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). Strong soundscape/crowd scene for simulation.",
+  "review": {
+    "state": "draft"
+  }
+}

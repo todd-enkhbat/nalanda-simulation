@@ -1,0 +1,32 @@
+{
+  "id": "claim:nalanda-site.endowed-villages.takakusu-1896-yijing",
+  "subject": "place:nalanda-site",
+  "property": "endowedVillages",
+  "value": {
+    "min": 200,
+    "qualifier": "more than",
+    "grantors": "kings of many generations"
+  },
+  "unit": "villages",
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.09"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Yijing c. 690. Earlier (c. 640) Huili gives about 100 villages.",
+  "review": {
+    "state": "draft"
+  }
+}

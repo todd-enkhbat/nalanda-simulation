@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.site-layout-east-frontage.asi-ar-1925-26",
+  "subject": "place:nalanda-site",
+  "property": "siteLayout",
+  "value": "Back (east) wall of the monastery range is continuous, breaking forward round each shrine bay; only gap is between Monastery 1 and Site 5.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.23"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

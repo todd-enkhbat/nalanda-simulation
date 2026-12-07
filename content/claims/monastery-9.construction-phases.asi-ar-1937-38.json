@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-9.construction-phases.asi-ar-1937-38",
+  "subject": "place:monastery-9",
+  "property": "constructionPhases",
+  "value": "Earlier and later floors in certain cells; later wall blocking a cell doorway.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1937-38.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.phase-level-height-outer-wall-rebuilds.asi-ar-1923-24",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": 20,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.11"
+  ],
+  "alternatives": [],
+  "note": "Five successive outer-wall rebuilds of Monasteries 1 and 1A 'within a height of some 20 feet' from the lowest foundations (≈ 6.1 m).",
+  "review": {
+    "state": "draft"
+  }
+}

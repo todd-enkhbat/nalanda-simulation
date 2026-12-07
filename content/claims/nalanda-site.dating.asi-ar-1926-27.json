@@ -1,0 +1,17 @@
+{
+  "id": "claim:nalanda-site.dating.asi-ar-1926-27",
+  "subject": "place:nalanda-site",
+  "property": "dating",
+  "value": {
+    "from": "6th century CE 'and perhaps before'"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.15"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

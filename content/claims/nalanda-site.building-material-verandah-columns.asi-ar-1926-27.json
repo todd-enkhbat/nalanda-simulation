@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.building-material-verandah-columns.asi-ar-1926-27",
+  "subject": "place:nalanda-site",
+  "property": "buildingMaterial",
+  "value": "Verandah columns generally of wood on stone bases (many stone bases survive; no columns).",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.29"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.function-interpretation.asi-ar-1928-29",
+  "subject": "place:nalanda-site",
+  "property": "functionInterpretation",
+  "value": "Typical monastery: square courtyard, colonnaded verandah, cells behind; main shrine at centre of one side with entrance gateway opposite.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.12"
+  ],
+  "alternatives": [],
+  "note": "Generalisation by Page.",
+  "review": {
+    "state": "draft"
+  }
+}

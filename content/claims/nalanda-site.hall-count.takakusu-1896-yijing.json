@@ -1,0 +1,31 @@
+{
+  "id": "claim:nalanda-site.hall-count.takakusu-1896-yijing",
+  "subject": "place:nalanda-site",
+  "property": "hallCount",
+  "value": {
+    "value": 8,
+    "note": "eight halls"
+  },
+  "unit": "halls",
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.28"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing). Halls (yuan) likely = monastery quadrangles/courts, not single rooms. Compare Huili's 'great college' + 'eight other halls'.",
+  "review": {
+    "state": "draft"
+  }
+}

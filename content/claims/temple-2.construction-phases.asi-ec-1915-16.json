@@ -1,0 +1,18 @@
+{
+  "id": "claim:temple-2.construction-phases.asi-ec-1915-16",
+  "subject": "place:temple-2",
+  "property": "constructionPhases",
+  "value": {
+    "min": 2,
+    "description": "late plinth on foundation stones over an older brick pavement whose edge drops 8+ ft"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.17"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "claim:tara-vihara.relative-location.beal-1884-siyuki-vol2",
+  "subject": "place:tara-vihara",
+  "property": "relativeLocation",
+  "value": {
+    "of": "place:purnavarman-copper-buddha",
+    "bearing": "north",
+    "distance": "2 or 3 li",
+    "material": "brick",
+    "image": "Tara Bodhisattva, of great height"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.15"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang).",
+  "review": {
+    "state": "draft"
+  }
+}

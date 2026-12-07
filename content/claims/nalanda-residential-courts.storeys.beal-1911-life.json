@@ -1,0 +1,40 @@
+{
+  "id": "claim:nalanda-residential-courts.storeys.beal-1911-life",
+  "subject": "place:nalanda-residential-courts",
+  "property": "storeys",
+  "value": {
+    "value": 4,
+    "description": "All the outside courts, in which are the priests' chambers, are of four stages"
+  },
+  "unit": "storeys",
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "inferred",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:beal-1911-life.12"
+  ],
+  "alternatives": [
+    {
+      "value": 3,
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:beal-1911-life.24"
+      ],
+      "note": "Yijing: buildings (gates?) of three storeys, each ~12 ft."
+    }
+  ],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Part of an ornate literary passage. Archaeology (stairs, thick walls) supports at least one upper storey in many monasteries; four storeys is not confirmed. Buddhabhadra's dwelling is also 'four storeys (or, the fourth storey)' (p. 109).",
+  "review": {
+    "state": "draft"
+  }
+}

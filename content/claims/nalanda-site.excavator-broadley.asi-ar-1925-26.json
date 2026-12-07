@@ -1,0 +1,26 @@
+{
+  "id": "claim:nalanda-site.excavator-broadley.asi-ar-1925-26",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "name": "Broadley",
+    "work": "excavated 'the second stupa of the western range' and left a spoil heap over Monastery 6's west entrance"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1870,
+      "latest": 1879
+    },
+    "note": "'in the seventies of last century'"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.22"
+  ],
+  "alternatives": [],
+  "note": "Which modern temple number the 'second stupa of the western range' is has not been checked (Temple 12 or 13?).",
+  "review": {
+    "state": "draft"
+  }
+}

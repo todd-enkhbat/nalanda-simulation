@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-4.construction-phases.asi-ar-1924-25",
+  "subject": "place:monastery-4",
+  "property": "constructionPhases",
+  "value": {
+    "levels": 6,
+    "note": "upper closely-spaced pavements may belong to one building; three earlier pavements are separate buildings"
+  },
+  "unit": "levels",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.23"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

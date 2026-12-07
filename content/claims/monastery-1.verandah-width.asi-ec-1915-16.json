@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.verandah-width.asi-ec-1915-16",
+  "subject": "place:monastery-1",
+  "property": "verandahWidth",
+  "value": 10.5,
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.11"
+  ],
+  "alternatives": [],
+  "note": "'a walk 10 feet 6 inches wide' (3.20 m) in front of cells, possibly colonnaded, bounded by a low parapet on the court side. Upper level.",
+  "review": {
+    "state": "draft"
+  }
+}

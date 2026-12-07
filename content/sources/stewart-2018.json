@@ -1,0 +1,24 @@
+{
+  "id": "source:stewart-2018",
+  "type": "book",
+  "citation": {
+    "title": "Nalanda Mahavihara: a critical analysis of the archaeology of an Indian Buddhist site",
+    "authors": ["Stewart, Mary L."],
+    "year": "2018",
+    "publisher": "Manohar",
+    "place": "New Delhi"
+  },
+  "reliability": "secondary-scholarly",
+  "license": {
+    "status": "copyrighted",
+    "allowed": "citation-and-paraphrase-only"
+  },
+  "access": {
+    "clio": {
+      "callNumber": "DS486.N264 S738 2018",
+      "location": "Offsite (also Offsite Shared Collection, Princeton)"
+    },
+    "status": "to-find"
+  },
+  "notes": "Found in CLIO on 2026-11-30. Likely the most important modern archaeological synthesis; priority request."
+}

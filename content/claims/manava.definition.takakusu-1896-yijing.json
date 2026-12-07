@@ -1,0 +1,30 @@
+{
+  "id": "claim:manava.definition.takakusu-1896-yijing",
+  "subject": "role:manava",
+  "property": "definition",
+  "value": {
+    "value": "'children': lay pupils who come to a bhikshu mainly to learn the scriptures, intending to take the robe; at Nalanda they accompany the precentor with incense and flowers"
+  },
+  "valid": {
+    "start": {
+      "earliest": 673,
+      "latest": 676
+    },
+    "end": {
+      "earliest": 685,
+      "latest": 686
+    },
+    "note": "Yijing at Nalanda c. 675-685; Record sent from Srivijaya 692."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:takakusu-1896-yijing.28",
+    "excerpt:takakusu-1896-yijing.30"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Yijing).",
+  "review": {
+    "state": "draft"
+  }
+}

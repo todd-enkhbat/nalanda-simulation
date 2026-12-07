@@ -1,0 +1,33 @@
+{
+  "id": "claim:nalanda-site.excavation-season.asi-ar-1926-27",
+  "subject": "place:nalanda-site",
+  "property": "excavationSeason",
+  "value": {
+    "season": "1926-27",
+    "work": "Stupa 3 east front and inner structures; Monastery 1 S chabutra shrine; Monastery 4 N verandah; Monastery 6; west-frontage trench of monastery range",
+    "excavationSpendRs": 14999
+  },
+  "valid": {
+    "start": {
+      "earliest": 1926,
+      "latest": 1926
+    },
+    "end": {
+      "earliest": 1927,
+      "latest": 1927
+    },
+    "note": "excavation season 1926-27"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.15",
+    "excerpt:asi-ar-1926-27.16",
+    "excerpt:asi-ar-1926-27.30",
+    "excerpt:asi-ar-1926-27.31"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

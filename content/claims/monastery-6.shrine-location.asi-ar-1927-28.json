@@ -1,0 +1,16 @@
+{
+  "id": "claim:monastery-6.shrine-location.asi-ar-1927-28",
+  "subject": "place:monastery-6",
+  "property": "shrineLocation",
+  "value": "Main shrine chamber centrally in the east side; two subsidiary shrines centrally on the north and south sides of the court, ~2 ft clear of the verandah parapet.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.13",
+    "excerpt:asi-ar-1927-28.19"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

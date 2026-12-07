@@ -1,0 +1,18 @@
+{
+  "id": "claim:monastery-4.construction-phases.asi-ar-1936-37",
+  "subject": "place:monastery-4",
+  "property": "constructionPhases",
+  "value": {
+    "min": 2,
+    "detail": "Later shrine over earlier; upper shrine floor (N half) cut away 1927 and upper east verandah (N half) cut away 1926-27."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.14"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

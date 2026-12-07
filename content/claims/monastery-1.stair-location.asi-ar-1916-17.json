@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-1.stair-location.asi-ar-1916-17",
+  "subject": "place:monastery-1",
+  "property": "stairLocation",
+  "value": {
+    "interpretation": "west staircase built to reach the lofty plinth of the second monastery that encased the first"
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1916-17.01"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

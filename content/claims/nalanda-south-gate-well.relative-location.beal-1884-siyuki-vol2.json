@@ -1,0 +1,32 @@
+{
+  "id": "claim:nalanda-south-gate-well.relative-location.beal-1884-siyuki-vol2",
+  "subject": "place:nalanda-south-gate-well",
+  "property": "relativeLocation",
+  "value": {
+    "of": "place:nalanda-site",
+    "position": "within the southern gate of the wall",
+    "size": "large well",
+    "legend": "opened by a merchant's cart-axle at the Buddha's word"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.17"
+  ],
+  "alternatives": [],
+  "note": "Testimony: eyewitness (Xuanzang). Well observed; origin story is legend.",
+  "review": {
+    "state": "draft"
+  }
+}

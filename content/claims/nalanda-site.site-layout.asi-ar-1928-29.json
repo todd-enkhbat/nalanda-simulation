@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.site-layout.asi-ar-1928-29",
+  "subject": "place:nalanda-site",
+  "property": "siteLayout",
+  "value": "Contiguous row of monasteries along the east; parallel row of detached stupas/temples along the west; two monasteries bounding the south; central approach avenue entered from the north.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.11"
+  ],
+  "alternatives": [],
+  "note": "New property siteLayout.",
+  "review": {
+    "state": "draft"
+  }
+}

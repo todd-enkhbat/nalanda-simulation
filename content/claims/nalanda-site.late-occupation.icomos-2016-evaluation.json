@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.late-occupation.icomos-2016-evaluation",
+  "subject": "place:nalanda-site",
+  "property": "lateOccupation",
+  "value": "Some viharas continued in use after the attacks; the size and patronage of the community declined.",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:icomos-2016-evaluation.01"
+  ],
+  "alternatives": [],
+  "note": "ICOMOS summarizes the site history. The source does not assign a last year of occupation to every building.",
+  "review": {
+    "state": "draft"
+  }
+}

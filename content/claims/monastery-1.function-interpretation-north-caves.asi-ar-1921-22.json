@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-1.function-interpretation-north-caves.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "functionInterpretation",
+  "value": "Cave-like vaulted structure built against the north wall of the court, contemporary with the NW well and the high enclosing wall.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.09"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

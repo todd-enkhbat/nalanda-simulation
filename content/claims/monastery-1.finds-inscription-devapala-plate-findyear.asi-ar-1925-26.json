@@ -1,0 +1,33 @@
+{
+  "id": "claim:monastery-1.finds-inscription-devapala-plate-findyear.asi-ar-1925-26",
+  "subject": "place:monastery-1",
+  "property": "findsInscription",
+  "value": 1921,
+  "unit": "year",
+  "certainty": "attested",
+  "status": "disputed",
+  "evidence": [
+    "excerpt:asi-ar-1925-26.26"
+  ],
+  "alternatives": [
+    {
+      "value": "1919-20",
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:asi-ar-1927-28.27"
+      ],
+      "note": "1927-28 footnote."
+    },
+    {
+      "value": "1920-21",
+      "certainty": "inferred",
+      "evidence": [
+        "excerpt:asi-ar-1921-22.02"
+      ],
+      "note": "1921-22 says found by Hirananda Sastri 'last year'."
+    }
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

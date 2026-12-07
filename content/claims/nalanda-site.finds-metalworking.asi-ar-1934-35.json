@@ -1,0 +1,16 @@
+{
+  "id": "claim:nalanda-site.finds-metalworking.asi-ar-1934-35",
+  "subject": "place:nalanda-site",
+  "property": "findsMetalworking",
+  "value": "Smelting pot from Monastery 11 area taken as evidence of a bronze foundry.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1934-35.09"
+  ],
+  "alternatives": [],
+  "note": "New property findsMetalworking.",
+  "review": {
+    "state": "draft"
+  }
+}

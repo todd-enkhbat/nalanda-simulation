@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1a.foundation-depth.asi-ar-1922-23",
+  "subject": "place:monastery-1a",
+  "property": "foundationDepth",
+  "value": {
+    "rearWallFacingBelowVerandahPavement": "8 ft and more"
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.16"
+  ],
+  "alternatives": [],
+  "note": "8 ft = 2.44 m.",
+  "review": {
+    "state": "draft"
+  }
+}

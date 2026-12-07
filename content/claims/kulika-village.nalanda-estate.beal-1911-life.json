@@ -1,0 +1,31 @@
+{
+  "id": "claim:kulika-village.nalanda-estate.beal-1911-life",
+  "subject": "place:kulika-village",
+  "property": "nalandaEstate",
+  "value": {
+    "feature": "a farm-house (zhuang) belonging to the temple",
+    "village": "birthplace of Maudgalyayana",
+    "use": "staging post where Xuanzang's escort halted for refreshment before entering"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Period of Xuanzang's stay as narrated by Huili (Life composed after 664, completed by Yancong 688)."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1911-life.01"
+  ],
+  "alternatives": [],
+  "note": "Testimony: Huili's biography; second-hand (based on Xuanzang's reports and, per Beal, other texts consulted by Yancong). Kulika is 8-9 li south-west of the monastery (Si-yu-ki p. 175). Evidence for monastery-owned granges in the surrounding villages.",
+  "review": {
+    "state": "draft"
+  }
+}

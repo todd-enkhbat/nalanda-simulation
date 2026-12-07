@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-4.drain-location-stacked-east-drains.asi-ar-1923-24",
+  "subject": "place:monastery-4",
+  "property": "drainLocation",
+  "value": "Three drains one above another on the east wall near its north end within 16 ft of height, a fourth ~2 ft lower, each serving a successive court pavement.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1923-24.24",
+    "excerpt:asi-ar-1923-24.23"
+  ],
+  "alternatives": [],
+  "note": "16 ft ≈ 4.9 m.",
+  "review": {
+    "state": "draft"
+  }
+}

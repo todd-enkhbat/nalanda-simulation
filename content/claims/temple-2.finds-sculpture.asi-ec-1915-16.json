@@ -1,0 +1,15 @@
+{
+  "id": "claim:temple-2.finds-sculpture.asi-ec-1915-16",
+  "subject": "place:temple-2",
+  "property": "findsSculpture",
+  "value": "211-panel frieze: Kacchapa Jataka, divinities, geometric hexagon designs, kirtimukha, makara, kinnara, birds, erotic scenes",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1915-16.18"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

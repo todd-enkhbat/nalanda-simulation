@@ -1,0 +1,22 @@
+{
+  "id": "claim:temple-3.base-dimensions-fourth-stupa.asi-ar-1926-27",
+  "subject": "place:temple-3",
+  "property": "baseDimensions",
+  "value": {
+    "cornerToCorner_ft": 47,
+    "centralProjection_ft": 15,
+    "survivingHeight_max_ft": 12,
+    "insideStuccoFacadeApprox_ft": 10
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1926-27.18"
+  ],
+  "alternatives": [],
+  "note": "Plain earlier facade ~10 ft inside the stucco facade (≈ 14.3 m; 4.6 m; 3.7 m).",
+  "review": {
+    "state": "draft"
+  }
+}

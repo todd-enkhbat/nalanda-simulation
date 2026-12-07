@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1.stair-location.asi-ar-1922-23",
+  "subject": "place:monastery-1",
+  "property": "stairLocation",
+  "value": {
+    "internal": "wide original stair from verandah of the 4th level down into the court c. 15 ft below (reconstructed in brick 1921-23)",
+    "external": "entrance stair on west"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.04",
+    "excerpt:asi-ar-1922-23.19"
+  ],
+  "alternatives": [],
+  "note": "15 ft = 4.57 m.",
+  "review": {
+    "state": "draft"
+  }
+}

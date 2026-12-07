@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-1b.construction-phases.asi-ar-1922-23",
+  "subject": "place:monastery-1b",
+  "property": "constructionPhases",
+  "value": {
+    "min": 2,
+    "earlier": "stratum c. 7 ft below verandah paving, level with external brick paving",
+    "later": "higher stratum reached by a later stair rising from c. 2 ft of accumulated earth; internal level a further 5 ft above stair foot"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1922-23.09"
+  ],
+  "alternatives": [],
+  "note": "7 ft = 2.13 m; 2 ft = 0.61 m; 5 ft = 1.52 m.",
+  "review": {
+    "state": "draft"
+  }
+}

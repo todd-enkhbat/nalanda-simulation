@@ -1,0 +1,42 @@
+{
+  "id": "claim:tooth-stick-tree.relative-location.beal-1884-siyuki-vol2",
+  "subject": "place:tooth-stick-tree",
+  "property": "relativeLocation",
+  "value": {
+    "position": "about 50 paces south-east (of the hair-and-nail stupa area), within the walls",
+    "height": "8 or 9 ft",
+    "form": "twofold trunk"
+  },
+  "valid": {
+    "start": {
+      "earliest": 631,
+      "latest": 637
+    },
+    "end": {
+      "earliest": 637,
+      "latest": 643
+    },
+    "note": "Xuanzang at Nalanda (arrival c. 631-637 depending on chronology; final departure c. 642-643). Si-yu-ki completed 646."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:beal-1884-siyuki-vol2.11"
+  ],
+  "alternatives": [
+    {
+      "value": {
+        "position": "west of the Mulagandha hall"
+      },
+      "certainty": "attested",
+      "evidence": [
+        "excerpt:beal-1911-life.30"
+      ],
+      "note": "Yijing (Memoir abstract)."
+    }
+  ],
+  "note": "Testimony: eyewitness (Xuanzang). Legend: grew from the Buddha's discarded tooth-cleaner.",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "claim:monastery-6.oven-count.asi-ar-1928-29",
+  "subject": "place:monastery-6",
+  "property": "ovenCount",
+  "value": {
+    "sets": 2,
+    "type": "long cooking chulhas",
+    "level": "upper (Deva-Pāla) courtyard, W and E halves"
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.08"
+  ],
+  "alternatives": [],
+  "note": "Further long chulhas found below/on verandah floors of earlier level (p. 56).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "claim:temple-13.height.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "height",
+  "value": "Superstructure probably a curvilinear śikhara of imposing height",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.06"
+  ],
+  "alternatives": [],
+  "note": "Nazim's inference from foundation and wall mass; no surviving superstructure.",
+  "review": {
+    "state": "draft"
+  }
+}

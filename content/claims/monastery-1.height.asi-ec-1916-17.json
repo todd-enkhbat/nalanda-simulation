@@ -1,0 +1,19 @@
+{
+  "id": "claim:monastery-1.height.asi-ec-1916-17",
+  "subject": "place:monastery-1",
+  "property": "height",
+  "value": {
+    "wallToPavement": 21
+  },
+  "unit": "ft",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1916-17.03"
+  ],
+  "alternatives": [],
+  "note": "Outer west wall descends to a pavement c. 21 ft (6.40 m) below the highest extant masonry; no openings except along the top edge.",
+  "review": {
+    "state": "draft"
+  }
+}

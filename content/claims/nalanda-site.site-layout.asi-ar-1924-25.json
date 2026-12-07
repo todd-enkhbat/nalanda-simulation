@@ -1,0 +1,15 @@
+{
+  "id": "claim:nalanda-site.site-layout.asi-ar-1924-25",
+  "subject": "place:nalanda-site",
+  "property": "siteLayout",
+  "value": "Central N-S avenue, monasteries on the east, stupas on the west, contiguous monasteries bounding the south.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1924-25.13"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

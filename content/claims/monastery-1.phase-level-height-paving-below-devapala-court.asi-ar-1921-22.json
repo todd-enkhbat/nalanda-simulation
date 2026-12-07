@@ -1,0 +1,21 @@
+{
+  "id": "claim:monastery-1.phase-level-height-paving-below-devapala-court.asi-ar-1921-22",
+  "subject": "place:monastery-1",
+  "property": "phaseLevelHeight",
+  "value": {
+    "ft": 3,
+    "in": 6
+  },
+  "unit": "ft-in",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1921-22.02",
+    "excerpt:asi-ar-1921-22.09"
+  ],
+  "alternatives": [],
+  "note": "Early brick paving 3' 6\" below the courtyard of the (Devapala) colonnaded-verandah level (≈ 1.07 m).",
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "claim:monastery-7.building-material-reuse.asi-ar-1927-28",
+  "subject": "place:monastery-7",
+  "property": "buildingMaterial",
+  "value": "Makeshift build: broken columns laid on their sides as thresholds, notably at the main shrine.",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1927-28.23"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

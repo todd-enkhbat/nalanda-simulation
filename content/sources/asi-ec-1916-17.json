@@ -1,0 +1,26 @@
+{
+  "id": "source:asi-ec-1916-17",
+  "type": "excavation-report",
+  "citation": {
+    "title": "Annual Report of the Archaeological Survey of India, Eastern Circle, for 1916-17",
+    "authors": [
+      "Spooner, D. B."
+    ],
+    "year": "1918",
+    "publisher": "Superintendent Government Printing (?)",
+    "place": "Calcutta/Patna",
+    "url": "https://archive.org/details/india.history.resource.112361",
+    "container": "Archaeological Survey of India, Eastern Circle, Annual Reports"
+  },
+  "reliability": "primary-archaeological",
+  "license": {
+    "status": "public-domain",
+    "allowed": "full-text",
+    "notes": "Government of India publication, pre-1927; public domain in the US. OCR from archive.org."
+  },
+  "access": {
+    "online": "https://archive.org/details/india.history.resource.112361",
+    "status": "extracted"
+  },
+  "notes": "archive.org id india.history.resource.112361. Nalanda: Part I p. 2 (summary, funds); Part II pp. 40-47 (Spooner: Site No. 1 four monasteries, vaulted 'caves', well, Site No. 3 stupa, Site No. 2 temple). Drawings 131-137 and photographs 1410-1441 listed in Appendices E-F (pp. ~26-29). Publisher/place not legible in OCR; verify on scan."
+}

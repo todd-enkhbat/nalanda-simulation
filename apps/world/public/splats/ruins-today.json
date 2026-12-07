@@ -1,0 +1,20 @@
+{
+  "surveyYear": 2020,
+  "source": "90 registered Wikimedia Commons photographs; Gaussian splat by Walk Nālandā",
+  "license": "CC BY-SA 4.0",
+  "url": "splats/temple3-today.spz",
+  "position": [
+    -49.7132817123223,
+    0.6439426635998711,
+    -51.61907611324366
+  ],
+  "rotationY": -182.17750721299197,
+  "scale": 5.201205599965264,
+  "gradeAnchor": [
+    -77.3,
+    -4.7
+  ],
+  "dateBasis": "Median first upload year across 90 photographs. Images were taken on different dates.",
+  "registration": "Relative registration to ASI plates XLI and XLII. The three control points differ by 0.49–0.62 m. Two stair-edge checkpoints differ by about 0.6 m. The campus position remains approximate.",
+  "credits": "splats/temple3-today.credits.json"
+}

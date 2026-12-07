@@ -1,0 +1,9 @@
+{
+  "id": "place:sparrow-stupa",
+  "type": "stupa",
+  "names": {
+    "en": "Sparrow stupa (textual)"
+  },
+  "partOf": "place:nalanda-site",
+  "phases": []
+}

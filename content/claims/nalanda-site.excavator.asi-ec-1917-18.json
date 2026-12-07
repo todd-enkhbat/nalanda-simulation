@@ -1,0 +1,27 @@
+{
+  "id": "claim:nalanda-site.excavator.asi-ec-1917-18",
+  "subject": "place:nalanda-site",
+  "property": "excavator",
+  "value": {
+    "director": "D. B. Spooner",
+    "epigraphy": "K. N. Dikshit",
+    "conservation": "Jitendra Kumar Sen Gupta (PWD sub-overseer)"
+  },
+  "valid": {
+    "start": {
+      "earliest": 1917,
+      "latest": 1918
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ec-1917-18.01",
+    "excerpt:asi-ec-1917-18.02",
+    "excerpt:asi-ec-1917-18.16"
+  ],
+  "alternatives": [],
+  "review": {
+    "state": "draft"
+  }
+}

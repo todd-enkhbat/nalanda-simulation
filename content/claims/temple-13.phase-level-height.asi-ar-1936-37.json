@@ -1,0 +1,21 @@
+{
+  "id": "claim:temple-13.phase-level-height.asi-ar-1936-37",
+  "subject": "place:temple-13",
+  "property": "phaseLevelHeight",
+  "value": {
+    "pradakshinaBedAboveGround": "over 20 ft",
+    "outerWallFoundationBelowPradakshinaFloor": "at least 15 ft"
+  },
+  "unit": "ft",
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1936-37.07",
+    "excerpt:asi-ar-1936-37.09"
+  ],
+  "alternatives": [],
+  "note": "≥6.1 m; ≥4.6 m.",
+  "review": {
+    "state": "draft"
+  }
+}

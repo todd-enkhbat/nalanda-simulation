@@ -1,0 +1,17 @@
+{
+  "id": "claim:monastery-6.well-count.asi-ar-1928-29",
+  "subject": "place:monastery-6",
+  "property": "wellCount",
+  "value": 1,
+  "unit": "wells",
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:asi-ar-1928-29.14"
+  ],
+  "alternatives": [],
+  "note": "Well in NW corner of courtyard (both levels; a small chabutra belongs to it at the earlier level).",
+  "review": {
+    "state": "draft"
+  }
+}
