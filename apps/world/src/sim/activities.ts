@@ -63,3 +63,36 @@ export function activityReading(id: ActivityId, year: number, claims: ReadonlyMa
   }
   return { claim, certainty, excerpts, differentPeriod, differentRole };
 }
+
+export interface SourceAnswer {
+  /** The passage: the source's own words ("quote") or our wording of it ("ours"); null when no passage is held. */
+  passage: { text: string; kind: "quote" | "ours"; label: string; url?: string } | null;
+  /** What the evidence does and does not show about this scene, in our words. */
+  caveat: string | null;
+  certainty: Certainty;
+  claim: string | null;
+}
+
+/**
+ * The answer to "Why is it done this way?": not a line for the resident, but the passage behind the practice, with
+ * how far it reaches. Nothing here is composed about the past; the caveats only describe how the scene uses the source.
+ */
+export function sourceAnswer(
+  id: ActivityId, year: number, claims: ReadonlyMap<string, Claim>,
+  excerpt: (ref: string) => { text?: string; kind?: string; label: string; url?: string },
+  role?: string,
+): SourceAnswer {
+  const { claim, certainty, excerpts, differentPeriod, differentRole } = activityReading(id, year, claims, role);
+  if (!claim) return { passage: null, caveat: "No source has been linked to this practice yet, so the scene shows it as illustrative.", certainty, claim: null };
+  const held = excerpts.map(excerpt).find((e) => e.text);
+  const activity: Activity = ACTIVITIES[id];
+  const caveat = [
+    activity.illustrative && "The source attests the setting or the objects, not this action; the scene stages it.",
+    differentPeriod && "The source describes another period; the scene borrows the practice for this year.",
+    differentRole && "The passage concerns a pupil attending a teacher; giving this task to this resident is illustrative.",
+  ].filter(Boolean).join(" ") || null;
+  return {
+    passage: held ? { text: held.text!, kind: held.kind === "quote" ? "quote" : "ours", label: held.label, url: held.url } : null,
+    caveat, certainty, claim: claim.id,
+  };
+}

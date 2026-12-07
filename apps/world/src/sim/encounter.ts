@@ -83,6 +83,24 @@ const replies: Partial<Record<ActivityId, string>> = {
   forenoonLecture: "We are gathered for the morning lesson. Listen to the question before you offer an answer.",
   afternoonLecture: "This is the afternoon lesson. We will return to the reasons we heard earlier.",
   rest: "There is time between our duties to rest and go over what we heard.",
+  // the rest describe only the visible action; what the sources say is a separate question on the card
+  sleep: "It is late. I am going to sleep.",
+  firstWatch: "I am sitting for the night watch. Speak softly.",
+  lastWatch: "I am sitting for the night watch. Speak softly.",
+  imageBathing: "We are bathing the image. Stand back a little from the water.",
+  vinayaExam: "We are reciting the rules of discipline. Listen; you will hear each one in turn.",
+  chanting: "We have gathered for the evening chant.",
+  procession: "I am leading the chant from hall to hall. Follow behind if you like.",
+  drum: "I am about to sound the drum. Everyone here listens for it.",
+  gate: "I put a few questions to those who ask to enter.",
+  toothwood: "I am cleaning my teeth with tooth-wood before the day begins.",
+  sweeping: "I am sweeping the court before others need it.",
+  cooking: "I am keeping the fire steady under the pots.",
+  drawWater: "I am drawing water. The ground is wet here; mind your step.",
+  washRobes: "I am washing robes while there is sun to dry them.",
+  fieldWork: "I am going to work in the fields.",
+  lighting: "I am seeing that the lamps have oil for the evening.",
+  porter: "I am bringing provisions in for the kitchens.",
 };
 
 export function residentReply(activity: ActivityId) {
