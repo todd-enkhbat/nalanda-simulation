@@ -318,7 +318,7 @@ export const Question = z.object({
   passage: idOf("excerpt"),
   /** Places, schedules or other entities the question belongs to, for finding it from the world. */
   about: z.array(Id).default([]),
-  review: z.object({ state: z.enum(["draft", "checked", "expert-reviewed"]), by: z.string().optional() }),
+  review: z.object({ state: z.enum(["draft", "checked", "expert-reviewed"]), by: z.string().optional(), date: z.string().optional() }),
 });
 export type Question = z.infer<typeof Question>;
 

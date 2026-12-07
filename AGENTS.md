@@ -11,9 +11,10 @@ A walkable, time-scrubbable browser reconstruction of Nālandā Mahāvihāra. Ev
 1. **Claims are the unit of truth.** Historical facts live in `content/` as claims with sources. Do not hard-code historical facts (dimensions, dates, names, dialogue) in app code.
 2. **Every claim needs a source.** A claim cites excerpts, and excerpts point to sources in `content/sources/`. Do not invent citations, page numbers or quotes. If you cannot verify it, mark it `conjecture` or leave it out and say so.
 3. **Be honest about certainty.** Use the certainty scale: `attested`, `inferred`, `analogy`, `conjecture`. Use status `legend` for traditions without evidence. Never upgrade a certainty level to make something look better supported.
-4. **AI never authors the past.** Do not generate architecture, doctrine or historical content with a model and present it as fact.
-5. **Copyright.** The public repo holds citations and our own paraphrases for copyrighted works. Full text only for public-domain sources.
-6. **Branch and review.** Do not commit to `main`. Work on a branch named `codex/<topic>` (or `claude/<topic>`), and open a pull request for review.
+4. **AI never reviews.** Only people in `content/reviewers.json` may move a claim or question past `draft`. Agents never run `npm run review -- mark`, never edit a `review` field to anything but `draft`, and never add themselves to the roster. See [docs/REVIEWING.md](docs/REVIEWING.md).
+5. **AI never authors the past.** Do not generate architecture, doctrine or historical content with a model and present it as fact.
+6. **Copyright.** The public repo holds citations and our own paraphrases for copyrighted works. Full text only for public-domain sources.
+7. **Branch and review.** Do not commit to `main`. Work on a branch named `codex/<topic>` (or `claude/<topic>`), and open a pull request for review.
 
 ## Repository layout
 

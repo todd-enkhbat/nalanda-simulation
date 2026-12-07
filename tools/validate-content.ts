@@ -49,6 +49,23 @@ for (const [dir, kind] of Object.entries(DIR_TO_KIND)) {
   }
 }
 
+// Who may move a record past draft (content/reviewers.json). AI agents are never listed.
+const roster = existsSync(join(ROOT, "reviewers.json"))
+  ? (JSON.parse(readFileSync(join(ROOT, "reviewers.json"), "utf8")).reviewers as { handle: string; levels: string[] }[])
+  : [];
+const checkReview = (file: string, review: { state: string; by?: string; date?: string } | undefined) => {
+  if (!review || review.state === "draft") return;
+  const who = roster.find((r) => r.handle === review.by);
+  if (!who) errors.push(`${file}: review state ${review.state} needs "by" naming a reviewer in content/reviewers.json (got ${review.by ?? "none"})`);
+  else if (!who.levels.includes(review.state)) errors.push(`${file}: ${review.by} may not set review state ${review.state}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(review.date ?? "")) errors.push(`${file}: review state ${review.state} needs a date (YYYY-MM-DD)`);
+};
+/** Entity ids written inside a claim's value (e.g. a list of scholars), which must point at real records. */
+const ID_IN_VALUE = /^(person|place|text|event|role|source|period|phase|excerpt):[a-z0-9][a-z0-9.-]*$/;
+const idsIn = (v: unknown): string[] =>
+  typeof v === "string" ? (ID_IN_VALUE.test(v) ? [v] : v.match(/\b(person|place|text|event):[a-z0-9][a-z0-9-]*/g) ?? [])
+  : Array.isArray(v) ? v.flatMap(idsIn) : v && typeof v === "object" ? Object.values(v).flatMap(idsIn) : [];
+
 const mustExist = (file: string, ref: string | undefined, what: string, level: "error" | "warn" = "error") => {
   if (!ref || byId.has(ref)) return;
   (level === "error" ? errors : warnings).push(`${file}: ${what} ${ref} does not exist`);
@@ -60,7 +77,9 @@ for (const { file, kind, data } of records) {
     mustExist(file, data.subject, "subject", "warn");
     for (const ev of data.evidence) mustExist(file, ev, "evidence");
     for (const alt of data.alternatives) for (const ev of alt.evidence) mustExist(file, ev, "alternative evidence");
+    for (const id of new Set(idsIn(data.value))) mustExist(file, id, "id in value");
   }
+  if (kind === "claim" || kind === "question" || kind === "persona") checkReview(file, data.review);
   if (kind === "place") {
     mustExist(file, data.partOf, "partOf");
     for (const p of data.phases) mustExist(file, p, "phase");
@@ -85,6 +104,15 @@ for (const { file, kind, data } of records) {
   if (kind === "phase") mustExist(file, data.place, "place");
   if (kind === "person") for (const r of data.roles) mustExist(file, r, "role");
 }
+
+// Excerpts nothing in content/ cites. Some are still cited from app code until it moves into content (warning only).
+const cited = new Set<string>();
+for (const { kind, data } of records) {
+  if (kind === "claim") { data.evidence.forEach((e: string) => cited.add(e)); data.alternatives.forEach((a: any) => a.evidence.forEach((e: string) => cited.add(e))); }
+  if (kind === "question") cited.add(data.passage);
+}
+const uncited = records.filter((r) => r.kind === "excerpt" && !cited.has(r.data.id));
+if (uncited.length) warnings.push(`${uncited.length} excerpt(s) cited by no claim or question, e.g. ${uncited.slice(0, 3).map((r) => r.data.id).join(", ")}`);
 
 const counts: Record<string, number> = {};
 for (const r of records) counts[r.kind] = (counts[r.kind] ?? 0) + 1;

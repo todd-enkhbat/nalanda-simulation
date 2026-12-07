@@ -46,6 +46,21 @@
         "claim:temple-3.height-spout-drop.asi-ar-1927-28",
         "claim:temple-3.shrine-location-summit.asi-ar-1925-26"
       ]
+    },
+    {
+      "id": "2026-12-07-population-placeholder",
+      "date": "2026-12-07",
+      "title": "How many lived at Nālandā?",
+      "previous": "A placeholder record, marked as an example and without page locators, gave the resident population as more than 3,000, with an unsourced estimate of 1,500 to 3,000 as an alternative.",
+      "revision": "The placeholder is removed. The population now rests only on the two sourced records: Yijing's figure of more than 3,000, with its page and variant readings, and Huili's round 10,000, marked as conjecture.",
+      "evidence": [
+        "excerpt:takakusu-1896-yijing.09",
+        "excerpt:beal-1911-life.13"
+      ],
+      "claims": [
+        "claim:nalanda-site.resident-monks.takakusu-1896-yijing",
+        "claim:nalanda-site.resident-monks.beal-1911-life"
+      ]
     }
   ]
 }
