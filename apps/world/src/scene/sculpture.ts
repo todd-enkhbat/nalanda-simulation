@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { early } from "../preload";
 
 /**
  * Buddha images from museum 3D scans, released CC0 by the Cleveland Museum of Art (tools/blender/build_images.py):
@@ -11,7 +12,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 export type ImagePose = "seated" | "standing";
 export type ImageFinish = "stucco" | "stone";
 
-const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}sculpture/images.glb`);
+// fetched by preload.ts while the main chunk was still downloading
+const gltf = await new GLTFLoader().parseAsync(await early.sculpture, `${import.meta.env.BASE_URL}sculpture/`);
 const scans = new Map<string, THREE.Mesh>();
 gltf.scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) scans.set(o.name, o as THREE.Mesh); });
 

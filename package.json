@@ -11,7 +11,8 @@
     "test": "vitest run",
     "dev": "npm run dev -w @nalanda/world",
     "build": "npm run validate && npm run build -w @nalanda/world",
-    "postbuild": "node tools/offline-edition.mjs"
+    "postbuild": "node tools/offline-edition.mjs",
+    "perf": "node tools/perf.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "^4.5.1",

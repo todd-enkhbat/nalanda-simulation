@@ -10,7 +10,7 @@ import { buildPaths, pathEdge, toWorld } from "../sim/paths";
 import { useStore } from "../store";
 import { mangoGroveClaim } from "../sim/plants";
 import { useVisit } from "../sim/visit";
-import { species, detailOf, Grove, Palms, bambooLeaves, leafMaterial } from "./Trees";
+import { useSpecies, Grove, Palms, bambooLeaves, leafMaterial } from "./Trees";
 
 /**
  * Scattered trees around (not inside) the precinct. Purely atmospheric — not evidence:
@@ -265,7 +265,7 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
   const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
   const lines = buildPaths(structures, year, dating);
-  const sp = useMemo(() => species(detailOf(quality)), [quality]);
+  const sp = useSpecies(quality);
   // grown trees follow you: everything within R of the camera is drawn in full, the rest as light far trees
   const R = quality === "low" ? 72 : quality === "medium" ? 175 : 300;
   const [centre, setCentre] = useState<[number, number]>([40, -260]);

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { early } from "../preload";
 
 /**
  * Detailed architectural pieces modelled in Blender (tools/blender/build_kit.py → public/kit/nalanda-kit.glb).
@@ -9,7 +10,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 export type KitKind = "brick" | "stucco" | "timber" | "stone" | "tile" | "paint";
 export type KitPiece = { kind: KitKind; geo: THREE.BufferGeometry }[];
 
-const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}kit/nalanda-kit.glb`);
+// fetched by preload.ts while the main chunk was still downloading
+const gltf = await new GLTFLoader().parseAsync(await early.kit, `${import.meta.env.BASE_URL}kit/`);
 gltf.scene.updateMatrixWorld(true);
 
 export const kit = new Map<string, KitPiece>();

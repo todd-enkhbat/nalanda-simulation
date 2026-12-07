@@ -1,5 +1,5 @@
 import {useEvening} from "../sim/evening";
-import { memo, useEffect, useMemo, useRef } from "react";
+import { Suspense, memo, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Sky, Html, Environment } from "@react-three/drei";
 import { paintedSurface, addGrime, addWeathering, photo } from "./textures";
@@ -190,7 +190,7 @@ export function World() {
       <Clock />
       <Labels />
       <Chatter />
-      <Vegetation structures={structures} />
+      <Suspense fallback={null}><Vegetation structures={structures} /></Suspense>
       <WeatherFx />
       <Particles />
       <Lamps />
@@ -259,12 +259,14 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
     const L = sunLight.current;
     if (!L) return;
     // Keep the light and its projection in step with the cached shadow map.
-    // Nearby feet still cast moving shadows on Light without redrawing the
-    // entire shadow pass at the display refresh rate.
-    if (quality === "low" && clock.elapsedTime < nextShadow.current &&
+    // Nearby feet still cast moving shadows without redrawing the entire
+    // shadow pass at the display refresh rate: 12 Hz on Light, 30 Hz on
+    // Balanced and Finest, every frame only while a fast time-lapse moves the sun.
+    const fastSun = useStore.getState().playing && useStore.getState().speed >= 20;
+    if (!fastSun && clock.elapsedTime < nextShadow.current &&
         shadowEye.current.distanceToSquared(camera.position) < 30 * 30) return;
     shadowEye.current.copy(camera.position);
-    nextShadow.current = clock.elapsedTime + 1 / 12;
+    nextShadow.current = clock.elapsedTime + (quality === "low" ? 1 / 12 : 1 / 30);
     L.shadow.needsUpdate = true;
     const shadow = L.shadow.camera;
     const halfWidth = camera.position.y > 40 ? 240 : 48;
@@ -313,7 +315,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
       <directionalLight
         ref={sunLight}
         castShadow={sunUp > 0}
-        shadow-autoUpdate={quality !== "low"}
+        shadow-autoUpdate={false}
         target={target.current}
         intensity={2.4 * sunUp * Math.max(0.12, sunDim)}
         color={sunTint}

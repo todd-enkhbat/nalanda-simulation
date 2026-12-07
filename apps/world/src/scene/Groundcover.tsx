@@ -1,6 +1,6 @@
 import { marginPoint } from "./mapOutlines";
 import { pondRing } from "./terrain";
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { useFrame } from "@react-three/fiber";
@@ -12,7 +12,7 @@ import { grassFan } from "./grassGeometry";
 import { shrubGeometry } from "./shrubGeometry";
 import { monthOf } from "../sim/weather";
 import { useStore } from "../store";
-import { species, detailOf, Grove } from "./Trees";
+import { useSpecies, Grove, type Spot as TreeSpot } from "./Trees";
 
 /**
  * Illustrative planting between the buildings and along the ways.
@@ -166,13 +166,6 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
     return parts.length ? mergeGeometries(parts)! : new THREE.BufferGeometry();
   }, [data.beds]);
 
-  const palashTrees = useMemo(() => species(detailOf(quality)).palash, [quality]);
-  useEffect(() => {
-    // Illustrative seasonal treatment: dry-season flower clusters give way to leaf cover.
-    for (const tree of palashTrees) {
-      if (tree.leaf instanceof THREE.MeshStandardMaterial) tree.leaf.color.set(flowering ? "#ed652e" : "#557440");
-    }
-  }, [palashTrees, flowering]);
   const palashSpots = useMemo(() => [...data.palash[0], ...data.palash[1]], [data.palash]);
   if (mode === "plan") return null;
   return (
@@ -183,9 +176,21 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
       <Inst geo={geos.scrub} mat={mats.leaf} spots={data.shrubs.scrub} sink={0.018} />
       <Inst geo={geos.tuftGreen} mat={mats.grass} spots={data.tufts.g} shadow={false} sink={0.02} />
       <Inst geo={geos.tuftDry} mat={mats.grass} spots={data.tufts.d} shadow={false} sink={0.02} />
-      <Grove list={palashTrees} spots={palashSpots} />
+      <Suspense fallback={null}><PalashGrove quality={quality} flowering={flowering} spots={palashSpots} /></Suspense>
       {data.beds.length > 0 && <mesh geometry={bedGeo} material={mats.bed} receiveShadow />}
       {data.veg.length > 0 && <Inst geo={geos.veg} mat={mats.leaf} spots={data.veg} sink={0.05} />}
     </group>
   );
+}
+
+/** Palāśa trees by the tanks; grown once the tree library has loaded. */
+function PalashGrove({ quality, flowering, spots }: { quality: string; flowering: boolean; spots: TreeSpot[] }) {
+  const palashTrees = useSpecies(quality).palash;
+  useEffect(() => {
+    // Illustrative seasonal treatment: dry-season flower clusters give way to leaf cover.
+    for (const tree of palashTrees) {
+      if (tree.leaf instanceof THREE.MeshStandardMaterial) tree.leaf.color.set(flowering ? "#ed652e" : "#557440");
+    }
+  }, [palashTrees, flowering]);
+  return <Grove list={palashTrees} spots={spots} />;
 }

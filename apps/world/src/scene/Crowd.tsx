@@ -1,7 +1,8 @@
 import { clothStrip } from "./garments";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { useFrame, useLoader } from "@react-three/fiber";
+import { type RootState, useFrame, useLoader } from "@react-three/fiber";
+import { perfEnabled, timeSection } from "../perf/probe";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -10,6 +11,7 @@ import { getResidentWorld, LIVE } from "./People";
 import { boundBook, fitGarment, leafBundleMaterial, relaxSwingFeet } from "./garments";
 import { waterStage } from "./terrain";
 import { useStore } from "../store";
+import { acceleratedRaycast, computeBoundsTree } from "three-mesh-bvh";
 
 /**
  * The people near you, as rigged and animated human bodies: seven CC0 MakeHuman bodies (young, adult, old, heavy,
@@ -103,6 +105,9 @@ export interface Slot {
   props: Record<string, THREE.Object3D>; bodies: THREE.Object3D[][]; hair: (THREE.Object3D | null)[]; skin: THREE.MeshStandardMaterial[];
   last: THREE.Vector3; drape: ReturnType<typeof clothStrip>; sway: { uSway: { value: number }; uPhase: { value: number }; uFold: {value:THREE.Vector3} };
   feet: [THREE.Bone,THREE.Bone][];
+  /** animation time not yet applied, and a frame counter, for people animated at half rate far away */
+  pending: number; tick: number;
+  meshes: THREE.Mesh[];
 }
 
 /** Show one of the bodies, its skin texture tinted toward the person's own colour (East Asian skin less so); hair
@@ -138,7 +143,8 @@ export function makeSlot(gltf: GLTF): Slot {
     if ((o as THREE.Bone).isBone && o.name === "head") head = o as THREE.Bone;
     const m = o as THREE.SkinnedMesh;
     if (!m.isMesh) return;
-    m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+    // eyes, brows and the lamp flame sit inside the head or glow: they add nothing to a shadow but a draw call each
+    m.castShadow = !/^(Eyes|Brows)_V\d$|^LampFlame$/.test(m.name); m.receiveShadow = true; m.frustumCulled = false;
     m.userData.people = true;
     const list = Array.isArray(m.material) ? m.material : [m.material];
     const cloned = list.map((mm) => {
@@ -183,6 +189,9 @@ export function makeSlot(gltf: GLTF): Slot {
     if (list.some((mm) => mm.name === "Sash")) sash.push(m);
     if (v && m.name.startsWith("Body")) skin[+v[1]] = m.material as THREE.MeshStandardMaterial;
   });
+  // every mesh of the person, for the crowd's culling (see cullAsOne)
+  const meshes: THREE.Mesh[] = [];
+  root.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.userData.people) meshes.push(o as THREE.Mesh); });
   // body, robes and props are all bound to the same rig: let them share one skeleton, so its bone matrices are
   // computed once per person per frame instead of once per mesh
   let shared: THREE.Skeleton | null = null;
@@ -202,7 +211,7 @@ export function makeSlot(gltf: GLTF): Slot {
     const ankle=root.getObjectByName("foot_"+side), ball=root.getObjectByName("ball_"+side);
     if (ankle instanceof THREE.Bone && ball instanceof THREE.Bone) feet.push([ankle,ball]);
   }
-  return { root, mixer, actions, current:"", agent:-1, head, mats, sash, drape:clothStrip(), last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet };
+  return { root, mixer, actions, current:"", agent:-1, head, mats, sash, drape:clothStrip(), last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet, pending:0, tick:0, meshes };
 }
 
 export function disposeSlot(slot: Slot) {
@@ -215,6 +224,52 @@ export function disposeSlot(slot: Slot) {
   });
   for (const skeleton of skeletons) skeleton.dispose();
   slot.root.removeFromParent();
+}
+
+/**
+ * Cull a person as one sphere about the waist (arms, props and sitting legs fit inside), so a body behind you is
+ * skipped by the camera pass but still drawn into the shadow map when its shadow falls in view. three tests
+ * `boundingSphere` in each mesh's own space and the rig's mesh nodes carry their own transforms, so the sphere is
+ * written once through each mesh's offset from the person's root; it then follows the root wherever they walk.
+ * Only the crowd does this: the avatar and the library readers keep three's default bounds.
+ */
+function cullAsOne(s: Slot) {
+  s.root.updateMatrixWorld(true);
+  const rootInv = s.root.matrixWorld.clone().invert(), toMesh = new THREE.Matrix4();
+  for (const m of s.meshes) {
+    toMesh.multiplyMatrices(rootInv, m.matrixWorld).invert();
+    (m as THREE.SkinnedMesh).boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 1.55).applyMatrix4(toMesh);
+    m.frustumCulled = true;
+    m.userData.crowd = true;
+  }
+}
+
+/**
+ * Building meshes ready for line-of-sight tests: each needs a BVH, or a single ray brute-forces every triangle (the
+ * campus is ~1.6 M; that made each re-pick cost ~50 ms on Finest). The walker builds them all when you start walking;
+ * until then they are built here one mesh per idle moment, and only finished ones are tested.
+ */
+function sightBlockers(scene: THREE.Object3D, ready: THREE.Mesh[]) {
+  const todo: THREE.Mesh[] = [];
+  scene.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !m.userData.entityId || !m.visible) return;
+    if ((m.geometry as any).boundsTree) { m.raycast = acceleratedRaycast; ready.push(m); } else todo.push(m);
+  });
+  let cancelled = false;
+  const idle = (cb: () => void) => ("requestIdleCallback" in window ? requestIdleCallback(cb) : setTimeout(cb, 50));
+  const next = () => {
+    if (cancelled) return;
+    const m = todo.pop();
+    if (!m) return;
+    const g = m.geometry as any;
+    if (!g.boundsTree) computeBoundsTree.call(g);
+    m.raycast = acceleratedRaycast;
+    ready.push(m);
+    idle(next);
+  };
+  idle(next);
+  return () => { cancelled = true; };
 }
 
 export function Crowd() {
@@ -231,6 +286,8 @@ function DetailedCrowd() {
   const lastAssign = useRef(0);
   const previousWorld = useRef<unknown>(null);
   const obstacles = useRef<THREE.Mesh[]>([]);
+  const stopBlockers = useRef<() => void>(() => {});
+  useEffect(() => () => stopBlockers.current(), []);
   const visibility = useMemo(() => ({eye:new THREE.Vector3(), ndc:new THREE.Vector3(), direction:new THREE.Vector3(), ray:new THREE.Raycaster()}),[]);
   const gait = useMemo(()=>({v:Array.from({length:4},()=>new THREE.Vector3()),q:Array.from({length:3},()=>new THREE.Quaternion())}),[]);
   const yaw = useMemo(() => new THREE.Quaternion(), []);
@@ -252,21 +309,28 @@ function DetailedCrowd() {
     s.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.userData.agent = i; });
   };
 
-  useFrame(({ camera, clock, scene }, dt) => {
+  useFrame((state, dt) => {
+    const t0 = perfEnabled ? performance.now() : 0;
+    updateCrowd(state, dt);
+    if (perfEnabled) timeSection("crowd", performance.now() - t0);
+  });
+  const updateCrowd = ({ camera, clock, scene }: RootState, dt: number) => {
     const world = getResidentWorld();
     if (previousWorld.current !== world) {
       previousWorld.current = world;
       for (const slot of slots) { slot.agent = -1; slot.root.visible = false; }
       LIVE.detailed.clear();
       lastAssign.current = -1;
+      stopBlockers.current();
       obstacles.current=[];
-      scene.traverse(o=>{ if ((o as THREE.Mesh).isMesh && o.userData.entityId && o.visible) obstacles.current.push(o as THREE.Mesh); });
+      stopBlockers.current = sightBlockers(scene, obstacles.current);
     }
     const n = LIVE.n;
     if (!n || mode === "plan") { for (const s of slots) s.root.visible = false; LIVE.detailed.clear(); return; }
     const t = clock.elapsedTime;
     // re-pick the nearest visible people a few times a second, keeping current assignments where possible
     if (t - lastAssign.current > 0.3) {
+      const p0 = perfEnabled ? performance.now() : 0;
       lastAssign.current = t;
       const near: [number, number][] = [];
       const selected = useStore.getState().person;
@@ -297,6 +361,7 @@ function DetailedCrowd() {
       const growTo = Math.min(desired.length, slots.length + 2);
       while (slots.length < growTo) {
         const slot = makeSlot(gltf);
+        cullAsOne(slot);
         group.current.add(slot.root);
         slots.push(slot);
       }
@@ -307,10 +372,11 @@ function DetailedCrowd() {
         const s = free.pop();
         if (!s) break;
         s.mixer.stopAllAction();
-        s.drape.reset(); s.agent = i; s.current = ""; colour(s, i);
+        s.drape.reset(); s.agent = i; s.current = ""; s.pending = 0; colour(s, i);
         s.last.set(LIVE.x[i], LIVE.y[i], LIVE.z[i]);
       }
       LIVE.detailed = new Set(slots.filter((s) => s.agent >= 0).map((s) => s.agent));
+      if (perfEnabled) timeSection("crowd-pick", performance.now() - p0);
     }
     const agents = world?.agents;
     for (const s of slots) {
@@ -342,18 +408,26 @@ function DetailedCrowd() {
         s.current = clip;
       }
       const cur = s.actions.get(s.current)!;
-      cur.timeScale = pose === "walk" && s.current !== "Sweep" ? THREE.MathUtils.clamp(v / 1.25, 0, 3) : 1;
-      s.mixer.update(dt);
-      if (pose==="walk") relaxSwingFeet(s.feet,gait.v,gait.q);
+      // walkers step at their ground speed; everyone else idles, breathes and works at their own tempo (±12%), so a
+      // group sitting or standing together never sways in step
+      cur.timeScale = pose === "walk" && s.current !== "Sweep" ? THREE.MathUtils.clamp(v / 1.25, 0, 3) : 0.88 + ((i * 0.618034) % 1) * 0.24;
+      // beyond ~20 m the pose is a few pixels tall: pose the skeleton every other frame (time still advances fully)
+      s.pending += dt;
+      const far = Math.hypot(LIVE.x[i] - camera.position.x, LIVE.z[i] - camera.position.z) > 20;
+      const posed = !far || (++s.tick & 1) === 0;
+      if (posed) {
+        s.mixer.update(s.pending); s.pending = 0;
+        if (pose==="walk") relaxSwingFeet(s.feet,gait.v,gait.q);
+        // gaze: turn the head toward the visitor on top of the animation
+        if (s.head) s.head.quaternion.multiply(yaw.setFromAxisAngle(Y, LIVE.headYaw[i] * 0.8));
+      }
       // hem swing follows the gait; a faint stir in the breeze otherwise
       const walking = pose === "walk" && s.current !== "Sweep";
       s.sway.uSway.value += ((walking ? 1 : 0.12) - s.sway.uSway.value) * Math.min(1, dt * 3);
       s.sway.uPhase.value = walking ? (cur.time / cur.getClip().duration) * Math.PI * 2 : t * 0.8 + i;
       const folds=s.drape.advance(dt,LIVE.heading[i],walking?Math.sin(s.sway.uPhase.value*2):0);
       s.sway.uFold.value.set(folds[1],folds[2],folds[3]);
-      // gaze: turn the head toward the visitor on top of the animation
-      if (s.head) s.head.quaternion.multiply(yaw.setFromAxisAngle(Y, LIVE.headYaw[i] * 0.8));
     }
-  });
+  };
   return <group ref={group} />;
 }
