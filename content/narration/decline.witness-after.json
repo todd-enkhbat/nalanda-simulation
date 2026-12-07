@@ -1,0 +1,12 @@
+{
+  "id": "narration:decline.witness-after",
+  "title": "After the raids",
+  "text": "Heritage assessment",
+  "claims": [
+    "claim:nalanda-site.late-occupation.icomos-2016-evaluation"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

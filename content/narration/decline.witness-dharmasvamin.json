@@ -1,0 +1,13 @@
+{
+  "id": "narration:decline.witness-dharmasvamin",
+  "title": "Dharmasvāmin, Tibetan pilgrim",
+  "text": "Eyewitness",
+  "claims": [
+    "claim:nalanda-site.state-in-1235.roerich-1959-dharmasvamin",
+    "claim:nalanda-site.raid-of-1235.roerich-1959-dharmasvamin"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,6 +1,6 @@
 import {buildStructures,stateAt} from "../generate/structures";
 import { useState } from "react";
-import { db, cite } from "../content";
+import { db, cite, narrationOf } from "../content";
 import { captureView, recall } from "../scene/FieldVisit";
 import { enterArchive } from "../library/roomPlan";
 import { facingView, eveningView, stopsAtDusk, useEvening } from "../sim/evening";
@@ -13,14 +13,8 @@ export function visitEvening(index=0) {
   recall(eveningView(index));
   useVisit.setState({panel:null,stop:index===5?"lesson":"cell"});
 }
-const notes=[
-  ["Follow the doorway onto the verandah. Look back at the sleeping mat on the raised platform and the water pots by the door.","claim:monastery-1.cell-fittings-upper-level.asi-ar-1923-24"],
-  ["Look beside the doorway. A resident pauses at the oil bowl. Its placement and the work of tending it are staged.","claim:monastery-9.finds-terracotta-lamp.asi-ar-1930-34"],
-  ["Approach the pedestal. The smoke starts at the offering vessel. The arrangement of dishes and choice of blossoms are interpretive.","claim:daily-routine-c690.chanting-time.takakusu-1896-yijing"],
-  ["Walk straight up the stair. Follow the landing to the cell doors, then turn and descend the same flight.","claim:monastery-1.stair-location-upper-storey-stair.asi-ar-1927-28"],
-  ["Open the folio here, or enter the interpretive archive to compare witnesses. Your campus position is saved while you read.","claim:student.inference-example.dsbc-nyayapravesaka"],
-  ["It is the next morning. Bring your selected line to the teacher and test the reasoning against the sound of the pot.","claim:student.inference-example.dsbc-nyayapravesaka"],
-];
+/** Each step's note and the claim it rests on, from content/narration (evening-walk.1 to 6). */
+const notes=[1,2,3,4,5,6].map(i=>{const n=narrationOf(`narration:evening-walk.${i}`);return [n.text??"",n.claims[0]] as const;});
 export function EvidenceLeaf({id}:{id:string}) {
   const claim=db.claimsById.get(id);
   if(!claim) return null;

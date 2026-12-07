@@ -1,0 +1,16 @@
+{
+  "id": "narration:decline.library-picture",
+  "title": "Where does the picture of the great library burning come from?",
+  "text": "From Tāranātha’s legend of a magical fire raised by two mendicants, set long before the Turkic period. Minhāj mentions many books at “Bihar”, not their burning.",
+  "claims": [
+    "claim:nalanda-site.conquest-of-magadha.chimpa-1970-taranatha",
+    "claim:nalanda-site.library-fire.chimpa-1970-taranatha",
+    "claim:nalanda-site.raid-on-bihar.raverty-1881-tabakat",
+    "claim:nalanda-site.raid-identification.raverty-1881-tabakat",
+    "claim:nalanda-site.raid-date.raverty-1881-tabakat"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "narration:decline.witness-inscription",
+  "title": "A donor’s inscription",
+  "text": "Inscription of the period",
+  "claims": [
+    "claim:nalanda-site.fire-and-restoration.sastri-1942-epigraphy"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

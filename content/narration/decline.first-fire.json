@@ -1,0 +1,15 @@
+{
+  "id": "narration:decline.first-fire",
+  "title": "Was the fire of the 1190s the first?",
+  "text": "No. The ground shows burnt layers at several levels, including a great fire in the ninth-century monastery, and an inscription of about 1000 records a restoration after a burning. Nālandā burned and was rebuilt more than once.",
+  "claims": [
+    "claim:nalanda-site.dating.asi-ar-1922-23",
+    "claim:monastery-1.burn-layer-devapala.asi-ar-1927-28",
+    "claim:monastery-11.burn-layer.asi-ar-1934-35",
+    "claim:nalanda-site.fire-and-restoration.sastri-1942-epigraphy"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

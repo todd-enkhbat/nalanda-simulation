@@ -1,0 +1,14 @@
+{
+  "id": "narration:decline.witness-minhaj",
+  "title": "Minhāj-i-Sirāj, historian at Delhi",
+  "text": "Text of the period, second-hand",
+  "claims": [
+    "claim:nalanda-site.raid-on-bihar.raverty-1881-tabakat",
+    "claim:nalanda-site.raid-identification.raverty-1881-tabakat",
+    "claim:nalanda-site.raid-date.raverty-1881-tabakat"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

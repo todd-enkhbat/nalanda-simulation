@@ -22,10 +22,10 @@ import { DAY_PATH } from "../sim/studyPaths";
 /** Each stop's scene and the teacher's scripted replies are our wording, kept with their citations in content/narration. */
 const scenes = Object.fromEntries(stops.map((stop) => {
   const n = narrationOf(`narration:student-day.${stop}`);
-  return [stop, { title: n.title ?? "", when: n.when ?? "", place: n.where ?? "", text: n.text, source: n.excerpts[0] }];
+  return [stop, { title: n.title ?? "", when: n.when ?? "", place: n.where ?? "", text: n.text ?? "", source: n.excerpts[0] }];
 })) as Record<Stop, { title: string; when: string; place: string; text: string; source: string }>;
 const RESPONSES: Response[] = ["accept", "definition", "objection"];
-const replies = Object.fromEntries(RESPONSES.map((r) => [r, narrationOf(`narration:student-day.reply-${r}`).text])) as Record<Response, string>;
+const replies = Object.fromEntries(RESPONSES.map((r) => [r, narrationOf(`narration:student-day.reply-${r}`).text ?? ""])) as Record<Response, string>;
 export function SourceNote({ id }: { id: string }) {
   const c = cite(id);
   return (

@@ -1,0 +1,11 @@
+{
+  "id": "narration:evening-walk.4",
+  "text": "Walk straight up the stair. Follow the landing to the cell doors, then turn and descend the same flight.",
+  "claims": [
+    "claim:monastery-1.stair-location-upper-storey-stair.asi-ar-1927-28"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

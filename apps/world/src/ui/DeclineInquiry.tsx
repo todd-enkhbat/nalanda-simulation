@@ -2,7 +2,7 @@ import { InquiryTimeline } from "./InquiryTimeline";
 import { ClaimReview } from "./ClaimReview";
 import { useNotebook } from "../sim/notebook";
 import { useState } from "react";
-import { cite, db } from "../content";
+import { cite, db, narrationOf } from "../content";
 import { useStore } from "../store";
 import { CERT_COLOURS } from "../scene/World";
 
@@ -13,48 +13,22 @@ import { CERT_COLOURS } from "../scene/World";
  * content/ (value, certainty, status, note, alternatives) and its page-located excerpt; this file only arranges them.
  * The event is flagged sensitive: sober wording, no imagery of violence.
  */
-const WITNESSES = [
-  { key: "ground", title: "The excavated ground", kind: "Excavation", claims: [
-    "claim:nalanda-site.dating.asi-ar-1922-23",
-    "claim:monastery-1.burn-layer-devapala.asi-ar-1927-28",
-    "claim:monastery-11.burn-layer.asi-ar-1934-35",
-  ] },
-  { key: "inscription", title: "A donor’s inscription", kind: "Inscription of the period", claims: [
-    "claim:nalanda-site.fire-and-restoration.sastri-1942-epigraphy",
-  ] },
-  { key: "minhaj", title: "Minhāj-i-Sirāj, historian at Delhi", kind: "Text of the period, second-hand", claims: [
-    "claim:nalanda-site.raid-on-bihar.raverty-1881-tabakat",
-    "claim:nalanda-site.raid-identification.raverty-1881-tabakat",
-    "claim:nalanda-site.raid-date.raverty-1881-tabakat",
-  ] },
-  { key: "dharmasvamin", title: "Dharmasvāmin, Tibetan pilgrim", kind: "Eyewitness", claims: [
-    "claim:nalanda-site.state-in-1235.roerich-1959-dharmasvamin",
-    "claim:nalanda-site.raid-of-1235.roerich-1959-dharmasvamin",
-  ] },
-  { key: "taranatha", title: "Tāranātha, Tibetan historian", kind: "Later tradition", claims: [
-    "claim:nalanda-site.conquest-of-magadha.chimpa-1970-taranatha",
-    "claim:nalanda-site.library-fire.chimpa-1970-taranatha",
-  ] },
-  { key: "after", title: "After the raids", kind: "Heritage assessment", claims: [
-    "claim:nalanda-site.late-occupation.icomos-2016-evaluation",
-  ] },
-] as const;
+/** Witness labels and the claims each rests on live in content/narration (decline.witness-*). */
+const WITNESSES = ["ground", "inscription", "minhaj", "dharmasvamin", "taranatha", "after"].map((key) => {
+  const n = narrationOf(`narration:decline.witness-${key}`);
+  return { key, title: n.title ?? key, kind: n.text ?? "", claims: n.claims };
+});
 
 /** Questions to weigh the evidence; each answer points back to the witnesses. */
 const QUESTIONS = [
-  { q: "Which witness names Nālandā as the place Bakhtyār’s men stormed?",
-    see: ["minhaj", "taranatha", "dharmasvamin"],
-    a: "None of them. Minhāj names “the fortified city of Bihar”; Tāranātha names Odantapurī and Vikramaśīla; Dharmasvāmin finds the Turkic garrison at Odantapurī. Linking the raid to Nālandā is a later identification." },
-  { q: "Was Nālandā empty after the raids?",
-    see: ["dharmasvamin", "after"],
-    a: "Not at once. Dharmasvāmin studied there in 1235–36 under an abbot of over ninety with about seventy monks, among damaged and unattended buildings. The community dwindled rather than vanished in a day." },
-  { q: "Where does the picture of the great library burning come from?",
-    see: ["taranatha", "minhaj"],
-    a: "From Tāranātha’s legend of a magical fire raised by two mendicants, set long before the Turkic period. Minhāj mentions many books at “Bihar”, not their burning." },
-  { q: "Was the fire of the 1190s the first?",
-    see: ["ground", "inscription"],
-    a: "No. The ground shows burnt layers at several levels, including a great fire in the ninth-century monastery, and an inscription of about 1000 records a restoration after a burning. Nālandā burned and was rebuilt more than once." },
-];
+  { slug: "who-named-nalanda", see: ["minhaj", "taranatha", "dharmasvamin"] },
+  { slug: "empty-after", see: ["dharmasvamin", "after"] },
+  { slug: "library-picture", see: ["taranatha", "minhaj"] },
+  { slug: "first-fire", see: ["ground", "inscription"] },
+].map(({ slug, see }) => {
+  const n = narrationOf(`narration:decline.${slug}`);
+  return { q: n.title ?? "", see, a: n.text ?? "" };
+});
 
 /** A claim value for reading: text as it is, a structured value as labelled parts ("Range: …; Destruction: …"). */
 const value = (v: unknown): string => {
