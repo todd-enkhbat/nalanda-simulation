@@ -1,0 +1,69 @@
+import { useState } from "react";
+import type { Claim } from "@nalanda/schema";
+import { cite, db } from "../content";
+import { EVIDENCE_PATH as PATH } from "../sim/studyPaths";
+import { useReview } from "../sim/review";
+import { pretty } from "./Card";
+import { Checkpoint, PathGoals, ReviewDeck } from "./Checkpoint";
+import { goPlace, structureOf } from "./goPlace";
+import { CertaintyMark } from "./Welcome";
+
+const placeName = (id: string) => db.places.get(id)?.names.en ?? id;
+
+/** The claims a step's questions rest on, each with its certainty, status and first citation. */
+function StepClaims({ questions }: { questions: string[] }) {
+  const ids = [...new Set(questions.flatMap((q) => db.questions.get(q)?.claims ?? []))];
+  const claims = ids.map((id) => db.claimsById.get(id)).filter((c): c is Claim => !!c);
+  return (
+    <details className="field-source">
+      <summary>The claims behind this step</summary>
+      <ul className="step-claims">
+        {claims.map((c) => {
+          const src = cite(c.evidence[0]);
+          return (
+            <li key={c.id}>
+              <CertaintyMark level={c.certainty} /> {pretty(c.value)}{c.unit ? ` ${c.unit}` : ""}
+              <span className="check-meta"> · {c.certainty}{c.status !== "accepted" ? `, ${c.status}` : ""} · {src.url ? <a href={src.url} target="_blank" rel="noreferrer">{src.label} ↗</a> : src.label}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
+/** The step last open, so going somewhere and reopening the journal returns to it. */
+let lastStep: number | null = null;
+
+/** "How do we know?": stand at a place, learn one way of knowing, check yourself. */
+export function EvidencePath() {
+  const cards = useReview((s) => s.cards);
+  const [at, go] = useState(() => lastStep ?? Math.max(0, PATH.steps.findIndex((s) => s.questions.some((q) => !useReview.getState().cards[q]))));
+  const setAt = (i: number) => { lastStep = i; go(i); };
+  const step = PATH.steps[at];
+  const here = step.place && structureOf(step.place);
+  return (
+    <>
+      <div className="field-kicker">Field method · the excavated site</div>
+      <h2>{PATH.title}</h2>
+      <PathGoals path={PATH} />
+      <ReviewDeck />
+      <nav className="stop-list" aria-label="Choose a step">
+        {PATH.steps.map((s, i) => (
+          <button key={i} aria-current={i === at ? "step" : undefined} onClick={() => setAt(i)}>
+            <span>{i + 1}</span> {s.title}
+            {s.questions.every((q) => cards[q]) && <small aria-label="answered">✓</small>}
+          </button>
+        ))}
+      </nav>
+      <article className="field-article">
+        <div className="field-kicker">{step.place ? placeName(step.place) : ""}</div>
+        <h3>{step.title}</h3>
+        {here && <button className="field-primary" onClick={() => { lastStep = at; goPlace(step.place!, null, "evidence"); }}>Go there, in evidence view</button>}
+        <Checkpoint key={at} ids={step.questions} />
+        <StepClaims questions={step.questions} />
+        {at + 1 < PATH.steps.length && <button className="linkish" onClick={() => setAt(at + 1)}>Next step: {PATH.steps[at + 1].title}</button>}
+      </article>
+    </>
+  );
+}

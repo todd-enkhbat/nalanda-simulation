@@ -2,7 +2,7 @@
  * Loads the evidence database (content/*.json) at build time and indexes it.
  * Everything historical the app shows comes through here.
  */
-import type { Claim, Excerpt, Schedule, Source } from "@nalanda/schema";
+import type { Claim, Excerpt, Question, Schedule, Source } from "@nalanda/schema";
 import { indexClaims } from "@nalanda/timeline";
 import layoutJson from "../../../data/layout/site-local.json";
 import osmJson from "../../../data/geo/osm-nalanda-ruins.geojson?raw";
@@ -17,6 +17,7 @@ const places = load(import.meta.glob("../../../content/places/*.json", { eager: 
 
 const schedules = load(import.meta.glob("../../../content/schedules/*.json", { eager: true })) as Schedule[];
 const roles = load(import.meta.glob("../../../content/roles/*.json", { eager: true }));
+const questions = load(import.meta.glob("../../../content/questions/*.json", { eager: true })) as Question[];
 
 export const db = {
   schedules,
@@ -27,6 +28,8 @@ export const db = {
   excerpts: new Map(excerpts.map((e) => [e.id as string, e])),
   sources: new Map(sources.map((s) => [s.id as string, s])),
   places: new Map(places.map((p) => [p.id as string, p])),
+  /** Retrieval questions for study paths, each resting on claims. */
+  questions: new Map(questions.map((q) => [q.id, q])),
   layout: layoutJson as {
     origin: { lat: number; lon: number };
     structures: {

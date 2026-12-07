@@ -711,3 +711,27 @@ body:has(.field-sheet) .subtitle {
 .evening-walk a {color:#eed09c;}
 .evening-walk .field-actions {margin-top:.7rem;display:flex;gap:.35rem;flex-wrap:wrap;}
 @media(max-width:660px){.evening-walk{top:auto;bottom:5.2rem;right:.65rem;width:min(19rem,calc(100vw - 1.3rem));max-height:42vh;}}
+
+/* study path: goals, checkpoints and spaced review (on the dark sheet theme from ui.css) */
+.path-goals, .review-deck { border-bottom: 1px solid var(--hair); padding: 8px 0; }
+.path-goals summary { font: 600 13px/1.45 system-ui, sans-serif; color: var(--gold); cursor: pointer; }
+.path-goals ul { margin: 6px 0; padding-left: 20px; font-size: 16px; }
+.checkpoint, .review-deck { margin: 14px 0 8px; }
+.checkpoint h4, .review-deck h4 { margin: 0 0 6px; font: 650 10px/1.4 system-ui, sans-serif; letter-spacing: 0.11em; text-transform: uppercase; color: var(--gold); }
+.check-q { border: 1px solid var(--hair); border-radius: var(--radius-sm, 4px); padding: 10px 12px; margin: 0; }
+.check-q legend { font-weight: 600; padding: 0 4px; }
+.check-choices { display: grid; gap: 6px; margin: 6px 0; }
+.field-sheet .check-choices button { text-align: left; }
+.field-sheet .check-choices button:disabled { opacity: 0.6; cursor: default; }
+.field-sheet .check-choices button.is-right { opacity: 1; background: rgb(122 160 82 / 0.28) !important; border-color: rgb(150 190 105) !important; color: var(--text) !important; }
+.field-sheet .check-choices button.is-wrong { opacity: 1; background: rgb(198 74 43 / 0.3) !important; border-color: var(--vermilion) !important; color: var(--text) !important; }
+.check-result blockquote { margin: 6px 0; padding-left: 10px; border-left: 2px solid var(--gold); font-style: italic; font-size: 15px; color: var(--text); }
+.check-passage { font-size: 15px; }
+.check-meta { color: var(--muted, #c9b99c); font: 12.5px/1.45 system-ui, sans-serif; margin: 4px 0; }
+.check-meta a { color: var(--gold); overflow-wrap: anywhere; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.path-tabs { display: flex; gap: 4px; margin: 0 0 10px; border-bottom: 1px solid var(--hair); }
+.path-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--text-3, #c9b99c); font: 600 13px/1.45 system-ui, sans-serif; padding: 6px 8px; cursor: pointer; }
+.path-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold); }
+.step-claims { margin: 6px 0; padding-left: 0; list-style: none; font-size: 15px; }
+.step-claims li { margin: 6px 0; }

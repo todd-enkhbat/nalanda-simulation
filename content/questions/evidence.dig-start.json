@@ -1,0 +1,28 @@
+{
+  "id": "question:evidence.dig-start",
+  "prompt": "When did the Archaeological Survey's first season of digging at Nālandā actually begin, in its own report?",
+  "choices": [
+    {
+      "text": "At the end of March 1916, once land for the mounds had been acquired",
+      "correct": true
+    },
+    {
+      "text": "Before the land was acquired",
+      "correct": false,
+      "why": "Land acquisition held it up: work began only at the end of March 1916."
+    },
+    {
+      "text": "In the cold season of 1915",
+      "correct": false,
+      "why": "The report says actual work began only at the end of March 1916."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.excavation-season.asi-ec-1915-16"
+  ],
+  "passage": "excerpt:asi-ec-1915-16.04",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

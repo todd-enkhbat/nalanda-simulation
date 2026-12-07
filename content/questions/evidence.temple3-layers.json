@@ -1,0 +1,28 @@
+{
+  "id": "question:evidence.temple3-layers",
+  "prompt": "Digging into the Temple 3 mound, how many successive structures did Page count, each built over the one before?",
+  "choices": [
+    {
+      "text": "Seven, the earliest small ones at the centre",
+      "correct": true
+    },
+    {
+      "text": "One, repaired many times",
+      "correct": false,
+      "why": "Page describes a sequence of seven structures, nested like a Chinese box puzzle."
+    },
+    {
+      "text": "Three",
+      "correct": false,
+      "why": "The four large outer stupas alone are the fourth to the seventh structures."
+    }
+  ],
+  "claims": [
+    "claim:temple-3.construction-phases.asi-ar-1926-27"
+  ],
+  "passage": "excerpt:asi-ar-1926-27.21",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

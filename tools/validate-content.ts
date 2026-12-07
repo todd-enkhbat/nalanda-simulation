@@ -12,7 +12,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 const DIR_TO_KIND: Record<string, EntityKind> = {
   sources: "source", excerpts: "excerpt", claims: "claim", places: "place", phases: "phase",
   people: "person", texts: "text", events: "event", periods: "period", roles: "role",
-  schedules: "schedule", personas: "persona",
+  schedules: "schedule", personas: "persona", questions: "question",
 };
 
 type Rec = { file: string; kind: EntityKind; data: any };
@@ -73,6 +73,14 @@ for (const { file, kind, data } of records) {
       if (!entry.claims.length) errors.push(`${file}: missing claim for ${entry.activity}`);
       for (const id of entry.claims) mustExist(file, id, "schedule claim");
     }
+  }
+  if (kind === "question") {
+    for (const id of data.claims) mustExist(file, id, "claim");
+    mustExist(file, data.passage, "passage");
+    // the passage shown after answering must be evidence for one of the question's own claims
+    const cited = data.claims.some((id: string) => byId.get(id)?.data.evidence?.includes(data.passage));
+    if (!cited) errors.push(`${file}: passage ${data.passage} is not evidence for any of its claims`);
+    for (const id of data.about) mustExist(file, id, "about", "warn");
   }
   if (kind === "phase") mustExist(file, data.place, "place");
   if (kind === "person") for (const r of data.roles) mustExist(file, r, "role");

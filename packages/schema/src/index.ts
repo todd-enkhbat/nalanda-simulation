@@ -13,6 +13,7 @@ import { z } from "zod";
 export const ENTITY_KINDS = [
   "source", "excerpt", "claim",
   "place", "phase", "person", "text", "event", "period", "role", "schedule", "persona",
+  "question",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 
@@ -294,6 +295,33 @@ export const Persona = z.object({
   review: z.object({ state: z.enum(["draft", "checked", "expert-reviewed"]), by: z.string().optional() }),
 });
 
+/* ───────────────────────── learning ───────────────────────── */
+
+/**
+ * A retrieval question for study paths. It teaches nothing of its own: the answer must be settled by its claims, and
+ * `passage` (one of their evidence excerpts) is what the learner is shown afterwards. Prompts and choices are our
+ * wording; attribute the account in the prompt ("In Yijing's account…") rather than stating it as bare fact.
+ */
+export const Question = z.object({
+  id: idOf("question"),
+  prompt: z.string(),
+  choices: z
+    .array(z.object({
+      text: z.string(),
+      correct: z.boolean().default(false),
+      /** Shown after a wrong pick: what the source says instead (our wording). */
+      why: z.string().optional(),
+    }))
+    .min(2)
+    .refine((cs) => cs.filter((c) => c.correct).length === 1, "exactly one choice must be correct"),
+  claims: z.array(idOf("claim")).min(1, "every question must rest on at least one claim"),
+  passage: idOf("excerpt"),
+  /** Places, schedules or other entities the question belongs to, for finding it from the world. */
+  about: z.array(Id).default([]),
+  review: z.object({ state: z.enum(["draft", "checked", "expert-reviewed"]), by: z.string().optional() }),
+});
+export type Question = z.infer<typeof Question>;
+
 /* ───────────────────────── registry ───────────────────────── */
 
 export const schemaByKind = {
@@ -309,4 +337,5 @@ export const schemaByKind = {
   role: Role,
   schedule: Schedule,
   persona: Persona,
+  question: Question,
 } as const;

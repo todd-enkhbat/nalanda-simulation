@@ -1,0 +1,31 @@
+{
+  "id": "question:day-680.water-clock",
+  "prompt": "How did Nālandā keep the hours, in Yijing's description?",
+  "choices": [
+    {
+      "text": "A bowl sinking in water, announced by drum strokes and a conch",
+      "correct": true
+    },
+    {
+      "text": "A sundial in the court",
+      "correct": false,
+      "why": "He describes a water clock: each immersion of the bowl was announced with drum strokes."
+    },
+    {
+      "text": "Bells rung at sunrise and sunset only",
+      "correct": false,
+      "why": "He describes signals through the day, counted by the immersions of a bowl."
+    }
+  ],
+  "claims": [
+    "claim:daily-routine-c690.timekeeping.takakusu-1896-yijing",
+    "claim:daily-routine-c690.hour-signal.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.22",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

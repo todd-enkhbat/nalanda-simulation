@@ -1,0 +1,28 @@
+{
+  "id": "question:evidence.devapala-grant",
+  "prompt": "What does the copper plate of king Devapāla, found in Monastery 1, record?",
+  "choices": [
+    {
+      "text": "Five villages granted, at the request of Bālaputradeva of Suvarṇadvīpa, for a monastery at Nālandā",
+      "correct": true
+    },
+    {
+      "text": "The founding of Nālandā by Devapāla",
+      "correct": false,
+      "why": "It records a grant for the upkeep of one monastery there, not the founding of Nālandā."
+    },
+    {
+      "text": "The burning of the monastery",
+      "correct": false,
+      "why": "The plate is a land grant. The fire is known from the layer it was found in."
+    }
+  ],
+  "claims": [
+    "claim:monastery-1.finds-inscription-devapala-plate.asi-ar-1924-25"
+  ],
+  "passage": "excerpt:asi-ar-1924-25.25",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

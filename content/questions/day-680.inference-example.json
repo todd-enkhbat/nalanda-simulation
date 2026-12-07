@@ -1,0 +1,30 @@
+{
+  "id": "question:day-680.inference-example",
+  "prompt": "In the worked argument “sound is impermanent because it is produced”, what part does the pot play?",
+  "choices": [
+    {
+      "text": "An example of something both produced and impermanent",
+      "correct": true
+    },
+    {
+      "text": "The subject the argument is about",
+      "correct": false,
+      "why": "The subject is sound; the pot is the example that shares both properties."
+    },
+    {
+      "text": "The reason offered for the claim",
+      "correct": false,
+      "why": "The reason is being produced; the pot illustrates it."
+    }
+  ],
+  "claims": [
+    "claim:student.inference-example.dsbc-nyayapravesaka"
+  ],
+  "passage": "excerpt:dsbc-nyayapravesaka.01",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

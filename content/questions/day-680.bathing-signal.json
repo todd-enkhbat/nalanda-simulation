@@ -1,0 +1,30 @@
+{
+  "id": "question:day-680.bathing-signal",
+  "prompt": "In Yijing's account, what reminded the monks each morning that it was time to bathe?",
+  "choices": [
+    {
+      "text": "A ghaṇṭī (bell) was sounded",
+      "correct": true
+    },
+    {
+      "text": "A conch was blown at noon",
+      "correct": false,
+      "why": "The conch belongs to the water clock's hour signals; the bathing hour was announced by a ghaṇṭī in the morning."
+    },
+    {
+      "text": "Each monk bathed whenever he chose",
+      "correct": false,
+      "why": "Yijing describes a signal and monks leaving together, from a hundred to a thousand at a time."
+    }
+  ],
+  "claims": [
+    "claim:daily-routine-c690.bathing-time.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.16",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

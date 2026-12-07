@@ -1,0 +1,28 @@
+{
+  "id": "question:evidence.devapala-findyear",
+  "prompt": "In which year was Devapāla's copper plate found?",
+  "choices": [
+    {
+      "text": "The reports disagree: one says 1921, a later one 1919-20",
+      "correct": true
+    },
+    {
+      "text": "1921, as every report says",
+      "correct": false,
+      "why": "The 1927-28 report dates the find to 1919-20, so the reports disagree."
+    },
+    {
+      "text": "Nobody recorded it",
+      "correct": false,
+      "why": "Two reports give a year, and they differ."
+    }
+  ],
+  "claims": [
+    "claim:monastery-1.finds-inscription-devapala-plate-findyear.asi-ar-1925-26"
+  ],
+  "passage": "excerpt:asi-ar-1925-26.26",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

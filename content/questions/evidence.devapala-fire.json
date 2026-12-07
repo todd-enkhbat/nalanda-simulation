@@ -1,0 +1,28 @@
+{
+  "id": "question:evidence.devapala-fire",
+  "prompt": "How did the excavator know the Devapāla-period monastery ended suddenly in fire?",
+  "choices": [
+    {
+      "text": "Vitrified concrete debris and brick wall faces fused by heat",
+      "correct": true
+    },
+    {
+      "text": "A chronicle says so",
+      "correct": false,
+      "why": "No text is cited; the evidence is the burnt layer itself."
+    },
+    {
+      "text": "The copper plate describes it",
+      "correct": false,
+      "why": "The plate is a land grant; the fire is read from vitrified debris and fused brick."
+    }
+  ],
+  "claims": [
+    "claim:monastery-1.burn-layer-devapala.asi-ar-1927-28"
+  ],
+  "passage": "excerpt:asi-ar-1927-28.17",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

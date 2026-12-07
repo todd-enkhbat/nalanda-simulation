@@ -1,0 +1,28 @@
+{
+  "id": "question:evidence.library-legend",
+  "prompt": "Tāranātha tells of Nālandā's library temples burnt by a magical fire. What kind of evidence is that?",
+  "choices": [
+    {
+      "text": "A Tibetan tradition written down in 1608, which this database marks as legend",
+      "correct": true
+    },
+    {
+      "text": "An eyewitness account of the Turkic raid",
+      "correct": false,
+      "why": "Tāranātha sets the story long before the Turkic period; popular accounts moved it later."
+    },
+    {
+      "text": "An excavation report",
+      "correct": false,
+      "why": "It is a story from a Tibetan history; the excavated burn layers are separate evidence."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.library-fire.chimpa-1970-taranatha"
+  ],
+  "passage": "excerpt:chimpa-1970-taranatha.01",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

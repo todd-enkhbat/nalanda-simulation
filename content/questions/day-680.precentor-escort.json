@@ -1,0 +1,30 @@
+{
+  "id": "question:day-680.precentor-escort",
+  "prompt": "Who went ahead of the precentor on his round?",
+  "choices": [
+    {
+      "text": "Lay servants and children carrying incense and flowers",
+      "correct": true
+    },
+    {
+      "text": "Armed gatekeepers",
+      "correct": false,
+      "why": "Yijing describes lay servants and children with incense and flowers."
+    },
+    {
+      "text": "The abbot and the elders",
+      "correct": false,
+      "why": "Yijing describes lay servants and children with incense and flowers."
+    }
+  ],
+  "claims": [
+    "claim:daily-routine-c690.chanting-time.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.28",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

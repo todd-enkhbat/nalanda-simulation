@@ -1,0 +1,30 @@
+{
+  "id": "question:day-680.precentor-why",
+  "prompt": "Why, according to Yijing, did a precentor go from place to place chanting instead of holding one assembly?",
+  "choices": [
+    {
+      "text": "The community was too large to gather in one place",
+      "correct": true
+    },
+    {
+      "text": "Chanting was forbidden in the halls",
+      "correct": false,
+      "why": "He says the monks, more than three thousand, were too many to assemble together."
+    },
+    {
+      "text": "Only novices attended the evening service",
+      "correct": false,
+      "why": "He explains it by the size of the whole community."
+    }
+  ],
+  "claims": [
+    "claim:daily-routine-c690.chanting-time.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.28",
+  "about": [
+    "schedule:daily-routine-c690"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}
