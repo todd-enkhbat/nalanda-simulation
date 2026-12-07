@@ -1,0 +1,14 @@
+{
+  "id": "narration:student-day.meal",
+  "title": "Before the noon signal",
+  "when": "Before noon",
+  "where": "Monastery 1 · courtyard",
+  "text": "Join the meal before the signal that ends it. Listen for how the water clock gives an entire community a shared rhythm.",
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.22"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

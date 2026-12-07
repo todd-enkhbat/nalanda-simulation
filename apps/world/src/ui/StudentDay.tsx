@@ -2,7 +2,7 @@ import {useNotebook} from "../sim/notebook";
 import { FieldNotebook } from "./FieldNotebook";
 import { StudyCatalogue } from "./StudyCatalogue";
 import { useState } from "react";
-import { db, cite } from "../content";
+import { db, cite, narrationOf } from "../content";
 import { useStore, WALKING_CLOCK } from "../store";
 import { stops, useVisit, type Stop, type Response } from "../sim/visit";
 import { captureView, hours, recall } from "../scene/FieldVisit";
@@ -19,61 +19,13 @@ import { ArgumentFolio } from "./ArgumentFolio";
 import { Checkpoint, PathGoals, ReviewDeck } from "./Checkpoint";
 import { DAY_PATH } from "../sim/studyPaths";
 
-const scenes: Record<
-  Stop,
-  { title: string; when: string; place: string; text: string; source: string }
-> = {
-  cell: {
-    title: "Before the drum",
-    when: "Dawn",
-    place: "Monastery 1 · your cell",
-    text: "Take your bathing cloth. Through the doorway, the verandah leads to the court and the western gate.",
-    source: "excerpt:takakusu-1896-yijing.17",
-  },
-  water: {
-    title: "At the water’s edge",
-    when: "Early morning",
-    place: "Western pool",
-    text: "Listen for the bathing signal. In Yijing’s account the residents leave together, then spread out toward several pools. This bank is one possible destination.",
-    source: "excerpt:takakusu-1896-yijing.16",
-  },
-  lesson: {
-    title: "What makes a reason sound?",
-    when: "Forenoon",
-    place: "Monastery 4 · teaching verandah",
-    text: "In this scripted exercise, a teacher strikes a pot. Listen to the sound fade. The argument says that sound is impermanent because it is produced. What role does the pot play?",
-    source: "excerpt:dsbc-nyayapravesaka.01",
-  },
-  meal: {
-    title: "Before the noon signal",
-    when: "Before noon",
-    place: "Monastery 1 · courtyard",
-    text: "Join the meal before the signal that ends it. Listen for how the water clock gives an entire community a shared rhythm.",
-    source: "excerpt:takakusu-1896-yijing.22",
-  },
-  reading: {
-    title: "Unfold the argument",
-    when: "Afternoon",
-    place: "Monastery 4 · reading verandah",
-    text: "Read the reason again. The example matters only if the property that supplies the reason is connected to what you wish to establish.",
-    source: "excerpt:dsbc-nyayapravesaka.01",
-  },
-  evening: {
-    title: "When the chanting passes",
-    when: "Twilight",
-    place: "Monastery 1 · courtyard",
-    text: "Wait where the passage opens into the court. Yijing describes a precentor moving between separate assemblies with attendants carrying incense and flowers.",
-    source: "excerpt:takakusu-1896-yijing.28",
-  },
-};
-const replies: Record<Response, string> = {
-  accept:
-    "Teacher · You accept that the sound fades. Now ask whether an example alone establishes the connection for everything produced.",
-  definition:
-    "Teacher · The reason is the feature offered as grounds for the claim. Here that feature is being produced. The pot illustrates the proposed connection.",
-  objection:
-    "Fellow pupil · A silent pot is visible and the sound is heard. Which similarity matters? Look for the property named in the reason.",
-};
+/** Each stop's scene and the teacher's scripted replies are our wording, kept with their citations in content/narration. */
+const scenes = Object.fromEntries(stops.map((stop) => {
+  const n = narrationOf(`narration:student-day.${stop}`);
+  return [stop, { title: n.title ?? "", when: n.when ?? "", place: n.where ?? "", text: n.text, source: n.excerpts[0] }];
+})) as Record<Stop, { title: string; when: string; place: string; text: string; source: string }>;
+const RESPONSES: Response[] = ["accept", "definition", "objection"];
+const replies = Object.fromEntries(RESPONSES.map((r) => [r, narrationOf(`narration:student-day.reply-${r}`).text])) as Record<Response, string>;
 export function SourceNote({ id }: { id: string }) {
   const c = cite(id);
   return (

@@ -1,0 +1,13 @@
+{
+  "id": "narration:campus-era.2020",
+  "title": "Measuring Temple 3",
+  "when": "2020 survey data",
+  "text": "The IIRS atlas illustrates laser survey data and a digital blueprint of the surviving stūpa. The campus you can walk through is the project’s registered reconstruction. The atlas also identifies where its monastery illustration adds missing architecture.",
+  "claims": [
+    "claim:temple-3.survey-documentation.iirs-geospatial-atlas"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

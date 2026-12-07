@@ -1,0 +1,14 @@
+{
+  "id": "narration:student-day.cell",
+  "title": "Before the drum",
+  "when": "Dawn",
+  "where": "Monastery 1 · your cell",
+  "text": "Take your bathing cloth. Through the doorway, the verandah leads to the court and the western gate.",
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.17"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

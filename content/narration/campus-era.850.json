@@ -1,0 +1,13 @@
+{
+  "id": "narration:campus-era.850",
+  "title": "Five villages for a monastery",
+  "when": "9th century",
+  "text": "Bālaputradeva of Suvarṇadvīpa commissioned a monastery at Nālandā. Devapāla endowed it with revenue from five villages for the residents, manuscript copying and repairs. Excavators associate the copper plate with Monastery 1. Its findspot alone cannot identify the beneficiary’s building.",
+  "claims": [
+    "claim:nalanda-site.monastery-endowment.sastri-1942-epigraphy"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

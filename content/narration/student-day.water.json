@@ -1,0 +1,14 @@
+{
+  "id": "narration:student-day.water",
+  "title": "At the water’s edge",
+  "when": "Early morning",
+  "where": "Western pool",
+  "text": "Listen for the bathing signal. In Yijing’s account the residents leave together, then spread out toward several pools. This bank is one possible destination.",
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.16"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

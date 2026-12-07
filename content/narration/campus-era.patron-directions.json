@@ -1,0 +1,14 @@
+{
+  "id": "narration:campus-era.patron-directions",
+  "text": "Xuanzang puts Vajra’s addition to the west. Huili places it to the north. These directions have no secure correspondence to numbered ruins.",
+  "claims": [
+    "claim:nalanda-site.building-sequence.beal-1884-siyuki-vol2"
+  ],
+  "excerpts": [
+    "excerpt:beal-1884-siyuki-vol2.06",
+    "excerpt:beal-1911-life.09"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

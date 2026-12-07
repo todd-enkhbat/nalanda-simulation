@@ -1,0 +1,14 @@
+{
+  "id": "narration:student-day.reading",
+  "title": "Unfold the argument",
+  "when": "Afternoon",
+  "where": "Monastery 4 · reading verandah",
+  "text": "Read the reason again. The example matters only if the property that supplies the reason is connected to what you wish to establish.",
+  "claims": [],
+  "excerpts": [
+    "excerpt:dsbc-nyayapravesaka.01"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

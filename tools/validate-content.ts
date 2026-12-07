@@ -12,7 +12,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 const DIR_TO_KIND: Record<string, EntityKind> = {
   sources: "source", excerpts: "excerpt", claims: "claim", places: "place", phases: "phase",
   people: "person", texts: "text", events: "event", periods: "period", roles: "role",
-  schedules: "schedule", personas: "persona", questions: "question",
+  schedules: "schedule", personas: "persona", questions: "question", narration: "narration",
 };
 
 type Rec = { file: string; kind: EntityKind; data: any };
@@ -79,7 +79,7 @@ for (const { file, kind, data } of records) {
     for (const alt of data.alternatives) for (const ev of alt.evidence) mustExist(file, ev, "alternative evidence");
     for (const id of new Set(idsIn(data.value))) mustExist(file, id, "id in value");
   }
-  if (kind === "claim" || kind === "question" || kind === "persona") checkReview(file, data.review);
+  if (kind === "claim" || kind === "question" || kind === "persona" || kind === "narration") checkReview(file, data.review);
   if (kind === "place") {
     mustExist(file, data.partOf, "partOf");
     for (const p of data.phases) mustExist(file, p, "phase");
@@ -101,6 +101,10 @@ for (const { file, kind, data } of records) {
     if (!cited) errors.push(`${file}: passage ${data.passage} is not evidence for any of its claims`);
     for (const id of data.about) mustExist(file, id, "about", "warn");
   }
+  if (kind === "narration") {
+    for (const id of data.claims) mustExist(file, id, "claim");
+    for (const id of data.excerpts) mustExist(file, id, "excerpt");
+  }
   if (kind === "phase") mustExist(file, data.place, "place");
   if (kind === "person") for (const r of data.roles) mustExist(file, r, "role");
 }
@@ -110,6 +114,7 @@ const cited = new Set<string>();
 for (const { kind, data } of records) {
   if (kind === "claim") { data.evidence.forEach((e: string) => cited.add(e)); data.alternatives.forEach((a: any) => a.evidence.forEach((e: string) => cited.add(e))); }
   if (kind === "question") cited.add(data.passage);
+  if (kind === "narration") data.excerpts.forEach((e: string) => cited.add(e));
 }
 const uncited = records.filter((r) => r.kind === "excerpt" && !cited.has(r.data.id));
 if (uncited.length) warnings.push(`${uncited.length} excerpt(s) cited by no claim or question, e.g. ${uncited.slice(0, 3).map((r) => r.data.id).join(", ")}`);

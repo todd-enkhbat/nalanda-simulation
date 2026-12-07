@@ -1,0 +1,13 @@
+{
+  "id": "narration:campus-era.680",
+  "title": "A student’s morning",
+  "when": "Late 7th century",
+  "text": "Yijing describes monks setting out for nearby pools at the morning signal and carrying bathing cloths. The model follows one student from a cell to the water along a proposed route.",
+  "claims": [
+    "claim:daily-routine-c690.bathing-time.takakusu-1896-yijing"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}
