@@ -13,7 +13,7 @@ import { z } from "zod";
 export const ENTITY_KINDS = [
   "source", "excerpt", "claim",
   "place", "phase", "person", "text", "event", "period", "role", "schedule", "persona",
-  "question",
+  "question", "narration",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 
@@ -322,6 +322,27 @@ export const Question = z.object({
 });
 export type Question = z.infer<typeof Question>;
 
+/**
+ * Our own connecting text shown in the app: a scene in the student's day, a stop on the timeline, a teacher's scripted
+ * line. It states no fact of its own: every sentence must be backed by its claims or excerpts, and wording that describes
+ * the model's staging ("the model follows one student…") says so. Kept here, not in app code, so it is reviewed like a claim.
+ */
+export const Narration = z
+  .object({
+    id: idOf("narration"),
+    title: z.string().optional(),
+    /** A time label as shown ("Dawn", "c. 640 CE"). */
+    when: z.string().optional(),
+    /** A place label as shown ("Monastery 1 · your cell"). */
+    where: z.string().optional(),
+    text: z.string(),
+    claims: z.array(idOf("claim")).default([]),
+    excerpts: z.array(idOf("excerpt")).default([]),
+    review: z.object({ state: z.enum(["draft", "checked", "expert-reviewed"]), by: z.string().optional(), date: z.string().optional() }),
+  })
+  .refine((n) => n.claims.length + n.excerpts.length > 0, "narration must rest on at least one claim or excerpt");
+export type Narration = z.infer<typeof Narration>;
+
 /* ───────────────────────── registry ───────────────────────── */
 
 export const schemaByKind = {
@@ -338,4 +359,5 @@ export const schemaByKind = {
   schedule: Schedule,
   persona: Persona,
   question: Question,
+  narration: Narration,
 } as const;

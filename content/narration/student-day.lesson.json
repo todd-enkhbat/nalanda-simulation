@@ -1,0 +1,14 @@
+{
+  "id": "narration:student-day.lesson",
+  "title": "What makes a reason sound?",
+  "when": "Forenoon",
+  "where": "Monastery 4 · teaching verandah",
+  "text": "In this scripted exercise, a teacher strikes a pot. Listen to the sound fade. The argument says that sound is impermanent because it is produced. What role does the pot play?",
+  "claims": [],
+  "excerpts": [
+    "excerpt:dsbc-nyayapravesaka.01"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

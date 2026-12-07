@@ -1,0 +1,14 @@
+{
+  "id": "narration:student-day.evening",
+  "title": "When the chanting passes",
+  "when": "Twilight",
+  "where": "Monastery 1 · courtyard",
+  "text": "Wait where the passage opens into the court. Yijing describes a precentor moving between separate assemblies with attendants carrying incense and flowers.",
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.28"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

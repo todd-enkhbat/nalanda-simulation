@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef } from "react";
-import { db, cite } from "../content";
+import { db, cite, narrationOf } from "../content";
 import { buildStructures, stateAt } from "../generate/structures";
 import { captureView, recall } from "../scene/FieldVisit";
 import { campusEras, closestEra } from "../sim/campusEras";
@@ -93,7 +93,7 @@ export function CampusTimeline({ change }: { change: (year: number) => void }) {
               <li key={patron.builder}><b>{patron.builder}</b> · {patron.built}</li>
             )}
           </ol>
-          <p>Xuanzang puts Vajra’s addition to the west. Huili places it to the north. These directions have no secure correspondence to numbered ruins.</p>
+          <p>{narrationOf("narration:campus-era.patron-directions").text}</p>
           <a href={cite("excerpt:beal-1884-siyuki-vol2.06").url} target="_blank" rel="noreferrer">Xuanzang, book IX, p. 170 ↗</a>
           {" · "}
           <a href={cite("excerpt:beal-1911-life.09").url} target="_blank" rel="noreferrer">Huili, pp. 110–111 ↗</a>

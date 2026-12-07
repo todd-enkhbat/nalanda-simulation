@@ -2,7 +2,7 @@
  * Loads the evidence database (content/*.json) at build time and indexes it.
  * Everything historical the app shows comes through here.
  */
-import type { Claim, Excerpt, Question, Schedule, Source } from "@nalanda/schema";
+import type { Claim, Excerpt, Narration, Question, Schedule, Source } from "@nalanda/schema";
 import { indexClaims } from "@nalanda/timeline";
 import layoutJson from "../../../data/layout/site-local.json";
 import osmJson from "../../../data/geo/osm-nalanda-ruins.geojson?raw";
@@ -17,6 +17,7 @@ const places = load(import.meta.glob("../../../content/places/*.json", { eager: 
 
 const schedules = load(import.meta.glob("../../../content/schedules/*.json", { eager: true })) as Schedule[];
 const roles = load(import.meta.glob("../../../content/roles/*.json", { eager: true }));
+const narration = load(import.meta.glob("../../../content/narration/*.json", { eager: true })) as Narration[];
 const questions = load(import.meta.glob("../../../content/questions/*.json", { eager: true })) as Question[];
 
 export const db = {
@@ -30,6 +31,8 @@ export const db = {
   places: new Map(places.map((p) => [p.id as string, p])),
   /** Retrieval questions for study paths, each resting on claims. */
   questions: new Map(questions.map((q) => [q.id, q])),
+  /** Our connecting text (scenes, timeline stops, scripted lines), each resting on claims or excerpts. */
+  narration: new Map(narration.map((n) => [n.id, n])),
   layout: layoutJson as {
     origin: { lat: number; lon: number };
     structures: {
@@ -66,6 +69,13 @@ export const counts = {
 };
 
 /** Short "Author, Title (Year), locator" citation for an excerpt or source id. */
+/** A narration record; a missing id is a build error caught by tests, so fail loudly. */
+export function narrationOf(id: string): Narration {
+  const n = db.narration.get(id);
+  if (!n) throw new Error(`missing ${id} in content/narration`);
+  return n;
+}
+
 export function cite(id: string): { label: string; text?: string; url?: string } {
   const ex = db.excerpts.get(id);
   const src = db.sources.get(ex ? ex.source : id);
