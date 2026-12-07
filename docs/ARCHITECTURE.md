@@ -1,6 +1,19 @@
 # Walk Nālandā — Architecture
 
-Status: **foundation draft, awaiting sign-off before any build work.**
+Status: **the design this project is working toward, partly built.** The table says what exists today; everything
+else below is plan, not description. Updated 2026-12-07.
+
+| Part | State today |
+|---|---|
+| `apps/world` (React, react-three-fiber, three.js **WebGL** renderer with a post-processing stack) | Built. WebGPU (§5.1) is not used. |
+| `packages/schema`, `packages/timeline` | Built. Content kinds: source, excerpt, claim, place, phase, person, text, event, period, role, schedule, persona, question, narration. |
+| Evidence database (`content/`) | Built. All claims are `draft`; review roster and desk in [REVIEWING.md](REVIEWING.md). |
+| Roster and daily routine (§6.1) | Built, but in `apps/world/src/sim/` on the main thread, not a `packages/sim` Web Worker (§6.2). |
+| Anonymous residents' lines | Built: reconstructed lines, labelled, citing claims. |
+| Named agents, persona cards, LLM dialogue (§6.3) | **Not built.** `content/personas/` is empty. Named historical people may only quote cited sources. |
+| Gatekeeper exam, debate courtyard, Game Master (§6.4) | **Not built.** The nearest thing is the study paths' retrieval questions and the scripted inference lesson. |
+| `apps/edge`, `packages/sim`, `packages/geo` (§8) | **Do not exist.** |
+| Hosting (§9) | The live edition is not on Cloudflare (§9); no edge worker or API key is deployed. |
 Companion docs: [STACK.md](STACK.md) (what to install), [EVIDENCE_LIBRARY.md](EVIDENCE_LIBRARY.md) (how the research corpus is built), [../reports/Nalanda 3D world strategy.md](../reports/Nalanda%203D%20world%20strategy.md) (why).
 
 ---
