@@ -1,3 +1,4 @@
+import { Glossed } from "./Glossed";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "../store";
 import { useVisit } from "../sim/visit";
@@ -123,8 +124,8 @@ function SourcesSay({a}: {a: SourceAnswer}) {
   return <div className="resident-answer sources-say">
     <p className="sources-say-head"><CertaintyMark level={a.certainty}/> What the sources say · {a.certainty}</p>
     {a.passage && (a.passage.kind === "quote"
-      ? <blockquote>“{a.passage.text}”</blockquote>
-      : <p>{a.passage.text} <em>(our summary of the source)</em></p>)}
+      ? <blockquote>“<Glossed text={a.passage.text} />”</blockquote>
+      : <p><Glossed text={a.passage.text} /> <em>(our summary of the source)</em></p>)}
     {!a.passage && a.claim && <p>The claim is linked below; its passage is not held in this edition.</p>}
     {a.caveat && <p className="resident-note">{a.caveat}</p>}
     {a.passage && <footer>{a.passage.url ? <a href={a.passage.url} target="_blank" rel="noreferrer">{a.passage.label} ↗</a> : a.passage.label}</footer>}

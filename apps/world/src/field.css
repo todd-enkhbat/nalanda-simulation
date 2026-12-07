@@ -735,3 +735,23 @@ body:has(.field-sheet) .subtitle {
 .path-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold); }
 .step-claims { margin: 6px 0; padding-left: 0; list-style: none; font-size: 15px; }
 .step-claims li { margin: 6px 0; }
+
+/* glossary: term links, their popover card, the journal's glossary tab */
+button.term-link, .field-sheet button.term-link, .term-related button.linkish { all: unset !important; display: inline !important; cursor: help !important; color: inherit !important; font: inherit !important; text-decoration: underline dotted var(--gold, #d6a84a) !important; text-underline-offset: 3px !important; }
+.term-related button.linkish { cursor: pointer !important; color: var(--gold, #d6a84a) !important; }
+button.term-link:hover, button.term-link[aria-expanded="true"] { color: var(--gold, #d6a84a) !important; }
+button.term-link:focus-visible, button.linkish:focus-visible { outline: 2px solid var(--gold, #d6a84a) !important; outline-offset: 2px !important; border-radius: 2px !important; }
+.term-pop { position: fixed; z-index: 1000; width: min(320px, calc(100vw - 16px)); max-height: 50vh; overflow: auto; padding: 10px 12px;
+  background: rgb(28 22 16 / 0.97); color: #efe4cf; border: 1px solid rgb(214 168 74 / 0.5); border-radius: 8px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
+  font: 13.5px/1.5 system-ui, sans-serif; font-style: normal; text-align: left; }
+.term-pop p, .glossary-entry p { margin: 4px 0; }
+.term-head { font-size: 15px; }
+.term-cites { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12.5px; }
+.term-cites a, .term-related .linkish { color: var(--gold, #d6a84a); overflow-wrap: anywhere; }
+.term-related { font-size: 12.5px; }
+.term-note { font-size: 11.5px; opacity: 0.7; }
+.glossary-entry { border-bottom: 1px solid var(--hair, rgb(255 255 255 / 0.12)); padding: 6px 0; }
+.glossary-entry summary { cursor: pointer; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .term-pop { animation: term-in 120ms ease-out; } }
+@keyframes term-in { from { opacity: 0; } }
+.glossary-entry .term-head { display: none; }

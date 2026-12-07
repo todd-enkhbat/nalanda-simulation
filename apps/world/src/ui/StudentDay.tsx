@@ -1,3 +1,4 @@
+import { Glossed } from "./Glossed";
 import {useNotebook} from "../sim/notebook";
 import { FieldNotebook } from "./FieldNotebook";
 import { StudyCatalogue } from "./StudyCatalogue";
@@ -31,7 +32,7 @@ export function SourceNote({ id }: { id: string }) {
   return (
     <details className="field-source">
       <summary>Read the evidence</summary>
-      <p>{c.text}</p>
+      <p><Glossed text={c.text ?? ""} /></p>
       {c.url ? (
         <a href={c.url} target="_blank" rel="noreferrer">
           {c.label} ↗
@@ -115,7 +116,7 @@ export function StudentDay() {
       <article className="field-article" key={v.stop}>
         <div className="field-kicker">{s.place}</div>
         <h3>{s.title}</h3>
-        <p>{s.text}</p>
+        <p><Glossed text={s.text} /></p>
         {atStop && v.stop === "lesson" && !teacherPresent && <p>
           The verandah is between teaching sessions. Your reading and questions are saved.
           {" "}<button onClick={() => goStop("lesson", v.reading ? 14.6 : hours.lesson)}>Wait for the teacher</button>
@@ -232,7 +233,7 @@ export function StudentDay() {
                 >
                   <summary>Unfold the folio</summary>
                   <ArgumentFolio />
-                  <p>{reading.text}</p>
+                  <p><Glossed text={reading.text ?? ""} /></p>
                   <small>Teaching paraphrase · {reading.label}</small>
                 </details>
                 {v.reading && (

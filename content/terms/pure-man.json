@@ -1,0 +1,27 @@
+{
+  "id": "term:pure-man",
+  "names": {
+    "en": "pure men",
+    "alt": [
+      "pure man",
+      "lay servants"
+    ]
+  },
+  "definition": "Yijing's term, in Takakusu's translation, for the monastery's lay servants, who were not monks. Takakusu's note lists their work: carrying a monk's chair and utensils, clearing food, working the fields and beating the time-drum, but not striking the gong for a service.",
+  "matches": [
+    "pure men",
+    "pure man"
+  ],
+  "related": [
+    "term:karmadana",
+    "term:manava"
+  ],
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.30",
+    "excerpt:takakusu-1896-yijing.23"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

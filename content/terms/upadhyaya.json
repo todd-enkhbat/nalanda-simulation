@@ -1,0 +1,29 @@
+{
+  "id": "term:upadhyaya",
+  "names": {
+    "en": "upādhyāya",
+    "iast": "upādhyāya",
+    "alt": [
+      "Upadhyaya",
+      "preceptor"
+    ]
+  },
+  "definition": "A monk's preceptor. In Yijing's account the upādhyāya teaches a new monk the offences listed in the Prātimokṣa and how to recite the precepts; the pupil then reads the Vinaya daily and is examined each morning. Yijing describes Indian monasteries generally, so applying it to Nālandā is an analogy.",
+  "matches": [
+    "upādhyāya",
+    "upadhyaya",
+    "preceptor"
+  ],
+  "related": [
+    "term:vinaya"
+  ],
+  "claims": [
+    "claim:upadhyaya.duties.takakusu-1896-yijing"
+  ],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.14"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

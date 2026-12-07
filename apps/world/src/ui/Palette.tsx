@@ -15,6 +15,7 @@ import { pretty } from "./Card";
 import { CertaintyMark, openWelcome } from "./Welcome";
 import { closePalette, usePalette } from "./paletteState";
 import { entry, search, type Entry, type Kind } from "../search/search";
+import { TermEntry } from "./Glossed";
 
 type Json = Record<string, any>;
 const load = (mods: Record<string, unknown>) => Object.values(mods).map((m: any) => (m.default ?? m) as Json);
@@ -61,6 +62,7 @@ function buildIndex(): Entry[] {
   for (const [id, p] of db.places) out.push(entry("place", id, p.names?.en ?? readable(id), p.type ? property(p.type) : "Place", p.asiDesignation, p.names));
   for (const [id, p] of people) out.push(entry("person", id, p.names?.en ?? readable(id), "Person", p.names));
   for (const [id, t] of texts) out.push(entry("text", id, t.titles?.en ?? readable(id), "Text", t.titles));
+  for (const [id, t] of db.terms) out.push(entry("term", id, t.names.iast ?? t.names.en, "Glossary", t.names, t.matches, t.definition));
   for (const [id, s] of db.sources) out.push(entry("source", id, s.citation.title, [(s.citation.authors ?? []).join(", "), s.citation.year].filter(Boolean).join(" · ")));
   for (const c of db.claims) {
     const value = pretty(c.value);
@@ -70,7 +72,7 @@ function buildIndex(): Entry[] {
   return out;
 }
 
-const KIND_LABEL: Record<Kind, string> = { command: "Command", place: "Place", claim: "Claim", person: "Person", text: "Text", source: "Source" };
+const KIND_LABEL: Record<Kind, string> = { command: "Command", place: "Place", claim: "Claim", person: "Person", text: "Text", source: "Source", term: "Term" };
 
 /** Open the card of the claim's place and bring the claim into view. */
 function openClaim(c: Claim, year: number | null) {
@@ -118,6 +120,10 @@ function Detail({ e, year, act, pick }: { e: Entry; year: number | null; act: ()
       <button className="pal-go" onClick={act}>{structureOf(e.id) ? "Go there" : "Read the evidence"}{year !== null ? ` in ${year} CE` : ""}</button>
       <h4>{claims.length} claims</h4><ClaimList claims={claims} pick={pick} />
     </div>;
+  }
+  if (e.kind === "term") {
+    const t = db.terms.get(e.id)!;
+    return <div className="pal-detail"><p className="pal-over">Glossary</p><TermEntry term={t} onTerm={(r) => pick(r.id)} /></div>;
   }
   if (e.kind === "source") {
     const s = db.sources.get(e.id)!;

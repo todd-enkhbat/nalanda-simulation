@@ -1,0 +1,28 @@
+{
+  "id": "term:hetuvidya",
+  "names": {
+    "en": "hetuvidyā",
+    "iast": "hetuvidyā",
+    "alt": [
+      "Hetuvidya",
+      "logic"
+    ]
+  },
+  "definition": "The science of reasons: logic. Yijing places it late in a student's course, after grammar and composition; Huili lists it among the subjects studied at Nālandā.",
+  "matches": [
+    "hetuvidyā",
+    "hetuvidya"
+  ],
+  "related": [
+    "term:hetu",
+    "term:siddham"
+  ],
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.31",
+    "excerpt:beal-1911-life.13"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

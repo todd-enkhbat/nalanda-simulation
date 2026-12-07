@@ -1,0 +1,29 @@
+{
+  "id": "term:stupa",
+  "names": {
+    "en": "stūpa",
+    "iast": "stūpa",
+    "alt": [
+      "stupa"
+    ]
+  },
+  "definition": "A Buddhist monument of the kind excavated as Temple 3, where Page counted seven structures built one over another, the last four large stūpas.",
+  "matches": [
+    "stūpa",
+    "stupa",
+    "stūpas",
+    "stupas"
+  ],
+  "related": [
+    "term:vihara"
+  ],
+  "claims": [
+    "claim:temple-3.construction-phases.asi-ar-1926-27"
+  ],
+  "excerpts": [
+    "excerpt:asi-ar-1926-27.21"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

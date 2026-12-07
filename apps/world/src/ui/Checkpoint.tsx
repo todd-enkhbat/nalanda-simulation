@@ -1,3 +1,4 @@
+import { Glossed } from "./Glossed";
 import { useEffect, useState } from "react";
 import type { Certainty } from "@nalanda/schema";
 import { CERTAINTY_MEANING } from "@nalanda/schema/certainty";
@@ -52,8 +53,8 @@ export function QuestionCard({ id, onDone }: { id: string; onDone?: () => void }
         <div className="check-result" role="status">
           <p><strong>{picked === right ? "Yes." : "Not quite."}</strong>{picked !== right && q.choices[picked].why ? ` ${q.choices[picked].why}` : ""}</p>
           {passage.text && (kind === "quote"
-            ? <blockquote>“{passage.text}”</blockquote>
-            : <p className="check-passage">{passage.text} <em>(our summary of the source)</em></p>)}
+            ? <blockquote>“<Glossed text={passage.text} />”</blockquote>
+            : <p className="check-passage"><Glossed text={passage.text} /> <em>(our summary of the source)</em></p>)}
           <p className="check-meta">
             {passage.url ? <a href={passage.url} target="_blank" rel="noreferrer">{passage.label} ↗</a> : passage.label}
           </p>
