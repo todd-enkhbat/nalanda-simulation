@@ -335,12 +335,14 @@ export const Narration = z
     when: z.string().optional(),
     /** A place label as shown ("Monastery 1 · your cell"). */
     where: z.string().optional(),
-    text: z.string(),
+    /** The text; may be left out when the record is only a title (e.g. a folio's heading over its quoted excerpt). */
+    text: z.string().optional(),
     claims: z.array(idOf("claim")).default([]),
     excerpts: z.array(idOf("excerpt")).default([]),
     review: z.object({ state: z.enum(["draft", "checked", "expert-reviewed"]), by: z.string().optional(), date: z.string().optional() }),
   })
-  .refine((n) => n.claims.length + n.excerpts.length > 0, "narration must rest on at least one claim or excerpt");
+  .refine((n) => n.claims.length + n.excerpts.length > 0, "narration must rest on at least one claim or excerpt")
+  .refine((n) => !!(n.title || n.text), "narration needs a title or text");
 export type Narration = z.infer<typeof Narration>;
 
 /* ───────────────────────── registry ───────────────────────── */

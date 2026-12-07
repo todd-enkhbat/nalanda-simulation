@@ -1,0 +1,13 @@
+{
+  "id": "narration:decline.witness-taranatha",
+  "title": "Tāranātha, Tibetan historian",
+  "text": "Later tradition",
+  "claims": [
+    "claim:nalanda-site.conquest-of-magadha.chimpa-1970-taranatha",
+    "claim:nalanda-site.library-fire.chimpa-1970-taranatha"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

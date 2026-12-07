@@ -1,0 +1,14 @@
+{
+  "id": "narration:decline.witness-ground",
+  "title": "The excavated ground",
+  "text": "Excavation",
+  "claims": [
+    "claim:nalanda-site.dating.asi-ar-1922-23",
+    "claim:monastery-1.burn-layer-devapala.asi-ar-1927-28",
+    "claim:monastery-11.burn-layer.asi-ar-1934-35"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "narration:evening-walk.6",
+  "text": "It is the next morning. Bring your selected line to the teacher and test the reasoning against the sound of the pot.",
+  "claims": [
+    "claim:student.inference-example.dsbc-nyayapravesaka"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

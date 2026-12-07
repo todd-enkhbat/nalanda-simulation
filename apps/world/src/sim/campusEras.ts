@@ -17,7 +17,7 @@ const STOPS = [
 
 export const campusEras = STOPS.map((stop) => {
   const n = narrationOf(`narration:campus-era.${stop.year}`);
-  return { ...stop, title: n.title ?? "", date: n.when ?? "", text: n.text };
+  return { ...stop, title: n.title ?? "", date: n.when ?? "", text: n.text ?? "" };
 });
 
 export function closestEra(year: number) {

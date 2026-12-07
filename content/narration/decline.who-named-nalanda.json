@@ -1,0 +1,18 @@
+{
+  "id": "narration:decline.who-named-nalanda",
+  "title": "Which witness names Nālandā as the place Bakhtyār’s men stormed?",
+  "text": "None of them. Minhāj names “the fortified city of Bihar”; Tāranātha names Odantapurī and Vikramaśīla; Dharmasvāmin finds the Turkic garrison at Odantapurī. Linking the raid to Nālandā is a later identification.",
+  "claims": [
+    "claim:nalanda-site.raid-on-bihar.raverty-1881-tabakat",
+    "claim:nalanda-site.raid-identification.raverty-1881-tabakat",
+    "claim:nalanda-site.raid-date.raverty-1881-tabakat",
+    "claim:nalanda-site.conquest-of-magadha.chimpa-1970-taranatha",
+    "claim:nalanda-site.library-fire.chimpa-1970-taranatha",
+    "claim:nalanda-site.state-in-1235.roerich-1959-dharmasvamin",
+    "claim:nalanda-site.raid-of-1235.roerich-1959-dharmasvamin"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

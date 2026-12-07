@@ -1,0 +1,14 @@
+{
+  "id": "narration:decline.empty-after",
+  "title": "Was Nālandā empty after the raids?",
+  "text": "Not at once. Dharmasvāmin studied there in 1235–36 under an abbot of over ninety with about seventy monks, among damaged and unattended buildings. The community dwindled rather than vanished in a day.",
+  "claims": [
+    "claim:nalanda-site.state-in-1235.roerich-1959-dharmasvamin",
+    "claim:nalanda-site.raid-of-1235.roerich-1959-dharmasvamin",
+    "claim:nalanda-site.late-occupation.icomos-2016-evaluation"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}
