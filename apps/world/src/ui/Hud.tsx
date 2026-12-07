@@ -2,6 +2,7 @@ import { EveningWalk, returnToApproach } from "./EveningWalk";
 import {useEvening} from "../sim/evening";
 import { useStore, WALKING_CLOCK, type Mode } from "../store";
 import { useEffect, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useVisit, type Panel } from "../sim/visit";
 import { StudentDay, goStop } from "./StudentDay";
 import { WalkingBearing } from "./WalkingBearing";
@@ -26,7 +27,11 @@ function Choice<T extends string | number>({ label, value, options, set }: { lab
 
 /** World settings, in a pop-out that stays closed until asked for: era, time, weather, view, graphics, sound. */
 function Settings() {
-  const { hour, dayOfYear, mode, setYear, setHour, setDay, setMode, playing, setPlaying, speed, setSpeed } = useStore();
+  // Select only what the panel shows; the whole-store subscription re-rendered it on every store write.
+  const { hour, dayOfYear, mode, setYear, setHour, setDay, setMode, playing, setPlaying, speed, setSpeed } = useStore(useShallow((s) => ({
+    hour: s.hour, dayOfYear: s.dayOfYear, mode: s.mode, setYear: s.setYear, setHour: s.setHour, setDay: s.setDay,
+    setMode: s.setMode, playing: s.playing, setPlaying: s.setPlaying, speed: s.speed, setSpeed: s.setSpeed,
+  })));
   const view = useStore((s) => s.view), quality = useStore((s) => s.quality), sound = useStore((s) => s.sound);
   const weather = useStore((s) => s.weather), labels = useStore((s) => s.labels);
   useStore((s) => s.lang);

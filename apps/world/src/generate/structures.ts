@@ -1428,7 +1428,9 @@ export function standingBounds(s: Structure) {
 
 let cache: Structure[] | undefined;
 export function buildStructures(): Structure[] {
-  return (cache ??= db.layout.structures.map((s) => {
+  if (cache) return cache;
+  performance.mark("nalanda-structures-start");
+  cache = db.layout.structures.map((s) => {
     const place = db.places.get(s.id);
     niches = [];
     let g;
@@ -1478,7 +1480,9 @@ export function buildStructures(): Structure[] {
       states: { standing: mergeParts(g.standing), ruin: mergeParts(g.ruin), mound: mergeParts(g.mound) },
       images,
     };
-  }));
+  });
+  performance.measure("nalanda-structures", "nalanda-structures-start");
+  return cache;
 }
 
 export { SITE, stateAt } from "./chronology";

@@ -29,6 +29,8 @@ import { enterArchive, useArchive } from "./library/roomPlan";
 import { useVisit } from "./sim/visit";
 import { goStop } from "./ui/StudentDay";
 import { visitTempleCourt } from "./sim/templeArrival";
+import { PerfProbe, perfEnabled } from "./perf/probe";
+performance.mark("nalanda-main");
 const Archive = lazy(() => import("./library/Archive"));
 
 /** Rendering budget by quality: resolution, anti-aliasing, ambient occlusion. Auto-lowered if frames drop. */
@@ -48,9 +50,12 @@ function App() {
         frameloop={archive ? "never" : "always"}
         shadows
         camera={{ fov: 70, near: 0.15, far: 40000, position: [-8, 1.6, -41.5] }}
-        gl={{ antialias: true, toneMapping: THREE.NoToneMapping }}
+        // The composer renders into its own targets and SMAA smooths edges, so canvas MSAA would only cost memory.
+        gl={{ antialias: false, powerPreference: "high-performance", toneMapping: THREE.NoToneMapping }}
         dpr={dpr}
+        onCreated={() => requestAnimationFrame(() => performance.mark("nalanda-first-frame"))}
       >
+        {perfEnabled && <PerfProbe />}
         <PerformanceMonitor
           onDecline={() => setDpr(d => Math.max(minDpr, d - 0.15))}
           onIncline={() => setDpr(d => Math.min(maxDpr, d + 0.05))}

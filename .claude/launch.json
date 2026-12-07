@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 5199
+    },
+    {
+      "name": "world-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--prefix", "apps/world", "vite", "preview", "apps/world", "--port", "5299", "--strictPort", "--host", "127.0.0.1", "--bypass-lock"],
+      "port": 5299
     }
   ]
 }

@@ -1,49 +1,34 @@
 import { db } from "../content";
+import { early, NEAR_TILES, FAR_TILES } from "../preload";
 
 /**
  * Real ground elevation around Nālandā from the AWS Terrain Tiles (Mapzen "terrarium" encoding, SRTM-derived, open
  * data; tiles z13 x6039–6041, y3504–3505 in public/geo). height = R·256 + G + B/256 − 32768 (metres).
  * SRTM records today's surface (villages, trees, the excavated mounds), so it is used only outside the precinct.
  */
-const Z = 13, X0 = 6039, Y0 = 3504, NX = 3, NY = 2, T = 256;
+const { Z, X0, Y0, NX, NY } = NEAR_TILES, T = 256;
 const grid = new Float32Array(NX * T * NY * T);
 
-async function load() {
-  for (let i = 0; i < NX; i++)
-    for (let j = 0; j < NY; j++) {
-      const res = await fetch(`${import.meta.env.BASE_URL}geo/t_${X0 + i}_${Y0 + j}.png`);
-      const bmp = await createImageBitmap(await res.blob());
-      const c = new OffscreenCanvas(T, T), ctx = c.getContext("2d")!;
-      ctx.drawImage(bmp, 0, 0);
-      const d = ctx.getImageData(0, 0, T, T).data;
-      for (let y = 0; y < T; y++)
-        for (let x = 0; x < T; x++) {
-          const k = (y * T + x) * 4;
-          grid[(j * T + y) * NX * T + i * T + x] = d[k] * 256 + d[k + 1] + d[k + 2] / 256 - 32768;
-        }
+/** Decode one Terrarium tile into `out` (row width `nx` tiles) at tile column i, row j. */
+async function decode(blob: Promise<Blob>, out: Float32Array, nx: number, i: number, j: number) {
+  const bmp = await createImageBitmap(await blob);
+  const c = new OffscreenCanvas(T, T), ctx = c.getContext("2d")!;
+  ctx.drawImage(bmp, 0, 0);
+  const d = ctx.getImageData(0, 0, T, T).data;
+  for (let y = 0; y < T; y++)
+    for (let x = 0; x < T; x++) {
+      const k = (y * T + x) * 4;
+      out[(j * T + y) * nx * T + i * T + x] = d[k] * 256 + d[k + 1] + d[k + 2] / 256 - 32768;
     }
 }
-await load().catch(() => grid.fill(0));
+// Tiles are requested by preload.ts at boot; near and far decode together.
+const load = () => Promise.all(early.nearTiles.map((b, k) => decode(b, grid, NX, k % NX, Math.floor(k / NX))));
 
 /** Wider, coarser grid (z11, ~76 m/px, x1508–1511, y875–877): the plain out to ~30 km, with the Rajgir hills. */
-const FZ = 11, FX0 = 1508, FY0 = 875, FNX = 4, FNY = 3;
+const { Z: FZ, X0: FX0, Y0: FY0, NX: FNX, NY: FNY } = FAR_TILES;
 const far = new Float32Array(FNX * T * FNY * T);
-async function loadFar() {
-  await Promise.all(Array.from({ length: FNX * FNY }, async (_, k) => {
-    const i = k % FNX, j = Math.floor(k / FNX);
-    const res = await fetch(`${import.meta.env.BASE_URL}geo/z11_${FX0 + i}_${FY0 + j}.png`);
-    const bmp = await createImageBitmap(await res.blob());
-    const c = new OffscreenCanvas(T, T), ctx = c.getContext("2d")!;
-    ctx.drawImage(bmp, 0, 0);
-    const d = ctx.getImageData(0, 0, T, T).data;
-    for (let y = 0; y < T; y++)
-      for (let x = 0; x < T; x++) {
-        const q = (y * T + x) * 4;
-        far[(j * T + y) * FNX * T + i * T + x] = d[q] * 256 + d[q + 1] + d[q + 2] / 256 - 32768;
-      }
-  }));
-}
-await loadFar().catch(() => far.fill(0));
+const loadFar = () => Promise.all(early.farTiles.map((b, k) => decode(b, far, FNX, k % FNX, Math.floor(k / FNX))));
+await Promise.all([load().catch(() => grid.fill(0)), loadFar().catch(() => far.fill(0))]);
 
 const lat0 = db.layout.origin?.lat ?? 25.1357, lon0 = db.layout.origin?.lon ?? 85.4436;
 const KX = 111320 * Math.cos((lat0 * Math.PI) / 180), KY = 111320;

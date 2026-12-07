@@ -1,5 +1,6 @@
 import type { Dating } from "./generate/chronology";
 import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
 
 export type Mode = "reconstruction" | "evidence" | "plan";
 /** Clock settings use simulated minutes per real second. */
@@ -62,7 +63,10 @@ function readFound(): string[] {
   } catch { return []; }
 }
 
-export const useStore = create<State>((set) => ({
+/** Preferences that survive a reload. Position, era, time and camera come from the link or the arrival instead. */
+const PERSISTED = ["quality", "sound", "lang", "labels"] as const;
+
+export const useStore = create<State>()(persist((set) => ({
   year: 680,
   dating: "earliest",
   dayOfYear: 100, // a spring morning; saved visits restore their own season
@@ -105,5 +109,10 @@ export const useStore = create<State>((set) => ({
   setMode: (mode) => set({ mode }),
   select: (selected) => set({ selected }),
   setLocked: (locked) => set({ locked }),
+}), {
+  name: "nalanda.settings",
+  version: 1,
+  storage: createJSONStorage(() => localStorage),
+  partialize: (s) => Object.fromEntries(PERSISTED.map((k) => [k, s[k]])) as Partial<State>,
 }));
 if (import.meta.env.DEV) (window as any).__store = useStore;

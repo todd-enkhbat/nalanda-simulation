@@ -1,3 +1,7 @@
+// Start the kit, sculpture and terrain downloads now, alongside the main chunk.
+import "./preload";
+
+performance.mark("nalanda-boot");
 import("./main").catch((error) => {
   console.error("Unable to open the world", error);
   const status = document.querySelector("[data-loading]");

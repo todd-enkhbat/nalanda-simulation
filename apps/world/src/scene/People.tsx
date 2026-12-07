@@ -2,8 +2,9 @@ import {waterStage} from "./terrain";
 import { farResidents } from "./farResidents";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { perfEnabled, timeSection } from "../perf/probe";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { useFrame } from "@react-three/fiber";
+import { type RootState, useFrame } from "@react-three/fiber";
 import { buildStructures } from "../generate/structures";
 import { buildWorld, heightAt, sample, type Sample, type Pose, type World } from "../sim/routine";
 import type { ActivityId } from "../sim/activities";
@@ -200,7 +201,12 @@ export function People() {
   const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
   const firstFrame = useRef(true);
-  useFrame(({ clock, camera }, dt) => {
+  useFrame((state, dt) => {
+    const t0 = perfEnabled ? performance.now() : 0;
+    updatePeople(state, dt);
+    if (perfEnabled) timeSection("people", performance.now() - t0);
+  });
+  const updatePeople = ({ clock, camera }: RootState, dt: number) => {
     if (firstFrame.current) {
       firstFrame.current = false;
       requestAnimationFrame(() => performance.mark("nalanda-first-walkable"));
@@ -231,6 +237,16 @@ export function People() {
     // Recipients face a companion or nearby conversation. Moving people look ahead for oncoming traffic.
     if (t - st.lastPair > 0.5) {
       st.lastPair = t;
+      // bucket everyone near the visitor into 3.5 m cells, so each person only looks at the nine cells around them
+      const CELL = 3.5, cells = new Map<number, number[]>();
+      const cellOf = (x: number, z: number) => (Math.floor(x / CELL) + 512) * 1024 + Math.floor(z / CELL) + 512;
+      for (let j = 0; j < n; j++) {
+        const o = T.samples[j];
+        if (o.pose === "hidden" || Math.abs(o.pos.x-px)+Math.abs(o.pos.z-pz)>69) continue;
+        const c = cellOf(o.pos.x, o.pos.z);
+        const list = cells.get(c);
+        if (list) list.push(j); else cells.set(c, [j]);
+      }
       for (let i = 0; i < n; i++) {
         st.partner[i] = -1; st.pass[i]=0;
         const s=T.samples[i];
@@ -238,7 +254,11 @@ export function People() {
         const move=s.pose==="walk";
         if (!move && !social.has(s.act)) continue;
         let best = 3.5;
-        for (let j = 0; j < n; j++) {
+        const cx = Math.floor(s.pos.x / CELL), cz = Math.floor(s.pos.z / CELL);
+        const near: number[] = [];
+        for (let ox = -1; ox <= 1; ox++) for (let oz = -1; oz <= 1; oz++) { const l = cells.get((cx + ox + 512) * 1024 + cz + oz + 512); if (l) near.push(...l); }
+        near.sort((p, q) => p - q); // same visiting order as a scan of everyone
+        for (const j of near) {
           const other=T.samples[j];
           if (j===i || other.pose==="hidden" || Math.abs(other.pos.y-s.pos.y)>0.52) continue;
           const dx=other.pos.x-s.pos.x, dz=other.pos.z-s.pos.z;
@@ -405,7 +425,7 @@ export function People() {
       mesh.count=count;mesh.instanceMatrix.needsUpdate=true;
       if(colours) colours.needsUpdate=true;
     }
-  });
+  };
 
   const pulpit = useRef<THREE.InstancedMesh>(null!);
   useEffect(() => {

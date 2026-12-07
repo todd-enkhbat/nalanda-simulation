@@ -1,8 +1,13 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { use, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { useFrame } from "@react-three/fiber";
-import { Tree } from "@dgreenheck/ez-tree";
+
+// EZ-Tree ships ~4 MB of bark and leaf photographs inlined as base64. Loading it as its own chunk keeps them out of the
+// main bundle: the download starts as soon as this module is evaluated and runs alongside the rest of boot, and the
+// trees grow in once it arrives (components that draw them suspend until then).
+let ez: typeof import("@dgreenheck/ez-tree") | null = null;
+const treeLibrary = import("@dgreenheck/ez-tree").then((m) => { ez = m; });
 import { meshHeight } from "./terrain";
 
 /**
@@ -107,7 +112,7 @@ function barkMaterial(src: THREE.MeshPhongMaterial, tint: THREE.ColorRepresentat
 
 /** Grow one individual from a preset, edited, scaled to `height` metres, base at the origin. */
 function grow(preset: string, seed: number, height: number, edit: (o: any) => void, leafTint: string, barkTint: string, leafType?: string): Grown {
-  const t = new Tree();
+  const t = new ez!.Tree();
   t.loadPreset(preset);
   t.options.seed = seed;
   edit(t.options);
@@ -346,6 +351,13 @@ export function species(detail: number) {
   return s;
 }
 export const detailOf = (q: string) => (q === "low" ? 0.45 : q === "medium" ? 0.55 : 1);
+
+/** The grown species for a quality level; suspends until the tree library has loaded. Render inside <Suspense>. */
+export function useSpecies(quality: string) {
+  if (!ez) use(treeLibrary);
+  const detail = detailOf(quality);
+  return useMemo(() => species(detail), [detail]);
+}
 
 /** One species at its spots, the spots spread over its grown individuals. */
 export function Grove({ list, spots, plantClaim }: { list: Grown[]; spots: Spot[]; plantClaim?: string }) {

@@ -8,18 +8,12 @@ import { buildMonastery, buildTemple3, overhangs } from "./structures";
 import { chaitya, cookingPot, galleryBearing, hearthSize, potOffsets } from "./construction";
 
 // Exercise the shipping kit and wall generator with the same front-face ray hits used for walking.
-vi.mock("three/examples/jsm/loaders/GLTFLoader.js", async (original) => {
-  const real = await original<typeof import("three/examples/jsm/loaders/GLTFLoader.js")>();
-  class LocalKit extends real.GLTFLoader {
-    async loadAsync() {
-      const [kitAsset] = Object.values(import.meta.glob<string>("../../public/kit/nalanda-kit.glb", {
-        query: "?inline&url", eager: true, import: "default",
-      }));
-      const glb = await (await fetch(kitAsset)).arrayBuffer();
-      return this.parseAsync(glb, "");
-    }
-  }
-  return { GLTFLoader: LocalKit };
+vi.mock("../preload", async (original) => {
+  const real = await original<typeof import("../preload")>();
+  const [kitAsset] = Object.values(import.meta.glob<string>("../../public/kit/nalanda-kit.glb", {
+    query: "?inline&url", eager: true, import: "default",
+  }));
+  return { ...real, early: { ...real.early, kit: fetch(kitAsset).then((r) => r.arrayBuffer()) } };
 });
 
 const building = buildMonastery("place:monastery-1");
