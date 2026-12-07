@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { db, counts } from "../content";
 import { buildStructures, stateAt } from "../generate/structures";
 import { captureView, recall } from "../scene/FieldVisit";
-import { useVisit } from "../sim/visit";
+import { useVisit, encodeView } from "../sim/visit";
 import { useStore } from "../store";
 import { TranslationCompare } from "./TranslationCompare";
 import { SourceIndex } from "./SourceIndex";
@@ -61,7 +61,7 @@ export function FieldResearch() {
       return;
     }
     const link = new URL(location.href);
-    link.hash = new URLSearchParams({ view: JSON.stringify(v) }).toString();
+    link.hash = encodeView(v);
     setUrl(link.href);
     try {
       await navigator.clipboard.writeText(link.href);

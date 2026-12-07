@@ -57,11 +57,59 @@ export function validView(v: unknown): v is Viewpoint {
       (typeof p.place === "string" && /^place:[a-z0-9-]+$/.test(p.place)))
   );
 }
+/**
+ * Readable view links: `#y=680&t=12:37&d=46&at=48,2.1,-39&look=1.7,74.5&place=temple-3&claim=…`.
+ * Positions in metres (0.1 m), look as pitch and yaw in degrees, time as hh:mm. Older `#view={json}` links still open.
+ */
+export function encodeView(v: Viewpoint): string {
+  const n = (x: number, d: number) => String(Math.round(x * 10 ** d) / 10 ** d);
+  const deg = (r: number) => n((r * 180) / Math.PI, 1);
+  const minutes = Math.min(24 * 60 - 1, Math.round(v.hour * 60));
+  const q = new URLSearchParams();
+  q.set("y", String(v.year));
+  q.set("t", `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`);
+  q.set("d", String(v.day));
+  q.set("at", v.eye.map((x) => n(x, 1)).join(","));
+  if (v.cameraEye && Math.hypot(...v.cameraEye.map((x, i) => x - v.eye[i])) > 0.05) q.set("cam", v.cameraEye.map((x) => n(x, 1)).join(","));
+  q.set("look", v.angles.map(deg).join(","));
+  if (v.place) q.set("place", v.place.replace(/^place:/, ""));
+  if (v.claim) q.set("claim", v.claim.replace(/^claim:/, ""));
+  if (v.dating === "latest") q.set("dating", "latest");
+  if (v.seated) q.set("seated", "1");
+  // keep commas and colons readable in the address bar
+  return q.toString().replace(/%2C/g, ",").replace(/%3A/g, ":");
+}
+
+function numbers(s: string | null, count: number) {
+  const a = (s ?? "").split(",").map(Number);
+  return a.length === count && a.every(Number.isFinite) ? a : null;
+}
+
 export function decodeView(hash: string): Viewpoint | null {
   try {
-    const raw = new URLSearchParams(hash.replace(/^#/, "")).get("view");
-    const value = raw && JSON.parse(raw);
-    return validView(value) ? value : null;
+    const q = new URLSearchParams(hash.replace(/^#/, ""));
+    const raw = q.get("view");
+    if (raw) {
+      const value = JSON.parse(raw);
+      return validView(value) ? value : null;
+    }
+    if (!q.has("at")) return null;
+    const eye = numbers(q.get("at"), 3), look = numbers(q.get("look") ?? "0,0", 2), cam = q.has("cam") ? numbers(q.get("cam"), 3) : null;
+    const t = q.get("t") ?? "";
+    const hm = /^(\d{1,2}):(\d{2})$/.exec(t);
+    const v: Viewpoint = {
+      eye: eye as Viewpoint["eye"],
+      angles: look ? (look.map((d) => (d * Math.PI) / 180) as Viewpoint["angles"]) : (null as never),
+      year: Number(q.get("y")),
+      hour: hm ? Number(hm[1]) + Number(hm[2]) / 60 : Number(t),
+      day: Number(q.get("d") ?? 100),
+      place: q.get("place") ? "place:" + q.get("place")!.replace(/^place:/, "") : null,
+    };
+    if (cam) v.cameraEye = cam as Viewpoint["cameraEye"];
+    if (q.get("claim")) v.claim = "claim:" + q.get("claim")!.replace(/^claim:/, "");
+    if (q.get("dating") === "latest") v.dating = "latest";
+    if (q.get("seated") === "1") v.seated = true;
+    return validView(v) ? v : null;
   } catch {
     return null;
   }

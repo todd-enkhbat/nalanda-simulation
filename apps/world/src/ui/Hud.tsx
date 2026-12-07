@@ -13,6 +13,10 @@ import { CERT_COLOURS } from "../scene/World";
 import { weatherAt, type WeatherKind } from "../sim/weather";
 import { startAudio, stopAudio, setVolume, volumes } from "../sim/audio";
 import { T, LangToggle } from "./T";
+import type { Certainty } from "@nalanda/schema";
+import { CERTAINTY_MEANING } from "@nalanda/schema/certainty";
+import { CertaintyMark, openWelcome } from "./Welcome";
+import { openPalette } from "./paletteState";
 
 const fmtHour = (h: number) => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -63,6 +67,7 @@ function Settings() {
         <button className="chip" aria-pressed={labels} onClick={() => useStore.getState().setLabels(!labels)}>Labels</button>
         <button className="chip" onClick={() => { useVisit.setState({ panel: null }); useStore.setState({ map: true }); }}>Map</button>
         <button className="chip" onClick={() => { useVisit.setState({ panel: null }); useStore.getState().setGuide(true); }}>Guide</button>
+        <button className="chip" onClick={openWelcome}>How this works</button>
       </div>
       <h3>Language</h3>
       <LangToggle />
@@ -82,6 +87,7 @@ function Settings() {
         <dt>W A S D</dt><dd>walk</dd><dt>← →</dt><dd>turn</dd><dt>Shift</dt><dd>run</dd><dt>Space</dt><dd>jump</dd>
         <dt>F</dt><dd>fly (Space up, C down)</dd><dt>V</dt><dd>first / third person</dd><dt>M</dt><dd>map</dd>
         <dt>I</dt><dd>room notes</dd><dt>J</dt><dd>folios found</dd>
+        <dt>/ or ⌘K</dt><dd>search places, people, claims and sources</dd>
       </dl>
     </details>
   </div>;
@@ -142,7 +148,8 @@ export function Hud() {
   },[panel]);
   return <>
     <header className="field-mast"><h1><T en="Walk Nālandā"/></h1><button className="mast-date" aria-label={"Open historical timeline, "+year+" CE"} onClick={e=>open("research",e.currentTarget)}>{year} CE</button><span>{fmtHour(minute/60+0.00001)}</span></header>
-    {mode === "evidence" && <div className="field-legend">{Object.entries(CERT_COLOURS).map(([key,color]) => <span key={key}><i style={{background:color}}/>{key}</span>)}</div>}
+    {mode === "evidence" && <div className="field-legend" role="note" aria-label="Certainty legend">{(Object.keys(CERT_COLOURS) as Certainty[]).map(key =>
+      <span key={key} title={CERTAINTY_MEANING[key]}><CertaintyMark level={key}/><b>{key}</b><small>{CERTAINTY_MEANING[key]}</small></span>)}</div>}
     {!panel && !other && !survey && mode!=="plan" && <EveningWalk/>}
     <WalkingBearing/>
     {!survey && !panel && !other && <ResidentBearing/>}
@@ -151,6 +158,10 @@ export function Hud() {
     {survey && <SurveyControls/>}
     <nav hidden={survey} className="field-dock" aria-label="World navigation">
       <button id="walk" hidden={locked || mode === "plan" || !!panel} className="dock-walk" onClick={() => {if(useStore.getState().sound)startAudio();}}>Walk freely</button>
+      <button className="dock-search" aria-label="Search the evidence" aria-keyshortcuts="/ Meta+K Control+K" title="Search (/ or ⌘K)" onClick={() => openPalette()}>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+        <span>Search</span><kbd>/</kbd>
+      </button>
       {DOCK.map(key => <button key={key} aria-expanded={key === panel} aria-controls="field-workspace" onClick={e => open(key,e.currentTarget)}>{titles[key]}</button>)}
       <button className="dock-gear" aria-label="Settings" aria-expanded={settings} aria-controls="settings-pop" title="Settings"
         onClick={() => { if (document.pointerLockElement) document.exitPointerLock(); setSettings(!settings); }}>

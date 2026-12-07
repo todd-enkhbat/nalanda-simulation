@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { captureView } from "../scene/FieldVisit";
-import { decodeView } from "../sim/visit";
+import { decodeView, encodeView } from "../sim/visit";
 export function ClaimLink({ claim, place }: { claim: string; place: string }) {
   const [url, setUrl] = useState("");
   useEffect(() => {
@@ -17,9 +17,7 @@ export function ClaimLink({ claim, place }: { claim: string; place: string }) {
           const view = captureView();
           if (!view) return;
           const link = new URL(location.href);
-          link.hash = new URLSearchParams({
-            view: JSON.stringify({ ...view, claim, place }),
-          }).toString();
+          link.hash = encodeView({ ...view, claim, place: place.startsWith("place:") ? place : view.place });
           setUrl(link.href);
         }}
       >
