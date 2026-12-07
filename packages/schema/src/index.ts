@@ -50,6 +50,8 @@ export const Certainty = z.enum([
 ]);
 export type Certainty = z.infer<typeof Certainty>;
 
+export { CERTAINTY_MEANING } from "./certainty";
+
 /** Scholarly standing of the claim as a whole. */
 export const ClaimStatus = z.enum([
   "accepted", // mainstream scholarly view

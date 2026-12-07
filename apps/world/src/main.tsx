@@ -21,22 +21,32 @@ import { Subtitle } from "./ui/Subtitle";
 import { MapView } from "./ui/MapView";
 import { RoomInfo, ArtifactCard } from "./ui/RoomInfo";
 import { FolioCard } from "./ui/FolioCard";
+import { Welcome } from "./ui/Welcome";
+import { Safe } from "./scene/Safe";
+import { useEscapeCloses } from "./ui/overlays";
+import { usePalette, usePaletteKeys } from "./ui/paletteState";
 import { buildStructures } from "./generate/structures";
 import "./styles.css";
 import "./field.css";
 import "./ui.css";
 import { enterArchive, useArchive } from "./library/roomPlan";
-import { useVisit } from "./sim/visit";
+import { useVisit, decodeView } from "./sim/visit";
+import { useViewInAddress } from "./ui/addressBar";
 import { goStop } from "./ui/StudentDay";
 import { visitTempleCourt } from "./sim/templeArrival";
 import { PerfProbe, perfEnabled } from "./perf/probe";
 performance.mark("nalanda-main");
 const Archive = lazy(() => import("./library/Archive"));
+const Palette = lazy(() => import("./ui/Palette"));
 
 /** Rendering budget by quality: resolution, anti-aliasing, ambient occlusion. Auto-lowered if frames drop. */
 const DPR = { low: 0.85, medium: 1.15, high: 1.6 };
 function App() {
   const archive = useArchive(s => s.open);
+  useEscapeCloses();
+  usePaletteKeys();
+  useViewInAddress();
+  const palette = usePalette(s => s.open);
   const quality = useStore((s) => s.quality);
   const maxDpr = Math.min(DPR[quality], window.devicePixelRatio);
   const minDpr = Math.min(0.55, maxDpr);
@@ -86,13 +96,15 @@ function App() {
       <RoomInfo />
       <ArtifactCard />
       <FolioCard />
+      <Welcome />
+      {palette && <Safe name="palette"><Suspense fallback={null}><Palette /></Suspense></Safe>}
       {archive && <Suspense fallback={<div role="status" className="field-flight">Opening the manuscript room…</div>}><Archive/></Suspense>}
     </>
   );
 }
 
 // A shared camera takes precedence over an entry destination on the same link.
-if (!new URLSearchParams(location.hash.slice(1)).has("view")) {
+if (!decodeView(location.hash)) {
   const destination = new URLSearchParams(location.search).get("visit");
   if (destination === "temple" || !destination) visitTempleCourt();
   if (destination === "evening") visitEvening();
