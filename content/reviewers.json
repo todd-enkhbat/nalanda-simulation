@@ -1,0 +1,12 @@
+{
+  "note": "Who may move a claim or question past draft. A handle here, with the level it may set, is required by the validator. AI agents are never listed.",
+  "reviewers": [
+    {
+      "handle": "todd-enkhbat",
+      "levels": [
+        "checked"
+      ],
+      "since": "2026-12-07"
+    }
+  ]
+}
