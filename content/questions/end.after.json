@@ -1,0 +1,30 @@
+{
+  "id": "question:end.after",
+  "prompt": "What does the ICOMOS evaluation describe after the attacks?",
+  "choices": [
+    {
+      "text": "A reduced community using a few vihāras, with modest patronage until about the fourteenth century",
+      "correct": true
+    },
+    {
+      "text": "Complete abandonment in the same year",
+      "correct": false,
+      "why": "The evaluation describes a reduced community using a few vihāras, with modest patronage until about the fourteenth century."
+    },
+    {
+      "text": "A full revival under new patrons",
+      "correct": false,
+      "why": "The evaluation describes a reduced community using a few vihāras, with modest patronage until about the fourteenth century."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.late-occupation.icomos-2016-evaluation"
+  ],
+  "passage": "excerpt:icomos-2016-evaluation.01",
+  "about": [
+    "event:turkic-raids-in-magadha"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

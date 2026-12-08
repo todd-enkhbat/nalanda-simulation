@@ -1,0 +1,30 @@
+{
+  "id": "question:end.garrison-1235",
+  "prompt": "In 1235, where were the Turuṣka soldiers quartered who came looking for Nālandā's abbot?",
+  "choices": [
+    {
+      "text": "In the vihāra of Odantapurī, a day's march east",
+      "correct": true
+    },
+    {
+      "text": "Inside Nālandā's own monasteries",
+      "correct": false,
+      "why": "Dharmasvāmin places the Turuṣka officer in the vihāra of Odantapurī, a day's march east of Nālandā."
+    },
+    {
+      "text": "At Bodh Gayā",
+      "correct": false,
+      "why": "Dharmasvāmin places the Turuṣka officer in the vihāra of Odantapurī, a day's march east of Nālandā."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.raid-of-1235.roerich-1959-dharmasvamin"
+  ],
+  "passage": "excerpt:roerich-1959-dharmasvamin.02",
+  "about": [
+    "event:turkic-raids-in-magadha"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

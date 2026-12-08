@@ -1,8 +1,9 @@
 import { useState } from "react";
 import type { Claim } from "@nalanda/schema";
 import { cite, db } from "../content";
-import { EVIDENCE_PATH as PATH } from "../sim/studyPaths";
+import { EVIDENCE_PATH, type Path } from "../sim/studyPaths";
 import { useReview } from "../sim/review";
+import { useVisit } from "../sim/visit";
 import { pretty } from "./Card";
 import { Checkpoint, PathGoals, ReviewDeck } from "./Checkpoint";
 import { goPlace, structureOf } from "./goPlace";
@@ -32,21 +33,22 @@ function StepClaims({ questions }: { questions: string[] }) {
   );
 }
 
-/** The step last open, so going somewhere and reopening the journal returns to it. */
-let lastStep: number | null = null;
+/** The step last open on each path, so going somewhere and reopening the journal returns to it. */
+const lastStep = new Map<string, number>();
 
-/** "How do we know?": stand at a place, learn one way of knowing, check yourself. */
-export function EvidencePath() {
+/** A path of places ("How do we know?", "How did Nālandā end?"): stand at a place, read what one source says, check yourself. */
+export function EvidencePath({ path: PATH = EVIDENCE_PATH }: { path?: Path }) {
   const cards = useReview((s) => s.cards);
-  const [at, go] = useState(() => lastStep ?? Math.max(0, PATH.steps.findIndex((s) => s.questions.some((q) => !useReview.getState().cards[q]))));
-  const setAt = (i: number) => { lastStep = i; go(i); };
+  const [at, go] = useState(() => lastStep.get(PATH.id) ?? Math.max(0, PATH.steps.findIndex((s) => s.questions.some((q) => !useReview.getState().cards[q]))));
+  const setAt = (i: number) => { lastStep.set(PATH.id, i); go(i); };
   const step = PATH.steps[at];
   const here = step.place && structureOf(step.place);
   return (
     <>
-      <div className="field-kicker">Field method · the excavated site</div>
+      <div className="field-kicker">{PATH.kicker}</div>
       <h2>{PATH.title}</h2>
       <PathGoals path={PATH} />
+      {PATH.sensitive && <p className="check-meta">This history is contested and painful. Each step says what one witness says, and how sure that is; the whole inquiry, every witness side by side, is in <button className="linkish" onClick={() => useVisit.setState({ panel: "research" })}>Research</button>.</p>}
       <ReviewDeck />
       <nav className="stop-list" aria-label="Choose a step">
         {PATH.steps.map((s, i) => (
@@ -59,7 +61,7 @@ export function EvidencePath() {
       <article className="field-article">
         <div className="field-kicker">{step.place ? placeName(step.place) : ""}</div>
         <h3>{step.title}</h3>
-        {here && <button className="field-primary" onClick={() => { lastStep = at; goPlace(step.place!, null, "evidence"); }}>Go there, in evidence view</button>}
+        {here && <button className="field-primary" onClick={() => { lastStep.set(PATH.id, at); goPlace(step.place!, null, "evidence"); }}>Go there, in evidence view</button>}
         <Checkpoint key={at} ids={step.questions} />
         <StepClaims questions={step.questions} />
         {at + 1 < PATH.steps.length && <button className="linkish" onClick={() => setAt(at + 1)}>Next step: {PATH.steps[at + 1].title}</button>}

@@ -112,7 +112,7 @@ export function Journal() {
         {PATHS.map((p) => tab(p.id, p.title))}
         {tab(GLOSSARY, "Glossary")}
       </div>
-      {path === OVERVIEW ? <Overview /> : path === GLOSSARY ? <Glossary /> : path === "path:evidence" ? <EvidencePath /> : <StudentDay />}
+      {path === OVERVIEW ? <Overview /> : path === GLOSSARY ? <Glossary /> : PATHS.find((p) => p.id === path && p.steps[0]?.place) ? <EvidencePath key={path} path={PATHS.find((p) => p.id === path)} /> : <StudentDay />}
     </>
   );
 }

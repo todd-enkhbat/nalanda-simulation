@@ -1,0 +1,30 @@
+{
+  "id": "question:end.taranatha-fort",
+  "prompt": "In Tāranātha's history, what was built on the ruins of Odantapurī?",
+  "choices": [
+    {
+      "text": "A fort",
+      "correct": true
+    },
+    {
+      "text": "A new monastery",
+      "correct": false,
+      "why": "Tāranātha says the Turuṣkas built a fort on the ruins of Odantapurī, and the scholars dispersed."
+    },
+    {
+      "text": "Nothing; the site was left empty",
+      "correct": false,
+      "why": "Tāranātha says the Turuṣkas built a fort on the ruins of Odantapurī, and the scholars dispersed."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.conquest-of-magadha.chimpa-1970-taranatha"
+  ],
+  "passage": "excerpt:chimpa-1970-taranatha.02",
+  "about": [
+    "event:turkic-raids-in-magadha"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -14,8 +14,10 @@ describe("Today at Nālandā", () => {
     }
   });
 
-  it("leaves out exactly the path questions that touch a sensitive event", () => {
-    const all = PATHS.flatMap(pathQuestions);
+  it("leaves out sensitive paths, and exactly the other path questions that touch a sensitive event", () => {
+    expect(PATHS.some((p) => p.sensitive)).toBe(true);
+    for (const p of pool) expect(p.path.sensitive, p.question).toBeFalsy();
+    const all = PATHS.filter((p) => !p.sensitive).flatMap(pathQuestions);
     expect(pool.map((p) => p.question).sort()).toEqual(all.filter((q) => !touchesSensitive(q)).sort());
   });
 
@@ -25,6 +27,12 @@ describe("Today at Nālandā", () => {
     for (let i = 0; i < pool.length; i++) seen.add(todayPick(new Date(2026, 0, 1 + i, 12), pool)!.question);
     expect(seen.size).toBe(pool.length);
     expect(todayPick(start, pool)!.question).toBe(todayPick(new Date(2026, 0, 1, 23, 59), pool)!.question);
+  });
+
+  it("flags every question about the raids on the end path as touching the sensitive event", () => {
+    const end = PATHS.find((p) => p.id === "path:end")!;
+    const raid = pathQuestions(end).filter((q) => !["question:end.cell-charcoal", "question:end.levels"].includes(q));
+    for (const q of raid) expect(touchesSensitive(q), q).toBe(true);
   });
 
   it("alternates between paths on consecutive days", () => {

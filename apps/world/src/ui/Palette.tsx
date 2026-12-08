@@ -48,6 +48,7 @@ const COMMANDS: Command[] = [
   { id: "cmd:overview", title: "Your journal", subtitle: "Paths, folios, words and evidence so far · shortcut J", run: () => { useReview.setState({ path: "overview" }); panel("day")(); } },
   { id: "cmd:glossary", title: "Glossary", subtitle: "Words from the sources and what they mean", run: () => { useReview.setState({ path: "glossary" }); panel("day")(); } },
   { id: "cmd:how-we-know", title: "How do we know?", subtitle: "A path through seals, layers, inscriptions and witnesses", run: () => { useReview.setState({ path: "path:evidence" }); panel("day")(); } },
+  { id: "cmd:end-path", title: "How did Nālandā end?", subtitle: "A path through the burnt layers, the chronicle and the eyewitness", run: () => { useReview.setState({ path: "path:end" }); panel("day")(); } },
   { id: "cmd:review", title: "Review questions", subtitle: "Questions from your paths that are due again", run: () => { useReview.setState({ reviewing: true }); panel("day")(); } },
   { id: "cmd:labels", title: "Toggle place labels", subtitle: "Names floating over the buildings", run: () => useStore.getState().setLabels(!useStore.getState().labels) },
   { id: "cmd:light", title: "Graphics: Light", subtitle: "Fastest", run: () => useStore.setState({ quality: "low" }) },
