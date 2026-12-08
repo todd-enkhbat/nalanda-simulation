@@ -1,3 +1,4 @@
+import { db } from "../content";
 import type { Stop } from "./visit";
 
 /**
@@ -113,4 +114,10 @@ export function choiceOrder(id: string, n: number): number[] {
     [order[i], order[j]] = [order[j], order[i]];
   }
   return order;
+}
+
+/** The first place among a question's claims, for "where does this belong?" */
+export function placeOfQuestion(id: string): string | undefined {
+  const q = db.questions.get(id);
+  return q?.claims.map((c) => db.claimsById.get(c)?.subject).find((s): s is string => !!s && db.places.has(s));
 }

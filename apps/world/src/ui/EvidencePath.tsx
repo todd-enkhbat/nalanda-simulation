@@ -6,7 +6,8 @@ import { useReview } from "../sim/review";
 import { useVisit } from "../sim/visit";
 import { pretty } from "./Card";
 import { Checkpoint, PathGoals, ReviewDeck } from "./Checkpoint";
-import { goPlace, structureOf } from "./goPlace";
+import { structureOf } from "./goPlace";
+import { GoThere } from "./GoThere";
 import { CertaintyMark } from "./Welcome";
 
 const placeName = (id: string) => db.places.get(id)?.names.en ?? id;
@@ -61,7 +62,7 @@ export function EvidencePath({ path: PATH = EVIDENCE_PATH }: { path?: Path }) {
       <article className="field-article">
         <div className="field-kicker">{step.place ? placeName(step.place) : ""}</div>
         <h3>{step.title}</h3>
-        {here && <button className="field-primary" onClick={() => { lastStep.set(PATH.id, at); goPlace(step.place!, null, "evidence"); }}>Go there, in evidence view</button>}
+        {step.place && <GoThere place={step.place} mode={here ? "evidence" : undefined} className="field-primary" label={here ? "Go there, in evidence view" : undefined} onGo={() => lastStep.set(PATH.id, at)} />}
         <Checkpoint key={at} ids={step.questions} />
         <StepClaims questions={step.questions} />
         {at + 1 < PATH.steps.length && <button className="linkish" onClick={() => setAt(at + 1)}>Next step: {PATH.steps[at + 1].title}</button>}

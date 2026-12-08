@@ -1,7 +1,7 @@
+import { GoThere } from "./GoThere";
 import { useState } from "react";
 import { cite, db } from "../content";
 import { useStore } from "../store";
-import { useVisit } from "../sim/visit";
 import { ACTIVITIES } from "../sim/activities";
 import { bibliography, bibliographyEdition, corrections } from "../sim/bibliography";
 
@@ -63,11 +63,7 @@ export function SourceIndex() {
               <summary>{db.places.get(claim.subject)?.names.en ?? readable(claim.subject)} · {claim.property.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase()}</summary>
               <p className="note">{claim.certainty} · {claim.status} · {claim.review.state}</p>
               {claim.note && <p className="note">{claim.note}</p>}
-              {db.layout.structures.some(place => place.id === claim.subject) &&
-                <button onClick={() => {
-                  useVisit.setState({ panel: null });
-                  useStore.setState({ guide: false, selected: claim.subject });
-                }}>Inspect this building in the world</button>}
+              <GoThere place={claim.subject} className="" onGo={() => useStore.setState({ guide: false })} />
               {displayed.length > 0 && <p className="note">In the daily routine · {displayed.map(([, activity]) => activity.label).join(", ")}</p>}
               {refs.map((ref) => {
                 const citation = cite(ref);

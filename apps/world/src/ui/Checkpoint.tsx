@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import type { Certainty } from "@nalanda/schema";
 import { CERTAINTY_MEANING } from "@nalanda/schema/certainty";
 import { cite, db } from "../content";
-import { choiceOrder, DAY_PATH, pathQuestions, type Path } from "../sim/studyPaths";
+import { choiceOrder, DAY_PATH, pathQuestions, placeOfQuestion, type Path } from "../sim/studyPaths";
 import { dueIds, untilText, useReview } from "../sim/review";
 import { CertaintyMark } from "./Welcome";
+import { GoThere } from "./GoThere";
 
 const RANK: Certainty[] = ["attested", "inferred", "analogy", "conjecture"];
 /** A question is only as sure as the least sure claim it rests on. */
@@ -20,7 +21,8 @@ function certaintyOf(claims: string[]): { level: Certainty; note?: string } {
 }
 
 /** One retrieval question: pick, then see whether the source agrees, with the passage and how sure it is. */
-export function QuestionCard({ id, onDone, onAnswer }: { id: string; onDone?: () => void; onAnswer?: (right: boolean) => void }) {
+/** `where`: after answering, offer the place the question belongs to (for review, where the question comes without its step). */
+export function QuestionCard({ id, onDone, onAnswer, where }: { id: string; onDone?: () => void; onAnswer?: (right: boolean) => void; where?: boolean }) {
   const q = db.questions.get(id);
   const answer = useReview((s) => s.answer);
   const [picked, setPicked] = useState<number | null>(null);
@@ -63,6 +65,7 @@ export function QuestionCard({ id, onDone, onAnswer }: { id: string; onDone?: ()
           <p className="check-meta"><CertaintyMark level={sure.level} /> {sure.level}: {CERTAINTY_MEANING[sure.level]}
             {sure.level !== "attested" && sure.note ? ` ${sure.note}` : ""}</p>
           {status.length > 0 && <p className="check-meta">Status of the claim: <b>{status.join(", ")}</b>{status.includes("disputed") ? ". Scholars do not agree on this; the database records it as one reading." : "."}</p>}
+          {where && placeOfQuestion(q.id) && <p className="check-meta">Where this belongs: <GoThere place={placeOfQuestion(q.id)!} /></p>}
           {onDone && <button className="field-primary" onClick={onDone}>Next</button>}
         </div>
       )}
@@ -128,7 +131,7 @@ export function ReviewDeck() {
       {deck && at < deck.length ? (
         <>
           <p className="check-meta">{at + 1} of {deck.length}</p>
-          <QuestionCard key={deck[at] + at} id={deck[at]} onDone={() => (at + 1 < deck.length ? setAt(at + 1) : stop())} />
+          <QuestionCard key={deck[at] + at} id={deck[at]} where onDone={() => (at + 1 < deck.length ? setAt(at + 1) : stop())} />
         </>
       ) : due.length ? (
         <button className="field-primary" onClick={start}>Review {due.length} question{due.length === 1 ? "" : "s"} due now</button>
