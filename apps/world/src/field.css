@@ -755,3 +755,16 @@ button.term-link:focus-visible, button.linkish:focus-visible { outline: 2px soli
 @media (prefers-reduced-motion: no-preference) { .term-pop { animation: term-in 120ms ease-out; } }
 @keyframes term-in { from { opacity: 0; } }
 .glossary-entry .term-head { display: none; }
+.journal-overview h4 { margin: 14px 0 4px; }
+.jo-list { margin: 4px 0; padding-left: 18px; font-size: 15px; }
+.jo-list li { margin: 3px 0; }
+.jo-terms { font-size: 15px; }
+/* journal tabs read as tabs and link buttons as links, not as the panel's pill buttons */
+.field-sheet .path-tabs { flex-wrap: wrap; gap: 0 2px; }
+.field-sheet .path-tabs button { background: none !important; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important;
+  padding: 6px 8px !important; color: var(--text-3, #c9b99c) !important; font: 600 13px/1.45 system-ui, sans-serif !important; }
+.field-sheet .path-tabs button[aria-selected="true"] { color: var(--text) !important; border-bottom-color: var(--gold) !important; }
+.field-sheet .path-tabs button:hover { color: var(--text) !important; }
+.field-sheet button.linkish { all: unset !important; display: inline !important; cursor: pointer !important; color: var(--gold) !important;
+  font: inherit !important; text-decoration: underline !important; text-decoration-color: var(--hair-strong, rgb(214 168 74 / 0.5)) !important; text-underline-offset: 3px !important; }
+.field-sheet button.linkish:focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px !important; }

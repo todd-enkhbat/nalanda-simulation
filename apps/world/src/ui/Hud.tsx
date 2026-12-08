@@ -87,7 +87,7 @@ function Settings() {
         <dt>Drag</dt><dd>look around</dd><dt>Click</dt><dd>read about a person or building</dd>
         <dt>W A S D</dt><dd>walk</dd><dt>← →</dt><dd>turn</dd><dt>Shift</dt><dd>run</dd><dt>Space</dt><dd>jump</dd>
         <dt>F</dt><dd>fly (Space up, C down)</dd><dt>V</dt><dd>first / third person</dd><dt>M</dt><dd>map</dd>
-        <dt>I</dt><dd>room notes</dd><dt>J</dt><dd>folios found</dd>
+        <dt>I</dt><dd>room notes</dd><dt>J</dt><dd>your journal</dd>
         <dt>/ or ⌘K</dt><dd>search places, people, claims and sources</dd>
       </dl>
     </details>

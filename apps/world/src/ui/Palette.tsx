@@ -44,6 +44,8 @@ const COMMANDS: Command[] = [
   { id: "cmd:map", title: "Open the map", subtitle: "Shortcut M", run: () => useStore.setState({ map: true }) },
   { id: "cmd:research", title: "Research", subtitle: "Timeline, sources, bibliography and corrections", run: panel("research") },
   { id: "cmd:journal", title: "Student’s journal", subtitle: "Follow a student through the day", run: () => { useReview.setState({ path: "path:day-680" }); panel("day")(); } },
+  { id: "cmd:overview", title: "Your journal", subtitle: "Paths, folios, words and evidence so far · shortcut J", run: () => { useReview.setState({ path: "overview" }); panel("day")(); } },
+  { id: "cmd:glossary", title: "Glossary", subtitle: "Words from the sources and what they mean", run: () => { useReview.setState({ path: "glossary" }); panel("day")(); } },
   { id: "cmd:how-we-know", title: "How do we know?", subtitle: "A path through seals, layers, inscriptions and witnesses", run: () => { useReview.setState({ path: "path:evidence" }); panel("day")(); } },
   { id: "cmd:review", title: "Review questions", subtitle: "Questions from your paths that are due again", run: () => { useReview.setState({ reviewing: true }); panel("day")(); } },
   { id: "cmd:labels", title: "Toggle place labels", subtitle: "Names floating over the buildings", run: () => useStore.getState().setLabels(!useStore.getState().labels) },

@@ -5,33 +5,26 @@ import { useStore } from "../store";
 import { FOLIOS } from "../sim/folios";
 import { cite } from "../content";
 import { T } from "./T";
+import { useVisit } from "../sim/visit";
+import { useReview } from "../sim/review";
+import { openJournal } from "./Journal";
 
-/** One folio, read on a leaf; and the journal (J) of everything found so far. */
+/** One folio, read on a leaf. J opens the journal, which lists every folio found. */
 export function FolioCard() {
   const id = useStore((s) => s.folio);
   const found = useStore((s) => s.found);
-  const journal = useStore((s) => s.journal);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.code === "KeyJ") useStore.setState({ journal: !useStore.getState().journal, folio: null }); };
+    const k = (e: KeyboardEvent) => {
+      if (e.code !== "KeyJ" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      // J opens the one journal on its overview; pressed again while it is showing, it closes
+      if (useVisit.getState().panel === "day" && useReview.getState().path === "overview") useVisit.setState({ panel: null });
+      else openJournal("overview");
+    };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, []);
-  if (journal) {
-    return (
-      <aside className="card">
-        <button className="close" onClick={() => useStore.setState({ journal: false })} aria-label="Close">×</button>
-        <h2>Folios found · {found.length} / {FOLIOS.length}</h2>
-        <div className="sub">Reading stands with a glowing leaf stand round the campus — in entrance halls, courts, verandahs and by the temples.</div>
-        {FOLIOS.map((f) => (
-          <div key={f.id} className="claim" style={{ opacity: found.includes(f.id) ? 1 : 0.45 }}>
-            {found.includes(f.id)
-              ? <button className="linkish" onClick={() => useStore.setState({ folio: f.id, journal: false })}><T en={f.title} sa={f.sa} /></button>
-              : <span>— not yet found — <i>{f.place.replace("place:", "").replace("-", " ")}</i></span>}
-          </div>
-        ))}
-      </aside>
-    );
-  }
   if (!id) return null;
   const f = FOLIOS.find((q) => q.id === id);
   if (!f) return null;
