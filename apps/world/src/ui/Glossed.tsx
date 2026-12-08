@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import type { Term } from "@nalanda/schema";
 import { cite, db } from "../content";
 import { glossPieces } from "./glossary";
+import { useNotebook } from "../sim/notebook";
 
 /** What a term means, and where that meaning comes from. Used in the popover, the glossary list and the palette. */
 export function TermEntry({ term, onTerm }: { term: Term; onTerm?: (t: Term) => void }) {
@@ -38,6 +39,7 @@ function TermLink({ text, term }: { text: string; term: Term }) {
     const above = r.bottom > window.innerHeight * 0.6;
     setAt({ left: Math.max(8, Math.min(r.left, window.innerWidth - 328)), top: above ? r.top - 6 : r.bottom + 6, above });
     setOpen(t);
+    useNotebook.getState().lookUp(t.id);
   };
   useEffect(() => {
     if (!open) return;
@@ -64,7 +66,7 @@ function TermLink({ text, term }: { text: string; term: Term }) {
       {open && createPortal(
         <div ref={pop} id={id} className="term-pop" role="dialog" aria-label={`Glossary: ${open.names.en}`}
           style={{ left: at.left, top: at.top, transform: at.above ? "translateY(-100%)" : undefined }}>
-          <TermEntry term={open} onTerm={setOpen} />
+          <TermEntry term={open} onTerm={(t) => { setOpen(t); useNotebook.getState().lookUp(t.id); }} />
         </div>, document.body)}
     </>
   );
