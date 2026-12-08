@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { cite } from "../content";
+import { useWalk } from "../sim/argumentWalk";
 
 const clauses = [
   {
@@ -50,6 +51,9 @@ export function ArgumentFolio() {
         <a href={passage.url} target="_blank" rel="noreferrer">
           Open the printed passage ↗
         </a>
+      </p>
+      <p>
+        <button onClick={() => useWalk.getState().start()}>Walk the argument</button>
       </p>
     </section>
   );

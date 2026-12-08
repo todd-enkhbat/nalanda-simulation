@@ -1,0 +1,13 @@
+{
+  "id": "narration:argument.staging",
+  "title": "Walk the argument",
+  "text": "Four stones in front of Monastery 4 mark the members of a proof as the Nyāyapraveśa sets them out: what is to be proved, the reason, a similar case and a dissimilar case. The stones and the place are this reconstruction's staging; no source says debates were held here. Huili names logic among the subjects studied at Nālandā.",
+  "claims": [
+    "claim:nyayapravesa.members.dsbc-nyayapravesaka",
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "excerpts": [],
+  "review": {
+    "state": "draft"
+  }
+}

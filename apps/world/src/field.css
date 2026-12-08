@@ -781,3 +781,14 @@ button.term-link:focus-visible, button.linkish:focus-visible { outline: 2px soli
 .connections button.linkish, .pal-detail button.linkish, .studied-elsewhere button.linkish { all: unset !important; display: inline !important; cursor: pointer !important; color: var(--gold) !important;
   font: inherit !important; text-decoration: underline !important; text-decoration-color: var(--hair-strong, rgb(214 168 74 / 0.5)) !important; text-underline-offset: 3px !important; }
 .connections button.linkish:focus-visible, .pal-detail button.linkish:focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px !important; }
+
+/* Walk the argument */
+.argument-walk .check-choices { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
+.argument-walk .check-choices button.is-picked { background: rgb(214 170 90 / 0.28) !important; border-color: var(--gold) !important; }
+.argument-walk .argument-line { font-style: italic; }
+.argument-walk .argument-marks { list-style: none; padding: 0; margin: 0.5rem 0; }
+.argument-walk .argument-marks li { padding: 0.2rem 0; }
+.argument-walk .argument-marks li.is-right > span[aria-hidden] { color: rgb(150 190 105); }
+.argument-walk .argument-marks li.is-wrong > span[aria-hidden] { color: var(--vermilion); }
+.argument-walk h2:focus { outline: none; }
+.argument-walk .field-source summary { color: var(--gold); }

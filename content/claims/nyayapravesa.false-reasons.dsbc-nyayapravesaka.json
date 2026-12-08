@@ -1,0 +1,45 @@
+{
+  "id": "claim:nyayapravesa.false-reasons.dsbc-nyayapravesaka",
+  "subject": "text:nyayapravesa",
+  "property": "falseReasons",
+  "value": [
+    {
+      "id": "unestablished",
+      "name": "asiddha",
+      "en": "Unestablished",
+      "fails": [
+        "in-subject"
+      ],
+      "example": "Sound is impermanent, because it is visible to the eye."
+    },
+    {
+      "id": "inconclusive",
+      "name": "anaikāntika",
+      "en": "Inconclusive",
+      "fails": [
+        "absent-dissimilar"
+      ],
+      "example": "Sound is permanent, because it is knowable."
+    },
+    {
+      "id": "contradictory",
+      "name": "viruddha",
+      "en": "Contradictory",
+      "fails": [
+        "in-similar",
+        "absent-dissimilar"
+      ],
+      "example": "Sound is permanent, because it is produced."
+    }
+  ],
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:dsbc-nyayapravesaka.04"
+  ],
+  "alternatives": [],
+  "note": "Testimony: the treatise itself, in the Digital Sanskrit Buddhist Canon transcription, paraphrased by the project. Attribution of the work is debated. Which mark each kind fails is the project's reading of the examples (an unestablished reason is not a property of the subject; an inconclusive one is found in dissimilar cases; a contradictory one is found only in dissimilar cases).",
+  "review": {
+    "state": "draft"
+  }
+}

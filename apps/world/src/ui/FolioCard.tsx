@@ -3,6 +3,7 @@ import {enterArchive} from "../library/roomPlan";
 import { useEffect } from "react";
 import { useStore } from "../store";
 import { FOLIOS } from "../sim/folios";
+import { useWalk } from "../sim/argumentWalk";
 import { cite } from "../content";
 import { T } from "./T";
 import { GoThere } from "./GoThere";
@@ -37,6 +38,7 @@ export function FolioCard() {
       <div className="sub">Folio {FOLIOS.indexOf(f) + 1} of {FOLIOS.length} · {found.length} found · J for the journal</div>
       <blockquote className="folio"><Glossed text={f.quote ?? c?.text ?? ""} /></blockquote>
       {f.id==="inference" && <button onClick={enterArchive}>Enter the interpretive manuscript room</button>}
+      {f.id==="inference" && <button onClick={() => { useStore.setState({ folio: null }); useWalk.getState().start(); }}>Walk the argument</button>}
       {f.context && <p><Glossed text={f.context} /></p>}
       <div className="note">{f.source ?? c?.label}{c?.url && <> · <a href={c.url} target="_blank" rel="noreferrer">source ↗</a></>}</div>
       <p><GoThere place={f.place} onGo={() => useStore.setState({ folio: null })} /></p>
