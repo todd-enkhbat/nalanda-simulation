@@ -1,0 +1,31 @@
+{
+  "id": "question:studied.ratnasimha",
+  "prompt": "Which teacher does Yijing name as living at Nālandā, one he learned from in person?",
+  "choices": [
+    {
+      "text": "Ratnasiṃha",
+      "correct": true
+    },
+    {
+      "text": "Jñānacandra",
+      "correct": false,
+      "why": "Yijing places Jñānacandra at the monastery of Tiladhaka; at Nālandā he names Ratnasiṃha."
+    },
+    {
+      "text": "Divākaramitra",
+      "correct": false,
+      "why": "Yijing places Divākaramitra in Eastern India; at Nālandā he names Ratnasiṃha."
+    }
+  ],
+  "claims": [
+    "claim:yijing.teachers-at-nalanda.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.33",
+  "about": [
+    "person:yijing",
+    "person:ratnasimha"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

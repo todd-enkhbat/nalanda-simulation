@@ -1,0 +1,31 @@
+{
+  "id": "question:studied.silabhadra-teacher",
+  "prompt": "Where, according to Xuanzang, did Śīlabhadra meet the teacher whose disciple he became?",
+  "choices": [
+    {
+      "text": "At Nālandā, where he heard Dharmapāla explain the teaching",
+      "correct": true
+    },
+    {
+      "text": "At his family's court in Samataṭa",
+      "correct": false,
+      "why": "Samataṭa was his family's kingdom; he met Dharmapāla at Nālandā, on his travels."
+    },
+    {
+      "text": "At his own convent near Gayā",
+      "correct": false,
+      "why": "That convent was built later, from a village granted after a debate victory."
+    }
+  ],
+  "claims": [
+    "claim:silabhadra.origin.beal-1884-siyuki-vol2"
+  ],
+  "passage": "excerpt:beal-1884-siyuki-vol2.18",
+  "about": [
+    "person:silabhadra",
+    "person:dharmapala"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

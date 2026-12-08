@@ -9,6 +9,8 @@ import { Checkpoint, PathGoals, ReviewDeck } from "./Checkpoint";
 import { structureOf } from "./goPlace";
 import { GoThere } from "./GoThere";
 import { CertaintyMark } from "./Welcome";
+import { Connections } from "./Connections";
+import { entityName } from "../sim/connections";
 
 const placeName = (id: string) => db.places.get(id)?.names.en ?? id;
 
@@ -64,6 +66,7 @@ export function EvidencePath({ path: PATH = EVIDENCE_PATH }: { path?: Path }) {
         <h3>{step.title}</h3>
         {step.place && <GoThere place={step.place} mode={here ? "evidence" : undefined} className="field-primary" label={here ? "Go there, in evidence view" : undefined} onGo={() => lastStep.set(PATH.id, at)} />}
         <Checkpoint key={at} ids={step.questions} />
+        {step.focus?.map((id) => <Connections key={id} id={id} title={`${entityName(id)}: who and what the sources link`} />)}
         <StepClaims questions={step.questions} />
         {at + 1 < PATH.steps.length && <button className="linkish" onClick={() => setAt(at + 1)}>Next step: {PATH.steps[at + 1].title}</button>}
       </article>

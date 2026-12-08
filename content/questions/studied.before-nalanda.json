@@ -1,0 +1,32 @@
+{
+  "id": "question:studied.before-nalanda",
+  "prompt": "In Yijing's account of a student's training, what comes before the years at Nālandā or Valabhī?",
+  "choices": [
+    {
+      "text": "Years of grammar, then composition, logic and Abhidharma",
+      "correct": true
+    },
+    {
+      "text": "Nothing: Nālandā took beginners and taught them to read",
+      "correct": false,
+      "why": "Yijing describes years of grammar first, from the Siddham primer at six to the Kāśikā-vṛtti, then logic and Abhidharma."
+    },
+    {
+      "text": "Two or three years at Valabhī",
+      "correct": false,
+      "why": "Valabhī is the other place students went instead of Nālandā, not a stage before it."
+    }
+  ],
+  "claims": [
+    "claim:student.education-stages.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.31",
+  "about": [
+    "subject:sabdavidya",
+    "subject:hetuvidya",
+    "subject:abhidharma"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

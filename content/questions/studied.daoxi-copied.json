@@ -1,0 +1,31 @@
+{
+  "id": "question:studied.daoxi-copied",
+  "prompt": "Besides studying the Great Vehicle, what does Yijing's memoir (in Beal's abstract) say the pilgrim Daoxi did at Nālandā?",
+  "choices": [
+    {
+      "text": "Wrote out (perhaps copied) some four hundred chapters of sūtras and śāstras",
+      "correct": true
+    },
+    {
+      "text": "Taught grammar to Indian students",
+      "correct": false,
+      "why": "The memoir says he studied Great Vehicle books and wrote out some four hundred chapters of sūtras and śāstras."
+    },
+    {
+      "text": "Served as the monastery's steward",
+      "correct": false,
+      "why": "The memoir says he studied Great Vehicle books and wrote out some four hundred chapters of sūtras and śāstras."
+    }
+  ],
+  "claims": [
+    "claim:daoxi.presence.beal-1911-life"
+  ],
+  "passage": "excerpt:beal-1911-life.28",
+  "about": [
+    "person:daoxi",
+    "subject:mahayana"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

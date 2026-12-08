@@ -1,0 +1,34 @@
+{
+  "id": "question:studied.ordinary-works",
+  "prompt": "Did Nālandā study only Buddhist works, according to Huili?",
+  "choices": [
+    {
+      "text": "No: he also lists the Vedas, logic, grammar, medicine, the Atharvaveda and Sāṅkhya",
+      "correct": true
+    },
+    {
+      "text": "Yes, only Buddhist sūtras and śāstras",
+      "correct": false,
+      "why": "Huili adds “ordinary works”: the Vedas, logic, grammar, medicine, the Atharvaveda and Sāṅkhya."
+    },
+    {
+      "text": "Only Buddhist works and grammar",
+      "correct": false,
+      "why": "Grammar is one of several: Huili also names the Vedas, logic, medicine, the Atharvaveda and Sāṅkhya."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "passage": "excerpt:beal-1911-life.13",
+  "about": [
+    "subject:vedas",
+    "subject:hetuvidya",
+    "subject:sabdavidya",
+    "subject:cikitsavidya",
+    "place:nalanda-site"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

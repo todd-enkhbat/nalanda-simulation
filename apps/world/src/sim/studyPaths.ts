@@ -13,6 +13,8 @@ export interface Step {
   place?: string;
   title?: string;
   questions: string[];
+  /** Records whose sourced connections (teachers, students, texts, subjects) the step shows. */
+  focus?: string[];
 }
 export interface Path {
   id: string;
@@ -99,7 +101,33 @@ export const END_PATH: Path = {
   ],
 };
 
-export const PATHS = [DAY_PATH, EVIDENCE_PATH, END_PATH];
+const w = (slug: string) => `question:studied.${slug}`;
+
+/**
+ * What was studied: the curriculum, the training before it, and the teachers and students the sources link.
+ * The sources tie study to Nālandā as a whole, never to a numbered building, so every step stands at the site.
+ */
+export const STUDIED_PATH: Path = {
+  id: "path:studied",
+  title: "What was studied",
+  kicker: "The curriculum · texts, teachers, students",
+  objectives: [
+    "Name what Huili says every monk at Nālandā studied, and the non-Buddhist subjects he lists beside it.",
+    "Describe the training Yijing says came before two or three years at Nālandā or Valabhī.",
+    "Trace one line of teachers: Dharmapāla, Śīlabhadra, Xuanzang.",
+    "Say which texts Xuanzang heard explained at Nālandā, and how often.",
+    "Name a pilgrim who copied books there and a teacher Yijing learned from.",
+  ],
+  steps: [
+    { place: "place:nalanda-site", title: "One curriculum for everyone", questions: [w("all-monks"), w("ordinary-works")], focus: ["subject:mahayana"] },
+    { place: "place:nalanda-site", title: "The years before Nālandā", questions: [w("before-nalanda"), w("how-long")], focus: ["subject:sabdavidya", "subject:hetuvidya"] },
+    { place: "place:nalanda-site", title: "A teacher and his teacher", questions: [w("silabhadra-teacher")], focus: ["person:silabhadra"] },
+    { place: "place:nalanda-site", title: "What Xuanzang heard", questions: [w("yoga-sastra"), w("three-times"), w("kosa-kashmir")], focus: ["person:xuanzang"] },
+    { place: "place:nalanda-site", title: "Two pilgrims after him", questions: [w("daoxi-copied"), w("ratnasimha")], focus: ["person:daoxi", "person:yijing"] },
+  ],
+};
+
+export const PATHS = [DAY_PATH, EVIDENCE_PATH, END_PATH, STUDIED_PATH];
 
 export const pathQuestions = (p: Path) => p.steps.flatMap((s) => s.questions);
 

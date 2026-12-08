@@ -1,0 +1,32 @@
+{
+  "id": "question:studied.all-monks",
+  "prompt": "According to Huili, what did all the monks at Nālandā study?",
+  "choices": [
+    {
+      "text": "The Great Vehicle (Mahāyāna), and also the works of the eighteen schools",
+      "correct": true
+    },
+    {
+      "text": "Only the works of the eighteen schools",
+      "correct": false,
+      "why": "Huili says they all studied the Great Vehicle, and the eighteen schools as well."
+    },
+    {
+      "text": "Each monk only the teaching of his own building",
+      "correct": false,
+      "why": "Huili names one curriculum for the whole community: the Great Vehicle and the eighteen schools."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "passage": "excerpt:beal-1911-life.13",
+  "about": [
+    "subject:mahayana",
+    "subject:eighteen-schools",
+    "place:nalanda-site"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

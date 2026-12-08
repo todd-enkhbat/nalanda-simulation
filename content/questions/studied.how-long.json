@@ -1,0 +1,30 @@
+{
+  "id": "question:studied.how-long",
+  "prompt": "How long does Yijing say students usually spent at Nālandā or Valabhī?",
+  "choices": [
+    {
+      "text": "Two or three years",
+      "correct": true
+    },
+    {
+      "text": "Six months",
+      "correct": false,
+      "why": "Six months is how long the Siddham primer takes a child; Yijing gives two or three years for Nālandā or Valabhī."
+    },
+    {
+      "text": "Twelve years",
+      "correct": false,
+      "why": "Yijing says two or three years."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.advanced-study-duration.takakusu-1896-yijing"
+  ],
+  "passage": "excerpt:takakusu-1896-yijing.32",
+  "about": [
+    "place:nalanda-site"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}
