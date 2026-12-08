@@ -1,0 +1,13 @@
+{
+  "id": "subject:eighteen-schools",
+  "names": {
+    "en": "The eighteen schools"
+  },
+  "description": "The works of the eighteen schools (Beal: “sects”), which Huili says were studied alongside the Great Vehicle.",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

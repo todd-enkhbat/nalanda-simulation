@@ -2,11 +2,12 @@ import { useEffect } from "react";
 import { create } from "zustand";
 
 /** Whether the command palette is open, and what it was opened with. Kept tiny: the palette itself loads on demand. */
-export const usePalette = create<{ open: boolean; query: string }>(() => ({ open: false, query: "" }));
+export const usePalette = create<{ open: boolean; query: string; pin?: string }>(() => ({ open: false, query: "" }));
 
-export function openPalette(query = "") {
+/** Open the palette; `pin` opens one record's detail (an id in its index) straight away. */
+export function openPalette(query = "", pin?: string) {
   if (document.pointerLockElement) document.exitPointerLock();
-  usePalette.setState({ open: true, query });
+  usePalette.setState({ open: true, query, pin });
 }
 export const closePalette = () => usePalette.setState({ open: false });
 

@@ -1,0 +1,14 @@
+{
+  "id": "subject:vedas",
+  "names": {
+    "en": "The Vedas",
+    "iast": "Veda"
+  },
+  "description": "Named by Huili among the “ordinary works” studied at Nālandā besides Buddhist ones.",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

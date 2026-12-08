@@ -1,0 +1,14 @@
+{
+  "id": "subject:atharvaveda",
+  "names": {
+    "en": "Atharvaveda",
+    "iast": "Atharvaveda"
+  },
+  "description": "Named by Huili among the subjects studied at Nālandā. Beal's translation glosses the works as “Magic (Atharvaveda)”.",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

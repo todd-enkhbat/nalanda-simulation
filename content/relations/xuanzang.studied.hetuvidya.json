@@ -1,0 +1,13 @@
+{
+  "id": "relation:xuanzang.studied.hetuvidya",
+  "type": "studied",
+  "from": "person:xuanzang",
+  "to": "subject:hetuvidya",
+  "note": "Heard it explained twice.",
+  "claims": [
+    "claim:xuanzang.studies-at-nalanda.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

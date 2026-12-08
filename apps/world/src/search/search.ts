@@ -3,7 +3,7 @@
  * Pure functions, so the ranking can be tested without the app.
  */
 
-export type Kind = "place" | "claim" | "person" | "text" | "source" | "term" | "command";
+export type Kind = "place" | "claim" | "person" | "text" | "source" | "term" | "subject" | "command";
 
 export interface Entry {
   kind: Kind;
@@ -54,7 +54,7 @@ export function parseQuery(raw: string): Query {
 }
 
 /** Kinds people usually mean first when a query matches several. */
-const KIND_WEIGHT: Record<Kind, number> = { command: 6, place: 5, person: 4, text: 4, term: 4, source: 2, claim: 0 };
+const KIND_WEIGHT: Record<Kind, number> = { command: 6, place: 5, person: 4, text: 4, term: 4, subject: 4, source: 2, claim: 0 };
 
 function scoreOne(e: Entry, terms: string[]): number {
   let score = 0;

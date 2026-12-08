@@ -1,0 +1,14 @@
+{
+  "id": "subject:cikitsavidya",
+  "names": {
+    "en": "Medicine",
+    "iast": "cikitsāvidyā"
+  },
+  "description": "Named by Huili among the subjects studied at Nālandā.",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

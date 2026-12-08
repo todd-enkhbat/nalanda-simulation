@@ -16,6 +16,7 @@ import { CertaintyMark, openWelcome } from "./Welcome";
 import { closePalette, usePalette } from "./paletteState";
 import { entry, search, type Entry, type Kind } from "../search/search";
 import { TermEntry } from "./Glossed";
+import { Connections } from "./Connections";
 
 type Json = Record<string, any>;
 const load = (mods: Record<string, unknown>) => Object.values(mods).map((m: any) => (m.default ?? m) as Json);
@@ -66,6 +67,7 @@ function buildIndex(): Entry[] {
   for (const [id, p] of db.places) out.push(entry("place", id, p.names?.en ?? readable(id), p.type ? property(p.type) : "Place", p.asiDesignation, p.names));
   for (const [id, p] of people) out.push(entry("person", id, p.names?.en ?? readable(id), "Person", p.names));
   for (const [id, t] of texts) out.push(entry("text", id, t.titles?.en ?? readable(id), "Text", t.titles));
+  for (const [id, x] of db.subjects) out.push(entry("subject", id, x.names.en, "Subject of study", x.names, x.description));
   for (const [id, t] of db.terms) out.push(entry("term", id, t.names.iast ?? t.names.en, "Glossary", t.names, t.matches, t.definition));
   for (const [id, s] of db.sources) out.push(entry("source", id, s.citation.title, [(s.citation.authors ?? []).join(", "), s.citation.year].filter(Boolean).join(" · ")));
   for (const c of db.claims) {
@@ -76,7 +78,7 @@ function buildIndex(): Entry[] {
   return out;
 }
 
-const KIND_LABEL: Record<Kind, string> = { command: "Command", place: "Place", claim: "Claim", person: "Person", text: "Text", source: "Source", term: "Term" };
+const KIND_LABEL: Record<Kind, string> = { command: "Command", place: "Place", claim: "Claim", person: "Person", text: "Text", source: "Source", term: "Term", subject: "Subject" };
 
 /** Open the card of the claim's place and bring the claim into view. */
 function openClaim(c: Claim, year: number | null) {
@@ -122,12 +124,24 @@ function Detail({ e, year, act, pick }: { e: Entry; year: number | null; act: ()
     return <div className="pal-detail">
       <p className="pal-over">{e.subtitle}</p><h3>{e.title}</h3>
       <button className="pal-go" onClick={act}>{structureOf(e.id) ? "Go there" : "Read the evidence"}{year !== null ? ` in ${year} CE` : ""}</button>
+      <Connections id={e.id} open={pick} title="What was studied here" />
       <h4>{claims.length} claims</h4><ClaimList claims={claims} pick={pick} />
     </div>;
   }
   if (e.kind === "term") {
     const t = db.terms.get(e.id)!;
     return <div className="pal-detail"><p className="pal-over">Glossary</p><TermEntry term={t} onTerm={(r) => pick(r.id)} /></div>;
+  }
+  if (e.kind === "subject") {
+    const x = db.subjects.get(e.id)!;
+    return <div className="pal-detail">
+      <p className="pal-over">Subject of study</p><h3>{x.names.en}{x.names.iast && x.names.iast !== x.names.en ? <> · <i lang="sa-Latn">{x.names.iast}</i></> : null}</h3>
+      <p>{x.description}</p>
+      {x.term && <p><button className="linkish" onClick={() => pick(x.term!)}>Glossary entry</button></p>}
+      <Connections id={e.id} open={pick} />
+      <h4>Claims</h4><ClaimList claims={x.claims.map((c) => db.claimsById.get(c)!).filter(Boolean)} pick={pick} />
+      <p className="pal-muted">Our paraphrase of the claims · review: {x.review.state}</p>
+    </div>;
   }
   if (e.kind === "source") {
     const s = db.sources.get(e.id)!;
@@ -145,6 +159,7 @@ function Detail({ e, year, act, pick }: { e: Entry; year: number | null; act: ()
   return <div className="pal-detail">
     <p className="pal-over">{KIND_LABEL[e.kind]}</p><h3>{e.title}</h3>
     {links && <p>{Object.entries(links).map(([k, href]) => <a key={k} href={href} target="_blank" rel="noreferrer">{property(k)} ↗ </a>)}</p>}
+    <Connections id={e.id} open={pick} />
     <h4>Claims</h4><ClaimList claims={claims} pick={pick} />
   </div>;
 }
@@ -154,8 +169,8 @@ export default function Palette() {
   const [q, setQ] = useState(initial);
   const [active, setActive] = useState(0);
   /** A record opened from the detail pane; shown until the selection moves. */
-  const [pinned, setPinned] = useState<Entry | null>(null);
   const index = useMemo(buildIndex, []);
+  const [pinned, setPinned] = useState<Entry | null>(() => { const p = usePalette.getState().pin; return p ? index.find((x) => x.id === p) ?? null : null; });
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const { query, hits } = useMemo(() => search(index, q), [index, q]);
@@ -168,7 +183,9 @@ export default function Palette() {
   const current = pinned ?? rows[Math.min(active, rows.length - 1)];
 
   useEffect(() => { input.current?.focus(); }, []);
-  useEffect(() => { setActive(0); setPinned(null); }, [q]);
+  // a new query clears the pinned record, but not on opening (a record may have been asked for)
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } setActive(0); setPinned(null); }, [q]);
   useEffect(() => { list.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" }); }, [active]);
 
   function run(e: Entry | undefined) {

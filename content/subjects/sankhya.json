@@ -1,0 +1,14 @@
+{
+  "id": "subject:sankhya",
+  "names": {
+    "en": "Sāṅkhya",
+    "iast": "Sāṅkhya"
+  },
+  "description": "Named by Huili among the subjects studied at Nālandā, after the works on the Atharvaveda.",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

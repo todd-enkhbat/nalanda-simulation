@@ -1,0 +1,13 @@
+{
+  "id": "relation:silabhadra.taught.yogacarabhumi",
+  "type": "taught",
+  "from": "person:silabhadra",
+  "to": "text:yogacarabhumi",
+  "note": "Explained before a large audience at Xuanzang's request.",
+  "claims": [
+    "claim:silabhadra.teaching.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

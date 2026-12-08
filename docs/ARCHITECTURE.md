@@ -6,7 +6,7 @@ else below is plan, not description. Updated 2026-12-07.
 | Part | State today |
 |---|---|
 | `apps/world` (React, react-three-fiber, three.js **WebGL** renderer with a post-processing stack) | Built. WebGPU (§5.1) is not used. |
-| `packages/schema`, `packages/timeline` | Built. Content kinds: source, excerpt, claim, place, phase, person, text, event, period, role, schedule, persona, question, narration. |
+| `packages/schema`, `packages/timeline` | Built. Content kinds: source, excerpt, claim, place, phase, person, text, event, period, role, schedule, persona, question, narration, term, subject, relation. |
 | Evidence database (`content/`) | Built. All claims are `draft`; review roster and desk in [REVIEWING.md](REVIEWING.md). |
 | Roster and daily routine (§6.1) | Built, but in `apps/world/src/sim/` on the main thread, not a `packages/sim` Web Worker (§6.2). |
 | Anonymous residents' lines | Built: reconstructed lines, labelled, citing claims. |

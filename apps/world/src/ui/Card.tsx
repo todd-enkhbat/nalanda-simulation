@@ -9,6 +9,8 @@ import { claimsAbout } from "@nalanda/timeline";
 import { MonasteryLevels } from "./MonasteryLevels";
 import { SurveyComparison } from "./SurveyComparison";
 import { ClaimLink } from "./ClaimLink";
+import { Connections } from "./Connections";
+import { studiedAt } from "../sim/connections";
 import { db, cite } from "../content";
 import { useStore } from "../store";
 import { BUILT } from "../generate/chronology";
@@ -102,6 +104,10 @@ export function Card({ usedClaims }: { usedClaims: Map<string, string[]> }) {
       {selected==="place:temple-3" && stateAt(buildStructures().find(s=>s.id===selected)!,year,dating).state==="standing" && <section><h3>The summit chamber</h3><p>Follow the north stair to the terrace. The route from there to the summit is unresolved.</p>
         <button onClick={summitVisit}>Viewpoint jump to the summit</button>
         <EvidenceLeaf id="claim:temple-3.shrine-location-summit.asi-ar-1925-26"/></section>}
+      {studiedAt(selected).subjects.length + studiedAt(selected).texts.length > 0
+        ? <Connections id={selected} title="What was studied here" />
+        : place?.type === "monastery" && <p className="note studied-elsewhere">What was studied: the sources name subjects and texts for Nālandā as a whole, not for any one building.{" "}
+            <button className="linkish" onClick={() => select("place:nalanda-site")}>See the site</button></p>}
       {selected === "place:monastery-1" && <MonasteryLevels />}
       {selected === "place:temple-3" && <SurveyComparison />}
       <div className="sub">

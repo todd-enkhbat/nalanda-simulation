@@ -1,0 +1,13 @@
+{
+  "id": "relation:ratnasimha.teacher-of.yijing",
+  "type": "teacher-of",
+  "from": "person:ratnasimha",
+  "to": "person:yijing",
+  "note": "Yijing says he received instruction from him personally.",
+  "claims": [
+    "claim:yijing.teachers-at-nalanda.takakusu-1896-yijing"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

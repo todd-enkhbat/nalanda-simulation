@@ -1,0 +1,13 @@
+{
+  "id": "relation:abhidharmakosa.studied-at.nalanda-site",
+  "type": "studied-at",
+  "from": "text:abhidharmakosa",
+  "to": "place:nalanda-site",
+  "note": "Xuanzang studied it at the monastery.",
+  "claims": [
+    "claim:abhidharmakosa.study.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

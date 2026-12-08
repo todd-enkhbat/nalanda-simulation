@@ -1,0 +1,18 @@
+{
+  "id": "subject:hetuvidya",
+  "names": {
+    "en": "Logic",
+    "iast": "hetuvidyā"
+  },
+  "description": "The science of reasons. Huili lists it among the subjects at Nālandā, and Xuanzang heard it explained twice there. Yijing places it late in a student's training, before the years spent at Nālandā or Valabhī.",
+  "term": "term:hetuvidya",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life",
+    "claim:xuanzang.studies-at-nalanda.beal-1911-life",
+    "claim:student.education-stages.takakusu-1896-yijing",
+    "claim:nalanda-site.advanced-study-duration.takakusu-1896-yijing"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

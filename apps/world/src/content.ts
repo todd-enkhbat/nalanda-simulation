@@ -2,7 +2,7 @@
  * Loads the evidence database (content/*.json) at build time and indexes it.
  * Everything historical the app shows comes through here.
  */
-import type { Claim, Excerpt, Narration, Question, Schedule, Source, Term } from "@nalanda/schema";
+import type { Claim, Excerpt, Narration, Question, Relation, Schedule, Source, Subject, Term } from "@nalanda/schema";
 import { indexClaims } from "@nalanda/timeline";
 import layoutJson from "../../../data/layout/site-local.json";
 import osmJson from "../../../data/geo/osm-nalanda-ruins.geojson?raw";
@@ -21,6 +21,8 @@ const narration = load(import.meta.glob("../../../content/narration/*.json", { e
 const terms = load(import.meta.glob("../../../content/terms/*.json", { eager: true })) as Term[];
 const questions = load(import.meta.glob("../../../content/questions/*.json", { eager: true })) as Question[];
 const events = load(import.meta.glob("../../../content/events/*.json", { eager: true }));
+const subjects = load(import.meta.glob("../../../content/subjects/*.json", { eager: true })) as Subject[];
+const relations = load(import.meta.glob("../../../content/relations/*.json", { eager: true })) as Relation[];
 
 export const db = {
   schedules,
@@ -37,6 +39,10 @@ export const db = {
   narration: new Map(narration.map((n) => [n.id, n])),
   /** Glossary terms, each defined in our words from cited passages. */
   terms: new Map(terms.map((t) => [t.id, t])),
+  /** Subjects of study, as the sources name them. */
+  subjects: new Map(subjects.map((x) => [x.id, x])),
+  /** Teacher and pupil, who studied what, where: each link resting on claims. */
+  relations,
   /** Events marked sensitive: kept out of light, daily or shareable views. */
   sensitive: new Set(events.filter((e) => e.sensitive).map((e) => e.id as string)),
   layout: layoutJson as {

@@ -1,0 +1,14 @@
+{
+  "id": "relation:silabhadra.relative-of.buddhabhadra",
+  "type": "relative-of",
+  "from": "person:silabhadra",
+  "to": "person:buddhabhadra",
+  "note": "Buddhabhadra was his nephew.",
+  "claims": [
+    "claim:silabhadra.kin.beal-1911-life",
+    "claim:buddhabhadra.profile.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

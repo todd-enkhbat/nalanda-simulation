@@ -1,0 +1,16 @@
+{
+  "id": "subject:sabdavidya",
+  "names": {
+    "en": "Grammar",
+    "iast": "śabdavidyā"
+  },
+  "description": "The science of language. Huili lists it at Nālandā, and Xuanzang heard it explained twice there. Yijing describes years of grammar, from the Siddham primer to the Kāśikā-vṛtti, before logic and Abhidharma.",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life",
+    "claim:xuanzang.studies-at-nalanda.beal-1911-life",
+    "claim:student.education-stages.takakusu-1896-yijing"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

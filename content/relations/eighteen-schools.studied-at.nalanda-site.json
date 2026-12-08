@@ -1,0 +1,12 @@
+{
+  "id": "relation:eighteen-schools.studied-at.nalanda-site",
+  "type": "studied-at",
+  "from": "subject:eighteen-schools",
+  "to": "place:nalanda-site",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

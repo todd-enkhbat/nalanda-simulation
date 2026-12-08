@@ -1,0 +1,13 @@
+{
+  "id": "relation:xuanzang.studied.nyayanusara",
+  "type": "studied",
+  "from": "person:xuanzang",
+  "to": "text:nyayanusara",
+  "note": "Heard it explained once.",
+  "claims": [
+    "claim:nyayanusara.study.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

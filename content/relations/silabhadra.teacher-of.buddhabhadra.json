@@ -1,0 +1,13 @@
+{
+  "id": "relation:silabhadra.teacher-of.buddhabhadra",
+  "type": "teacher-of",
+  "from": "person:silabhadra",
+  "to": "person:buddhabhadra",
+  "note": "Huili calls Buddhabhadra his disciple.",
+  "claims": [
+    "claim:buddhabhadra.profile.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}
