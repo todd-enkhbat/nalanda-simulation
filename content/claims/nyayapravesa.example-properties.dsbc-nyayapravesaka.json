@@ -1,0 +1,46 @@
+{
+  "id": "claim:nyayapravesa.example-properties.dsbc-nyayapravesaka",
+  "subject": "text:nyayapravesa",
+  "property": "exampleProperties",
+  "value": {
+    "labels": {
+      "sound": "sound",
+      "pot": "a pot",
+      "space": "space",
+      "produced": "produced",
+      "visible": "visible to the eye",
+      "knowable": "knowable",
+      "impermanent": "impermanent",
+      "permanent": "permanent"
+    },
+    "things": {
+      "sound": {
+        "produced": true,
+        "visible": false,
+        "knowable": true
+      },
+      "pot": {
+        "produced": true,
+        "impermanent": true,
+        "knowable": true
+      },
+      "space": {
+        "produced": false,
+        "impermanent": false,
+        "knowable": true
+      }
+    }
+  },
+  "certainty": "inferred",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:dsbc-nyayapravesaka.01",
+    "excerpt:dsbc-nyayapravesaka.03",
+    "excerpt:dsbc-nyayapravesaka.04"
+  ],
+  "alternatives": [],
+  "note": "A table the project reads off the treatise's own examples: the worked proof gives sound and a pot as produced, a pot as impermanent, and space as permanent and unproduced; the example of an unestablished reason has neither side grant that sound is visible; the example of an inconclusive reason has knowability in permanent and impermanent things alike. The treatise gives no such table.",
+  "review": {
+    "state": "draft"
+  }
+}

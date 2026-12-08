@@ -1,0 +1,36 @@
+{
+  "id": "claim:nyayapravesa.three-marks.dsbc-nyayapravesaka",
+  "subject": "text:nyayapravesa",
+  "property": "threeMarks",
+  "value": {
+    "marks": [
+      {
+        "id": "in-subject",
+        "name": "pakṣadharmatva",
+        "text": "The reason is a property of the subject."
+      },
+      {
+        "id": "in-similar",
+        "name": "sapakṣe sattvam",
+        "text": "It is present in similar cases."
+      },
+      {
+        "id": "absent-dissimilar",
+        "name": "vipakṣe asattvam",
+        "text": "It is absent from dissimilar cases."
+      }
+    ],
+    "similar": "A similar case shares the property to be proved.",
+    "dissimilar": "A dissimilar case lacks the property to be proved."
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:dsbc-nyayapravesaka.02"
+  ],
+  "alternatives": [],
+  "note": "Testimony: the treatise itself, in the Digital Sanskrit Buddhist Canon transcription, paraphrased by the project. Attribution of the work is debated.",
+  "review": {
+    "state": "draft"
+  }
+}

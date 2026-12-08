@@ -1,0 +1,32 @@
+{
+  "id": "claim:nyayapravesa.members.dsbc-nyayapravesaka",
+  "subject": "text:nyayapravesa",
+  "property": "members",
+  "value": {
+    "subject": "sound",
+    "property": "impermanent",
+    "reason": "produced",
+    "similar": "pot",
+    "dissimilar": "space",
+    "statements": {
+      "thesis": "Sound is impermanent.",
+      "reason": "Because it is produced.",
+      "similar": "Whatever is produced is seen to be impermanent, like a pot.",
+      "dissimilar": "Whatever is permanent is seen to be unproduced, like space."
+    }
+  },
+  "certainty": "attested",
+  "status": "accepted",
+  "evidence": [
+    "excerpt:dsbc-nyayapravesaka.01",
+    "excerpt:dsbc-nyayapravesaka.03",
+    "excerpt:dhruva-1930-nyayapravesa.proposition",
+    "excerpt:dhruva-1930-nyayapravesa.reason",
+    "excerpt:dhruva-1930-nyayapravesa.example"
+  ],
+  "alternatives": [],
+  "note": "Testimony: the treatise itself, in the Digital Sanskrit Buddhist Canon transcription, paraphrased by the project. Attribution of the work is debated.",
+  "review": {
+    "state": "draft"
+  }
+}

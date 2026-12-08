@@ -21,6 +21,7 @@ import { Subtitle } from "./ui/Subtitle";
 import { MapView } from "./ui/MapView";
 import { RoomInfo, ArtifactCard } from "./ui/RoomInfo";
 import { FolioCard } from "./ui/FolioCard";
+import { ArgumentWalk } from "./ui/ArgumentWalk";
 import { Welcome } from "./ui/Welcome";
 import { Safe } from "./scene/Safe";
 import { useEscapeCloses } from "./ui/overlays";
@@ -96,6 +97,7 @@ function App() {
       <RoomInfo />
       <ArtifactCard />
       <FolioCard />
+      <ArgumentWalk />
       <Welcome />
       {palette && <Safe name="palette"><Suspense fallback={null}><Palette /></Suspense></Safe>}
       {archive && <Suspense fallback={<div role="status" className="field-flight">Opening the manuscript room…</div>}><Archive/></Suspense>}

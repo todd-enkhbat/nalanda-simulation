@@ -27,6 +27,7 @@ import { Artifacts } from "./Artifacts";
 import { Animals } from "./Animals";
 import { Villages } from "./Villages";
 import { Folios } from "./Folios";
+import { ArgumentStones } from "./ArgumentStones";
 import { Safe } from "./Safe";
 import { Particles } from "./Particles";
 import { TempleSurveyOutline } from "./TempleSurveyOutline";
@@ -185,6 +186,7 @@ export function World() {
       <Avatar />
       <Artifacts />
       <Folios />
+      <ArgumentStones />
       <Safe name="animals"><Animals /></Safe>
       <Safe name="villages"><Villages /></Safe>
       <Clock />
