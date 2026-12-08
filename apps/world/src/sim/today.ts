@@ -5,8 +5,8 @@ import { PATHS, type Path, type Step } from "./studyPaths";
 
 /**
  * Today at Nālandā: one place, one question and its source passage a day, a few minutes long. The pick rotates
- * through every path question in a fixed order, so all of them come round before any repeats. Questions that touch
- * a sensitive event are left out. A week view counts the days you came; nothing is lost for a day missed.
+ * through every path question in a fixed order, so all of them come round before any repeats. Sensitive paths, and
+ * questions that touch a sensitive event, are left out. A week view counts the days you came; nothing is lost for a day missed.
  */
 export interface TodayPick { question: string; path: Path; step: Step }
 
@@ -32,10 +32,10 @@ export function touchesSensitive(id: string): boolean {
 
 /** Every question Today may ask, with the path step it belongs to, in a fixed mixed order. */
 export function todayPool(): TodayPick[] {
-  const all = PATHS.flatMap((path) => path.steps.flatMap((step) => step.questions.map((question) => ({ question, path, step }))))
+  const all = PATHS.filter((path) => !path.sensitive).flatMap((path) => path.steps.flatMap((step) => step.questions.map((question) => ({ question, path, step }))))
     .filter((p) => db.questions.has(p.question) && !touchesSensitive(p.question));
   // interleave the paths (a, b, a, b …) so consecutive days alternate between them
-  const byPath = PATHS.map((p) => all.filter((x) => x.path === p));
+  const byPath = PATHS.filter((p) => !p.sensitive).map((p) => all.filter((x) => x.path === p));
   const out: TodayPick[] = [];
   for (let i = 0; out.length < all.length; i++) for (const list of byPath) if (list[i]) out.push(list[i]);
   return out;

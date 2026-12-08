@@ -1,0 +1,30 @@
+{
+  "id": "question:end.minhaj-place",
+  "prompt": "Which place does Minhāj-i-Sirāj say Bakhtyār's horsemen attacked?",
+  "choices": [
+    {
+      "text": "“The fortified city of Bihār”",
+      "correct": true
+    },
+    {
+      "text": "Nālandā, by name",
+      "correct": false,
+      "why": "The chronicle says “the fortified city of Bihār”. It does not name Nālandā or any monastery."
+    },
+    {
+      "text": "Vikramaśīla, by name",
+      "correct": false,
+      "why": "The chronicle says “the fortified city of Bihār”. It does not name Nālandā or any monastery."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.raid-on-bihar.raverty-1881-tabakat"
+  ],
+  "passage": "excerpt:raverty-1881-tabakat.01",
+  "about": [
+    "event:turkic-raids-in-magadha"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

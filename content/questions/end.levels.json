@@ -1,0 +1,28 @@
+{
+  "id": "question:end.levels",
+  "prompt": "By 1922–23, how many successive levels of occupation had the excavators counted at the site of Monastery 1?",
+  "choices": [
+    {
+      "text": "Nine",
+      "correct": true
+    },
+    {
+      "text": "One: a single building",
+      "correct": false,
+      "why": "The report counts 9 successive levels on the same site: a sequence of monasteries from about the 6th century to the 12th."
+    },
+    {
+      "text": "Two",
+      "correct": false,
+      "why": "The report counts 9 successive levels on the same site: a sequence of monasteries from about the 6th century to the 12th."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.dating.asi-ar-1922-23"
+  ],
+  "passage": "excerpt:asi-ar-1922-23.05",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}

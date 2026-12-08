@@ -30,6 +30,7 @@ export function QuestionCard({ id, onDone, onAnswer }: { id: string; onDone?: ()
   const passage = cite(q.passage);
   const kind = db.excerpts.get(q.passage)?.kind;
   const sure = certaintyOf(q.claims);
+  const status = [...new Set(q.claims.map((c) => db.claimsById.get(c)?.status).filter((x): x is NonNullable<typeof x> => !!x && x !== "accepted"))];
   const pick = (i: number) => {
     if (picked !== null) return;
     setPicked(i);
@@ -61,6 +62,7 @@ export function QuestionCard({ id, onDone, onAnswer }: { id: string; onDone?: ()
           </p>
           <p className="check-meta"><CertaintyMark level={sure.level} /> {sure.level}: {CERTAINTY_MEANING[sure.level]}
             {sure.level !== "attested" && sure.note ? ` ${sure.note}` : ""}</p>
+          {status.length > 0 && <p className="check-meta">Status of the claim: <b>{status.join(", ")}</b>{status.includes("disputed") ? ". Scholars do not agree on this; the database records it as one reading." : "."}</p>}
           {onDone && <button className="field-primary" onClick={onDone}>Next</button>}
         </div>
       )}

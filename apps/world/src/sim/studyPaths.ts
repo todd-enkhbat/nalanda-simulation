@@ -16,6 +16,10 @@ export interface Step {
 export interface Path {
   id: string;
   title: string;
+  /** The line above the title, for place-based paths. */
+  kicker?: string;
+  /** Sensitive history: kept out of Today and other light, daily views. */
+  sensitive?: boolean;
   objectives: string[];
   steps: Step[];
 }
@@ -47,6 +51,7 @@ const e = (slug: string) => `question:evidence.${slug}`;
 export const EVIDENCE_PATH: Path = {
   id: "path:evidence",
   title: "How do we know?",
+  kicker: "Field method · the excavated site",
   objectives: [
     "Say who excavated Nālandā, and when the digging began.",
     "Explain how a stamped seal names a place.",
@@ -65,7 +70,35 @@ export const EVIDENCE_PATH: Path = {
   ],
 };
 
-export const PATHS = [DAY_PATH, EVIDENCE_PATH];
+const n = (slug: string) => `question:end.${slug}`;
+
+/**
+ * How did Nālandā end? Sensitive history, walked witness by witness: the ground, the chronicle, the later history,
+ * the eyewitness and the heritage assessment. Each question says what one source says, and how sure that is.
+ */
+export const END_PATH: Path = {
+  id: "path:end",
+  title: "How did Nālandā end?",
+  kicker: "An inquiry · sensitive history",
+  sensitive: true,
+  objectives: [
+    "Read burnt layers as evidence that the monasteries burned, and were rebuilt, more than once.",
+    "Say what Minhāj-i-Sirāj's chronicle reports about the raid on “Bihār”, how he learned it, and what it does not name.",
+    "Explain how the raided “Bihār” is identified with Odantapurī, and why that is an inference.",
+    "Use Dharmasvāmin's eyewitness account to describe Nālandā in 1235.",
+    "Tell a gradual decline from a single day's destruction.",
+  ],
+  steps: [
+    { place: "place:monastery-11", title: "Charcoal on the door-sills", questions: [n("cell-charcoal")] },
+    { place: "place:monastery-1", title: "Built, ruined, built again", questions: [n("levels")] },
+    { place: "place:nalanda-site", title: "What the chronicle says, and does not", questions: [n("minhaj-place"), n("minhaj-informant")] },
+    { place: "place:nalanda-site", title: "Which “Bihār”?", questions: [n("which-bihar"), n("taranatha-fort")] },
+    { place: "place:nalanda-site", title: "An eyewitness in 1235", questions: [n("dharmasvamin-found"), n("garrison-1235")] },
+    { place: "place:nalanda-site", title: "After the raids", questions: [n("after")] },
+  ],
+};
+
+export const PATHS = [DAY_PATH, EVIDENCE_PATH, END_PATH];
 
 export const pathQuestions = (p: Path) => p.steps.flatMap((s) => s.questions);
 

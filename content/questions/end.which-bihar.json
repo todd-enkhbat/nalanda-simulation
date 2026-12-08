@@ -1,0 +1,30 @@
+{
+  "id": "question:end.which-bihar",
+  "prompt": "What is the common modern identification of Minhāj's “fortified city of Bihār”?",
+  "choices": [
+    {
+      "text": "Bihar Sharif and its monastery, Odantapurī",
+      "correct": true
+    },
+    {
+      "text": "Nālandā, because the chronicle names it",
+      "correct": false,
+      "why": "Truschke describes Bihar Sharif and its monastery, Odantapurī, as the common modern identification, and points out that naming the place takes an inference."
+    },
+    {
+      "text": "Bodh Gayā",
+      "correct": false,
+      "why": "Truschke describes Bihar Sharif and its monastery, Odantapurī, as the common modern identification, and points out that naming the place takes an inference."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.raid-identification.raverty-1881-tabakat"
+  ],
+  "passage": "excerpt:truschke-2018-islamic-sword.fortified-city",
+  "about": [
+    "event:turkic-raids-in-magadha"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

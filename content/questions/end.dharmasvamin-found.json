@@ -1,0 +1,30 @@
+{
+  "id": "question:end.dharmasvamin-found",
+  "prompt": "When the Tibetan pilgrim Dharmasvāmin studied at Nālandā in 1235–36, what did he find?",
+  "choices": [
+    {
+      "text": "A much reduced community: an abbot over ninety, four other paṇḍitas and about seventy monks",
+      "correct": true
+    },
+    {
+      "text": "Empty ruins with no one living there",
+      "correct": false,
+      "why": "Dharmasvāmin studied under Rāhula-śrībhadra, over ninety, honoured with four other paṇḍitas and about seventy monks; many small vihāras were damaged and unattended."
+    },
+    {
+      "text": "A full university of thousands of monks",
+      "correct": false,
+      "why": "Dharmasvāmin studied under Rāhula-śrībhadra, over ninety, honoured with four other paṇḍitas and about seventy monks; many small vihāras were damaged and unattended."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.state-in-1235.roerich-1959-dharmasvamin"
+  ],
+  "passage": "excerpt:roerich-1959-dharmasvamin.01",
+  "about": [
+    "event:turkic-raids-in-magadha"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

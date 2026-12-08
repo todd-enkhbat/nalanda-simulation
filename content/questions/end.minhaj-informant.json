@@ -1,0 +1,30 @@
+{
+  "id": "question:end.minhaj-informant",
+  "prompt": "How did Minhāj-i-Sirāj come to know about the attack?",
+  "choices": [
+    {
+      "text": "From Ṣamṣām-ud-Dīn, a man in Bakhtyār's service, whom he met at Lakhanawatī in 641 H.",
+      "correct": true
+    },
+    {
+      "text": "He rode with the horsemen himself",
+      "correct": false,
+      "why": "He writes that he met Ṣamṣām-ud-Dīn, who served Bakhtyār, at Lakhanawatī in 641 H., “and this account is from him”."
+    },
+    {
+      "text": "From a written report sent to Delhi",
+      "correct": false,
+      "why": "He writes that he met Ṣamṣām-ud-Dīn, who served Bakhtyār, at Lakhanawatī in 641 H., “and this account is from him”."
+    }
+  ],
+  "claims": [
+    "claim:nalanda-site.raid-on-bihar.raverty-1881-tabakat"
+  ],
+  "passage": "excerpt:raverty-1881-tabakat.02",
+  "about": [
+    "event:turkic-raids-in-magadha"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

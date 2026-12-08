@@ -1,0 +1,28 @@
+{
+  "id": "question:end.cell-charcoal",
+  "prompt": "What did the excavators of Monastery 11 find on the door-sills of almost every cell?",
+  "choices": [
+    {
+      "text": "Layers of charcoal and pieces of charred wooden beams",
+      "correct": true
+    },
+    {
+      "text": "Nothing; the cells had been swept clean",
+      "correct": false,
+      "why": "The report notes layers of charcoal and pieces of charred wooden beams on the door-sills of almost every cell."
+    },
+    {
+      "text": "Fresh plaster from a last repair",
+      "correct": false,
+      "why": "The report notes layers of charcoal and pieces of charred wooden beams on the door-sills of almost every cell."
+    }
+  ],
+  "claims": [
+    "claim:monastery-11.burn-layer.asi-ar-1934-35"
+  ],
+  "passage": "excerpt:asi-ar-1934-35.03",
+  "about": [],
+  "review": {
+    "state": "draft"
+  }
+}
