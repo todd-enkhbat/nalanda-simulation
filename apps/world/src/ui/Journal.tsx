@@ -11,6 +11,7 @@ import { useAcquaintance } from "../sim/acquaintance";
 import { journalMarkdown, journalSummary } from "../sim/journal";
 import { goPlace } from "./goPlace";
 import { db } from "../content";
+import { Today } from "./Today";
 
 const GLOSSARY = "glossary";
 const OVERVIEW = "overview";
@@ -41,6 +42,7 @@ function Overview() {
   const openClaim = (id: string) => { const c = db.claimsById.get(id); if (c && db.places.has(c.subject)) { useVisit.setState({ panel: null }); goPlace(c.subject, null); } };
   return (
     <section className="journal-overview" aria-label="Your journal">
+      <Today />
       {s.empty && <p className="check-meta">Nothing here yet. Walk a path, find a folio, speak with a resident or open a claim’s evidence, and it is kept here, on this device only.</p>}
       <h4>Paths</h4>
       <ul className="jo-list">

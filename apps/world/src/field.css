@@ -768,3 +768,10 @@ button.term-link:focus-visible, button.linkish:focus-visible { outline: 2px soli
 .field-sheet button.linkish { all: unset !important; display: inline !important; cursor: pointer !important; color: var(--gold) !important;
   font: inherit !important; text-decoration: underline !important; text-decoration-color: var(--hair-strong, rgb(214 168 74 / 0.5)) !important; text-underline-offset: 3px !important; }
 .field-sheet button.linkish:focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px !important; }
+.today { border: 1px solid var(--hair); border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; background: rgb(214 168 74 / 0.06); }
+.today h4 { margin: 2px 0; }
+.today-kicker { margin: 0; font: 600 11.5px/1.4 system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.today-week { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.today-week > span:not(.check-meta) { width: 20px; height: 20px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--hair); font: 600 10.5px/1 system-ui, sans-serif; color: var(--muted, #c9b99c); }
+.today-week > span.came { background: var(--gold); border-color: var(--gold); color: #24190f; }
+.today-week .check-meta { margin-left: 6px; }
