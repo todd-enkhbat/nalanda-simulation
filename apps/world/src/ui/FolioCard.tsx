@@ -5,6 +5,7 @@ import { useStore } from "../store";
 import { FOLIOS } from "../sim/folios";
 import { cite } from "../content";
 import { T } from "./T";
+import { GoThere } from "./GoThere";
 import { useVisit } from "../sim/visit";
 import { useReview } from "../sim/review";
 import { openJournal } from "./Journal";
@@ -38,6 +39,7 @@ export function FolioCard() {
       {f.id==="inference" && <button onClick={enterArchive}>Enter the interpretive manuscript room</button>}
       {f.context && <p><Glossed text={f.context} /></p>}
       <div className="note">{f.source ?? c?.label}{c?.url && <> · <a href={c.url} target="_blank" rel="noreferrer">source ↗</a></>}</div>
+      <p><GoThere place={f.place} onGo={() => useStore.setState({ folio: null })} /></p>
     </aside>
   );
 }

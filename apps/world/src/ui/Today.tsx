@@ -5,7 +5,7 @@ import { useVisit } from "../sim/visit";
 import { dayKey, dayOfYear, todayPick, useToday, week } from "../sim/today";
 import { QuestionCard } from "./Checkpoint";
 import { goStop } from "./StudentDay";
-import { goPlace } from "./goPlace";
+import { goPlace, structureOf } from "./goPlace";
 
 /** Today at Nālandā: one place, one question, its passage once answered, and the week so far. */
 export function Today() {
@@ -34,7 +34,7 @@ export function Today() {
     <section className="today" aria-label="Today at Nālandā">
       <p className="today-kicker">Today at Nālandā · {now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</p>
       <h4>{title}</h4>
-      <p className="check-meta">{where ? `${where} · ` : ""}from “{pick.path.title}” <button className="linkish" onClick={go}>Go there</button></p>
+      <p className="check-meta">{where ? `${where} · ` : ""}from “{pick.path.title}” <button className="linkish" onClick={go}>{step.stop || (step.place && structureOf(step.place)) ? "Go there" : "Read the evidence"}</button></p>
       {done && !answered
         ? <p className="check-meta">Done for today. Tomorrow brings another place and question.</p>
         : <QuestionCard key={pick.question} id={pick.question} onAnswer={() => { setAnswered(true); came(key); }} />}
