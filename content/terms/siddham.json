@@ -1,0 +1,23 @@
+{
+  "id": "term:siddham",
+  "names": {
+    "en": "Siddham",
+    "alt": [
+      "Siddham primer"
+    ]
+  },
+  "definition": "In Yijing's account of Sanskrit learning, the first book: the Siddham primer, begun at six years old and finished in six months, before Pāṇini's grammar.",
+  "matches": [
+    "siddham"
+  ],
+  "related": [
+    "term:hetuvidya"
+  ],
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.31"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

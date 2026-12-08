@@ -1,0 +1,29 @@
+{
+  "id": "term:paksa",
+  "names": {
+    "en": "pakṣa",
+    "iast": "pakṣa",
+    "alt": [
+      "subject",
+      "thesis"
+    ]
+  },
+  "definition": "The subject of an inference, about which something is to be proved. In the Nyāyapraveśa's worked example the subject is sound.",
+  "matches": [
+    "pakṣa",
+    "paksa"
+  ],
+  "related": [
+    "term:hetu",
+    "term:drstanta"
+  ],
+  "claims": [
+    "claim:student.inference-example.dsbc-nyayapravesaka"
+  ],
+  "excerpts": [
+    "excerpt:dsbc-nyayapravesaka.01"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

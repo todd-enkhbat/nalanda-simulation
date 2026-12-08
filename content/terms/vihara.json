@@ -1,0 +1,28 @@
+{
+  "id": "term:vihara",
+  "names": {
+    "en": "vihāra",
+    "iast": "vihāra",
+    "alt": [
+      "vihara"
+    ]
+  },
+  "definition": "A Buddhist building. Xuanzang, in Beal's translation, calls Bālāditya's great shrine at Nālandā, about 300 feet high with a statue of the Buddha inside, a vihāra.",
+  "matches": [
+    "vihāra",
+    "vihara",
+    "vihāras",
+    "viharas"
+  ],
+  "related": [
+    "term:sangharama",
+    "term:stupa"
+  ],
+  "claims": [],
+  "excerpts": [
+    "excerpt:beal-1884-siyuki-vol2.13"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

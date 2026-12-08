@@ -1,0 +1,28 @@
+{
+  "id": "term:drstanta",
+  "names": {
+    "en": "dṛṣṭānta",
+    "iast": "dṛṣṭānta",
+    "alt": [
+      "example"
+    ]
+  },
+  "definition": "The example in an inference. In the Nyāyapraveśa's worked example a pot is something both produced and impermanent; space illustrates the contrasting case.",
+  "matches": [
+    "dṛṣṭānta",
+    "drstanta"
+  ],
+  "related": [
+    "term:hetu",
+    "term:paksa"
+  ],
+  "claims": [
+    "claim:student.inference-example.dsbc-nyayapravesaka"
+  ],
+  "excerpts": [
+    "excerpt:dsbc-nyayapravesaka.01"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

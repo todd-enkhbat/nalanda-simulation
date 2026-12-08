@@ -1,0 +1,27 @@
+{
+  "id": "term:manava",
+  "names": {
+    "en": "māṇava",
+    "iast": "māṇava",
+    "alt": [
+      "manava",
+      "children"
+    ]
+  },
+  "definition": "In Takakusu's note to Yijing, “children”: lay pupils who came to a monk mainly to learn the sacred books, intending to take the robe.",
+  "matches": [
+    "māṇava",
+    "manava",
+    "māṇavas"
+  ],
+  "related": [
+    "term:pure-man"
+  ],
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.30"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

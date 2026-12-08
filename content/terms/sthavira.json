@@ -1,0 +1,24 @@
+{
+  "id": "term:sthavira",
+  "names": {
+    "en": "sthavira",
+    "iast": "sthavira",
+    "alt": [
+      "Sthavira",
+      "elder"
+    ]
+  },
+  "definition": "An elder of the community. Yijing reports that at Nālandā the assembly reassigned rooms every year before the rainy season, the better rooms going to the elders.",
+  "matches": [
+    "sthavira",
+    "sthaviras"
+  ],
+  "related": [],
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.12"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

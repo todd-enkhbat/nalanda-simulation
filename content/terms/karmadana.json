@@ -1,0 +1,30 @@
+{
+  "id": "term:karmadana",
+  "names": {
+    "en": "karmadāna",
+    "iast": "karmadāna",
+    "alt": [
+      "Karmadana",
+      "sub-director"
+    ]
+  },
+  "definition": "The monastery's sub-director. In Yijing's account he announced the hours of the night at Nālandā by striking a drum in a loft, and after sunset striking the ghaṇṭā was his task, not the servants'. Huili has him sound it to announce a guest's rights.",
+  "matches": [
+    "karmadāna",
+    "karmadana"
+  ],
+  "related": [
+    "term:ghanti",
+    "term:pure-man"
+  ],
+  "claims": [
+    "claim:karmadana.duties.takakusu-1896-yijing",
+    "claim:karmadana.duties.beal-1911-life"
+  ],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.23"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

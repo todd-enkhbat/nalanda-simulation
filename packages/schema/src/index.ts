@@ -13,7 +13,7 @@ import { z } from "zod";
 export const ENTITY_KINDS = [
   "source", "excerpt", "claim",
   "place", "phase", "person", "text", "event", "period", "role", "schedule", "persona",
-  "question", "narration",
+  "question", "narration", "term",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 
@@ -345,6 +345,24 @@ export const Narration = z
   .refine((n) => !!(n.title || n.text), "narration needs a title or text");
 export type Narration = z.infer<typeof Narration>;
 
+/**
+ * A glossary term. The definition is our paraphrase and says whose usage it describes ("In Yijing's account…"); it
+ * must rest on claims or excerpts like any other text. `matches` are the spellings that, met in the app's text, link here.
+ */
+export const Term = z
+  .object({
+    id: idOf("term"),
+    names: Names,
+    definition: z.string(),
+    matches: z.array(z.string()).default([]),
+    related: z.array(idOf("term")).default([]),
+    claims: z.array(idOf("claim")).default([]),
+    excerpts: z.array(idOf("excerpt")).default([]),
+    review: z.object({ state: z.enum(["draft", "checked", "expert-reviewed"]), by: z.string().optional(), date: z.string().optional() }),
+  })
+  .refine((t) => t.claims.length + t.excerpts.length > 0, "a term must rest on at least one claim or excerpt");
+export type Term = z.infer<typeof Term>;
+
 /* ───────────────────────── registry ───────────────────────── */
 
 export const schemaByKind = {
@@ -362,4 +380,5 @@ export const schemaByKind = {
   persona: Persona,
   question: Question,
   narration: Narration,
+  term: Term,
 } as const;

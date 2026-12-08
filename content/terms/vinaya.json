@@ -1,0 +1,26 @@
+{
+  "id": "term:vinaya",
+  "names": {
+    "en": "Vinaya",
+    "iast": "vinaya",
+    "alt": [
+      "Vinaya-pitaka",
+      "monastic discipline"
+    ]
+  },
+  "definition": "The monastic discipline and the texts that set it out (the Vinaya-piṭaka). Yijing credits Nālandā's prosperity to nothing but its strict keeping of the Vinaya.",
+  "matches": [
+    "vinaya"
+  ],
+  "related": [
+    "term:upadhyaya"
+  ],
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.09",
+    "excerpt:takakusu-1896-yijing.14"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

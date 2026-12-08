@@ -1,0 +1,28 @@
+{
+  "id": "term:hetu",
+  "names": {
+    "en": "hetu",
+    "iast": "hetu",
+    "alt": [
+      "reason"
+    ]
+  },
+  "definition": "The reason in an inference: the feature offered as grounds for the claim. In the Nyāyapraveśa's worked example, sound is impermanent because it is produced; being produced is the reason.",
+  "matches": [
+    "hetu"
+  ],
+  "related": [
+    "term:paksa",
+    "term:drstanta",
+    "term:hetuvidya"
+  ],
+  "claims": [
+    "claim:student.inference-example.dsbc-nyayapravesaka"
+  ],
+  "excerpts": [
+    "excerpt:dsbc-nyayapravesaka.01"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

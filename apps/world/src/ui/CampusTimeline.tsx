@@ -1,3 +1,4 @@
+import { Glossed } from "./Glossed";
 import { useEffect, useId, useMemo, useRef } from "react";
 import { db, cite, narrationOf } from "../content";
 import { buildStructures, stateAt } from "../generate/structures";
@@ -85,7 +86,7 @@ export function CampusTimeline({ change }: { change: (year: number) => void }) {
     <div className="era-record">
       <small>{point.date}{year!==point.year ? " · nearest timeline stop" : ""}</small>
       <h3>{point.title}</h3>
-      <p>{point.text}</p>
+      <p><Glossed text={point.text} /></p>
       <details><summary>Patrons and evidence</summary>
         {point.year <= 640 && <>
           <ol>

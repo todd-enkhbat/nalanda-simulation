@@ -1,0 +1,27 @@
+{
+  "id": "term:sangharama",
+  "names": {
+    "en": "saṅghārāma",
+    "iast": "saṅghārāma",
+    "alt": [
+      "sangharama"
+    ]
+  },
+  "definition": "A monastery. Xuanzang, in Beal's translation, calls the whole establishment the “Nālandā saṅghārāma”, and reports from old accounts that it took its name from the nāga of a nearby tank.",
+  "matches": [
+    "saṅghārāma",
+    "sangharama",
+    "saṅghārāmas",
+    "sangharamas"
+  ],
+  "related": [
+    "term:vihara"
+  ],
+  "claims": [],
+  "excerpts": [
+    "excerpt:beal-1884-siyuki-vol2.01"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

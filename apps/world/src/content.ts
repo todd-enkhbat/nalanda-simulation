@@ -2,7 +2,7 @@
  * Loads the evidence database (content/*.json) at build time and indexes it.
  * Everything historical the app shows comes through here.
  */
-import type { Claim, Excerpt, Narration, Question, Schedule, Source } from "@nalanda/schema";
+import type { Claim, Excerpt, Narration, Question, Schedule, Source, Term } from "@nalanda/schema";
 import { indexClaims } from "@nalanda/timeline";
 import layoutJson from "../../../data/layout/site-local.json";
 import osmJson from "../../../data/geo/osm-nalanda-ruins.geojson?raw";
@@ -18,6 +18,7 @@ const places = load(import.meta.glob("../../../content/places/*.json", { eager: 
 const schedules = load(import.meta.glob("../../../content/schedules/*.json", { eager: true })) as Schedule[];
 const roles = load(import.meta.glob("../../../content/roles/*.json", { eager: true }));
 const narration = load(import.meta.glob("../../../content/narration/*.json", { eager: true })) as Narration[];
+const terms = load(import.meta.glob("../../../content/terms/*.json", { eager: true })) as Term[];
 const questions = load(import.meta.glob("../../../content/questions/*.json", { eager: true })) as Question[];
 
 export const db = {
@@ -33,6 +34,8 @@ export const db = {
   questions: new Map(questions.map((q) => [q.id, q])),
   /** Our connecting text (scenes, timeline stops, scripted lines), each resting on claims or excerpts. */
   narration: new Map(narration.map((n) => [n.id, n])),
+  /** Glossary terms, each defined in our words from cited passages. */
+  terms: new Map(terms.map((t) => [t.id, t])),
   layout: layoutJson as {
     origin: { lat: number; lon: number };
     structures: {

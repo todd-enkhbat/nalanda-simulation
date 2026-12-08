@@ -1,0 +1,31 @@
+{
+  "id": "term:ghanti",
+  "names": {
+    "en": "ghaṇṭī",
+    "iast": "ghaṇṭī",
+    "alt": [
+      "Ghanti",
+      "ghaṇṭā",
+      "Ghanta",
+      "gong"
+    ]
+  },
+  "definition": "A bell or gong of the monastery. Takakusu's Yijing writes ghaṇṭī (bell) when an offender is expelled “without sounding the ghaṇṭī”, and ghaṇṭā for the signal the karmadāna strikes after sunset.",
+  "matches": [
+    "ghaṇṭī",
+    "ghanti",
+    "ghaṇṭā",
+    "ghanta"
+  ],
+  "related": [
+    "term:karmadana"
+  ],
+  "claims": [],
+  "excerpts": [
+    "excerpt:takakusu-1896-yijing.08",
+    "excerpt:takakusu-1896-yijing.23"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}
