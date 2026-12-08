@@ -1,0 +1,13 @@
+{
+  "id": "relation:xuanzang.studied.abhidharmakosa",
+  "type": "studied",
+  "from": "person:xuanzang",
+  "to": "text:abhidharmakosa",
+  "note": "Studied it again here, after earlier instruction in Kashmir.",
+  "claims": [
+    "claim:abhidharmakosa.study.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

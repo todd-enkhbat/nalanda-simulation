@@ -25,6 +25,7 @@ packages/timeline/ fuzzy time math, worldAt(), period queries
 content/           THE EVIDENCE DATABASE (JSON)
   sources/ excerpts/ claims/ places/ people/ texts/ events/
   periods/ roles/ schedules/ personas/ questions/ narration/
+  terms/ subjects/ relations/
   reviewers.json   who may mark records past draft
 data/geo/          traced footprints (GeoJSON)
 tools/

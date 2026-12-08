@@ -1,0 +1,12 @@
+{
+  "id": "relation:cikitsavidya.studied-at.nalanda-site",
+  "type": "studied-at",
+  "from": "subject:cikitsavidya",
+  "to": "place:nalanda-site",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

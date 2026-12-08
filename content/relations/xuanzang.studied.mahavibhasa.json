@@ -1,0 +1,13 @@
+{
+  "id": "relation:xuanzang.studied.mahavibhasa",
+  "type": "studied",
+  "from": "person:xuanzang",
+  "to": "text:mahavibhasa",
+  "note": "One of the works he wished to study again.",
+  "claims": [
+    "claim:mahavibhasa.study.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

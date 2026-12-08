@@ -1,0 +1,14 @@
+{
+  "id": "relation:xuanzang.studied.yogacarabhumi",
+  "type": "studied",
+  "from": "person:xuanzang",
+  "to": "text:yogacarabhumi",
+  "note": "Heard it explained three times.",
+  "claims": [
+    "claim:yogacarabhumi.study.beal-1911-life",
+    "claim:xuanzang.studies-at-nalanda.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "relation:daoxi.studied.mahayana",
+  "type": "studied",
+  "from": "person:daoxi",
+  "to": "subject:mahayana",
+  "note": "Studied Great Vehicle books during some years at Nālandā.",
+  "claims": [
+    "claim:daoxi.presence.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

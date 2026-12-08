@@ -12,7 +12,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "content");
 const DIR_TO_KIND: Record<string, EntityKind> = {
   sources: "source", excerpts: "excerpt", claims: "claim", places: "place", phases: "phase",
   people: "person", texts: "text", events: "event", periods: "period", roles: "role",
-  schedules: "schedule", personas: "persona", questions: "question", narration: "narration", terms: "term",
+  schedules: "schedule", personas: "persona", questions: "question", narration: "narration", terms: "term", subjects: "subject", relations: "relation",
 };
 
 type Rec = { file: string; kind: EntityKind; data: any };
@@ -79,7 +79,7 @@ for (const { file, kind, data } of records) {
     for (const alt of data.alternatives) for (const ev of alt.evidence) mustExist(file, ev, "alternative evidence");
     for (const id of new Set(idsIn(data.value))) mustExist(file, id, "id in value");
   }
-  if (kind === "claim" || kind === "question" || kind === "persona" || kind === "narration" || kind === "term") checkReview(file, data.review);
+  if (["claim", "question", "persona", "narration", "term", "subject", "relation"].includes(kind)) checkReview(file, data.review);
   if (kind === "place") {
     mustExist(file, data.partOf, "partOf");
     for (const p of data.phases) mustExist(file, p, "phase");
@@ -106,6 +106,23 @@ for (const { file, kind, data } of records) {
     for (const id of data.excerpts) mustExist(file, id, "excerpt");
   }
   if (kind === "term") for (const id of data.related) mustExist(file, id, "related term");
+  if (kind === "subject") {
+    mustExist(file, data.term, "term");
+    for (const id of data.claims) mustExist(file, id, "claim");
+  }
+  if (kind === "relation") {
+    mustExist(file, data.from, "from");
+    mustExist(file, data.to, "to");
+    for (const id of data.claims) mustExist(file, id, "claim");
+    // the link must be what a claim is about, or named in a claim's value: a relation never says more than its claims
+    const anchored = data.claims.some((id: string) => {
+      const c = byId.get(id)?.data;
+      if (!c) return false;
+      const named = new Set([c.subject, ...idsIn(c.value)]);
+      return named.has(data.from) || named.has(data.to);
+    });
+    if (!anchored) errors.push(`${file}: none of its claims is about ${data.from} or ${data.to}, or names either`);
+  }
   if (kind === "phase") mustExist(file, data.place, "place");
   if (kind === "person") for (const r of data.roles) mustExist(file, r, "role");
 }

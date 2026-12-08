@@ -1,0 +1,13 @@
+{
+  "id": "relation:xuanzang.studied.sabdavidya",
+  "type": "studied",
+  "from": "person:xuanzang",
+  "to": "subject:sabdavidya",
+  "note": "Heard it explained twice, and also studied Brahmanical books and grammar.",
+  "claims": [
+    "claim:xuanzang.studies-at-nalanda.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

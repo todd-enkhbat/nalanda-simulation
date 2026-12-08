@@ -1,0 +1,13 @@
+{
+  "id": "relation:xuanzang.studied.satasastra",
+  "type": "studied",
+  "from": "person:xuanzang",
+  "to": "text:satasastra",
+  "note": "Heard it explained three times.",
+  "claims": [
+    "claim:satasastra.study.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

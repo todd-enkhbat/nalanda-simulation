@@ -13,7 +13,7 @@ import { z } from "zod";
 export const ENTITY_KINDS = [
   "source", "excerpt", "claim",
   "place", "phase", "person", "text", "event", "period", "role", "schedule", "persona",
-  "question", "narration", "term",
+  "question", "narration", "term", "subject", "relation",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 
@@ -363,6 +363,51 @@ export const Term = z
   .refine((t) => t.claims.length + t.excerpts.length > 0, "a term must rest on at least one claim or excerpt");
 export type Term = z.infer<typeof Term>;
 
+const Review = z.object({ state: z.enum(["draft", "checked", "expert-reviewed"]), by: z.string().optional(), date: z.string().optional() });
+
+/**
+ * A subject of study as the sources name it (grammar, logic, the Vinaya …). The description is our paraphrase of its
+ * claims; `term` links the glossary entry when there is one. Where a subject was studied is a `relation`, not a field.
+ */
+export const Subject = z.object({
+  id: idOf("subject"),
+  names: Names,
+  description: z.string(),
+  term: idOf("term").optional(),
+  claims: z.array(idOf("claim")).min(1, "a subject must rest on at least one claim"),
+  review: Review,
+});
+export type Subject = z.infer<typeof Subject>;
+
+/**
+ * Which kinds each relation joins. A relation says no more than its claims: one of them must be about `from` or `to`,
+ * or name one of them in its value; how sure it is comes from those claims, never from the relation.
+ */
+export const RELATION_ENDS = {
+  "teacher-of": { from: ["person"], to: ["person"] },
+  "relative-of": { from: ["person"], to: ["person"] },
+  "studied": { from: ["person"], to: ["text", "subject"] },
+  "taught": { from: ["person"], to: ["text", "subject"] },
+  "author-of": { from: ["person"], to: ["text"] },
+  "studied-at": { from: ["person", "text", "subject"], to: ["place"] },
+} as const satisfies Record<string, { from: readonly EntityKind[]; to: readonly EntityKind[] }>;
+export type RelationType = keyof typeof RELATION_ENDS;
+
+export const Relation = z
+  .object({
+    id: idOf("relation"),
+    type: z.enum(Object.keys(RELATION_ENDS) as [RelationType, ...RelationType[]]),
+    from: Id,
+    to: Id,
+    /** What the claims say about the link, in our words, when the type alone is too thin ("heard it three times"). */
+    note: z.string().optional(),
+    claims: z.array(idOf("claim")).min(1, "a relation must rest on at least one claim"),
+    review: Review,
+  })
+  .refine((r) => (RELATION_ENDS[r.type].from as readonly string[]).includes(r.from.split(":")[0]), { message: "from is the wrong kind for this relation type", path: ["from"] })
+  .refine((r) => (RELATION_ENDS[r.type].to as readonly string[]).includes(r.to.split(":")[0]), { message: "to is the wrong kind for this relation type", path: ["to"] });
+export type Relation = z.infer<typeof Relation>;
+
 /* ───────────────────────── registry ───────────────────────── */
 
 export const schemaByKind = {
@@ -381,4 +426,6 @@ export const schemaByKind = {
   question: Question,
   narration: Narration,
   term: Term,
+  subject: Subject,
+  relation: Relation,
 } as const;

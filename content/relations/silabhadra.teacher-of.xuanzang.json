@@ -1,0 +1,14 @@
+{
+  "id": "relation:silabhadra.teacher-of.xuanzang",
+  "type": "teacher-of",
+  "from": "person:silabhadra",
+  "to": "person:xuanzang",
+  "note": "Xuanzang asked him to explain the Yoga-śāstra and heard it three times.",
+  "claims": [
+    "claim:silabhadra.teaching.beal-1911-life",
+    "claim:xuanzang.studies-at-nalanda.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

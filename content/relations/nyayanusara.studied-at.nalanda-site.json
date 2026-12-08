@@ -1,0 +1,13 @@
+{
+  "id": "relation:nyayanusara.studied-at.nalanda-site",
+  "type": "studied-at",
+  "from": "text:nyayanusara",
+  "to": "place:nalanda-site",
+  "note": "Xuanzang studied it at the monastery.",
+  "claims": [
+    "claim:nyayanusara.study.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

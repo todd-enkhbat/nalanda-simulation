@@ -1,0 +1,12 @@
+{
+  "id": "relation:dharmapala.teacher-of.silabhadra",
+  "type": "teacher-of",
+  "from": "person:dharmapala",
+  "to": "person:silabhadra",
+  "claims": [
+    "claim:silabhadra.origin.beal-1884-siyuki-vol2"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

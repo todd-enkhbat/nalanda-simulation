@@ -1,0 +1,12 @@
+{
+  "id": "relation:hetuvidya.studied-at.nalanda-site",
+  "type": "studied-at",
+  "from": "subject:hetuvidya",
+  "to": "place:nalanda-site",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

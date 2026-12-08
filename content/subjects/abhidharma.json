@@ -1,0 +1,15 @@
+{
+  "id": "subject:abhidharma",
+  "names": {
+    "en": "Abhidharma",
+    "iast": "abhidharma"
+  },
+  "description": "Yijing names Abhidharma, with composition and logic, as the training students complete before spending two or three years at Nālandā or Valabhī.",
+  "claims": [
+    "claim:student.education-stages.takakusu-1896-yijing",
+    "claim:nalanda-site.advanced-study-duration.takakusu-1896-yijing"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

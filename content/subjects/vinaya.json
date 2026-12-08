@@ -1,0 +1,16 @@
+{
+  "id": "subject:vinaya",
+  "names": {
+    "en": "Monastic discipline",
+    "iast": "vinaya"
+  },
+  "description": "Yijing describes a newly ordained monk learning the Prātimokṣa from his preceptor, then reading the larger Vinaya day after day and being examined each morning. He describes Indian monasteries generally; this is applied to Nālandā by analogy.",
+  "term": "term:vinaya",
+  "claims": [
+    "claim:daily-routine-c690.lecture-time.takakusu-1896-yijing",
+    "claim:upadhyaya.duties.takakusu-1896-yijing"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

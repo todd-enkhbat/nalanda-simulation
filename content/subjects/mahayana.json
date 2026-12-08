@@ -1,0 +1,15 @@
+{
+  "id": "subject:mahayana",
+  "names": {
+    "en": "The Great Vehicle",
+    "iast": "Mahāyāna"
+  },
+  "description": "The teaching Huili says all the monks at Nālandā studied. Yijing records the pilgrim Daoxi studying Great Vehicle books there.",
+  "claims": [
+    "claim:nalanda-site.curriculum.beal-1911-life",
+    "claim:daoxi.presence.beal-1911-life"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}
