@@ -20,6 +20,7 @@ const roles = load(import.meta.glob("../../../content/roles/*.json", { eager: tr
 const narration = load(import.meta.glob("../../../content/narration/*.json", { eager: true })) as Narration[];
 const terms = load(import.meta.glob("../../../content/terms/*.json", { eager: true })) as Term[];
 const questions = load(import.meta.glob("../../../content/questions/*.json", { eager: true })) as Question[];
+const events = load(import.meta.glob("../../../content/events/*.json", { eager: true }));
 
 export const db = {
   schedules,
@@ -36,6 +37,8 @@ export const db = {
   narration: new Map(narration.map((n) => [n.id, n])),
   /** Glossary terms, each defined in our words from cited passages. */
   terms: new Map(terms.map((t) => [t.id, t])),
+  /** Events marked sensitive: kept out of light, daily or shareable views. */
+  sensitive: new Set(events.filter((e) => e.sensitive).map((e) => e.id as string)),
   layout: layoutJson as {
     origin: { lat: number; lon: number };
     structures: {

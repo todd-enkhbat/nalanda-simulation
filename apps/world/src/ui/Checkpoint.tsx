@@ -20,7 +20,7 @@ function certaintyOf(claims: string[]): { level: Certainty; note?: string } {
 }
 
 /** One retrieval question: pick, then see whether the source agrees, with the passage and how sure it is. */
-export function QuestionCard({ id, onDone }: { id: string; onDone?: () => void }) {
+export function QuestionCard({ id, onDone, onAnswer }: { id: string; onDone?: () => void; onAnswer?: (right: boolean) => void }) {
   const q = db.questions.get(id);
   const answer = useReview((s) => s.answer);
   const [picked, setPicked] = useState<number | null>(null);
@@ -34,6 +34,7 @@ export function QuestionCard({ id, onDone }: { id: string; onDone?: () => void }
     if (picked !== null) return;
     setPicked(i);
     answer(q.id, i === right, i);
+    onAnswer?.(i === right);
   };
   return (
     <fieldset className="check-q">
