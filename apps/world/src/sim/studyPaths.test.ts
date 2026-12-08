@@ -16,3 +16,12 @@ describe("placeOfQuestion", () => {
     expect(placeOfQuestion("question:nope")).toBeUndefined();
   });
 });
+
+describe("step focus", () => {
+  it("names records that each have at least one sourced connection", async () => {
+    const { linksOf } = await import("./connections");
+    for (const p of PATHS) for (const s of p.steps) for (const id of s.focus ?? []) {
+      expect(linksOf(id).length, `${p.id} → ${id}`).toBeGreaterThan(0);
+    }
+  });
+});

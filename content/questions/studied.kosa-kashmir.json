@@ -1,0 +1,31 @@
+{
+  "id": "question:studied.kosa-kashmir",
+  "prompt": "Where had Xuanzang already heard the Kośa and the Vibhāṣā explained, before studying them again at Nālandā?",
+  "choices": [
+    {
+      "text": "In Kashmir",
+      "correct": true
+    },
+    {
+      "text": "At Nālandā, from Śīlabhadra",
+      "correct": false,
+      "why": "Huili says he had heard them explained in parts of Kashmir, and wished to study them again at Nālandā."
+    },
+    {
+      "text": "At Valabhī",
+      "correct": false,
+      "why": "Huili says Kashmir."
+    }
+  ],
+  "claims": [
+    "claim:abhidharmakosa.study.beal-1911-life"
+  ],
+  "passage": "excerpt:beal-1911-life.19",
+  "about": [
+    "person:xuanzang",
+    "text:abhidharmakosa"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

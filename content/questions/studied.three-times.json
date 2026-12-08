@@ -1,0 +1,31 @@
+{
+  "id": "question:studied.three-times",
+  "prompt": "How many times did Xuanzang hear the Yoga-śāstra explained while he stayed at Nālandā?",
+  "choices": [
+    {
+      "text": "Three times",
+      "correct": true
+    },
+    {
+      "text": "Once",
+      "correct": false,
+      "why": "Once was the Nyāyānusāra; Huili says he heard the Yoga-śāstra three times."
+    },
+    {
+      "text": "Twice",
+      "correct": false,
+      "why": "Twice was logic and grammar; Huili says he heard the Yoga-śāstra three times."
+    }
+  ],
+  "claims": [
+    "claim:xuanzang.studies-at-nalanda.beal-1911-life"
+  ],
+  "passage": "excerpt:beal-1911-life.19",
+  "about": [
+    "person:xuanzang",
+    "text:yogacarabhumi"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}

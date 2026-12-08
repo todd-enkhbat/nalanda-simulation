@@ -1,0 +1,33 @@
+{
+  "id": "question:studied.yoga-sastra",
+  "prompt": "Which text did Xuanzang ask Śīlabhadra to explain at Nālandā?",
+  "choices": [
+    {
+      "text": "The Yoga-śāstra (Yogācārabhūmi)",
+      "correct": true
+    },
+    {
+      "text": "The Kośa",
+      "correct": false,
+      "why": "He studied the Kośa again at Nālandā, but the text he asked Śīlabhadra to explain was the Yoga-śāstra."
+    },
+    {
+      "text": "Pāṇini's grammar",
+      "correct": false,
+      "why": "He studied grammar too, but the text he asked Śīlabhadra to explain was the Yoga-śāstra."
+    }
+  ],
+  "claims": [
+    "claim:silabhadra.teaching.beal-1911-life",
+    "claim:yogacarabhumi.study.beal-1911-life"
+  ],
+  "passage": "excerpt:beal-1911-life.18",
+  "about": [
+    "person:silabhadra",
+    "person:xuanzang",
+    "text:yogacarabhumi"
+  ],
+  "review": {
+    "state": "draft"
+  }
+}
