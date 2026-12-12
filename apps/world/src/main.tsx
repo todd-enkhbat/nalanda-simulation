@@ -24,6 +24,8 @@ import { FolioCard } from "./ui/FolioCard";
 import { ArgumentWalk } from "./ui/ArgumentWalk";
 import { exploreClaim } from "./ui/ClaimExplorer";
 import { claimFromSearch } from "./sim/claimQuery";
+import { methodFromSearch } from "./sim/method";
+import { useMethod } from "./ui/MethodPage";
 import { Welcome } from "./ui/Welcome";
 import { Safe } from "./scene/Safe";
 import { useEscapeCloses } from "./ui/overlays";
@@ -123,6 +125,12 @@ if (!decodeView(location.hash)) {
 const linkedClaim = claimFromSearch(location.search);
 if (linkedClaim) {
   exploreClaim(linkedClaim);
+  useVisit.setState({ panel: "research" });
+}
+// ?page=method or ?correction=… opens the corrections and method page.
+const linkedMethod = methodFromSearch(location.search);
+if (linkedMethod) {
+  useMethod.setState({ open: true, focus: linkedMethod.correction });
   useVisit.setState({ panel: "research" });
 }
 

@@ -1,4 +1,5 @@
 import { GoThere } from "./GoThere";
+import { useMethod } from "./MethodPage";
 import { useState } from "react";
 import { cite, db } from "../content";
 import { useStore } from "../store";
@@ -35,19 +36,7 @@ export function SourceIndex() {
       <p>Bibliography edition {bibliographyEdition}. The text download includes publication details, passage locators, linked claims, access records and reuse terms.</p>
       <button onClick={download}>Download bibliography (.txt)</button>
       {downloadName && <p role="status" style={{ overflowWrap: "anywhere" }}>Prepared {downloadName}</p>}
-      <details className="field-source">
-        <summary>Correction record · {corrections.length} entries</summary>
-        {corrections.map(entry => <article key={entry.id}>
-          <h3>{entry.title}</h3>
-          <small><time dateTime={entry.date}>{entry.date}</time></small>
-          <p><strong>Earlier edition. </strong>{entry.previous}</p>
-          <p>{entry.revision}</p>
-          <ul>{entry.evidence.map(id => {
-            const source = cite(id);
-            return <li key={id}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a> : source.label}</li>;
-          })}</ul>
-        </article>)}
-      </details>
+      <p>Corrections are recorded under <button className="linkish" onClick={() => useMethod.setState({ open: true, focus: null })}>How this is made</button> ({corrections.length} on record).</p>
       <label>Publication <select style={{ maxWidth: "100%" }} value={sourceId} onChange={(event) => choose(event.target.value)}>
         <option value="">Choose a publication</option>
         {sources.map((s) => <option key={s.id} value={s.id}>{s.citation.title} ({s.citation.year})</option>)}
