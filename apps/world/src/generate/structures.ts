@@ -1,3 +1,4 @@
+import { courtSlab, wellMasonry } from "./well";
 /**
  * Procedural structures generated from claims.
  *
@@ -16,14 +17,14 @@ import { MeshBVH, acceleratedRaycast } from "three-mesh-bvh";
 import { kit, RUN } from "./kit";
 import { barrelVault, chaitya, chamberCentres, chamberRadius, frustum, galleryBearing, hearthAnchors, hearthLid, hearthSize, hexa, potOffsets, potRest, vaultBack } from "./construction";
 import { cornerShaft, type PanelPose, type TemplePanels, templeTerrace, terraceBatter, terraceFace, towerProjection } from "./templeFabric";
-import { monasteryTreads, type Tread } from "./placement";
+import { separateRanges, monasteryTreads, type Tread } from "./placement";
 import { burialRelief } from "./burialRelief";
 import { BUILT, DEFAULT_BUILT, type Built, type LateUse } from "./chronology";
 import type { Certainty } from "@nalanda/schema";
 import { resolve, toMetres, presence } from "@nalanda/timeline";
 import { db, firstModernYear } from "../content";
 
-export type Kind = "brick" | "floor" | "timber" | "roof" | "stone" | "earth" | "stucco" | "paving" | "pillar" | "tile" | "paint";
+export type Kind = "brick" | "floor" | "timber" | "roof" | "stone" | "earth" | "stucco" | "paving" | "pillar" | "tile" | "paint" | "well";
 export type { State } from "./chronology";
 interface Part { kind: Kind; certainty: Certainty; geo: THREE.BufferGeometry; group?: number }
 export interface Mesh { kind: Kind; certainty: Certainty; geometry: THREE.BufferGeometry }
@@ -33,6 +34,7 @@ export interface Structure {
   x: number;
   z: number;
   rot: number;
+  displayShift?: { x:number; z:number };
   excavatedIn?: number;
   built: Built;
   /** Kept in use after the raids, from its lateUse claim (absent for most buildings). */
@@ -58,7 +60,7 @@ export interface MonasteryPlan {
   /** verandah centre-line ring half-sizes */
   ring: { x: number; z: number };
   court: { x: number; z: number };
-  galleryStair: { centre?: number; treads?: number; east: number; south: number; north: number; courtWall: number };
+  galleryStair: { aisle?: number; centre?: number; treads?: number; east: number; south: number; north: number; courtWall: number };
   /** point outside the entrance steps (west, −x) */
   front: number;
   hallFront: number; hallWidth: number; treads: Tread[];
@@ -154,7 +156,7 @@ function mergeParts(parts: Part[]): Mesh[] {
   return [...groups.values()].map((g) => ({
     kind: g[0].kind,
     certainty: g[0].certainty,
-    geometry: metreUVs(mergeGeometries(g.map((p) => plain(p.geo)), false)!),
+    geometry: metreUVs(mergeGeometries(g.map((p) => p.kind === "well" ? p.geo : plain(p.geo)), false)!),
   }));
 }
 
@@ -397,7 +399,17 @@ export function buildMonastery(id: string, mapped?: [number, number]) {
     standing.push({kind: "floor", certainty: "inferred", geo: threshold});
     ruin.push({kind: "floor", certainty: "inferred", geo: threshold.clone()});
   }
-  const courtFloor = box(2 * court.x, COURT, 2 * court.z, 0, 0, 0);
+  const wellText = text(id, "wellCount");
+  const wells = count(resolve(db.claimIndex, id, "wellCount")?.value) ?? (small ? 0 : 1);
+  let wellAt: { x: number; z: number } | null = null;
+  if (wells > 0) {
+    const centre = /centre|center/.test(wellText);
+    const wx = centre ? 0 : -court.x * 0.55, wz = centre ? 0 : -court.z * 0.55; // NW quadrant (attested, Monastery 1)
+    const claim = resolve(db.claimIndex, id, "wellCount")?.claim;
+    if (claim && !used.includes(claim.id)) used.push(claim.id);
+    wellAt = { x: wx, z: wz };
+  }
+  const courtFloor = wellAt ? courtSlab(court,COURT,wellAt) : box(2 * court.x, COURT, 2 * court.z, 0, 0, 0);
   standing.push({ kind: "paving", certainty: "inferred", geo: courtFloor });
   ruin.push({ kind: "paving", certainty: "inferred", geo: courtFloor.clone() });
 
@@ -520,8 +532,14 @@ export function buildMonastery(id: string, mapped?: [number, number]) {
   const slabCert: Certainty = has(id, "floorConstruction") ? "attested" : has(id, "verandahSupport") || has(id, "verandahColonnade") ? "inferred" : "analogy";
   // stairwell in the south-west corner of the west verandah (stairs in the SW corner: attested type)
   const stairCert: Certainty = /sw|south-west|southwest/.test(text(id, "stairLocation")) ? "attested" : "analogy";
-  const vMid = -(inner.x + court.x) / 2 - 0.45; // centre line of the west verandah
-  const nSt = Math.ceil(sh.value / 0.25), tread = 0.3, stairW = Math.min(2.2, V - 0.4);
+  // Reserve the passage along the door wall. Where there is room for
+  // two aisles the court side remains the residents' usual route.
+  const left=-inner.x+.45, right=-court.x-PW, span=right-left;
+  const slim=span<2.75;
+  const stairW=Math.min(2.2,span-(slim?1.04:1.78));
+  const vMid=slim?right-.095-stairW/2:(left+right)/2;
+  const aisle=slim?(left+vMid-stairW/2)/2:(right+vMid+stairW/2)/2;
+  const nSt = Math.ceil(sh.value / 0.25), tread = 0.3;
   const stairZ1 = court.z - 0.2, stairZ0 = stairZ1 - nSt * tread; // rises southward
   for (let f = 1; f <= n; f++) {
     // the top roof is laid over the wall heads (not flush with them), out to the outer faces
@@ -800,15 +818,11 @@ export function buildMonastery(id: string, mapped?: [number, number]) {
   }
 
   // ── court features ──
-  const wellText = text(id, "wellCount");
-  const wells = count(resolve(db.claimIndex, id, "wellCount")?.value) ?? (small ? 0 : 1);
-  let wellAt: { x: number; z: number } | null = null;
-  if (wells > 0) {
-    const centre = /centre|center/.test(wellText);
-    const wx = centre ? 0 : -court.x * 0.55, wz = centre ? 0 : -court.z * 0.55; // NW quadrant (attested, Monastery 1)
-    const wc: Certainty = has(id, "wellCount") ? "attested" : "analogy";
-    wellAt = { x: wx, z: wz };
-    for (const out of [standing, ruin]) out.push({ kind: "brick", certainty: wc, geo: cyl(1.3, 1.4, 0.8, wx, COURT, wz, 12) });
+  if (wellAt) {
+    const {x:wx, z:wz} = wellAt;
+    // The count does not attest the coping, depth or lifting frame.
+    standing.push({kind:"well",certainty:"conjecture",geo:wellMasonry(false).translate(wx,COURT,wz)});
+    ruin.push({kind:"well",certainty:"conjecture",geo:wellMasonry(true).translate(wx,COURT,wz)});
     standing.push({ kind: "timber", certainty: "conjecture", geo: box(0.15, 2.0, 0.15, wx - 1.1, COURT, wz) });
     standing.push({ kind: "timber", certainty: "conjecture", geo: box(0.15, 2.0, 0.15, wx + 1.1, COURT, wz) });
     standing.push({ kind: "timber", certainty: "conjecture", geo: box(2.35, 0.15, 0.15, wx, COURT + 1.8, wz) });
@@ -864,7 +878,7 @@ export function buildMonastery(id: string, mapped?: [number, number]) {
     hx, hz, L0, COURT,
     ring: { x: (inner.x + court.x + PW) / 2, z: (inner.z + court.z + PW) / 2 },
     hallFront: hx0, hallWidth: hallW, treads,
-    galleryStair: { centre: vMid, treads: nSt, east: vMid + stairW / 2, south: stairZ1, north: stairZ0, courtWall: -court.x - PW },
+    galleryStair: { aisle, centre: vMid, treads: nSt, east: vMid + stairW / 2, south: stairZ1, north: stairZ0, courtWall: -court.x - PW },
     court, front: -hx - 5.5 - 2.2 - 1.5, shrineX: small ? court.x : shrineFront, doors,
     floors: Array.from({ length: n }, (_, f) => lvl(f)), cellDepth: depth,
     hearths,
@@ -1481,6 +1495,11 @@ export function buildStructures(): Structure[] {
       images,
     };
   });
+  // Only the inferred south-west pair has residential space inside
+  // another range. Leave all measured dimensions and the source plan intact.
+  const shared=cache.filter(s=>s.plan && /^place:monastery-1[ab]?$/.test(s.id))
+    .sort((a,b)=>a.id.localeCompare(b.id));
+  for(let i=1;i<shared.length;i++)separateRanges(shared[i-1],shared[i]);
   performance.measure("nalanda-structures", "nalanda-structures-start");
   return cache;
 }

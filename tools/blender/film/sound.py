@@ -168,6 +168,18 @@ for start, end, hz, level in [
     for pan in (-0.82, 0.74):
         strings(start + rng.uniform(0, 0.1), end, hz, level, pan)
 
+# A suspended plucked motif answers the water, footsteps and turning leaf.
+for start, hz, pan in [(4.43,293.665,-.25),(5.91,440,.2),(8.77,392,-.1),
+                       (11.25,329.63,.16),(13.51,293.665,-.29),(15.19,220,.3),
+                       (16.28,293.665,.24),(17.8,440,-.25),(21.87,220,-.22),
+                       (23.15,293.665,.14),(25.51,587.33,.33),(27.41,440,-.18)]:
+    t = time(3)
+    for i in range(1,8):
+        tone = np.sin(tau*t*hz*i*(1+.00018*i*i))
+        place(start, tone*.037*fade(t,.004,.92/i**.44)/i**1.34,pan)
+for start in [14.48,15.04,16.82,18.3,19.02]:
+    t = time(.38)
+    place(start, .011*ripple(t,740,5200)*fade(t,.032,.097),-.15)
 dry = mix.copy()
 for i in range(34):
     delay = int(rate * (0.031 + 0.029 * i + rng.uniform(-0.009, 0.01)))

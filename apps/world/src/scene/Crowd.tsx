@@ -1,3 +1,4 @@
+import { outfit } from "./drape";
 import { clothStrip } from "./garments";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -104,6 +105,7 @@ export interface Slot {
   agent: number; head: THREE.Bone | null; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
   props: Record<string, THREE.Object3D>; bodies: THREE.Object3D[][]; hair: (THREE.Object3D | null)[]; skin: THREE.MeshStandardMaterial[];
   last: THREE.Vector3; drape: ReturnType<typeof clothStrip>; sway: { uSway: { value: number }; uPhase: { value: number }; uFold: {value:THREE.Vector3} };
+  outfit: ReturnType<typeof outfit>;
   feet: [THREE.Bone,THREE.Bone][];
   /** animation time not yet applied, and a frame counter, for people animated at half rate far away */
   pending: number; tick: number;
@@ -122,11 +124,15 @@ export function wear(s: Slot, b: number, skin: THREE.Color, lay: boolean, upper:
     m.color.copy(tint);
   }
   for (const m of s.sash) m.visible = m.name.endsWith(`_V${b}`) && upper;
+  s.outfit.dress(!lay && upper,b,Math.max(0,s.agent));
+  if (!lay && upper) for(const part of s.bodies[b]) {
+    if (/^(Sash|Robe)_/.test(part.name)) part.visible=false;
+  }
   const h = s.hair[b];
   if (h) h.visible = lay;
 }
 
-export function makeSlot(gltf: GLTF): Slot {
+export function makeSlot(gltf: GLTF, close=false): Slot {
   const root = SkeletonUtils.clone(gltf.scene);
   const mats: Record<string, THREE.MeshStandardMaterial> = {};
   const sway = { uSway: { value: 0 }, uPhase: { value: 0 }, uFold:{value:new THREE.Vector3()} };
@@ -153,7 +159,15 @@ export function makeSlot(gltf: GLTF): Slot {
       if (name === "Robe" || name === "Sash") { c.roughness = 0.95; c.side = THREE.DoubleSide; }
       // eyebrows and hair are alpha-textured cards: cut them out rather than sort them
       if (name.startsWith("Brow") || name.startsWith("HairTex")) { c.transparent = false; c.alphaTest = 0.45; c.depthWrite = true; c.side = THREE.DoubleSide; }
-      if (name.startsWith("Skin")) { c.roughness=0.86; c.envMapIntensity=0.45; c.userData.base=c.color.clone(); }
+      if (name.startsWith("Skin")) { c.roughness=0.86; c.envMapIntensity=0.45; c.userData.base=c.color.clone();
+        // Tame the near-white highlights on palms and soles in the body atlas.
+        c.onBeforeCompile=sh=>{
+          sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying float vExtremity;")
+            .replace("#include <begin_vertex>","#include <begin_vertex>\nvExtremity=max(1.-smoothstep(.09,.17,position.y),smoothstep(.63,.73,abs(position.x)));");
+          sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying float vExtremity;")
+            .replace("#include <color_fragment>","#include <color_fragment>\ndiffuseColor.rgb/=1.+vExtremity*max(diffuseColor.r-.22,0.)*2.6;");
+        };
+      }
       if (name === "Leaf") { c.color.set("#ad8852"); c.roughness=0.96; c.envMapIntensity=0.28; }
       if ((name === "Robe" || name === "Sash") && !c.userData.sway) {
         // the lower robe swings at the hem with each step (bind-pose offset, carried by the skinning)
@@ -189,6 +203,7 @@ export function makeSlot(gltf: GLTF): Slot {
     if (list.some((mm) => mm.name === "Sash")) sash.push(m);
     if (v && m.name.startsWith("Body")) skin[+v[1]] = m.material as THREE.MeshStandardMaterial;
   });
+  const robes=outfit(root,mats,close);
   // every mesh of the person, for the crowd's culling (see cullAsOne)
   const meshes: THREE.Mesh[] = [];
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.userData.people) meshes.push(o as THREE.Mesh); });
@@ -211,19 +226,21 @@ export function makeSlot(gltf: GLTF): Slot {
     const ankle=root.getObjectByName("foot_"+side), ball=root.getObjectByName("ball_"+side);
     if (ankle instanceof THREE.Bone && ball instanceof THREE.Bone) feet.push([ankle,ball]);
   }
-  return { root, mixer, actions, current:"", agent:-1, head, mats, sash, drape:clothStrip(), last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet, pending:0, tick:0, meshes };
+  return { root, mixer, actions, outfit:robes, current:"", agent:-1, head, mats, sash, drape:clothStrip(), last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet, pending:0, tick:0, meshes };
 }
 
-export function disposeSlot(slot: Slot) {
+export function disposeSlot(slot: Slot, detach=true) {
+  slot.outfit.dispose();
   slot.mixer.stopAllAction();
-  slot.mixer.uncacheRoot(slot.root);
+  // Strict Mode reinstalls effects on the same memoized actor. Keep its action bindings.
+  if(detach) slot.mixer.uncacheRoot(slot.root);
   Object.values(slot.mats).forEach((mat) => mat.dispose());
   const skeletons = new Set<THREE.Skeleton>();
   slot.root.traverse((obj) => {
     if ((obj as THREE.SkinnedMesh).isSkinnedMesh) skeletons.add((obj as THREE.SkinnedMesh).skeleton);
   });
   for (const skeleton of skeletons) skeleton.dispose();
-  slot.root.removeFromParent();
+  if(detach) slot.root.removeFromParent();
 }
 
 /**
@@ -294,7 +311,7 @@ function DetailedCrowd() {
   const Y = useMemo(() => new THREE.Vector3(0, 1, 0), []);
   useEffect(() => {
     return () => {
-      slots.splice(0).forEach(disposeSlot);
+      slots.splice(0).forEach(s=>disposeSlot(s));
       LIVE.detailed.clear();
     };
   }, [slots]);
@@ -416,11 +433,14 @@ function DetailedCrowd() {
       const far = Math.hypot(LIVE.x[i] - camera.position.x, LIVE.z[i] - camera.position.z) > 20;
       const posed = !far || (++s.tick & 1) === 0;
       if (posed) {
-        s.mixer.update(s.pending); s.pending = 0;
+        s.mixer.update(s.pending);
+        s.outfit.update(s.pending,cur);
+        s.pending = 0;
         if (pose==="walk") relaxSwingFeet(s.feet,gait.v,gait.q);
         // gaze: turn the head toward the visitor on top of the animation
         if (s.head) s.head.quaternion.multiply(yaw.setFromAxisAngle(Y, LIVE.headYaw[i] * 0.8));
       }
+      if(!ag?.lay) continue; // the layered panels already carry the stride
       // hem swing follows the gait; a faint stir in the breeze otherwise
       const walking = pose === "walk" && s.current !== "Sweep";
       s.sway.uSway.value += ((walking ? 1 : 0.12) - s.sway.uSway.value) * Math.min(1, dt * 3);

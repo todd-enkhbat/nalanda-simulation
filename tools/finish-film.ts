@@ -175,7 +175,19 @@ if (!preview) {
     small,
   );
   check(small, 1920);
+  const clean = resolve(delivery, "Nalanda-4K-clean.mp4");
+  run("-framerate","24","-pattern_type","glob","-i",source + "/*.png","-i",resolve(root,"Morning.wav"),
+    "-filter_complex",grade+","+glow+",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+    "-t","30","-c:v","libx264","-preset","fast","-crf","15",...color,
+    "-af","loudnorm=I=-17:TP=-1.5:LRA=12","-ar","48000","-c:a","aac","-b:a","256k",
+    "-metadata","comment=Unofficial student reconstruction. "+credit,"-movflags","+faststart",clean);
+  check(clean,3840);
+  run("-ss","9","-i",clean,"-t","5","-c:v","libx264","-crf","15","-movflags","+faststart",
+    resolve(delivery,"Grove-walk.mp4"));
+  const secondFrames = [75,98,10,108,12,146];
   for (const { number, still } of sequence) {
+    run("-i",resolve(source,frameName(number,secondFrames[number-1])),"-filter_complex",
+      grade + "," + glow,"-frames:v","1",resolve(delivery,"Still-"+(number+6)+".png"));
     run(
       "-i",
       resolve(source, frameName(number, still)),
@@ -243,6 +255,7 @@ if (!preview) {
       description,
       "Unofficial student reconstruction. See Evidence.json for sources, certainty and review status.",
       scope,
+      "The open leaf in the lesson is a later regional comparison, Met 2001.445c. Clothing, well depth and lifting apparatus are conjectural.",
       "Original synthesized audio. No field recordings or sampled music.",
       credit,
       "",

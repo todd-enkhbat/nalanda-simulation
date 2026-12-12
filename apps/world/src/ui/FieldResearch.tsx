@@ -1,3 +1,5 @@
+import { openStudy } from "../study/state";
+import { related,relatedModel } from "../study/rooms";
 import {objectNotes} from "../sim/objectNotes";
 import {useEvening,facingView} from "../sim/evening";
 import {EvidenceLeaf,visitEvening} from "./EveningWalk";
@@ -85,7 +87,8 @@ export function FieldResearch() {
       <h2>Read the landscape</h2>
       {feature && <section className="field-article"><h3>{objectNotes[feature][0]}</h3><p>{objectNotes[feature][1]}</p>
         <EvidenceLeaf id={"claim:"+objectNotes[feature][2]}/>
-        <button onClick={()=>useEvening.setState({feature:null})}>Close object note</button></section>}
+        <div className="field-actions"><button onClick={()=>openStudy(related[feature],"object",relatedModel[feature])}>Examine in study rooms</button>
+        <button onClick={()=>useEvening.setState({feature:null})}>Close object note</button></div></section>}
       <ClaimExplorer />
       <DatasetDownloads />
       <MethodPage />

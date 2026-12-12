@@ -1,3 +1,8 @@
+import { Adaptive } from "./perf/Adaptive";
+import { StudyBoundary } from "./study/StudyBoundary";
+import { useStudy,closeStudy,openStudy } from "./study/state";
+import {Arrival,OpeningControls} from "./scene/Arrival";
+import {firstArrival,arrive,useArrival} from "./sim/arrival";
 import { StrictMode, Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { PerformanceMonitor } from "@react-three/drei";
 import { useStore } from "./store";
@@ -34,6 +39,7 @@ import { buildStructures } from "./generate/structures";
 import "./styles.css";
 import "./field.css";
 import "./ui.css";
+import "./study.css";
 import { enterArchive, useArchive } from "./library/roomPlan";
 import { useVisit, decodeView } from "./sim/visit";
 import { useViewInAddress } from "./ui/addressBar";
@@ -41,18 +47,22 @@ import { goStop } from "./ui/StudentDay";
 import { visitTempleCourt } from "./sim/templeArrival";
 import { PerfProbe, perfEnabled } from "./perf/probe";
 performance.mark("nalanda-main");
+const Study = lazy(() => import("./study/Study"));
 const Archive = lazy(() => import("./library/Archive"));
 const Palette = lazy(() => import("./ui/Palette"));
 
 /** Rendering budget by quality: resolution, anti-aliasing, ambient occlusion. Auto-lowered if frames drop. */
 const DPR = { low: 0.85, medium: 1.15, high: 1.6 };
 function App() {
+  const study=useStudy(s=>s.open);
+  const opening=useArrival(s=>s.playing);
   const archive = useArchive(s => s.open);
   useEscapeCloses();
   usePaletteKeys();
   useViewInAddress();
   const palette = usePalette(s => s.open);
   const quality = useStore((s) => s.quality);
+  const adaptive=useStore(s=>s.adaptive);
   const maxDpr = Math.min(DPR[quality], window.devicePixelRatio);
   const minDpr = Math.min(0.55, maxDpr);
   const [dpr, setDpr] = useState(maxDpr);
@@ -62,7 +72,7 @@ function App() {
   return (
     <>
       <Canvas
-        frameloop={archive ? "never" : "always"}
+        frameloop={archive || study ? "never" : "always"}
         shadows
         camera={{ fov: 70, near: 0.15, far: 40000, position: [-8, 1.6, -41.5] }}
         // The composer renders into its own targets and SMAA smooths edges, so canvas MSAA would only cost memory.
@@ -71,6 +81,7 @@ function App() {
         onCreated={() => requestAnimationFrame(() => performance.mark("nalanda-first-frame"))}
       >
         {perfEnabled && <PerfProbe />}
+        {adaptive && !perfEnabled && <Adaptive/>}
         <PerformanceMonitor
           onDecline={() => setDpr(d => Math.max(minDpr, d - 0.15))}
           onIncline={() => setDpr(d => Math.min(maxDpr, d + 0.05))}
@@ -79,6 +90,7 @@ function App() {
         <Player />
         <FieldVisit />
         <CourtDrain />
+        {opening && <Arrival/>}
         <EffectComposer multisampling={0}>
           {quality !== "low" ? <N8AO aoRadius={0.85} intensity={1.05} distanceFalloff={1} quality={quality === "high" ? "medium" : "performance"} halfRes={quality !== "high"} /> : <></>}
           <AtmosPass />
@@ -91,6 +103,8 @@ function App() {
           <SMAA />
         </EffectComposer>
       </Canvas>
+      {opening && <OpeningControls/>}
+      <div hidden={opening} className="campus-ui">
       <Hud />
       <Card usedClaims={used} />
       <PersonCard />
@@ -104,16 +118,29 @@ function App() {
       <ArgumentWalk />
       <Welcome />
       {palette && <Safe name="palette"><Suspense fallback={null}><Palette /></Suspense></Safe>}
+      </div>
+      {study && <StudyBoundary onClose={closeStudy}>
+        <Suspense fallback={<button type="button" className="study-pending" onClick={closeStudy}>Opening study rooms…　Cancel</button>}><Study/></Suspense>
+      </StudyBoundary>}
       {archive && <Suspense fallback={<div role="status" className="field-flight">Opening the manuscript room…</div>}><Archive/></Suspense>}
     </>
   );
 }
 
 // A shared camera takes precedence over an entry destination on the same link.
-if (!decodeView(location.hash)) {
+if (firstArrival()) arrive();
+else if (!decodeView(location.hash)) {
   const destination = new URLSearchParams(location.search).get("visit");
   if (destination === "temple" || !destination) visitTempleCourt();
+  if (destination === "opening") {
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)visitTempleCourt();
+    else arrive();
+  }
   if (destination === "evening") visitEvening();
+  if (destination === "study" || destination === "film") {
+    visitTempleCourt();
+    openStudy("robe",destination === "film" && import.meta.env.VITE_STUDY_FILM?"film":"rooms");
+  }
   if (destination === "library") enterArchive();
   if (destination === "morning") {
     goStop("cell");

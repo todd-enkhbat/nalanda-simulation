@@ -1,4 +1,4 @@
-/** Offline orchestration. No runtime imports or movie assets enter the web bundle. */
+/** Offline orchestration. The optional study:film step stages the web copy separately. */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -46,6 +46,8 @@ const inputs = [
     .sort()
     .map((s) => resolve(dir, s)),
   "apps/world/src/scene/far-residents.json",
+  "apps/world/src/scene/wrap.json",
+  "apps/world/public/manuscripts/met-2001-445c-table.webp",
   "apps/world/public/people/people.glb",
   "apps/world/public/animals/kite.glb",
   ...readdirSync("apps/world/public/tex")
@@ -61,7 +63,8 @@ const queue = renderQueue(preview, files, existsSync(stamp) ? readFileSync(stamp
 writeFileSync(stamp, signature);
 // A later export or preview must never relabel an existing master.
 copyFileSync(resolve(root, "film.json"), resolve(cache, "film.json"));
-for (const shot of queue) {
+// Return first so the costume can be checked while the other shots render.
+for (const shot of queue.sort((a,b)=>Number(b.number===3)-Number(a.number===3))) {
   console.log("Rendering", shot.number, shot.name);
   blend(
     "render",

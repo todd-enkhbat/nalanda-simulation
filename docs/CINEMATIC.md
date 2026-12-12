@@ -1,6 +1,6 @@
 # Nālandā · An imagined morning
 
-A 30-second film made from the student walk. The edit follows a pupil from water level to a teaching bay, then rises above the precinct. The browser does not load the film or any Blender assets.
+A 30-second film made from the student walk. The edit follows a pupil from water level to a teaching bay, then rises above the precinct. The optional [study screening](LIVING_MAHAVIHARA.md) opens on demand. The live opening uses its own camera in the walk.
 
 | Time | Camera | What to check |
 | --- | --- | --- |
@@ -26,7 +26,8 @@ All output stays under `assets/dist/film/` and is ignored by Git.
 
 - `Animatic.mp4` is the 512 × 288 timing preview.
 - `delivery/Nalanda-4K.mp4` is the graded H.264 master. `delivery/Nalanda-1080p.mp4` is a Lanczos downsample for X and the project site. Both have fast-start metadata, BT.709 video and stereo AAC at 48 kHz.
-- `delivery/Still-1.png` through `Still-6.png` are full-size graded stills without titles. `Panorama.jpg` is a separate 7680 × 3216 render from the crane with a wider sensor. `Poster.jpg` puts the title over the tank for a cover image.
+- `delivery/Nalanda-4K-clean.mp4` carries the same edit without titles. `delivery/Grove-walk.mp4` isolates the five seconds of walking for a costume check.
+- `delivery/Still-1.png` through `Still-12.png` are full-size graded stills without titles. `Panorama.jpg` is a separate 7680 × 3216 render from the crane with a wider sensor. `Poster.jpg` puts the title over the tank for a cover image.
 - `delivery/Morning.wav` is the original stereo mix before loudness normalization. `Credits.txt` and `Evidence.json` accompany the film.
 - `shot-1.blend` through `shot-6.blend` are editable master scenes. Keep the project textures available when opening them. Treat these as local outputs. Make lasting changes in the scripts.
 
@@ -47,9 +48,9 @@ The export loads the walk’s own Vite modules, build states, site transforms, p
 
 The film is an unofficial student interpretation. A building appearing in a shot does not establish its date, height or finish. The model uses analogies and conjecture where the evidence is thin. The index preserves the selected claims’ review status, time spans and excerpt locators. Some activities belong to the wider modeled day. Some buildings have no direct dimension claims. For geometry and dating decisions see [Reconstruction methods](RECONSTRUCTION_METHOD.md).
 
-The [landscape account](../content/claims/nalanda-site.landscape.beal-1911-life.json) concerns an earlier visit. It informs the lotus and mango imagery without establishing the planting in 680. The [mango form](../content/claims/nalanda-site.mango-form.kew-powo-mangifera-indica.json) is a botanical reference. Bank outlines, planting density, weather, sun direction, props, individual performances and timing are artistic decisions. No dialogue or historical music is attributed to the people depicted. The soundtrack synthesizes water, air, birds, footsteps, bells, bowed tones and percussion. See [attribution](../ATTRIBUTION.md) for the existing assets.
+The [landscape account](../content/claims/nalanda-site.landscape.beal-1911-life.json) concerns an earlier visit. It informs the lotus and mango imagery without establishing the planting in 680. The [mango form](../content/claims/nalanda-site.mango-form.kew-powo-mangifera-indica.json) is a botanical reference. Bank outlines, planting density, weather, sun direction, props, individual performances and timing are artistic decisions. No dialogue or historical music is attributed to the people depicted. The soundtrack synthesizes water, air, birds, footsteps, bells, bowed tones and plucked strings. See [attribution](../ATTRIBUTION.md) for the existing assets.
 
-## Bringing the look into the walk
+## Checks for the real-time version
 
 1. **Start at the tank.** Match the waterline view with a still from the real-time scene. Test the warm key and cooler fill, contact shadows and distance haze while keeping the evidence overlay readable.
 2. **Add depth in layers.** Reuse the existing exclusions for paths, structures and water. Instance bank reeds and foliage near the viewer, simplify the middle distance and use canopy silhouettes at the horizon. Keep individual tree positions interpretive.

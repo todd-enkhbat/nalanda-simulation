@@ -1,5 +1,6 @@
 """Close camera only. Drape the two seated figures in the rig's local space."""
 
+from functools import lru_cache
 from math import cos, exp, sin, tau
 
 import numpy as np
@@ -8,7 +9,7 @@ from stage import grid_mesh, obj
 
 def lap(u, v):
     # A continuous wrap follows the knees, drawing in at the belt.
-    theta = tau * u
+    theta = tau * (u * 1.04 - 0.285)
     waist = v**2.6
     folds = (0.011 * sin(theta * 11 + v * 4) + 0.006 * cos(theta * 17 + v * 1.6)) * (1 - 0.6 * v)
     folds += 0.004 * sin(v * 25 + 3 * sin(theta * 3))
@@ -99,19 +100,30 @@ def shawl(u, v):
     return (x - fold * cos(4 * u), y - fold * sin(4 * u), z + 0.53 * fold)
 
 
-def seated_cloth(rig, mat, teaching):
+@lru_cache(None)
+def panel(name, surface, close):
+    n = 77 if close else 52
+    data = grid_mesh(name,n,n,surface,None)
+    if surface is shawl:
+        data.flip_normals()
+    uv = data.uv_layers.new()
+    for loop in data.loops:
+        i = loop.vertex_index
+        uv.data[loop.index].uv = ((i%n)/(n-1),(i//n)/(n-1))
+    return data
+
+
+def seated_cloth(rig, mat, close):
     for name, surface in (("Folded wrap", lap), ("Draped shoulder", shawl)):
-        if surface is shawl and not teaching:
-            continue
-        fabric = obj(name, grid_mesh(name, 81, 73, surface, mat))
-        if surface is shawl:
-            fabric.data.flip_normals()
+        fabric = obj(name, panel(name,surface,close).copy())
+        fabric.data.materials.append(mat)
         fabric.parent = rig
-        fabric.modifiers.new("Soft folds", "SUBSURF").render_levels = 1
+        if close:
+            fabric.modifiers.new("Soft folds", "SUBSURF").render_levels = 1
         fabric.modifiers.new("Turned edge", "SOLIDIFY").thickness = 0.003
 
 
-def close_up(body, eyes, teaching):
+def close_up(body, eyes, teaching, close):
     """Hide the skin covered by the seated wrap and animate one soft blink."""
     body.data = body.data.copy()
     covered = ("foot_", "ball_", "calf_", "thigh_")
@@ -120,7 +132,7 @@ def close_up(body, eyes, teaching):
     groups = {
         g.index
         for g in body.vertex_groups
-        if g.name.startswith(covered) or (teaching and g.name.endswith("_l") and g.name.startswith(sleeve))
+        if g.name.startswith(covered) or (g.name.endswith("_l") and g.name.startswith(sleeve))
     }
     masked = [
         v.index for v in body.data.vertices if sum(g.weight for g in v.groups if g.group in groups) > 0.5
@@ -129,7 +141,12 @@ def close_up(body, eyes, teaching):
     m = body.modifiers.new("Clothed skin", "MASK")
     m.vertex_group = mask.name
     m.invert_vertex_group = True
-    body.modifiers.new("Contour", "SUBSURF").render_levels = 2
+    # The court shot has dozens of small animated figures. Its smooth
+    # normals preserve their contours without re-tessellating every
+    # changing face at every motion-blur sample.
+    if close:
+        body.modifiers.new("Close UV splits", "WELD").merge_threshold = 0.0001
+        body.modifiers.new("Contour", "SUBSURF").render_levels = 2
     if not teaching:
         return
 

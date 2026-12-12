@@ -95,3 +95,9 @@ The tank and residential boundaries derive from OpenStreetMap contributors (ODbL
 Cleveland Museum of Art, John L. Severance Fund. [Miniature Votive Stupa, 1982.132](https://www.clevelandart.org/art/1982.132) and [Portable Buddhist Temple, 1971.167](https://www.clevelandart.org/art/1971.167). Photographs and 3D scans are CC0. Rebuild the centred, reduced inspection models with tools/blender/build_museum_studies.py. The distant residents use reduced posed geometry from the credited MakeHuman character and animation assets above.
 
 Additional survey reference for the campus footprint observations: Archaeological Survey of India, Annual Report 1930–31 to 1933–34, part II, plate LXXI. The edition contains our traced coordinates and links to the published plate.
+
+## Study photographs and models
+
+The [machine-readable image catalogue](apps/world/src/study/collection.json) lists the title, creator or museum credit, source page, image URL and licence link for every comparison. Each photograph carries its own terms. The optional local copies are resized, orientation-corrected WebP derivatives distributed under each image's listed licence. Photographs marked CC BY-SA retain that same licence. The credits accompany each enlarged image in Study. Wikimedia Commons and the Cleveland Museum of Art host the originals. The scan links lead to the museum’s 3D viewers.
+
+The detailed sculpture study uses the existing source models of [1935.146](https://www.clevelandart.org/art/1935.146) and [1966.30](https://www.clevelandart.org/art/1966.30), Cleveland Museum of Art, CC0. Textures on the modeled folios use the public-domain Met 2001.445c image credited above. The study photographs are visual comparisons and are excluded from the rendered film.

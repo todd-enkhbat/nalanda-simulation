@@ -102,10 +102,20 @@ def field(shot):
     n, spacing = G["n"], G["spacing"]
     x0, z0 = G["x0"], G["z0"]
     vs = [(x0 + i * spacing, -z0 - j * spacing, float(grid[j, i])) for j in range(n) for i in range(n)]
+    holes = set()
+    for b in DATA["buildings"]:
+        well = (b.get("plan") or {}).get("well")
+        if well and b["state"] in ("standing", "ruin"):
+            from stage import local
+            point = local(b, well["x"], -well["z"], 0)
+            for dx in (-1,0,1):
+                for dz in (-1,0,1):
+                    holes.add((int((point.x+dx-x0)/spacing),int((-point.y+dz-z0)/spacing)))
     fs = [
         f
         for j in range(n - 1)
         for i in range(n - 1)
+        if (i,j) not in holes
         for k in (j * n + i,)
         for f in ((k, k + n, k + 1), (k + 1, k + n, k + n + 1))
     ]

@@ -1,11 +1,10 @@
-import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { specimen } from "../study/specimen";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { db, cite } from "../content";
 
-function Scan({ accession, title }: {accession:string;title:string}) {
+export function Scan({ accession, title }: {accession:string;title:string}) {
   const panel=useRef<HTMLDivElement>(null);
   const turn=useRef<(angle:number)=>void>(()=>{});
   const [state,setState]=useState<"loading"|"ready"|"error">("loading");
@@ -18,18 +17,21 @@ function Scan({ accession, title }: {accession:string;title:string}) {
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
     host.appendChild(renderer.domElement);
     const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(34,1,0.05,12);
-    camera.position.set(0.7,0.24,1.95);
+    const flat=["open","closed","bowl","burner","flower"].includes(accession);
+    camera.position.set(flat?.16:.53,flat?1.58:.34,flat?1.08:2.05);
     const controls=new OrbitControls(camera,renderer.domElement);
-    controls.enablePan=false; controls.minDistance=0.95; controls.maxDistance=3.4;
+    controls.enablePan=false; controls.minDistance=0.68; controls.maxDistance=3.4;
     scene.add(new THREE.HemisphereLight(0xfff7e7,0x928575,1.8));
     const light=new THREE.DirectionalLight(0xffecd4,2.3);
     light.position.set(-2,3,3); scene.add(light);
+    const rim=new THREE.DirectionalLight(0xffd293,1.55);
+    rim.position.set(1,2,-3);scene.add(rim);
     const draw=()=>renderer.render(scene,camera);
     controls.addEventListener("change",draw);
     const observer=new ResizeObserver(()=>{
       const w=host.clientWidth,h=host.clientHeight;
       if (!w||!h) return;
-      renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();draw();
+      renderer.setSize(w,h);camera.aspect=w/h;camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(.312/Math.min(1,camera.aspect)));camera.updateProjectionMatrix();draw();
     });
     observer.observe(host);
     function release(model:THREE.Object3D) {
@@ -43,20 +45,25 @@ function Scan({ accession, title }: {accession:string;title:string}) {
       });
     }
     let model:THREE.Object3D|undefined;
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(import.meta.env.BASE_URL+"sculpture/"+accession+".glb",g=>{
-      if(!live){release(g.scene);return;}
-      model=g.scene;scene.add(model);
-      turn.current=angle=>{model!.rotation.y+=angle;draw();};
+    specimen(accession).then(asset=>{
+      if(!live){release(asset);return;}
+      model=asset;scene.add(asset);
+      turn.current=angle=>{
+        if(angle===0){asset.rotation.y=0;controls.reset();}
+        else asset.rotation.y+=angle;
+        draw();
+      };
       controls.update();draw();setState("ready");
-    },undefined,()=>{if(live)setState("error");});
+    }).catch(()=>{if(live)setState("error");});
     return ()=>{live=false;observer.disconnect();controls.dispose();if(model)release(model);
       renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();};
   },[accession]);
   return <>
     <div className="museum-view" role="img" aria-label={title+" in three dimensions"} ref={panel}/>
-    <div aria-live="polite">{state==="loading"?"Loading the museum scan…":state==="error"?"The scan could not open. The catalogue and photograph are available below.":""}</div>
+    <div aria-live="polite">{state==="loading"?"Loading the object…":state==="error"?"The object could not open. You can still read the catalogue.":""}</div>
     {state==="ready" && <div className="field-actions">
       <button onClick={()=>turn.current(-Math.PI/6)}>Rotate left</button>
+      <button onClick={()=>turn.current(0)}>Reset view</button>
       <button onClick={()=>turn.current(Math.PI/6)}>Rotate right</button>
     </div>}
   </>;

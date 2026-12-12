@@ -83,9 +83,9 @@ export async function exportScene(out: string, year: number) {
       if (m) n.setMatrix(m.elements);
       group.addChild(n);
     };
-    for (const part of s.states[state]) add(part.geometry, part.kind, part.certainty);
+    for (const part of s.states[state]) add(part.geometry, part.kind === "well" ? "brick" : part.kind, part.certainty);
     if (state === "standing") {
-      for (const im of s.images ?? []) add(imageGeometry(im.pose, "far"), im.finish, "analogy", im.m);
+      for (const im of s.images ?? []) add(imageGeometry(im.pose, "near"), im.finish, "analogy", im.m);
       for (const [pose, matrices] of Object.entries(s.templePanels ?? {})) {
         const panel = devotionalPanel(pose as PanelPose);
         const standing = pose === "standing";

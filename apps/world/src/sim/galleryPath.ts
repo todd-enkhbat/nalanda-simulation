@@ -1,10 +1,10 @@
 import { Vector2 } from "three";
 import type { MonasteryPlan } from "../generate/structures";
 
-/** The southwest stair occupies the west gallery centreline. Its court-side aisle stays open. */
+/** The southwest stair occupies the west gallery centreline. Follow the open aisle. */
 export function clearGalleryStair(plan: Pick<MonasteryPlan, "ring" | "galleryStair">, path: Vector2[]) {
   const {north,south,east,courtWall} = plan.galleryStair;
-  const west = -plan.ring.x, aisle = (east + courtWall) / 2;
+  const west = -plan.ring.x, aisle = plan.galleryStair.aisle ?? (east + courtWall) / 2;
   // Shift before either end of the flight, beyond its corner and the resident's shoulder.
   const stops = [north-1.2,north-0.4,south+0.4,south+1.2];
   const at = (z: number) => {
