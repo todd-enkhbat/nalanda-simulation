@@ -6,6 +6,7 @@ costume, not a record of how a particular resident wore a robe.
 import json
 from math import tau
 
+import bpy
 import numpy as np
 from stage import ROOT, S, key, material, mesh, node, noise, obj, ramp, relief, wire
 
