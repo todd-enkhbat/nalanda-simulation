@@ -29,6 +29,8 @@ import { ManuscriptWitness } from "./ManuscriptWitness";
 import { SourceNote } from "./StudentDay";
 import { DeclineInquiry } from "./DeclineInquiry";
 import { ClaimExplorer } from "./ClaimExplorer";
+import { DatasetDownloads } from "./DatasetDownloads";
+import { MethodPage } from "./MethodPage";
 
 const section = db.claims.find(
   (c) =>
@@ -85,6 +87,8 @@ export function FieldResearch() {
         <EvidenceLeaf id={"claim:"+objectNotes[feature][2]}/>
         <button onClick={()=>useEvening.setState({feature:null})}>Close object note</button></section>}
       <ClaimExplorer />
+      <DatasetDownloads />
+      <MethodPage />
       <DeclineInquiry />
       <FieldNotebook />
       <MuseumStudies />

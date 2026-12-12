@@ -127,6 +127,21 @@ for (const { file, kind, data } of records) {
   if (kind === "person") for (const r of data.roles) mustExist(file, r, "role");
 }
 
+// The public correction record (docs/corrections.json): each entry dated, and pointing at claims and passages that exist.
+const LEDGER = join(ROOT, "..", "docs", "corrections.json");
+if (existsSync(LEDGER)) {
+  const ledger = JSON.parse(readFileSync(LEDGER, "utf8")) as { corrections: { id: string; date: string; claims: string[]; evidence: string[] }[] };
+  const seenIds = new Set<string>();
+  for (const c of ledger.corrections) {
+    const where = `docs/corrections.json ${c.id}`;
+    if (seenIds.has(c.id)) errors.push(`${where}: duplicate id`);
+    seenIds.add(c.id);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(c.date)) errors.push(`${where}: date must be YYYY-MM-DD`);
+    for (const id of c.claims) mustExist(where, id, "claim");
+    for (const id of c.evidence) mustExist(where, id, "evidence");
+  }
+}
+
 // Excerpts nothing in content/ cites. Some are still cited from app code until it moves into content (warning only).
 const cited = new Set<string>();
 for (const { kind, data } of records) {

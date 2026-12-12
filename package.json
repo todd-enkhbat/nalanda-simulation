@@ -11,7 +11,7 @@
     "test": "vitest run",
     "dev": "npm run dev -w @nalanda/world",
     "build": "npm run validate && npm run build -w @nalanda/world",
-    "postbuild": "node tools/offline-edition.mjs",
+    "postbuild": "tsx tools/export-dataset.ts && node tools/offline-edition.mjs",
     "perf": "node tools/perf.mjs",
     "review": "tsx tools/review.ts"
   },

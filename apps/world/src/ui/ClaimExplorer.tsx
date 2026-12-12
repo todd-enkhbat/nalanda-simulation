@@ -8,6 +8,8 @@ import { CERTAINTIES, claimUrl, filterClaims, propertyLabel, sourcesOf, STATUSES
 import { pretty } from "./Card";
 import { GoThere } from "./GoThere";
 import { CertaintyMark } from "./Welcome";
+import { downloadClaims } from "./DatasetDownloads";
+import { ClaimReview } from "./ClaimReview";
 
 /** The explorer's filters and the claim a link opened it on. Kept outside the panel so a link can set them. */
 export const useExplorer = create<{ query: ClaimQuery; focus: string | null }>(() => ({ query: {}, focus: null }));
@@ -87,6 +89,7 @@ function ClaimEntry({ c, open }: { c: Claim; open?: boolean }) {
         <button onClick={copy}>Copy link to this claim</button>
         {db.places.has(c.subject) && <GoThere place={c.subject} className="linkish" />}
       </div>
+      <ClaimReview claim={c} />
       {link && <input aria-label="Link to this claim" readOnly value={link} onFocus={(e) => e.target.select()} />}
     </details>
   );
@@ -158,6 +161,7 @@ export function ClaimExplorer() {
         </fieldset>
       </div>
       <p role="status" className="explorer-count">{results.length} of {db.claims.length} claims
+        {results.length > 0 && <> · <button className="linkish" onClick={() => downloadClaims(results)}>download these as CSV</button></>}
         {Object.values(query).some((v) => v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && !v.length)) && <> · <button className="linkish" onClick={() => { useExplorer.setState({ query: {} }); setShown(PAGE); }}>clear filters</button></>}
       </p>
       <div className="explorer-list">

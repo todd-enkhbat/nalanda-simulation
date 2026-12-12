@@ -26,7 +26,7 @@ In **Research → Library and manuscript witnesses**, the Dharmagañja diagram f
 
 ## Citing an edition
 
-Choose **Research → Research library → Download bibliography (.txt)**. The file includes the edition, a fingerprint of its contents, publication and library identifiers, named contributors, passage locators, linked claim IDs and their review state, and access and rights notes. Cite the full edition string when you present a claim. The bibliography works offline and includes records still awaiting consultation. Its dated correction record identifies the previous wording, the revised interpretation, and the specific evidence for each change. [Editorial correction record](corrections.json)
+Choose **Research → Research library → Download bibliography (.txt)**. The file includes the edition, a fingerprint of its contents, publication and library identifiers, named contributors, passage locators, linked claim IDs and their review state, and access and rights notes. Cite the full edition string when you present a claim. The bibliography works offline and includes records still awaiting consultation. Its dated correction record identifies the previous wording, the revised interpretation, and the specific evidence for each change. The same record, with live counts of certainty, status and review, is in **Research → How this is made**, at the address `?page=method`; each entry has its own address, `?correction=<id>`. [Editorial correction record](corrections.json)
 
 ## Excavated fabric, restored fabric and proposed buildings
 
