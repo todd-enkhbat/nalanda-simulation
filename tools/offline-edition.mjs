@@ -76,7 +76,10 @@ self.addEventListener("fetch", event => {
     if(u.href === new URL("edition.json",base).href) {
       try { const current=await fetch(event.request); if(current.ok) return current; } catch {}
     }
-    const asset = await cache.match(event.request);
+    // The manifest fixes one checksum per same-origin URL. Module and font
+    // requests can send Origin where the install fetch did not. Hosts that
+    // send Vary: Origin would otherwise miss the verified copy while offline.
+    const asset = await cache.match(event.request, {ignoreVary:true});
     if(asset) {
       // Native media controls request single byte ranges while seeking.
       const range=event.request.headers.get("range");
@@ -92,7 +95,7 @@ self.addEventListener("fetch", event => {
       }});
     }
     if(event.request.mode==="navigate" && (u.pathname===base.pathname || u.pathname===base.pathname+"index.html")) {
-      const document = await cache.match(new URL("index.html",base));
+      const document = await cache.match(new URL("index.html",base), {ignoreVary:true});
       if(document) return document;
     }
     return fetch(event.request);
