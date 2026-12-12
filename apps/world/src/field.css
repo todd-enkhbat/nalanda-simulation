@@ -792,3 +792,26 @@ button.term-link:focus-visible, button.linkish:focus-visible { outline: 2px soli
 .argument-walk .argument-marks li.is-wrong > span[aria-hidden] { color: var(--vermilion); }
 .argument-walk h2:focus { outline: none; }
 .argument-walk .field-source summary { color: var(--gold); }
+
+/* Claim Explorer */
+.claim-explorer .explorer-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.5rem 0.9rem; margin: 0.6rem 0; }
+.claim-explorer .explorer-filters label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.85rem; }
+.claim-explorer .explorer-filters input, .claim-explorer .explorer-filters select { max-width: 100%; }
+.claim-explorer .explorer-filters fieldset { border: 1px solid rgb(255 255 255 / 0.12); border-radius: 6px; padding: 0.3rem 0.6rem; }
+.claim-explorer .explorer-filters label.explorer-check { flex-direction: row; align-items: center; gap: 0.35rem; }
+.claim-explorer .explorer-count { font-size: 0.85rem; }
+.claim-explorer .explorer-claim { border-top: 1px solid rgb(255 255 255 / 0.1); padding: 0.35rem 0; }
+.claim-explorer .explorer-claim > summary { cursor: pointer; line-height: 1.45; }
+.claim-explorer .explorer-value { display: block; opacity: 0.78; font-size: 0.85rem; overflow-wrap: anywhere; }
+.claim-explorer .explorer-status { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); }
+.claim-explorer .explorer-status.is-disputed { color: var(--vermilion); }
+.claim-explorer .explorer-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.8rem; font-size: 0.88rem; margin: 0.5rem 0; }
+.claim-explorer .explorer-facts dt { opacity: 0.7; }
+.claim-explorer .explorer-facts dd { margin: 0; overflow-wrap: anywhere; }
+.claim-explorer h5 { margin: 0.6rem 0 0.2rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
+.claim-explorer .explorer-cites { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; }
+.claim-explorer .explorer-quote { display: block; opacity: 0.8; font-size: 0.82rem; }
+.claim-explorer .explorer-alts [role="row"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.6rem; }
+.claim-explorer .explorer-alt { border: 1px solid rgb(255 255 255 / 0.12); border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.86rem; overflow-wrap: anywhere; }
+.claim-explorer .explorer-focus { border: 1px solid var(--gold); border-radius: 8px; padding: 0.3rem 0.7rem; margin: 0.5rem 0; }
+.claim-explorer input[readonly] { width: 100%; margin-top: 0.4rem; }

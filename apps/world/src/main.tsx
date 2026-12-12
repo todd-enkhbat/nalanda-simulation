@@ -22,6 +22,8 @@ import { MapView } from "./ui/MapView";
 import { RoomInfo, ArtifactCard } from "./ui/RoomInfo";
 import { FolioCard } from "./ui/FolioCard";
 import { ArgumentWalk } from "./ui/ArgumentWalk";
+import { exploreClaim } from "./ui/ClaimExplorer";
+import { claimFromSearch } from "./sim/claimQuery";
 import { Welcome } from "./ui/Welcome";
 import { Safe } from "./scene/Safe";
 import { useEscapeCloses } from "./ui/overlays";
@@ -116,6 +118,12 @@ if (!decodeView(location.hash)) {
     useVisit.setState({ panel: "day" });
   }
   if (destination === "timeline") useVisit.setState({ panel: "research" });
+}
+// A claim link (?claim=…) opens the Research panel's Claim Explorer on that claim.
+const linkedClaim = claimFromSearch(location.search);
+if (linkedClaim) {
+  exploreClaim(linkedClaim);
+  useVisit.setState({ panel: "research" });
 }
 
 createRoot(document.getElementById("root")!).render(
