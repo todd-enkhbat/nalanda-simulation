@@ -23,6 +23,7 @@ npm test           # unit tests
 
 ## Docs
 
+- [Nālandā · An imagined morning](docs/CINEMATIC.md) with the 30-second film workflow and shot list
 - [Matched before-and-after photographs of the walk and masonry](docs/media/walk-comparison/index.html)
 - [Professor demonstration](docs/PRESENTATION.md) with launch instructions, a six-minute route and offline rehearsal
 - [Reconstruction methods](docs/RECONSTRUCTION_METHOD.md) with archaeological, textual and material decisions

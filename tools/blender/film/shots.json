@@ -1,0 +1,8 @@
+[
+  {"name":"Dew", "frames":96, "samples":4, "still":16},
+  {"name":"West tank", "frames":120, "samples":6, "still":54},
+  {"name":"Return", "frames":120, "samples":6, "still":65},
+  {"name":"The court", "frames":120, "samples":6, "still":74},
+  {"name":"The lesson", "frames":96, "samples":6, "still":72},
+  {"name":"The precinct", "frames":168, "samples":6, "still":97}
+]
