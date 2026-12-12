@@ -69,10 +69,11 @@ function run(...args: string[]) {
 // bleed only bright edges into adjacent pixels. Preserve small surface detail.
 const grade =
   "format=gbrp,curves=r='0/0.012 .20/.187 .64/.684 1/.998':g='0/.023 .3/.305 .72/.738 1/.98':b='0/.037 .28/.317 .72/.698 1/.92',vignette=angle=PI/6.8";
+// Screen must blend RGB channels. Letting the encoder negotiate YUV here tints the shadows magenta.
 const glow =
   "split[clean][light];[light]curves=all='0/0 .6/0 .88/.36 1/.88',gblur=sigma=" +
   (preview ? 3 : 21) +
-  "[halo];[clean][halo]blend=all_mode=screen:all_opacity=.14";
+  "[halo];[clean][halo]blend=all_mode=screen:all_opacity=.14,format=gbrp";
 const output = preview ? resolve(root, "Animatic.mp4") : resolve(delivery, "Nalanda-4K.mp4");
 const filter =
   "[0:v]fps=24," +
@@ -193,10 +194,19 @@ if (!preview) {
     .composite([{ input: shade }, ...lines([1500, 1730, 2040])])
     .jpeg({ quality: 96, chromaSubsampling: "4:4:4" })
     .toFile(resolve(delivery, "Poster.jpg"));
-  await sharp(resolve(delivery, "Still-6.png"))
-    .extract({ left: 0, top: 277, width: 3840, height: 1606 })
-    .jpeg({ quality: 97, chromaSubsampling: "4:4:4" })
-    .toFile(resolve(delivery, "Panorama.jpg"));
+  run(
+    "-i",
+    resolve(root, "panorama.png"),
+    "-filter_complex",
+    grade + "," + glow,
+    "-frames:v",
+    "1",
+    "-q:v",
+    "1",
+    "-pix_fmt",
+    "yuvj444p",
+    resolve(delivery, "Panorama.jpg"),
+  );
   await copyFile(resolve(root, "Morning.wav"), resolve(delivery, "Morning.wav"));
   const scope =
     "An artistic interpretation. Planting, weather, lighting, individual people, props, motion and sound are staged. Some source records concern other periods.";

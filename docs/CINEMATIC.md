@@ -26,7 +26,7 @@ All output stays under `assets/dist/film/` and is ignored by Git.
 
 - `Animatic.mp4` is the 512 × 288 timing preview.
 - `delivery/Nalanda-4K.mp4` is the graded H.264 master. `delivery/Nalanda-1080p.mp4` is a Lanczos downsample for X and the project site. Both have fast-start metadata, BT.709 video and stereo AAC at 48 kHz.
-- `delivery/Still-1.png` through `Still-6.png` are full-size graded stills without titles. `Panorama.jpg` is a wide crop of the aerial still. `Poster.jpg` puts the title over the tank for a cover image.
+- `delivery/Still-1.png` through `Still-6.png` are full-size graded stills without titles. `Panorama.jpg` is a separate 7680 × 3216 render from the crane with a wider sensor. `Poster.jpg` puts the title over the tank for a cover image.
 - `delivery/Morning.wav` is the original stereo mix before loudness normalization. `Credits.txt` and `Evidence.json` accompany the film.
 - `shot-1.blend` through `shot-6.blend` are editable master scenes. Keep the project textures available when opening them. Treat these as local outputs. Make lasting changes in the scripts.
 

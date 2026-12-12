@@ -1,7 +1,7 @@
 /** Offline orchestration. No runtime imports or movie assets enter the web bundle. */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cut, renderQueue } from "./film-cut";
 
@@ -42,7 +42,7 @@ const hash = createHash("sha256");
 const inputs = [
   ...["campus.glb", "film.json", "terrain.f32", "fields.f32"].map((s) => resolve(root, s)),
   ...readdirSync(dir)
-    .filter((s) => (s.endsWith(".py") && s !== "sound.py") || s === "shots.json")
+    .filter((s) => (s.endsWith(".py") && !["sound.py", "panorama.py"].includes(s)) || s === "shots.json")
     .sort()
     .map((s) => resolve(dir, s)),
   "apps/world/src/scene/far-residents.json",
@@ -78,6 +78,14 @@ for (const shot of queue) {
     dest,
     preview ? "--cpu" : "--save",
   );
+}
+if (!preview) {
+  const pano = resolve(root, "panorama.png");
+  const camera = resolve(root, "shot-6.blend");
+  const script = resolve(dir, "panorama.py");
+  if (!existsSync(pano) || statSync(pano).mtimeMs < Math.max(statSync(camera).mtimeMs, statSync(script).mtimeMs)) {
+    run(blender, "-b", "--factory-startup", camera, "--python-exit-code", "1", "-P", script);
+  }
 }
 blend("sound");
 ts("finish-film", ...(preview ? ["--preview"] : []));
