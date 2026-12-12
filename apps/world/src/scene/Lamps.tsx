@@ -1,3 +1,5 @@
+import { cellDesign } from "../study/cells";
+import { cellAt } from "../sim/rooms";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -37,6 +39,15 @@ export function Lamps() {
       const south=s.plan.doors.filter(d=>d.nz<-.9).sort((a,b)=>a.x-b.x);
       const keeperDoors=[south[Math.floor(south.length/3)],south[Math.floor(2*south.length/3)]];
       for (const [i,d] of s.plan.doors.entries()) {
+        // A few small reading lights are staged on the unused end of the bed.
+        // Their position is kept opposite the mat, clear of the walking aisle.
+        for(const [level,y] of s.plan.floors.entries()){
+          const {kind,side}=cellDesign(s.id,level,i);
+          if(!"sch".includes(kind)||d.w<2.06)continue;
+          const depth=s.plan.cellDepth+.39;
+          const sideOffset=side*(Math.min(d.w-.3,2)*.5-.265);
+          out.push(w(d.x-d.nx*depth+d.nz*sideOffset,d.z-d.nz*depth-d.nx*sideOffset,y+.45));
+        }
         // in the jamb niche beside the door (L-shaped jamb niches are attested in 1A)
         out.push(w(d.x - d.nx * 0.15 + d.nz * 0.85, d.z - d.nz * 0.15 - d.nx * 0.85, s.plan.L0)); // on the floor beside the door
         if ((i%4===0 || keeperDoors.includes(d)) && s.plan.floors.length>1) out.push(w(d.x+d.nz*.85,d.z-d.nx*.85,s.plan.floors[1]));
@@ -64,6 +75,7 @@ export function Lamps() {
   const last = useRef(-1);
   const activeLights = useRef(0);
   const inShrine = useRef(false);
+  const inCell=useRef(false);
   const bounce=useRef<THREE.PointLight>(null!);
   const flameMat = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(16, 8, 2.2), toneMapped: false }), []);
   useFrame(({ clock }) => {
@@ -80,6 +92,22 @@ export function Lamps() {
       // Approximate reflected light from the open doorway and the floor below the lamps.
       // Confine this short-range fill to the occupied sanctum.
       inShrine.current = !!shrine;
+      inCell.current=false;
+      if(!shrine){
+        for(const house of buildStructures()){
+          const p=house.plan;
+          if(!p||stateAt(house,year,dating).state!=="standing")continue;
+          const local=toLocal(house,camera.position.x,camera.position.z);
+          if(Math.abs(local.x)>p.hx||Math.abs(local.y)>p.hz)continue;
+          const cell=cellAt(house,local.x,camera.position.y+.48,local.y);
+          if(!cell)continue;
+          const d=p.doors[cell.index];
+          const src=toWorld(house,d.x-d.nx*1.46,d.z-d.nz*1.46);
+          bounce.current.position.set(src.x,p.floors[cell.level]+1.75,src.y);
+          inCell.current=true;
+          break;
+        }
+      }
       if(shrine?.plan){
         const src=toWorld(shrine,shrine.plan.shrineX-2.1,.22);
         bounce.current.position.set(src.x,shrine.plan.L0+1.45,src.y);
@@ -95,7 +123,7 @@ export function Lamps() {
     }
     // Keep the shader's light count stable when entering or leaving a room.
     // A new light count recompiles materials on the first frame of the turn.
-    bounce.current.intensity = inShrine.current ? 1.3 + 6 * (1 - strength) : 0;
+    bounce.current.intensity = inShrine.current ? 1.3 + 6 * (1 - strength) : inCell.current ? .31+5.05*(1-strength) : 0;
     for (let i = 0; i < budget; i++) {
       const l = lights.current[i];
       if (!l) continue;

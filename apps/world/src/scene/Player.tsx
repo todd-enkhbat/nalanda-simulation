@@ -1,3 +1,6 @@
+import { useStudy } from "../study/state";
+import { toLocal } from "../generate/placement";
+import { useArrival } from "../sim/arrival";
 import {objectNotes,type ObjectNote} from "../sim/objectNotes";
 import {useEvening} from "../sim/evening";
 import { useEffect, useRef } from "react";
@@ -126,7 +129,7 @@ function Walker() {
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       const target = e.target;
-      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || useVisit.getState().surveyReturn) return;
+      if (useStudy.getState().open || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || useVisit.getState().surveyReturn) return;
       if (!document.pointerLockElement && target instanceof Element &&
           (target.closest("input, textarea, select, [contenteditable=true], #field-workspace, [role=dialog], dialog") || document.querySelector("dialog[open], [role=dialog][aria-modal=true]") ||
             (target.closest("button, a[href]") && ["Space","Enter","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)))) return;
@@ -165,7 +168,7 @@ function Walker() {
     const drag = { on: false, x: 0, y: 0, moved: 0, button: 0 };
     const euler = new THREE.Euler(0, 0, 0, "YXZ");
     const pdown = (e: PointerEvent) => {
-      if (document.pointerLockElement || useStore.getState().mode === "plan" || useVisit.getState().surveyReturn) return;
+      if (useStudy.getState().open || document.pointerLockElement || useStore.getState().mode === "plan" || useVisit.getState().surveyReturn) return;
       Object.assign(drag, { on: true, x: e.clientX, y: e.clientY, moved: 0, button: e.button });
       canvas.setPointerCapture(e.pointerId);
       canvas.style.cursor = "grabbing";
@@ -212,10 +215,18 @@ function Walker() {
       const hits = r.intersectObjects(scene.children, true);
       const item=hits.find(h=>h.distance<7 && h.object.userData.feature in objectNotes);
       const barrier=hits.find(h=>h.object.userData.entityId || h.object.userData.folio || h.object.userData.artifact || h.object.userData.person);
-      if(item && (!barrier || item.distance<=barrier.distance+.015)){
+      const building=barrier && barrier.distance<7 ? buildStructures().find(b=>b.id===barrier.object.userData.entityId) : null;
+      const well=building?.plan?.well;
+      const atWell=barrier && building && well && (()=>{
+        const p=toLocal(building,barrier.point.x,barrier.point.z);
+        return Math.hypot(p.x-well.x,p.y-well.z)<1.32 && barrier.point.y < building.plan!.COURT+.88;
+      })();
+      const examined=item && (!barrier || item.distance<=barrier.distance+.015)
+        ? item.object.userData.feature as ObjectNote : atWell ? "well" : null;
+      if(examined){
         r.firstHitOnly=true;
         if(document.pointerLockElement) document.exitPointerLock();
-        useEvening.setState({feature:item.object.userData.feature as ObjectNote});
+        useEvening.setState({feature:examined});
         useStore.setState({selected:null,person:null,artifact:null,folio:null,guide:false,map:false,journal:false});
         useVisit.setState({panel:"research"});
         return;
@@ -373,6 +384,7 @@ function Walker() {
       useEncounter.setState({ nearby, canSpeak, tracking, bearing, metres });
   });
   useFrame((_, dtRaw) => {
+    if(useArrival.getState().playing) return;
     const dt = Math.min(dtRaw, 0.05);
     const third = useStore.getState().view === "third" && !flying;
     const visit = useVisit.getState();

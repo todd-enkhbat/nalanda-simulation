@@ -124,6 +124,23 @@ export function Groundcover({ structures }: { structures: Structure[] }) {
       const dry = patch > 0.68 || r() < 0.3;
       (dry ? tufts.d : tufts.g).push({ x, z, s: 0.6 + r() * 0.9 * patch, r: r() * 6.28, c: new THREE.Color(dry ? "#bbab77" : "#8a9960").multiplyScalar(0.85 + r() * 0.3) });
     }
+    // Dense, irregular fans root into the shoulders of the return walk.
+    const track = lines.find(line=>line.kind==="tank")?.pts.slice().reverse();
+    if(track) {
+      const rand=rng(704);
+      for(let k=1;k<Math.min(5,track.length);k++) {
+        const [ax,az]=track[k-1],dx=track[k][0]-ax,dz=track[k][1]-az;
+        const len=Math.hypot(dx,dz);
+        if(!len) continue;
+        for(let j=0;j<440;j++) {
+          const u=rand(), side=(j%2?1:-1)*(1.22+rand()**1.6*4.5);
+          const x=ax+u*dx-dz/len*side,z=az+u*dz+dx/len*side;
+          if(!free(x,z,-.32))continue;
+          const s=(.12+.33*rand())*(.7+.36*Math.sin(u*15+k));
+          tufts.g.push({x,z,r:rand()*6.28,s,c:new THREE.Color("#a5ac5a").multiplyScalar(.59+.62*rand())});
+        }
+      }
+    }
     // palāśa in flower: by the tanks, along the tracks, and a few by the temples
     const palash: Spot[][] = [[], []];
     for (let n = 0, tries = 0; n < 90 && tries < 9000; tries++) {

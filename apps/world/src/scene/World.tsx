@@ -1,3 +1,6 @@
+import {waterHouse} from "../study/views";
+import {GroveBank} from "./GroveBank";
+import { Well } from "./Well";
 import {useEvening} from "../sim/evening";
 import { Suspense, memo, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -51,6 +54,7 @@ export const CERT_COLOURS: Record<Certainty, string> = {
 };
 
 const KIND_STYLE: Record<Kind, { tint: string; bumpScale: number }> = {
+  well: { tint: "#ffffff", bumpScale: .55 },
   brick: { tint: "#ffffff", bumpScale: 2.2 },
   floor: { tint: "#ffffff", bumpScale: 1 },
   timber: { tint: "#ffffff", bumpScale: 1 },
@@ -68,6 +72,17 @@ function useMaterials() {
   return useMemo(() => {
     const recon = new Map<Kind, THREE.MeshStandardMaterial>();
     for (const [k, s] of Object.entries(KIND_STYLE)) {
+      if(k==="well"){
+        const clay=photo("stucco",3)!;
+        const fired=new THREE.MeshStandardMaterial({vertexColors:true,map:clay.map,normalMap:clay.normal,
+          normalScale:new THREE.Vector2(s.bumpScale,s.bumpScale),roughness:.93});
+        fired.onBeforeCompile=sh=>{
+          sh.fragmentShader=sh.fragmentShader.replace("#include <map_fragment>",
+            "diffuseColor.rgb *= .58+dot(texture2D(map,vMapUv).rgb,vec3(.49,1.45,.36));");
+        };
+        recon.set(k,fired);
+        continue;
+      }
       const ph = photo(k);
       const rep = (x: THREE.Texture, r: number) => { const c = x.clone(); c.repeat.set(r, r); c.needsUpdate = true; return c; };
       if (ph) {
@@ -142,9 +157,10 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
           material={mode === "evidence" ? mats.evidence.get(m.certainty) : state === "mound" ? mats.burial : surfaces.get(m.kind)}
           castShadow
           receiveShadow
-          userData={{ entityId: s.id, certainty: m.certainty, feature:s.id==="place:temple-2" && m.certainty==="analogy"?"frieze":undefined }}
+          userData={{ entityId: s.id, certainty: m.certainty, feature:m.kind==="well"?"well":s.id==="place:temple-2" && m.certainty==="analogy"?"frieze":undefined }}
         />
       ))}
+      {s.plan?.well && mode === "reconstruction" && (state === "standing" || state === "ruin") && <Well station={s.id===waterHouse} plan={s.plan} standing={state === "standing"} />}
       {s.images && state === "standing" && <NicheImages images={s.images} evidence={mode === "evidence" ? mats.evidence.get("analogy") : undefined} />}
       {s.templePanels && state === "standing" && <TempleReliefs panels={s.templePanels} materials={surfaces}
         evidence={mode === "evidence" ? mats.evidence.get("inferred") : undefined}/>}
@@ -177,6 +193,7 @@ export function World() {
       <Atmosphere mats={mats} />
       <Landscape structures={structures} />
       <Paths structures={structures} />
+      <Safe name="grove bank"><GroveBank/></Safe>
       <Safe name="groundcover"><Groundcover structures={structures} /></Safe>
       <Safe name="courtlife"><CourtLife structures={structures} /></Safe>
       <RuinsCapture />

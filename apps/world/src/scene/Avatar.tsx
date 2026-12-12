@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { makeSlot, wear, MODEL_H, usePeopleModel } from "./Crowd";
+import { makeSlot, disposeSlot, wear, MODEL_H, usePeopleModel } from "./Crowd";
 import { Safe } from "./Safe";
 import { ME } from "./me";
 import { useStore } from "../store";
@@ -21,7 +21,7 @@ export function Avatar() {
 function WalkingAvatar() {
   const gltf = usePeopleModel();
   const slot = useMemo(() => {
-    const s = makeSlot(gltf);
+    const s = makeSlot(gltf,true);
     s.mats.Robe?.color.set("#b5651d");
     s.mats.Sash?.color.set("#9c4f17");
     wear(s, 1, new THREE.Color("#7a5136"), false, true);
@@ -29,7 +29,7 @@ function WalkingAvatar() {
     s.root.traverse((o) => { o.userData.people = false; o.userData.me = true; });
     return s;
   }, [gltf]);
-  useEffect(() => () => { slot.mixer.stopAllAction(); }, [slot]);
+  useEffect(() => () => { disposeSlot(slot,false); }, [slot]);
   const heading = useMemo(() => ({ v: 0, clip: "" }), []);
   useFrame((_, dt) => {
     slot.root.visible = true;
@@ -49,6 +49,7 @@ function WalkingAvatar() {
     const cur = slot.actions.get(heading.clip)!;
     cur.timeScale = moving ? THREE.MathUtils.clamp(ME.speed / (ME.speed > 6 ? 3.2 : 1.25), 0.6, 2.6) : 1;
     slot.mixer.update(dt);
+    slot.outfit.update(dt,cur);
   });
   return <primitive object={slot.root} />;
 }

@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const repoRoot = resolve(fileURLToPath(new URL("../..", import.meta.url)));
@@ -13,6 +13,13 @@ const galleries = {
 const imageFiles = (dir: string) => readdirSync(dir).filter(name => /^(?:[a-z0-9-]+\.(?:jpg|json|mp4)|index\.html)$/.test(name));
 
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_SURVEY_ASSET": JSON.stringify(existsSync(resolve(repoRoot,"apps/world/public/splats/temple3-today.spz"))),
+    "import.meta.env.VITE_STUDY_FILM": JSON.stringify(["Poster.webp","Nalanda-1080p.mp4","Credits.txt","Evidence.json"].every(file=>existsSync(resolve(repoRoot,"apps/world/public/film",file)))),
+    "import.meta.env.VITE_SCULPTURE_STUDY": JSON.stringify(existsSync(resolve(repoRoot,"apps/world/public/sculpture/study.glb"))),
+    "import.meta.env.VITE_HAS_STRIDE": JSON.stringify(existsSync(resolve(repoRoot,"apps/world/public/people/stride.bin"))),
+    "import.meta.env.VITE_STUDY_CACHE": JSON.stringify(existsSync(resolve(repoRoot,"apps/world/public/study-cache"))),
+  },
   plugins: [
     react(),
     {

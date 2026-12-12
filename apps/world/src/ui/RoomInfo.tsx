@@ -1,3 +1,4 @@
+import { cellDesign } from "../study/cells";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "../store";
 import { buildStructures, stateAt } from "../generate/structures";
@@ -15,7 +16,7 @@ import { SA_ACT } from "./sa";
  * Where you are standing, what that space was for, what the excavators recorded about it, what is happening there now,
  * and what was found there — on a leaf in the corner. Updates as you walk.
  */
-type Zone = { cell?: string; phase?: string; place: string; name: string; zone: "Cell" | "Verandah" | "Court" | "Shrine" | "Entrance" | "Temple" | "Stūpa" };
+type Zone = { furnishing?: string; cell?: string; phase?: string; place: string; name: string; zone: "Cell" | "Verandah" | "Court" | "Shrine" | "Entrance" | "Temple" | "Stūpa" };
 const ZONE_TEXT: Record<Zone["zone"], { en: string; sa: string; props: RegExp }> = {
   Cell: { en: "A monk's cell: one door to the verandah, no window, a raised bed recess and wall niches for lamp, pots and books. One or two monks lived in each.", sa: "layanam", props: /cell|niche|bed|couch|fitting/i },
   Verandah: { en: "The verandah ran round the court on pillars; its timber joists sat in beam holes in the wall. Monks studied and walked here out of the sun and rain.", sa: "ālindaḥ", props: /verandah|pillar|floor|stair|beam/i },
@@ -38,7 +39,7 @@ function locate(structures: ReturnType<typeof buildStructures>, year: number): Z
       if (Math.abs(lz) < p.hz && Math.abs(lx) < p.hx) {
         if (Math.abs(lx) < p.court.x && Math.abs(lz) < p.court.z) return { place: s.id, name: s.name, zone: "Court" };
         const cell = cellAt(s, lx, ME.eye.y, lz);
-        if (cell) return { place: s.id, name: s.name, zone: "Cell", cell: cell.id, phase: st };
+        if (cell) return { place: s.id, name: s.name, zone: "Cell", furnishing: cellDesign(s.id,cell.level,cell.index).title, cell: cell.id, phase: st };
         return { place: s.id, name: s.name, zone: "Verandah" };
       }
       if (lx >= p.hx && lx < p.hx + 12 && Math.abs(lz) < 9) return { place: s.id, name: s.name, zone: "Shrine" };
@@ -97,7 +98,7 @@ export function RoomInfo() {
       {open && (
         <div className="cols">
           <p>{zone.place === "place:temple-2" ? "The east stair leads up to the sculptured plinth. Open the building evidence to inspect its carved register and compare the earlier silhouette." : zt.en}</p>
-          {zone.cell && <p><b>Model room</b> {zone.cell} · generated from the residential plan. Individual occupancy is interpretive.</p>}
+          {zone.cell && <p><b>{zone.furnishing}</b> · {zone.cell}. Furnishing and occupancy are interpretive.</p>}
           {now.length > 0 && (
             <p className="now"><b><T en="Now" inline />:</b> {now.map(([a, n]) => (lang === "sa" ? <T key={a} en={ACTIVITIES[a as keyof typeof ACTIVITIES].label} sa={SA_ACT[a]} inline /> : `${ACTIVITIES[a as keyof typeof ACTIVITIES].label} (${n})`)).map((el, k) => <span key={k}>{k ? " · " : ""}{el}</span>)}</p>
           )}

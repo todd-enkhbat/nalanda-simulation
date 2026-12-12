@@ -17,6 +17,8 @@ from mathutils import Vector, Matrix
 SRC, OUT = sys.argv[sys.argv.index("--") + 1:][:2]
 SCANS = {"seated": ("1935.146", 9000, 900), "standing": ("1966.30", 9000, 900)}
 
+STUDY = "--study" in sys.argv
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 made = []
@@ -40,9 +42,11 @@ for name, (acc, near, far) in SCANS.items():
     ob.data.transform(Matrix.Scale(1 / h, 4) @ Matrix.Translation((-(lo.x + hi.x) / 2, -hi.y, -lo.z)))
     ob.data.update()
     for img in bpy.data.images:
-        if img.size[0] > 1024:
-            img.scale(1024, 1024)
-    for lod, target in (("near", near), ("far", far)):
+        limit = 2048 if STUDY else 1024
+        if img.size[0] > limit:
+            img.scale(limit, limit)
+    levels = (("study", 62000),) if STUDY else (("near", near), ("far", far))
+    for lod, target in levels:
         c = ob.copy(); c.data = ob.data.copy(); scene.collection.objects.link(c)
         c.name = c.data.name = f"{name}_{lod}"
         d = c.modifiers.new("dec", "DECIMATE")
