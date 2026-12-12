@@ -48,7 +48,7 @@ npm run review -- mark claim:temple-3.construction-phases.asi-ar-1926-27 --by <y
 ## When something is wrong
 
 Fix the record in the same pull request, or open an issue if you are unsure. If the change alters something the app
-showed as fact, add an entry to `docs/corrections.json` (what it said before, what it says now, and the evidence).
+showed as fact, add an entry to `docs/corrections.json` (what it said before, what it says now, and the evidence). `npm run validate` checks that each entry is dated and points at claims and passages that exist; the app shows the record under Research → How this is made.
 
 ## Adding a reviewer
 
