@@ -1,4 +1,4 @@
-import { useMemo, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { sunVector } from "@nalanda/timeline";
@@ -31,38 +31,99 @@ export function WeatherFx() {
   );
 }
 
-/** A large inverted sphere with drifting fbm clouds; coverage and darkness follow the weather. */
-function CloudDome({ cover, dark }: { cover: number; dark: number }) {
-  const camera = useThree((s) => s.camera);
-  const ref = useRef<THREE.Mesh>(null!);
-  const mat = useMemo(() => new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, side: THREE.BackSide, fog: false,
-    uniforms: { uTime: { value: 0 }, uCover: { value: 0.3 }, uDark: { value: 0 }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uDay: { value: 1 } },
-    vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
-    fragmentShader: `
-      uniform float uTime, uCover, uDark, uDay; uniform vec3 uSun; varying vec3 vDir;
-      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
-      float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
-        return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
-      float fbm(vec2 p){ float v=0., a=.5; mat2 r=mat2(.8,.6,-.6,.8); for(int i=0;i<7;i++){ v+=a*n(p); p=r*p*2.02; a*=.5; } return v; }
-      // cumulus: domain-warped fbm, billowy (puffy tops), thresholded by coverage
-      float cloud(vec2 p){
-        vec2 w = vec2(fbm(p*0.5 + uTime*0.002), fbm(p*0.5 + 7.3 - uTime*0.0015));
-        float c = fbm(p + w*1.2);
-        float base = 0.7 - uCover*0.5;
-        return smoothstep(base, base + 0.2, c);
-      }
+/**
+ * Cloud noise, shared by the bake below. A cloud field is a function of sky direction and slowly changing inputs
+ * (time, coverage, sun), so it is drawn into a hemispherical texture a strip at a time instead of per pixel per frame.
+ */
+const CLOUD_NOISE = `
+  uniform float uTime, uCover; uniform vec3 uSun;
+  float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+  float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+    return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+  float fbm(vec2 p){ float v=0., a=.5; mat2 r=mat2(.8,.6,-.6,.8); for(int i=0;i<7;i++){ v+=a*n(p); p=r*p*2.02; a*=.5; } return v; }
+  // cumulus: domain-warped fbm, billowy (puffy tops), thresholded by coverage
+  float cloud(vec2 p){
+    vec2 w = vec2(fbm(p*0.5 + uTime*0.002), fbm(p*0.5 + 7.3 - uTime*0.0015));
+    float c = fbm(p + w*1.2);
+    float base = 0.7 - uCover*0.5;
+    return smoothstep(base, base + 0.2, c);
+  }`;
+
+/** Sky direction <-> texture position: a stereographic map of the upper hemisphere onto the unit disc. */
+const toDisc = `vec2 toDisc(vec3 d){ return d.xz / (1.0 + d.y) * 0.5 + 0.5; }`;
+
+/**
+ * Writes cloud density, self-shadowing and cirrus (r, g, b) for each sky direction. Colour is applied when the dome
+ * is drawn, so the sun's colour and the day's brightness stay exact every frame.
+ */
+function bakeMaterial() {
+  return new THREE.ShaderMaterial({
+    depthTest: false, depthWrite: false, blending: THREE.NoBlending,
+    uniforms: { uTime: { value: 0 }, uCover: { value: 0.3 }, uSun: { value: new THREE.Vector3(0, 1, 0) } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: CLOUD_NOISE + `
+      varying vec2 vUv;
       void main(){
-        if (vDir.y < -0.02) discard;
-        float y = max(vDir.y, 0.0) + 0.06;
+        vec2 s = vUv * 2.0 - 1.0;
+        float r2 = dot(s, s);
+        if (r2 > 1.1) { gl_FragColor = vec4(0.0); return; }
+        vec3 dir = vec3(2.0*s.x, 1.0 - r2, 2.0*s.y) / (1.0 + r2);
+        float y = max(dir.y, 0.0) + 0.06;
         vec2 wind = vec2(uTime*0.006, uTime*0.0025);
-        vec2 p = vDir.xz / y * 1.25 + wind;
+        vec2 p = dir.xz / y * 1.25 + wind;
         float d = cloud(p);
         // light marching two steps toward the sun: thick parts are shaded underneath, edges glow
         vec2 sd = normalize(uSun.xz + 1e-4) * 0.09;
         float l1 = cloud(p + sd), l2 = cloud(p + sd*2.5);
         float shade = exp(-(l1*1.3 + l2*0.9) * (1.0 - 0.6*max(uSun.y,0.0)));
-        float mu = dot(normalize(vDir), uSun);
+        // high cirrus streaks, thin and pale
+        vec2 q = dir.xz / y * 0.5 + wind*0.6;
+        float ci = smoothstep(0.55, 0.85, fbm(vec2(q.x*0.6, q.y*3.0)));
+        gl_FragColor = vec4(d, shade, ci, 1.0);
+      }`,
+  });
+}
+
+/** Bake size and the number of frames one bake is spread over, by quality preset. */
+const BAKE = { low: { size: 1024, strips: 8 }, medium: { size: 1536, strips: 12 }, high: { size: 1536, strips: 12 } } as const;
+
+/**
+ * A large inverted sphere with drifting clouds; coverage and darkness follow the weather. The cloud field is baked
+ * into one of three textures a strip per frame, and the dome cross-fades between the two latest complete bakes, so the
+ * drift stays continuous while the expensive noise runs on a fraction of the pixels.
+ */
+function CloudDome({ cover, dark }: { cover: number; dark: number }) {
+  const camera = useThree((s) => s.camera);
+  const gl = useThree((s) => s.gl);
+  const quality = useStore((s) => s.quality);
+  const ref = useRef<THREE.Mesh>(null!);
+  const { size, strips } = BAKE[quality] ?? BAKE.medium;
+  const bake = useMemo(() => {
+    const targets = [0, 1, 2].map(() => new THREE.WebGLRenderTarget(size, size, {
+      type: THREE.UnsignedByteType, format: THREE.RGBAFormat, depthBuffer: false,
+      minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false,
+    }));
+    const material = bakeMaterial();
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+    quad.frustumCulled = false;
+    const scene = new THREE.Scene();
+    scene.add(quad);
+    return { targets, material, quad, scene, camera: new THREE.OrthographicCamera(), prev: 0, next: 0, build: 1, strip: 0, ready: false };
+  }, [size]);
+  useEffect(() => () => { bake.targets.forEach((t) => t.dispose()); bake.material.dispose(); bake.quad.geometry.dispose(); }, [bake]);
+  const mat = useMemo(() => new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.BackSide, fog: false,
+    uniforms: { tPrev: { value: null }, tNext: { value: null }, uMix: { value: 0 }, uDark: { value: 0 }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uDay: { value: 1 } },
+    vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+    fragmentShader: toDisc + `
+      uniform sampler2D tPrev, tNext; uniform float uMix, uDark, uDay; uniform vec3 uSun; varying vec3 vDir;
+      void main(){
+        if (vDir.y < -0.02) discard;
+        vec3 dir = normalize(vDir);
+        vec2 uv = toDisc(dir);
+        vec3 b = mix(texture2D(tPrev, uv).rgb, texture2D(tNext, uv).rgb, uMix);
+        float d = b.r, shade = b.g;
+        float mu = dot(dir, uSun);
         float silver = pow(max(mu, 0.0), 12.0) * (1.0 - d) * 2.5;
         // sun colour: white at noon, gold at the ends of the day
         float lowSun = 1.0 - smoothstep(0.0, 0.4, uSun.y);
@@ -72,9 +133,7 @@ function CloudDome({ cover, dark }: { cover: number; dark: number }) {
         // rain clouds: dark grey, flat
         col = mix(col, vec3(0.36,0.38,0.41) * (0.7 + 0.3*shade), uDark*0.85);
         col *= mix(0.06, 1.0, uDay);
-        // high cirrus streaks, thin and pale
-        vec2 q = vDir.xz / y * 0.5 + wind*0.6;
-        float ci = smoothstep(0.55, 0.85, fbm(vec2(q.x*0.6, q.y*3.0))) * 0.35 * (1.0 - uDark);
+        float ci = b.b * 0.35 * (1.0 - uDark);
         vec3 cic = mix(vec3(1.0), sunCol, 0.5) * mix(0.06, 1.0, uDay);
         float horizon = smoothstep(0.0, 0.12, vDir.y);
         float a = clamp(d*0.96, 0.0, 1.0);
@@ -83,14 +142,40 @@ function CloudDome({ cover, dark }: { cover: number; dark: number }) {
         gl_FragColor = vec4(outc, alpha);
       }`,
   }), []);
-  const sunV = useRef(new THREE.Vector3());
+  const live = useRef({ time: 0, cover: 0.3 });
   useFrame((_, dt) => {
     ref.current.position.copy(camera.position);
-    mat.uniforms.uTime.value += dt * (1 + useStore.getState().speed * 0.2);
-    mat.uniforms.uCover.value += (cover - mat.uniforms.uCover.value) * Math.min(1, dt * 0.5);
-    mat.uniforms.uDark.value += (dark - mat.uniforms.uDark.value) * Math.min(1, dt * 0.5);
+    const L = live.current, u = mat.uniforms, B = bake.material.uniforms;
+    L.time += dt * (1 + useStore.getState().speed * 0.2);
+    L.cover += (cover - L.cover) * Math.min(1, dt * 0.5);
+    u.uDark.value += (dark - u.uDark.value) * Math.min(1, dt * 0.5);
     const sun = (window as any).__sun as THREE.Vector3 | undefined;
-    if (sun) { sunV.current.copy(sun).normalize(); mat.uniforms.uSun.value.copy(sunV.current); mat.uniforms.uDay.value = THREE.MathUtils.smoothstep(sun.y, -0.2, 0.15); }
+    if (sun) { u.uSun.value.copy(sun).normalize(); u.uDay.value = THREE.MathUtils.smoothstep(sun.y, -0.2, 0.15); }
+    // Each bake uses the inputs of the moment it began, so its strips join seamlessly.
+    if (bake.strip === 0) { B.uTime.value = L.time; B.uCover.value = L.cover; B.uSun.value.copy(u.uSun.value); }
+    const target = gl.getRenderTarget(), autoClear = gl.autoClear;
+    gl.autoClear = false;
+    const draw = (t: THREE.WebGLRenderTarget, from: number, to: number) => {
+      t.scissor.set(0, Math.floor(size * from), size, Math.ceil(size * (to - from)));
+      t.scissorTest = true;
+      gl.setRenderTarget(t);
+      gl.render(bake.scene, bake.camera);
+    };
+    if (!bake.ready) { draw(bake.targets[0], 0, 1); bake.ready = true; }
+    else {
+      draw(bake.targets[bake.build], bake.strip / strips, (bake.strip + 1) / strips);
+      if (++bake.strip === strips) {
+        bake.prev = bake.next;
+        bake.next = bake.build;
+        bake.build = [0, 1, 2].find((i) => i !== bake.prev && i !== bake.next)!;
+        bake.strip = 0;
+      }
+    }
+    gl.setRenderTarget(target);
+    gl.autoClear = autoClear;
+    u.tPrev.value = bake.targets[bake.prev].texture;
+    u.tNext.value = bake.targets[bake.next].texture;
+    u.uMix.value = bake.strip / strips;
   });
   return (
     <mesh ref={ref} material={mat} renderOrder={-1}>
@@ -188,6 +273,8 @@ function MilkyWay({ cover }: { cover: number }) {
     const sun = (window as any).__sun as THREE.Vector3 | undefined;
     mat.uniforms.uNight.value = sun ? 1 - THREE.MathUtils.smoothstep(sun.y, -0.25, -0.05) : 0;
     mat.uniforms.uCover.value = Math.min(1, cover * 1.2);
+    // By day, or under full cloud, the band adds nothing: skip the whole-sky pass rather than add black.
+    ref.current.visible = mat.uniforms.uNight.value * (1 - mat.uniforms.uCover.value) > 0.002;
     // sidereal rotation about the pole (north = -z, elevated 25°), then a fixed tilt of the galactic plane
     const lat = (25.1 * Math.PI) / 180;
     const pole = new THREE.Vector3(0, Math.sin(lat), -Math.cos(lat));
