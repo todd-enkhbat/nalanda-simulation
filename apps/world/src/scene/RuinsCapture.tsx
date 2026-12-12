@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useStore } from "../store";
 import { Safe } from "./Safe";
+import {useStudy} from "../study/state";
 
 export interface SurveyCapture {
   surveyYear: number;
@@ -35,6 +36,7 @@ export function RuinsCapture() {
       .catch(() => {});
     return () => abort.abort();
   }, []);
-  if (!capture || capture.surveyYear !== year || mode !== "reconstruction") return null;
+  const modelOnly=useStudy(s=>s.visiting==="excavation"&&!s.surveyCapture);
+  if (modelOnly || !capture || capture.surveyYear !== year || mode !== "reconstruction") return null;
   return <Safe name="survey capture"><Suspense fallback={null}><SurveySplat capture={capture} /></Suspense></Safe>;
 }

@@ -120,7 +120,7 @@ export const rooms = {
   excavation: {
     name: "The archaeologist’s view",
     prompt:
-      "Find the edge of a surviving relief. Compare the broken outlines with the reconstructed face of the tower.",
+      "Compare the line of the steps with the relief photographs. The optional photo survey has gaps where the cameras missed a surface.",
     sources: ["temple-3.finds-sculpture-se-tower-stucco.asi-ar-1925-26"],
     plates: ["commons-144698812", "commons-138030450"],
     inspect: ["standing", "seated"],

@@ -14,6 +14,7 @@ const imageFiles = (dir: string) => readdirSync(dir).filter(name => /^(?:[a-z0-9
 
 export default defineConfig({
   define: {
+    "import.meta.env.VITE_SURVEY_ASSET": JSON.stringify(existsSync(resolve(repoRoot,"apps/world/public/splats/temple3-today.spz"))),
     "import.meta.env.VITE_STUDY_FILM": JSON.stringify(["Poster.webp","Nalanda-1080p.mp4","Credits.txt","Evidence.json"].every(file=>existsSync(resolve(repoRoot,"apps/world/public/film",file)))),
     "import.meta.env.VITE_SCULPTURE_STUDY": JSON.stringify(existsSync(resolve(repoRoot,"apps/world/public/sculpture/study.glb"))),
     "import.meta.env.VITE_HAS_STRIDE": JSON.stringify(existsSync(resolve(repoRoot,"apps/world/public/people/stride.bin"))),

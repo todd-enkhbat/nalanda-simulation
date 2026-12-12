@@ -13,6 +13,7 @@ type Return = {
 };
 export type Page = "rooms" | "images" | "sources" | "object" | "film";
 export const useStudy = create<{
+  surveyCapture?: boolean;
   specimen?: Specimen;
   cell?: CellAddress & { title: string; object: Specimen };
   water: "empty" | "drawing" | "drawn";
@@ -89,7 +90,7 @@ export function enterRoom(
   useVisit.setState({ panel: null, treeInspection: null });
   useEvening.setState({ feature: null, index: null });
   recall(viewpoint);
-  useStudy.setState({ water: "empty", cell, room, visiting: room, open: false, page: "rooms", before });
+  useStudy.setState({ surveyCapture:false, water: "empty", cell, room, visiting: room, open: false, page: "rooms", before });
 }
 export function returnFromRoom() {
   const { before } = useStudy.getState();

@@ -1,3 +1,4 @@
+import survey from "../../public/splats/ruins-today.json";
 import { buildStructures, stateAt, type Structure } from "../generate/structures";
 import { eveningView, facingView } from "../sim/evening";
 import { lessonBay } from "../sim/rooms";
@@ -111,8 +112,8 @@ export function roomView(id: RoomId): Viewpoint {
       const z = (temple.templeAccess?.northZ ?? -40) - 6;
       return {
         ...base,
-        ...facingView(temple, modern ? 10 : -4, z, 1.6, 0, -8, modern ? 0.14 : 0.28),
-        year: modern ? 2020 : 680,
+        ...facingView(temple, modern ? -1.75 : -4, modern ? z + 2.8 : z, 1.6, 0, -8, modern ? 0.112 : 0.28),
+        year: modern ? survey.surveyYear : 680,
         hour: modern ? 10.4 : 16.7,
       };
     }

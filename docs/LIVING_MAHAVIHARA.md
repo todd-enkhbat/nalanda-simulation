@@ -26,7 +26,7 @@ In **Study**, use the directory to choose a room. **Enter scene** places the vis
 | A pilgrim’s journey | Look through the gate, then read the account attached to the stop. |
 | The sculptor’s study | Turn two Cleveland Museum of Art scans and examine their side profiles. |
 | The shape of a tower | Compare the silhouettes of the two miniature models. |
-| The archaeologist’s view | Visit the exposed ruins and compare them with a photographed relief. |
+| The archaeologist’s view | Compare the modeled ruins with the same angle in **Photo survey** when the existing local capture is installed. The capture has incomplete coverage. |
 | A history of Nālandā | Look down from the gallery and read the building claims. |
 | The evening shrine | Examine the lamp-lit offerings and switch back to a daytime sculpture. |
 

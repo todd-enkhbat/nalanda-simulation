@@ -1,3 +1,4 @@
+import scan from "../../public/splats/ruins-today.json";
 import { nextCell } from "../study/views";
 import { visitCell,useStudy,openStudy,returnFromRoom,enterRoom } from "../study/state";
 import { rooms,roomIds } from "../study/rooms";
@@ -140,6 +141,8 @@ export function Hud() {
   const [settings, setSettings] = useState(false);
   const opening=useArrival(s=>s.playing);
   const visiting=useStudy(s=>s.visiting);
+  const showCapture=useStudy(s=>s.surveyCapture);
+  const status=useStore(s=>s.surveyStatus);
   const cell=useStudy(s=>s.cell);
   const water=useStudy(s=>s.water);
   const held=useVisit(s=>!!s.heldView);
@@ -192,6 +195,11 @@ export function Hud() {
     {!survey && !panel && !other && mode !== "plan" && <div className="field-context-actions">
       {summitReturn && <button className="field-context" onClick={returnToApproach}>Return to approach</button>}
       {visiting && <div className="study-visit">
+        {import.meta.env.VITE_SURVEY_ASSET && visiting==="excavation" && year===scan.surveyYear &&
+          <button className="field-context" aria-pressed={!!showCapture}
+            onClick={()=>useStudy.setState({surveyCapture:!showCapture})}>
+            {!showCapture?"Photo survey":status==="ready"?"Modeled ruins":status==="failed"?"Survey unavailable · Back":"Loading survey…"}
+          </button>}
         {!cell && visiting==="water" && held && <button className="field-context" disabled={water==="drawing"} aria-live="polite"
           onClick={()=>useStudy.setState({water:"drawing"})}>{water==="drawing"?"Drawing…":water==="drawn"?"Draw again":"Draw water"}</button>}
         <button className="field-context" onClick={()=>openStudy(visiting,"object",cell?.object)}>Examine · {cell?.title??rooms[visiting].name}</button>
