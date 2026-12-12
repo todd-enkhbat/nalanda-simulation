@@ -14,6 +14,7 @@ from stage import (
     box,
     flat,
     grid_mesh,
+    height,
     key,
     local,
     material,
@@ -33,6 +34,51 @@ def breeze(o, amount, phase):
             (amount * cos(a) * 0.53, amount * (sin(a) + 0.37 * sin(2.2 * a)), o.rotation_euler.z),
             i * 12 + 1,
         )
+
+
+def brush_sedges(start, end):
+    """Bend tall verge blades ahead of the moving hem, then release them."""
+    S.view_layers[0].update()
+    direction = end - start
+    direction.z = 0
+    distance = direction.length
+    direction.normalize()
+    side = V((direction.y, -direction.x, 0))
+    for plant in S.objects:
+        if plant.type != "MESH" or plant.data.name != "Sedge":
+            continue
+        center = plant.location - start
+        if abs(center.dot(side)) > 3.3 or not -3 < center.dot(direction) < distance + 3:
+            continue
+        # grasses() builds four five-vertex blades around each root.
+        mat = plant.matrix_world
+        contacts = {}
+        for tip in range(4, len(plant.data.vertices), 5):
+            point = mat @ plant.data.vertices[tip].co
+            delta = point - start
+            along = delta.dot(direction)
+            if (
+                -0.45 < along < distance + 0.45
+                and abs(delta.dot(side)) < 0.25
+                and point.z - height(point.x, point.y) > 0.265
+            ):
+                contacts.setdefault(tip // 20, []).append(round(1 + S.frame_end * along / distance))
+        if not contacts:
+            continue
+        plant.data = plant.data.copy()
+        plant.shape_key_add(name="Rest")
+        for root, times in contacts.items():
+            bend = plant.shape_key_add(name="Passing hem")
+            for i in range(root * 20, root * 20 + 20):
+                v = bend.data[i]
+                pt = mat @ v.co
+                h = max(0.0, pt.z - height(pt.x, pt.y) - 0.03)
+                pt += direction * (0.6 * h)
+                pt.z -= 0.81 * h
+                v.co = mat.inverted() @ pt
+            a, b = min(times), max(times)
+            for t, w in [(a - 12, 0.0), (a - 6, 1.0), (b + 9, 1.0), (b + 17, 0.0)]:
+                key(bend, "value", w, t)
 
 
 def kites(shot):

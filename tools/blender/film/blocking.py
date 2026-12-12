@@ -5,7 +5,7 @@ from math import atan2, cos, pi, sin, tau
 import bpy
 from detail import court, passing_clouds, trail
 from mathutils import Vector as V
-from motion import cloth_line, kites, stride_cache
+from motion import brush_sedges, cloth_line, kites, stride_cache
 from stage import (
     DATA,
     PUBLIC,
@@ -201,6 +201,7 @@ def stage_shot(shot, camera):
                 44,
                 3.5,
             )
+        brush_sedges(pts[0][1], pts[-1][1])
         actor(rig, student, "Walk_Formal_Loop", pts)
     elif shot in (4, 5):
         rig = actor_library()
