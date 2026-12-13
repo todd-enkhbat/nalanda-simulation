@@ -45,3 +45,32 @@ export function monasteryFloor(p: MonasteryPlan, x: number, z: number): number |
   }
   if (x >= p.hallFront && x < -p.hx && Math.abs(z) <= p.hallWidth / 2) return p.L0;
 }
+
+/** The fitted rectangular envelopes of neighbouring ranges can overlap
+ * even where their traced outlines do not. Allow a common outer wall, but
+ * stop it short of the neighbouring cells. The separation is a display
+ * convention. Never modify the recorded frames in the layout database. */
+export function separateRanges(reference:Structure,moving:Structure) {
+  const axes=(s:Structure)=>{
+    const a=s.rot*Math.PI/180,c=Math.cos(a),k=Math.sin(a);
+    return [new THREE.Vector2(c,-k),new THREE.Vector2(k,c)];
+  };
+  const wall=(p:MonasteryPlan)=>p.hz-Math.abs(p.doors[0].z)-1.05-p.cellDepth;
+  const length=(s:Structure,axis:THREE.Vector2)=>{
+    const [u,v]=axes(s);
+    return Math.abs(u.dot(axis))*s.plan!.hx+Math.abs(v.dot(axis))*s.plan!.hz;
+  };
+  const delta=new THREE.Vector2(moving.x-reference.x,moving.z-reference.z);
+  const shared=Math.max(0,Math.min(wall(reference.plan!),wall(moving.plan!))-.12);
+  let best=Infinity,direction=new THREE.Vector2();
+  for(const axis of [...axes(reference),...axes(moving)]) {
+    const distance=delta.dot(axis);
+    const move=length(reference,axis)+length(moving,axis)-Math.abs(distance)-shared;
+    if(move<=0)return;
+    if(move<best){best=move;direction=axis.multiplyScalar(Math.sign(distance)||1);}
+  }
+  const offset=direction.multiplyScalar(best);
+  moving.displayShift={x:offset.x,z:offset.y};
+  moving.x+=offset.x;
+  moving.z+=offset.y;
+}

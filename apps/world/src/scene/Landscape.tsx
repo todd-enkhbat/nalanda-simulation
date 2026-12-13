@@ -1,3 +1,5 @@
+import { openingCells } from "../generate/well";
+import { toWorld } from "../generate/placement";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -27,7 +29,7 @@ export function Landscape({ structures }: { structures: Structure[] }) {
   const tankPaths = lines.filter((line) => line.kind === "tank");
   return (
     <>
-      <Ground fp={fp} lines={lines} />
+      <Ground structures={structures} fp={fp} lines={lines} />
       {PONDS.map((p, i) => (
         <Pond key={i} i={i} entry={tankPaths[i]?.pts.at(-1)} occupied={tankPaths.length > 0} />
       ))}
@@ -37,9 +39,15 @@ export function Landscape({ structures }: { structures: Structure[] }) {
 }
 
 /* ── ground: displaced plane; earth along the avenue, grassier elsewhere ── */
-function Ground({ fp, lines }: { fp: ReturnType<typeof footprints>; lines: PathLine[] }) {
+function Ground({ fp, lines, structures }: { structures: Structure[]; fp: ReturnType<typeof footprints>; lines: PathLine[] }) {
   const year = useStore((s) => s.year);
   const group = useRef<THREE.Group>(null!);
+  const dating = useStore(s=>s.dating);
+  const wells = useMemo(()=>structures.flatMap(s=>{
+    if (!s.plan?.well) return [];
+    const at = toWorld(s,s.plan.well.x,s.plan.well.z);
+    return [{s,x:at.x,z:at.y}];
+  }),[structures]);
   const { tiles, mat, wear } = useMemo(() => {
     const N = GROUND.n, S = N * GROUND.cell;
     const g = new THREE.PlaneGeometry(S, S, N, N).rotateX(-Math.PI / 2).translate(GROUND.x0 + S / 2, 0, GROUND.z0 + S / 2);
@@ -105,8 +113,15 @@ function Ground({ fp, lines }: { fp: ReturnType<typeof footprints>; lines: PathL
           #endif`);
     };
     m.customProgramCacheKey = () => "ground-wear";
-    return { tiles: groundTiles(g), mat: m, wear };
-  }, []);
+    return { tiles: groundTiles(g, openingCells(wells,GROUND)), mat: m, wear };
+  }, [wells]);
+  useLayoutEffect(()=>{
+    const active = openingCells(wells.filter(({s})=>{
+      const phase=stateAt(s,year,dating).state;
+      return phase==="standing" || phase==="ruin";
+    }),GROUND);
+    for (const tile of tiles) tile.excavate(active);
+  },[year,dating,tiles,wells]);
   const former = useRef<WearRange | undefined>(undefined);
   useLayoutEffect(() => {
     const next = paintGroundWear(wear.array as Float32Array, GROUND, fp, lines, former.current);

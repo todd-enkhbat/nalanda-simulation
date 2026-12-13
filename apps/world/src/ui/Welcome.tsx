@@ -1,3 +1,4 @@
+import {firstArrival} from "../sim/arrival";
 import { useEffect, useRef } from "react";
 import { create } from "zustand";
 import type { Certainty } from "@nalanda/schema";
@@ -10,7 +11,7 @@ const SEEN = "nalanda.welcomed";
 const firstVisit = (() => {
   try {
     // benchmarks and shared research links skip the introduction
-    if (new URLSearchParams(location.search).has("perf")) return false;
+    if (firstArrival() || location.search || location.hash) return false;
     return !localStorage.getItem(SEEN);
   } catch { return false; }
 })();

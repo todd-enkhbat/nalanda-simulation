@@ -1,3 +1,4 @@
+import { cellDesign } from "../study/cells";
 import { useState } from "react";
 import { db, cite } from "../content";
 import type { Structure } from "../generate/structures";
@@ -29,6 +30,7 @@ export function RoomCatalogue({
   return (
     <div className="field-article">
       <h3>Residential plan</h3>
+      {building.displayShift&&<p>Conjectural alignment · The walk shifts this rectangular model by {Math.hypot(building.displayShift.x,building.displayShift.z).toFixed(2)} m to keep adjoining rooms separate. The traced plan retains its original coordinates.</p>}
       <div className="field-pair">
         <label>
           Floor{" "}
@@ -45,14 +47,14 @@ export function RoomCatalogue({
           <select value={index} onChange={(e) => setIndex(+e.target.value)}>
             {p.doors.map((_, i) => (
               <option key={i} value={i}>
-                {i + 1}
+                {i + 1} · {cellDesign(building.id,level,i).title}
               </option>
             ))}
           </select>
         </label>
       </div>
       <p>
-        {room} · modeled width {p.doors[index].w.toFixed(2)} m, depth{" "}
+        <strong>{cellDesign(building.id,level,index).title}</strong> · Illustrative arrangement<br/>{room} · modeled width {p.doors[index].w.toFixed(2)} m, depth{" "}
         {p.cellDepth.toFixed(2)} m. These cells derive from the building plan.
         Their individual occupants are unknown.
       </p>

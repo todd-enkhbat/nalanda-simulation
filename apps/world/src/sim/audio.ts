@@ -60,6 +60,49 @@ function noiseBuffer(seconds = 2) {
   return b;
 }
 
+// Short reconstructed contact sounds. The same listener, nature bus and
+// distance model as the existing outdoor beds, with a bounded voice rate.
+let rustle:AudioBuffer|undefined;
+let beat=-1;
+type Touch="earth"|"brick"|"thread"|"board"|"water"|"stylus";
+const profiles:Record<Touch,number[]>={
+  earth:[440,121,.18,.17],brick:[1040,176,.115,.125],
+  thread:[3400,0,.38,.082],board:[1160,248,.19,.12],
+  water:[1720,510,.48,.18],stylus:[4760,0,.21,.035]
+};
+export function contactSound(kind:Touch,at:{x:number;y:number;z:number},gain=1){
+  if(!ctx || ctx.state!=="running")return;
+  const c=ctx, now=c.currentTime;
+  if(kind==="earth" || kind==="brick"){
+    if(now-beat<.057)return;
+    beat=now;
+  }
+  const [hz,body,length,level]=profiles[kind];
+  const buffer=c.createBufferSource();
+  buffer.buffer=rustle??=noiseBuffer(.76);
+  const filter=c.createBiquadFilter();
+  filter.type="bandpass";filter.Q.value=.78;
+  filter.frequency.setValueAtTime(hz*(.85+.24*Math.random()),now);
+  filter.frequency.exponentialRampToValueAtTime(hz*(kind==="water"?1.36:.53),now+length);
+  const p=c.createPanner();
+  p.positionX.value=at.x;p.positionY.value=at.y;p.positionZ.value=at.z;
+  p.refDistance=1.35;p.rolloffFactor=1.5;
+  const env=c.createGain();
+  env.gain.setValueAtTime(0,now);
+  env.gain.linearRampToValueAtTime(level*gain,now+(length>.2?.05:.009));
+  env.gain.exponentialRampToValueAtTime(.00001,now+length);
+  buffer.connect(filter).connect(env).connect(p).connect(bus.nature);
+  buffer.start(now,.16*Math.random(),length);
+  if(body){
+    const tone=c.createOscillator(), soft=c.createGain();
+    soft.gain.value=kind==="water"?.066:.18;
+    tone.frequency.setValueAtTime(body,now);
+    tone.frequency.exponentialRampToValueAtTime(body*(kind==="water"?1.68:.54),now+length*.74);
+    tone.connect(soft).connect(env);
+    tone.start(now);tone.stop(now+length);
+  }
+}
+
 export function startAudio() {
   if (ctx) { ctx.resume(); return; }
   ctx = new AudioContext();

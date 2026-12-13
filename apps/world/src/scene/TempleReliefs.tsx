@@ -66,7 +66,14 @@ export function TempleReliefs({panels,materials,evidence}:{
         for(const group of [near,distant]) {
           const geo=group===distant&&kind==="stucco"?scan.far:geometry;
           const instances=new THREE.InstancedMesh(geo,surface,transforms.length);
-          transforms.forEach((m,i)=>instances.setMatrixAt(i,m));
+          transforms.forEach((m,i)=>{
+            instances.setMatrixAt(i,m);
+            if(!evidence && kind==="stucco"){
+              instances.userData.feature=scanPose;
+              const tint=Math.sin(i*9.37+m.elements[13]*.87);
+              instances.setColorAt(i,new THREE.Color(.97+.12*tint,.94+.13*tint,.89+.14*tint));
+            }
+          });
           instances.instanceMatrix.needsUpdate=true; instances.computeBoundingSphere();
           instances.castShadow=group===near; instances.receiveShadow=true;
           group.add(instances);

@@ -1,3 +1,4 @@
+import {useJourney} from "../sim/journey";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
@@ -10,6 +11,7 @@ import { useStore } from "../store";
  * argument card (ui/ArgumentWalk). The one being worked on glows. Staging only: no source places them.
  */
 export function ArgumentStones() {
+  const journey=useJourney(s=>s.active);
   const mode = useStore((s) => s.mode);
   const at = useWalk((s) => s.at);
   const open = useWalk((s) => s.open);
@@ -21,6 +23,7 @@ export function ArgumentStones() {
   const geos = useMemo(() => ({ slab: new THREE.CylinderGeometry(0.62, 0.7, 0.12, 20), ring: new THREE.RingGeometry(0.8, 0.95, 32) }), []);
   const near = useRef(-1);
   useFrame(({ camera, clock }) => {
+    if(journey)return;
     mats.glow.opacity = 0.25 + 0.2 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 2));
     let hit = -1;
     spots.forEach((p, i) => { if (Math.hypot(camera.position.x - p.x, camera.position.z - p.z) < 1.1 && camera.position.y - p.y < 3) hit = i; });
@@ -30,7 +33,7 @@ export function ArgumentStones() {
       if (hit >= 0 && !(useWalk.getState().open && useWalk.getState().at === 4)) useWalk.getState().setAt(hit);
     }
   });
-  if (mode === "plan") return null;
+  if (mode === "plan" || journey) return null;
   return (
     <group name="argument-stones">
       {spots.map((p, i) => (

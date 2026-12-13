@@ -6,7 +6,9 @@ Unofficial student project.
 
 ## Status
 
-The world opens at the north entrance to Temple 3 at 12:37 in 680 CE. Approach a resident, press **T** to speak and follow their round up to the shrine. In Dharmagañja, the translators’ table lets you compare a Sanskrit verse with its Tibetan reading and trace the account of its revision.
+First visits open with a skippable walk from the tank. Shared views and reduced motion bypass it. Replay the opening from Settings or visit `/?visit=opening`. The temple entrance remains available at `/?visit=temple`. Approach a resident, press **T** to speak and follow their round up to the shrine. In Dharmagañja, the translators’ table lets you compare a Sanskrit verse with its Tibetan reading and trace the account of its revision.
+
+[Study rooms](docs/LIVING_MAHAVIHARA.md) connect 12 guided stops with an interactive costume, museum scans, photographs, source records and a directory of residential cells. Open **Study** from the walk or visit `/?visit=study`. An optional film screening follows the same route in six shots.
 
 Walk from your cell to the western pool and on to the teaching verandah, enter the Dharmagañja manuscript room, or open the historical date to explore nine dated campus views. The demonstration also includes a six-stop student day and a stratigraphic comparison at Monastery 4. The site model uses local metres, excavated dimensions where available, and mapped ruin outlines. Building identification, room layouts and dating vary in confidence. Open **Research → Campus coverage** to inspect an individual structure.
 
@@ -23,6 +25,7 @@ npm test           # unit tests
 
 ## Docs
 
+- [Nālandā · An imagined morning](docs/CINEMATIC.md) with the 30-second film workflow and shot list
 - [Matched before-and-after photographs of the walk and masonry](docs/media/walk-comparison/index.html)
 - [Professor demonstration](docs/PRESENTATION.md) with launch instructions, a six-minute route and offline rehearsal
 - [Reconstruction methods](docs/RECONSTRUCTION_METHOD.md) with archaeological, textual and material decisions

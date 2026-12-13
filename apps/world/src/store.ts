@@ -29,6 +29,7 @@ interface State {
   setWeather: (w: import("./sim/weather").WeatherKind) => void;
   /** Floating place labels and the guide panel */
   labels: boolean;
+  adaptive: boolean;
   quality: "low" | "medium" | "high";
   view: "first" | "third";
   map: boolean;
@@ -64,7 +65,7 @@ function readFound(): string[] {
 }
 
 /** Preferences that survive a reload. Position, era, time and camera come from the link or the arrival instead. */
-const PERSISTED = ["quality", "sound", "lang", "labels"] as const;
+const PERSISTED = ["adaptive", "quality", "sound", "lang", "labels"] as const;
 
 export const useStore = create<State>()(persist((set) => ({
   year: 680,
@@ -87,7 +88,10 @@ export const useStore = create<State>()(persist((set) => ({
   weather: "auto",
   setWeather: (weather) => set({ weather }),
   labels: false,
-  quality: "low",
+  adaptive: true,
+  quality: typeof navigator !== "undefined" && navigator.hardwareConcurrency >= 8 &&
+    typeof matchMedia !== "undefined" && matchMedia("(min-width: 960px) and (pointer: fine)").matches
+      ? "medium" : "low",
   view: "first",
   map: false,
   lang: "en",
@@ -113,6 +117,10 @@ export const useStore = create<State>()(persist((set) => ({
   name: "nalanda.settings",
   version: 1,
   storage: createJSONStorage(() => localStorage),
+  merge: (data,defaults)=>{
+    const saved=(data??{}) as Partial<State>;
+    return {...defaults,...saved,adaptive:saved.adaptive??!saved.quality};
+  },
   partialize: (s) => Object.fromEntries(PERSISTED.map((k) => [k, s[k]])) as Partial<State>,
 }));
 if (import.meta.env.DEV) (window as any).__store = useStore;

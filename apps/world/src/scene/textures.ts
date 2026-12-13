@@ -329,15 +329,18 @@ export function photo(kind: string, uvSpanMetres = 1) {
  * darker, a damp, darker band at the foot of the walls, and faint vertical rain streaks from the wall heads.
  * Atmosphere, applied evenly to every wall; it adds no claim about any particular building.
  */
+export const wetClay={value:0};
 export function addWeathering(m: THREE.MeshStandardMaterial, strength = 1) {
   const prev = m.onBeforeCompile;
   m.onBeforeCompile = (sh, r) => {
     prev?.call(m, sh, r);
+    sh.uniforms.uWetClay=wetClay;
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vWxPos;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWxPos = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", `#include <common>
+uniform float uWetClay;
 varying vec3 vWxPos;
 float wxH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float wxN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -355,7 +358,13 @@ float wxN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   // vertical streaks running down from the wall heads
   float s = wxN(vec2((P.x + P.z) * 2.3, P.y * 0.06));
   diffuseColor.rgb *= 1.0 - k * smoothstep(0.62, 0.95, s) * 0.16;
-}`);
+  diffuseColor.rgb *= 1.0-uWetClay*(.11+.19*damp+.09*patchy);
+}`).replace("#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
+  if(uWetClay>0.001){
+    vec3 N=normalize(cross(dFdx(vWxPos),dFdy(vWxPos)));
+    float film=smoothstep(.13,.74,wxN(vWxPos.xz*1.72)+.14*wxN(vWxPos.xz*11.));
+    roughnessFactor=mix(roughnessFactor,.21,uWetClay*(.11+.76*abs(N.y)*film));
+  }`);
   };
   const key = m.customProgramCacheKey?.() ?? "";
   m.customProgramCacheKey = () => key + "|weather" + strength;

@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import {writtenLeaf,folioPacket,colouredSurface} from "../generate/furnishings";
+import { useMemo, useEffect } from "react";
 import * as THREE from "three";
 import { folioStand } from "../generate/folioStand";
 import { useFrame } from "@react-three/fiber";
@@ -46,7 +47,16 @@ export function Folios() {
     leaf: new THREE.MeshStandardMaterial({ color: "#d8b878", roughness: 0.8, emissive: new THREE.Color("#5a3a08"), emissiveIntensity: 0.6 }),
     glow: new THREE.MeshBasicMaterial({ color: "#ffcf7a", transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending }),
   }), []);
-  const geos = useMemo(folioStand, []);
+  const geos = useMemo(()=>{
+    const place=(g:THREE.BufferGeometry)=>g.translate(0,.02,0).rotateX(-.25).translate(0,.36,0);
+    return {...folioStand(),packet:place(folioPacket(true)),leaf:place(writtenLeaf())};
+  }, []);
+  useEffect(()=>{
+    const map=new THREE.TextureLoader().load(import.meta.env.BASE_URL+"manuscripts/met-2001-445c-table.webp");
+    map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;
+    mats.leaf.map=map;mats.leaf.needsUpdate=true;
+    return ()=>{map.dispose();};
+  },[mats]);
   // unfound leaves glint softly (emissive pulse), found ones are plain
   useFrame(({ clock }) => { mats.leaf.emissiveIntensity = 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 2.2)); });
   if (mode === "plan") return null;
@@ -56,8 +66,8 @@ export function Folios() {
         <group key={f.id} name={`folio:${f.id}`} position={[x, y, z]} rotation={[0, rot, 0]}>
           <mesh geometry={geos.legs} material={mats.wood} castShadow receiveShadow userData={{ folio: f.id }} />
           <mesh geometry={geos.top} material={mats.wood} castShadow userData={{ folio: f.id }} />
-          <mesh geometry={geos.boards} material={mats.board} userData={{ folio: f.id }} />
-          <mesh geometry={geos.leaves} material={mats.leaf} userData={{ folio: f.id }} />
+          <mesh geometry={geos.packet} material={colouredSurface} userData={{ folio: f.id }} />
+          <mesh geometry={geos.leaf} material={mats.leaf} userData={{ folio: f.id }} />
         </group>
       ))}
     </group>

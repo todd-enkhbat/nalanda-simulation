@@ -7,6 +7,9 @@
     "apps/*"
   ],
   "scripts": {
+    "study:film": "tsx tools/stage-film.ts",
+    "study:audit": "tsx tools/audit-rooms.ts",
+    "study:cache": "tsx tools/study-media.ts",
     "validate": "tsx tools/validate-content.ts",
     "test": "vitest run",
     "dev": "npm run dev -w @nalanda/world",

@@ -1,3 +1,8 @@
+import {waterHouse} from "../study/views";
+import {useJourney} from "../sim/journey";
+import {GateFinish} from "./GateFinish";
+import {GateGardens,GroveBank} from "./GroveBank";
+import { Well } from "./Well";
 import {useEvening} from "../sim/evening";
 import { Suspense, memo, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -51,6 +56,7 @@ export const CERT_COLOURS: Record<Certainty, string> = {
 };
 
 const KIND_STYLE: Record<Kind, { tint: string; bumpScale: number }> = {
+  well: { tint: "#ffffff", bumpScale: .55 },
   brick: { tint: "#ffffff", bumpScale: 2.2 },
   floor: { tint: "#ffffff", bumpScale: 1 },
   timber: { tint: "#ffffff", bumpScale: 1 },
@@ -68,6 +74,17 @@ function useMaterials() {
   return useMemo(() => {
     const recon = new Map<Kind, THREE.MeshStandardMaterial>();
     for (const [k, s] of Object.entries(KIND_STYLE)) {
+      if(k==="well"){
+        const clay=photo("stucco",3)!;
+        const fired=new THREE.MeshStandardMaterial({vertexColors:true,map:clay.map,normalMap:clay.normal,
+          normalScale:new THREE.Vector2(s.bumpScale,s.bumpScale),roughness:.93});
+        fired.onBeforeCompile=sh=>{
+          sh.fragmentShader=sh.fragmentShader.replace("#include <map_fragment>",
+            "diffuseColor.rgb *= .58+dot(texture2D(map,vMapUv).rgb,vec3(.49,1.45,.36));");
+        };
+        recon.set(k,fired);
+        continue;
+      }
       const ph = photo(k);
       const rep = (x: THREE.Texture, r: number) => { const c = x.clone(); c.repeat.set(r, r); c.needsUpdate = true; return c; };
       if (ph) {
@@ -142,9 +159,10 @@ function StructureView({ s, mats }: { s: Structure; mats: ReturnType<typeof useM
           material={mode === "evidence" ? mats.evidence.get(m.certainty) : state === "mound" ? mats.burial : surfaces.get(m.kind)}
           castShadow
           receiveShadow
-          userData={{ entityId: s.id, certainty: m.certainty, feature:s.id==="place:temple-2" && m.certainty==="analogy"?"frieze":undefined }}
+          userData={{ entityId: s.id, certainty: m.certainty, feature:m.kind==="well"?"well":s.id==="place:temple-2" && m.certainty==="analogy"?"frieze":undefined }}
         />
       ))}
+      {s.plan?.well && mode === "reconstruction" && (state === "standing" || state === "ruin") && <Well station={s.id===waterHouse} plan={s.plan} standing={state === "standing"} />}
       {s.images && state === "standing" && <NicheImages images={s.images} evidence={mode === "evidence" ? mats.evidence.get("analogy") : undefined} />}
       {s.templePanels && state === "standing" && <TempleReliefs panels={s.templePanels} materials={surfaces}
         evidence={mode === "evidence" ? mats.evidence.get("inferred") : undefined}/>}
@@ -177,6 +195,7 @@ export function World() {
       <Atmosphere mats={mats} />
       <Landscape structures={structures} />
       <Paths structures={structures} />
+      <Safe name="grove bank"><GroveBank/><GateGardens/></Safe>
       <Safe name="groundcover"><Groundcover structures={structures} /></Safe>
       <Safe name="courtlife"><CourtLife structures={structures} /></Safe>
       <RuinsCapture />
@@ -198,6 +217,7 @@ export function World() {
       <Lamps />
       <Soundscape />
       <Interiors />
+      <GateFinish/>
       <Footprints />
       {structures.map((s) => (
         <StructureView key={s.id} s={s} mats={mats} />
@@ -271,7 +291,8 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
     nextShadow.current = clock.elapsedTime + (quality === "low" ? 1 / 12 : 1 / 30);
     L.shadow.needsUpdate = true;
     const shadow = L.shadow.camera;
-    const halfWidth = camera.position.y > 40 ? 240 : 48;
+    const filming=useJourney.getState().active && !useJourney.getState().free;
+    const halfWidth = camera.position.y > 40 ? 240 : filming ? 23 : quality==="high"?40:48;
     if (shadow.right !== halfWidth) {
       Object.assign(shadow, { left: -halfWidth, right: halfWidth, top: halfWidth, bottom: -halfWidth });
       shadow.updateProjectionMatrix();
@@ -309,7 +330,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
     <>
       <Sky ref={skyRef as any} distance={40000} sunPosition={sunPos} turbidity={turbidity} rayleigh={1.7 - (1 - day) * 1.2} mieCoefficient={0.004 + 0.006 * w.haze} mieDirectionalG={0.86} />
       <Distant />
-      <hemisphereLight args={["#c8d8e8", "#a87955", 0.14 + 0.62 * day + 0.38 * day * (1 - sunDim)]} />
+      <hemisphereLight args={["#d3e1ee", "#c69a78", 0.14 + 0.98 * day + 0.38 * day * (1 - sunDim)]} />
       <ambientLight intensity={0.06 + 0.12 * (1 - day)} color="#8090c0" />
       {/* moonlight when the sun is down */}
       <directionalLight position={[centre[0] - 300, 400, centre[2] + 200]} intensity={0.20 * (1 - day) * (1 - w.cloud * 0.7)} color="#9fb3e0" />
@@ -323,7 +344,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
         color={sunTint}
         shadow-mapSize={quality === "high" ? [4096, 4096] : quality === "medium" ? [2048, 2048] : [1024, 1024]}
         shadow-bias={-0.000055}
-        shadow-normalBias={0.018}
+        shadow-normalBias={0.012}
         shadow-camera-left={quality === "high" ? -70 : -48}
         shadow-camera-right={quality === "high" ? 70 : 48}
         shadow-camera-top={quality === "high" ? 70 : 48}

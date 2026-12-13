@@ -1,3 +1,4 @@
+import {wetClay} from "./textures";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -22,6 +23,7 @@ export function AtmosPass() {
     const sun = (window as any).__sun as THREE.Vector3 | undefined;
     if (!sun) return;
     const w = weatherAt(st.dayOfYear, st.hour, st.weather);
+    wetClay.value=w.rain;
     const h = st.hour;
     const up = sun.y;
     const day = ss(up, -0.16, 0.25), low = 1 - ss(up, 0.02, 0.4), sunUp = ss(up, -0.04, 0.06);

@@ -165,6 +165,18 @@ function scatter(structures: Structure[], lines: ReturnType<typeof buildPaths>, 
     }
     travelled += length;
   }
+  if (trail) {
+    const points=trail.pts.slice().reverse();
+    const [x,z]=points[0],dx=points[1][0]-x,dz=points[1][1]-z;
+    const length=Math.hypot(dx,dz);
+    // Alternate open views of the towers with deeper pockets of shade.
+    for(const [along,across,scale] of [[7,5.8,.95],[13,-6.4,.85],[18,6,1.04],[24,-7.6,1.15],
+      [30,10,1.10],[35,-6,.83],[12,13,.82],[21,15,.91],[16,-14,.94],[10,-12,.86],[32,-16,1.23]]) {
+      const u=x+(dx*along-dz*across)/length,v=z+(dz*along+dx*across)/length;
+      if(!pondAt(u,v) && !insideFootprint(keep,u,v) && pathEdge(lines,u,v)>3.2 &&
+          !out.some(tree=>Math.hypot(tree.x-u,tree.z-v)<4)) out.push({x:u,z:v,s:scale,r:along,kind:0});
+    }
+  }
   // orchards
   for (let g = 0; g < 16; g++) {
     const a = r() * Math.PI * 2, d = 150 + Math.pow(r(), 0.8) * 650;
@@ -242,6 +254,25 @@ function scatter(structures: Structure[], lines: ReturnType<typeof buildPaths>, 
         if (ok(nx, nz)) out.push({ x: nx, z: nz, s: 0.6 + r() * 0.6, r: r() * 6.3, kind: r() < 0.6 ? kind : 0 });
       }
   }
+  // Interpretive planting along the two verges. Keep the central
+  // approach and the openings in front of each monastery clear.
+  const verge=footprints(structures,2.3);
+  const shade=(x:number,z:number,kind:number,size:number)=>{
+    if(insideFootprint(verge,x,z)||pondAt(x,z)||out.some(p=>Math.hypot(x-p.x,z-p.z)<5))return;
+    out.push({x,z,kind,s:size,r:wrAngle(x,z),wetGrove:true});
+  };
+  function wrAngle(x:number,z:number){return Math.abs(2*x+3*z)%6.28;}
+  structures.forEach((house,i)=>{
+    if(!house.plan)return;
+    const front=house.plan.hallFront;
+    for (const side of [-1,1]) {
+      for (const [dx,dz,k] of [[5,10,1],[12,6.2,0],[22,7,1],[12,15,0],[22,16,0],[5,16,0]]){
+        const a=toWorld(house,front-dx,side*dz);
+        if(pathEdge(lines,a.x,a.y)<.45)continue;
+        shade(a.x,a.y,k,.76+.19*Math.cos(i+dx*dz));
+      }
+    }
+  });
   return out;
 }
 
@@ -267,7 +298,9 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
   const lines = buildPaths(structures, year, dating);
   const sp = useSpecies(quality);
   // grown trees follow you: everything within R of the camera is drawn in full, the rest as light far trees
-  const R = quality === "low" ? 72 : quality === "medium" ? 175 : 300;
+  const R = quality === "low" ? 62 : quality === "medium" ? 108 : 180;
+  // A shrub occupies a fraction of a canopy's projected area. Keep dense
+  // foliage along the walk and use the existing silhouettes beyond it.
   const [centre, setCentre] = useState<[number, number]>([40, -260]);
   const last = useRef<[number, number]>([40, -260]);
   const tick = useRef(0);
@@ -275,7 +308,7 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
     if ((tick.current += dt) < 0.5) return;
     tick.current = 0;
     const [x, z] = last.current;
-    if (Math.hypot(camera.position.x - x, camera.position.z - z) > R * 0.25) {
+    if (Math.hypot(camera.position.x - x, camera.position.z - z) > R * 0.16) {
       last.current = [camera.position.x, camera.position.z];
       setCentre([camera.position.x, camera.position.z]);
     }
@@ -311,11 +344,13 @@ export function Vegetation({ structures }: { structures: Structure[] }) {
     return () => { useVisit.setState({ groveAnchor: null }); };
   }, [data]);
   const split = useMemo(() => {
-    const near = (t: Spot) => Math.hypot(t.x - centre[0], t.z - centre[1]) < R;
+    const distance = (t: Spot) => Math.hypot(t.x - centre[0], t.z - centre[1]);
+    const near = (t: Spot) => distance(t) < R;
+    const understory = (t: Spot) => distance(t) < R * .56;
     return {
       nearG: data.groups.map((g) => g.filter(near)), farG: data.groups.map((g) => g.filter((t) => !near(t))),
       nearPalms: data.palms.filter(near), farPalms: data.palms.filter((t) => !near(t)),
-      nearShrubs: data.shrubs.filter(near), farShrubs: data.shrubs.filter((t) => !near(t)),
+      nearShrubs: data.shrubs.filter(understory), farShrubs: data.shrubs.filter((t) => !understory(t)),
     };
   }, [data, centre, R]);
   const bamLeaf = useMemo(() => ({ geo: bambooLeaves(data.bam.tips, 3), mat: leafMaterial(sp.mango[0].leaf instanceof THREE.MeshStandardMaterial ? sp.mango[0].leaf.map! : (null as unknown as THREE.Texture), "#7fa04a") }), [data.bam, sp]);

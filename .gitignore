@@ -25,3 +25,12 @@ build/
 
 # Generated from the private Temple 3 survey workspace
 /apps/world/public/splats/temple3-today.spz
+
+# Optional cached open-access study photographs
+/apps/world/public/study-cache/
+
+/apps/world/public/people/stride.bin
+
+/apps/world/public/sculpture/study.glb
+
+/apps/world/public/film/

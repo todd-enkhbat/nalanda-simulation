@@ -82,7 +82,9 @@ export function Readers({ inspect }: { inspect: (work: Work) => void }) {
       const action = s.actions.get(pose)!;
       action.play();
       action.time = (i * 0.49 + 0.26) % action.getClip().duration;
+      s.current=pose;
       s.mixer.update(0);
+      s.outfit.update(0,action);
       restOnSurface(s, body, station.y || 0.003);
       s.root.name = "library-reader-" + station.work;
       s.root.userData.work = station.work;
@@ -92,13 +94,16 @@ export function Readers({ inspect }: { inspect: (work: Work) => void }) {
     slots.current = created;
     return () => {
       preference.removeEventListener("change", update);
-      created.forEach(disposeSlot);
+      created.forEach(s=>disposeSlot(s));
       slots.current = [];
     };
   }, [model, scene]);
   useFrame((_, dt) => {
     if (!reduced.current)
-      for (const slot of slots.current) slot.mixer.update(Math.min(dt, 0.075));
+      for (const slot of slots.current) {
+        slot.mixer.update(Math.min(dt, 0.075));
+        slot.outfit.update(dt,slot.actions.get(slot.current)!);
+      }
   });
   // The same action is available from the catalogue and from the desk using E.
   return (

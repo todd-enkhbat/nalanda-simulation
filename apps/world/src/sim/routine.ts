@@ -1,3 +1,4 @@
+import { clearWell } from "./wellPath";
 import type { Dating } from "../generate/chronology";
 import * as THREE from "three";
 import { monasteryFloor, toWorld, toLocal } from "../generate/placement";
@@ -252,7 +253,7 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
     const around = roundN && clear(m, roundN) && clear(m, [wk![0], wk![1]]) ? roundN : null;
     // a corridor to stroll along instead: the east verandah
     const corridor = [W(plan.ring.x, -plan.ring.z * 0.85), W(plan.ring.x, plan.ring.z * 0.85)];
-    const well = plan.well ? W(plan.well.x + 1.9, plan.well.z) : null;
+    const well = plan.well ? W(plan.well.x + (plan.well.x===0 ? -2.38 : 2.38), plan.well.z) : null;
     // kitchen garden east of the monastery, worked by the pure men (reconstruction)
     const garden = (rr: () => number) => W(plan.hx + 22 + rr() * 12, (rr() - 0.5) * plan.hz * 1.1);
     for (let i = 0; i < n; i++) {
@@ -326,7 +327,7 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
           a.segs.push({ from: 5.9, to: 9.6, act: "cooking", route: intoCourt(spot), pose: "stand", face: Math.atan2(...dirW(m, 0, 1)) });
         } else if (well) {
           const ws = well.clone().add(new THREE.Vector2((r() - 0.5) * 0.8, (r() - 0.5) * 0.8));
-          a.segs.push({ from: 5.9, to: 6.8 + j(), act: "drawWater", route: intoCourt(ws), pose: "stand", face: Math.atan2(...dirW(m, -1, 0)) });
+          a.segs.push({ from: 5.9, to: 6.8 + j(), act: "drawWater", route: intoCourt(ws), pose: "stand", face: Math.atan2(...dirW(m, plan.well?.x===0 ? 1 : -1, 0)) });
           // then carrying the water round the cells on the head
           a.segs.push({ from: 6.85, to: 9.6, act: "carryWater", route: [v3(ws)], pose: "walk", loop: [v3(ws), v3(courtIn), v3(world(m, ringW)), ...ringLoopHere.slice(0, 4), v3(world(m, ringW)), v3(courtIn), v3(ws)], pace: 0.6 });
         } else {
@@ -630,6 +631,16 @@ export function buildWorld(structures: Structure[], year: number, cap = 650, bat
           {from:18.6,to:24,act:"sleep",route:[lamp,desk,room],pose:"hidden"}
         ]});
     }
+  }
+  const wells=MONS.flatMap(m=>{
+    const p=m.plan!,w=p.well;
+    if(!w)return [];
+    const c=toWorld(m,w.x,w.z);
+    return [{x:c.x,z:c.y,floor:p.COURT}];
+  });
+  for(const a of agents)for(const seg of a.segs) for(const w of wells) {
+    seg.route=clearWell(seg.route,w.x,w.z,w.floor);
+    if(seg.loop)seg.loop=clearWell(seg.loop,w.x,w.z,w.floor);
   }
   return { agents, places, lectureSpots, pulpits };
 }
