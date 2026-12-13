@@ -1,3 +1,8 @@
+import {headVessel,steadyJar} from "./carrier";
+import {attention} from "./attention";
+import {contactSound} from "../sim/audio";
+import {useJourney} from "../sim/journey";
+import {rigFor} from "./kinematics";
 import { floorContacts } from "./floorContacts";
 import { blendClips, poseLayer, stride } from "./residentMotion";
 import { outfit } from "./drape";
@@ -107,6 +112,8 @@ export interface Slot {
   agent: number; blend: ReturnType<typeof blendClips>; layer: ReturnType<typeof poseLayer>; pace: number; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
   props: Record<string, THREE.Object3D>; bodies: THREE.Object3D[][]; hair: (THREE.Object3D | null)[]; skin: THREE.MeshStandardMaterial[];
   last: THREE.Vector3; drape: ReturnType<typeof clothStrip>; sway: { uSway: { value: number }; uPhase: { value: number }; uFold: {value:THREE.Vector3} };
+  gaze: ReturnType<typeof attention>;
+  ik: ReturnType<typeof rigFor>;
   outfit: ReturnType<typeof outfit>;
   feet: [THREE.Bone,THREE.Bone][];
   /** animation time not yet applied, and a frame counter, for people animated at half rate far away */
@@ -118,6 +125,12 @@ export interface Slot {
  *  for lay people only (monks and novices are shaven); the upper robe unless a working servant. */
 export function wear(s: Slot, b: number, skin: THREE.Color, lay: boolean, upper: boolean) {
   s.bodies.forEach((list, k) => { for (const o of list) o.visible = k === b; });
+  const eye=s.bodies[b].find(m=>m.name.startsWith("Eyes_")) as THREE.Mesh|undefined;
+  if(eye){
+    const g=eye.geometry;
+    if(!g.boundingBox)g.computeBoundingBox();
+    s.gaze.fit(g.boundingBox!.getSize(new THREE.Vector3()),g.boundingBox!.max);
+  }
   const m = s.skin[b];
   if (m) {
     const mean = texMean(m.map), k = 1.24;
@@ -135,6 +148,7 @@ export function wear(s: Slot, b: number, skin: THREE.Color, lay: boolean, upper:
 }
 
 export function makeSlot(gltf: GLTF, close=false): Slot {
+  const gaze=attention();
   const root = SkeletonUtils.clone(gltf.scene);
   const mats: Record<string, THREE.MeshStandardMaterial> = {};
   const sway = { uSway: { value: 0 }, uPhase: { value: 0 }, uFold:{value:new THREE.Vector3()} };
@@ -163,11 +177,12 @@ export function makeSlot(gltf: GLTF, close=false): Slot {
         // Tame the near-white highlights on palms and soles in the body atlas.
         c.onBeforeCompile=sh=>{
           sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying float vExtremity;")
-            .replace("#include <begin_vertex>","#include <begin_vertex>\nvExtremity=max(1.-smoothstep(.09,.17,position.y),smoothstep(.63,.73,abs(position.x)));");
+            .replace("#include <begin_vertex>","#include <begin_vertex>\nfloat belt=smoothstep(.75,.88,position.y)*(1.-smoothstep(1.045,1.09,position.y))*(1.-smoothstep(.195,.26,abs(position.x))); transformed.xz*=1.-belt*.155;vExtremity=max(1.-smoothstep(.09,.17,position.y),smoothstep(.63,.73,abs(position.x)));");
           sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying float vExtremity;")
             .replace("#include <color_fragment>","#include <color_fragment>\ndiffuseColor.rgb/=1.+vExtremity*max(diffuseColor.r-.22,0.)*2.6;");
         };
       }
+      if (name.startsWith("Skin") || name==="EyeTex") gaze.material(c,name==="EyeTex");
       if (name === "Leaf") { c.color.set("#ad8852"); c.roughness=0.96; c.envMapIntensity=0.28; }
       if ((name === "Robe" || name === "Sash") && !c.userData.sway) {
         // the lower robe swings at the hem with each step (bind-pose offset, carried by the skinning)
@@ -203,6 +218,11 @@ export function makeSlot(gltf: GLTF, close=false): Slot {
     if (list.some((mm) => mm.name === "Sash")) sash.push(m);
     if (v && m.name.startsWith("Body")) skin[+v[1]] = m.material as THREE.MeshStandardMaterial;
   });
+  if(props.HeadPot){
+    const pot=new THREE.Mesh(headVessel(),mats.CarryJar=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.79}));
+    pot.userData.people=true;pot.visible=false;pot.receiveShadow=pot.castShadow=true;
+    root.add(pot);props.HeadPot=pot;
+  }
   const robes=outfit(root,mats,close);
   // every mesh of the person, for the crowd's culling (see cullAsOne)
   const meshes: THREE.Mesh[] = [];
@@ -226,7 +246,7 @@ export function makeSlot(gltf: GLTF, close=false): Slot {
     const ankle=root.getObjectByName("foot_"+side), ball=root.getObjectByName("ball_"+side);
     if (ankle instanceof THREE.Bone && ball instanceof THREE.Bone) feet.push([ankle,ball]);
   }
-  return { root, mixer, actions, outfit:robes, current:"", agent:-1, blend:blendClips(), layer:poseLayer(root), pace:0, mats, sash, drape:clothStrip(), last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet, pending:0, tick:0, meshes };
+  return { root, mixer, actions, gaze, ik:rigFor(root), outfit:robes, current:"", agent:-1, blend:blendClips(), layer:poseLayer(root), pace:0, mats, sash, drape:clothStrip(), last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet, pending:0, tick:0, meshes };
 }
 
 /** Preserve stride phase between carries. A talk/listen transition should
@@ -360,6 +380,8 @@ function DetailedCrowd() {
     if (perfEnabled) timeSection("crowd", performance.now() - t0);
   });
   const updateCrowd = ({ camera, clock, scene }: RootState, dt: number) => {
+    const story=useJourney.getState();
+    if(story.active && story.paused)dt=0;
     const world = getResidentWorld();
     if (previousWorld.current !== world) {
       previousWorld.current = world;
@@ -375,12 +397,14 @@ function DetailedCrowd() {
     if (!n || mode === "plan") { for (const s of slots) s.root.visible = false; LIVE.detailed.clear(); return; }
     const t = clock.elapsedTime;
     // re-pick the nearest visible people a few times a second, keeping current assignments where possible
-    if (t - lastAssign.current > 0.3) {
+    if (LIVE.reset || t - lastAssign.current > (story.active ? .16 : .26)) {
       const p0 = perfEnabled ? performance.now() : 0;
       lastAssign.current = t;
       const near: [number, number][] = [];
       const selected = useStore.getState().person;
       const {eye,ndc,direction,ray} = visibility;
+      // A directed camera can move before projection matrices are updated by the renderer.
+      camera.updateMatrixWorld();
       ray.firstHitOnly=true;
       for (let i = 0; i < n; i++) {
         if (LIVE.pose[i] === "hidden") continue;
@@ -391,6 +415,14 @@ function DetailedCrowd() {
         eye.set(LIVE.x[i],LIVE.y[i]+(LIVE.pose[i]==="sit"?0.9:1.42),LIVE.z[i]);
         ndc.copy(eye).project(camera);
         const inView = Math.abs(ndc.x)<1.14 && Math.abs(ndc.y)<1.16 && ndc.z<1 && ndc.z>-1;
+        // A nearby silhouette must not turn into the far proxy as a
+        // door edge touches its sight ray, or while crossing the view edge.
+        const foreground=d<8 && Math.abs(LIVE.y[i]-camera.position.y)<2.85;
+        const passing=story.active && LIVE.act[i]==="porter" && d<15;
+        if(foreground || passing){
+          near.push([d-95+(inView?0:7)-retained-(selected===i?12:0),i]);
+          continue;
+        }
         let penalty = inView ? 0 : 34;
         if (inView) {
           direction.subVectors(eye,camera.position);
@@ -401,10 +433,10 @@ function DetailedCrowd() {
         near.push([d+penalty-retained-(selected===i?8:0),i]);
       }
       near.sort((p, q) => p[0] - q[0]);
-      const capacity = BUDGET[quality].bodies;
+      const capacity = Math.max(BUDGET[quality].bodies,story.active ? 10:0);
       while (slots.length > capacity) disposeSlot(slots.pop()!);
       const desired = near.slice(0, capacity);
-      const growTo = Math.min(desired.length, slots.length + 2);
+      const growTo = Math.min(desired.length, slots.length + (story.active?4:2));
       while (slots.length < growTo) {
         const slot = makeSlot(gltf);
         cullAsOne(slot);
@@ -469,15 +501,24 @@ function DetailedCrowd() {
       if (posed) {
         s.layer.restore();
         s.blend.advance(s.pending);
+        const halfCycle=cur.getClip().duration*.5, oldBeat=Math.floor(cur.time/halfCycle);
         s.mixer.update(s.pending);
         const weight = walking && clip !== "Sweep" ? cur.getEffectiveWeight() : 0;
+        if(!fresh && !changed && !far && weight>.68 && oldBeat!==Math.floor(cur.time/halfCycle)
+          && s.root.position.distanceToSquared(camera.position)<45){
+          contactSound(s.root.position.y>.24?"brick":"earth",s.root.position,.68);
+        }
         const ordinary = clip === "Walk_Formal_Loop" || clip === "Walk_Loop";
         const upright = ordinary ? (0.18 - 0.07 * (ag?.age ?? 0)) * weight : 0;
+        s.gaze.update(story.active?story.time:t,i,LIVE.headYaw[i],LIVE.pitch[i]);
         s.layer.apply(LIVE.headYaw[i], LIVE.pitch[i], weight * gaitSpeed.shorten, upright);
         if (weight && s.feet.length === 2) {
-          relaxSwingFeet(s.feet,gait.v,gait.q);
+          if (!far && !ag?.galleryHome) {
+            s.ik.legs(cur.time/cur.getClip().duration, 1.333*(1-gaitSpeed.shorten), weight, i);
+          } else relaxSwingFeet(s.feet,gait.v,gait.q);
           groundFeet(s, gait.v[0], weight);
         }
+        if(clip==="WalkHeadPot")steadyJar(s.root,s.props.HeadPot,cur.getEffectiveWeight());
         s.outfit.update(s.pending,cur);
         s.pending = 0;
       }

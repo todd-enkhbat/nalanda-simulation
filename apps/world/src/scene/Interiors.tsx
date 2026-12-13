@@ -46,7 +46,11 @@ lime.onBeforeCompile=sh=>{
   sh.fragmentShader=sh.fragmentShader.replace("#include <map_fragment>",`
       vec3 chipped=texture2D(map,vMapUv).rgb;
       float weather=dot(chipped,vec3(.3,.59,.11));
-      diffuseColor.rgb*=mix(vec3(.28,.23,.16),vec3(1.1,1.01,.84),smoothstep(.08,.36,weather));
+      vec2 strip = fract(vMapUv*.5);
+      float tide = smoothstep(.02,.21,strip.y+.055*(weather-.42));
+      float soot = smoothstep(.0,.18,min(strip.x,1.-strip.x));
+      vec3 age=mix(vec3(.43,.31,.22),vec3(1.07,.99,.88),tide)*(.79+.21*soot);
+      diffuseColor.rgb*=age*mix(vec3(.28,.23,.16),vec3(1.14,1.07,.94),smoothstep(.08,.36,weather));
     `);
 };
 const MAT: Record<Item, THREE.Material> = {

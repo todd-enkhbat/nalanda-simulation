@@ -97,7 +97,7 @@ export function fitGarment(source: THREE.BufferGeometry, upper: boolean) {
       p.setXYZ(i,x+normal.getX(i)*allowance,y+normal.getY(i)*allowance-tuck*0.075,z+normal.getZ(i)*allowance);
     } else {
       const waist=THREE.MathUtils.smoothstep(u,0.72,1);
-      p.setXYZ(i,x*(1+0.055*waist),y+waist*0.106,midZ+(z-midZ)*(1+0.09*waist));
+      p.setXYZ(i,x*(1+0.12*waist),y+waist*0.112,midZ+(z-midZ)*(1+0.24*waist));
     }
   }
   if (!upper) turnInWaist(g);

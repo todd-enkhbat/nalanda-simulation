@@ -1,3 +1,4 @@
+import {LeafReading} from "./LeafReading";
 import { CellIndex } from "./CellIndex";
 import { Film } from "./Film";
 import { Wardrobe } from "./Wardrobe";
@@ -202,6 +203,12 @@ function ObjectStudy({ room }: { room: RoomId }) {
           )}
         </span>
       )}
+      {room==="manuscript" && (id==="open" || id==="closed") ? <LeafReading/> :
+        <details className="study-compare">
+          <summary>Compare with the room photographs</summary>
+          <p>These references include comparisons from other places and periods. Check the credit before drawing a conclusion.</p>
+          <Plates key={room} items={rooms[room].plates}/>
+        </details>}
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { masonryBetween,refreshWalls } from "./occlusion";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -13,6 +14,7 @@ import { ME } from "./me";
  * and a few points in the groves for birds to call from. Audio starts on the first click or key (browser rule).
  */
 export function Soundscape() {
+  const scene = useThree(s=>s.scene);
   const camera = useThree((s) => s.camera);
   const monasteries = useMemo(() => buildStructures().filter((s) => s.plan), []);
   const st8 = useRef({ t: 0, enclosed: 0, chantAt: null as AudioScene["chantAt"], reciteAt: null as AudioScene["reciteAt"], voices: 0, groves: [] as AudioScene["groves"] });
@@ -54,6 +56,13 @@ export function Soundscape() {
         if (c > 3 && c / (1 + d / 60) > bc) { bc = c / (1 + d / 60); best = { x: m.x, y: m.plan!.COURT + 1.2, z: m.z, level: Math.min(1, c / 25) }; }
         if (rc > 3 && rc / (1 + d / 60) > br) { br = rc / (1 + d / 60); bestR = { x: m.x, y: m.plan!.COURT + 1.2, z: m.z, level: Math.min(1, rc / 30) }; }
         voices += rc / (1 + (d / 30) ** 2);
+      }
+      refreshWalls(scene,s.year+s.dating,clock.elapsedTime);
+      for(const source of [best,bestR]){
+        if(source && masonryBetween(ME.eye,source)){
+          source.level*=.23;
+          if(source===bestR)voices*=.32;
+        }
       }
       S.chantAt = best; S.reciteAt = bestR; S.voices = Math.min(1, voices / 20);
       // birds call from points in the trees around you

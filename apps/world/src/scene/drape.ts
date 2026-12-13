@@ -118,11 +118,14 @@ export function seatedPanel(cols: number, rows: number) {
 // The seated film costume covers the far arm and both legs. Remove the
 // same interior faces in a shared index buffer for that pose only.
 const covered = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
-function seatedBody(m: THREE.SkinnedMesh, source: THREE.BufferGeometry) {
-  const cached = covered.get(source);
+const carried = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
+function coveredBody(m: THREE.SkinnedMesh, source: THREE.BufferGeometry, carrying=false) {
+  const cache=carrying ? carried : covered;
+  const cached = cache.get(source);
   if (cached) return cached;
   const joints = m.skeleton.bones.map(
     (b) =>
+      carrying ? /^(upperarm|lowerarm)_l$/.test(b.name) :
       /^(foot_|ball_|calf_|thigh_)/.test(b.name) ||
       (b.name.endsWith("_l") && /^(lowerarm|hand|index|middle|pinky|ring|thumb)/.test(b.name)),
   );
@@ -144,7 +147,7 @@ function seatedBody(m: THREE.SkinnedMesh, source: THREE.BufferGeometry) {
   }
   const geo = source.clone();
   geo.setIndex(faces);
-  covered.set(source, geo);
+  cache.set(source, geo);
   return geo;
 }
 
@@ -180,7 +183,13 @@ function panel(top: boolean, close: boolean, mat: THREE.MeshStandardMaterial) {
       float folds=${top ? "6.283185*(v*6.4+.14*sin(12.566*u+v*5.)+.33*sin(u*7.+v*2.))" : "12.*(6.283185*(u*1.092-.328)+.21*v*v)+2.5*v+.48*cos(31.4*u-v*3.)"};
       float pleats=.85+.15*sin(folds)+.055*sin(folds*2.+.85);
       float border=1.-smoothstep(.003,.007+fwidth(edge),abs(edge-.036));
-      diffuseColor.rgb*=pleats*(1.-.07*border)*(.99+dot(cos(yarn)*amp,vec2(.039,.027))-.12*seam);`,
+      float hem=1.-smoothstep(.0008,.0025+fwidth(edge),abs(edge-.049));
+      float stitch=.5+.5*sin(740.*u);
+      float slub=sin(yarn.x*.095+7.*v)*sin(yarn.y*.24)+.53*cos(yarn.y*.21+u*9.);
+      float shade=.94+.06*cos(5.*v-1.9*u)+.04*sin(28.*u+6.*v);
+      vec3 stain=mix(vec3(.75,.56,.39),vec3(1.),smoothstep(.01,.14,thread.y));
+      diffuseColor.rgb*=stain*shade*pleats*(1.-.14*border)*(.99+dot(cos(yarn)*amp,vec2(.057,.033))-.18*seam+.029*slub);
+      diffuseColor.rgb+=vec3(.18,.08,.017)*hem*(.25+.75*stitch);`,
       );
   };
   const piece = new THREE.Mesh(geo, cloth);
@@ -216,12 +225,19 @@ export function outfit(root: THREE.Object3D, mats: Record<string, THREE.MeshStan
   const coords = bones.map(() => new THREE.Vector3());
   const inverse = new THREE.Matrix4(),
     center = new THREE.Vector3();
+  // The returning edge of the wrap rides over the raised left forearm
+  // and falls back into the shoulder panel. Keep its lower edge open.
+  const returnGeo = new THREE.PlaneGeometry(1,1,24,14);
+  const fall = new THREE.Mesh(returnGeo,pieces[0].piece.material);
+  fall.visible=false;fall.frustumCulled=false;
+  fall.receiveShadow=fall.castShadow=true;fall.userData.people=true;
+  root.add(fall);
   const strip = clothStrip();
   let enabled = false,
     fullness = 1,
     length = 1;
   function dress(on: boolean, body: number, index: number) {
-    enabled = on;
+    enabled = on;fall.visible=false;
     for (const { mesh, source } of bodies) mesh.geometry = source;
     for (const { piece } of pieces) piece.visible = enabled;
     fullness = ([1.025, 1, 1.015, 1.13, 1.08, 1.03, 1][body] ?? 1) * (1 + 0.008 * (index % 3));
@@ -234,6 +250,7 @@ export function outfit(root: THREE.Object3D, mats: Record<string, THREE.MeshStan
     const walking = action.getClip().name.startsWith("Walk");
     const strength = action.getEffectiveWeight();
     const formal = action.getClip().name === "Walk_Formal_Loop";
+    const bound = action.getClip().name === "WalkBook";
     const mix = cache && close && formal ? smoothstep(strength, 0.65, 1) : 0;
     const tick = phase * samples,
       ia = Math.floor(tick) % samples,
@@ -246,10 +263,29 @@ export function outfit(root: THREE.Object3D, mats: Record<string, THREE.MeshStan
     center.lerpVectors(l, r, 0.5);
     const turn = Math.atan2(-(l.z - r.z), l.x - r.x);
     const sit = 1 - smoothstep(hip.y, 0.32, 0.72);
+    fall.visible=bound && strength>.11;
+    if(fall.visible) {
+      const p=returnGeo.attributes.position;
+      const extension=smoothstep(strength,.11,.8);
+      for(let j=0;j<=14;j++){
+        const f=j/14, arm=.26+.79*f*extension;
+        const x=lerp(elbow.x,wrist.x,arm), y=lerp(elbow.y,wrist.y,arm), z=lerp(elbow.z,wrist.z,arm);
+        for(let i=0;i<=24;i++){
+          const u=i/24, a=PI*(u*1.45-.21);
+          const crease=.004*sin(13*f+u*6)+.003*cos(17*f-u*3);
+          const r=.069-.013*f+crease+.008*smoothstep(f,.85,1);
+          const hem=1-smoothstep(u,.02,.27);
+          p.setXYZ(j*25+i,x+r*cos(a)-hem*.072-.032*(1-f), y+r*sin(a)-hem*.19, z+.007*sin(a*2)-.175*hem-.06*(1-f));
+        }
+      }
+      p.needsUpdate=true;
+      returnGeo.computeVertexNormals();
+    }
     const seatedFit = action.getClip().name === "SitTalk" || action.getClip().name === "SitCross";
     const weight = seatedFit ? smoothstep(sit, 0.45, 1) : 0;
     for (const { mesh, source } of bodies)
-      if (mesh.visible) mesh.geometry = weight > 0.85 ? seatedBody(mesh, source) : source;
+      if (mesh.visible) mesh.geometry = weight > 0.85 ? coveredBody(mesh, source)
+        : bound && strength>.75 ? coveredBody(mesh,source,true) : source;
     let start = 0;
     for (const { piece, mat, base, pos, cols, rows, top, lap } of pieces) {
       piece.material.color.copy(mat.color).multiplyScalar(top ? 0.94 : 0.71);
@@ -289,6 +325,18 @@ export function outfit(root: THREE.Object3D, mats: Record<string, THREE.MeshStan
             z += 0.049 * smoothstep(a, 0.04, 0.21) * smoothstep(c, 0.045, 0.14) * (1 - f);
             x += 0.019 * smoothstep(a, 0.08, 0.18) * (1 - f);
             y += sit * v ** 3 * 0.16;
+            if(bound){
+              // Carrying a bundle raises the outer return from the wrist.
+              // The far side falls below the elbow instead of ballooning
+              // outward at the lower edge of the shoulder wrap.
+              const fore=smoothstep(c,.068,.2)*smoothstep(a,.054,.195);
+              const pull=fore*Math.exp(-(((y-wrist.y)/.134)**2));
+              const side=smoothstep(a,.10,.245)*smoothstep(v,.41,.87);
+              const ridge=sin(55*(a-c*.48)+6*v)+.38*cos(97*c-8*v);
+              x+=strength*(.009*side*ridge-.036*side*(1.-pull));
+              z+=strength*(.011*fore*ridge+.03*pull-.049*side*smoothstep(.09-c,.035,.18));
+              y+=strength*(.073*fore*v+.039*side*v+.008*ridge*fore);
+            }
           } else {
             const contact = Math.tanh((dx * a + dz * b) * 10);
             x =
@@ -375,6 +423,7 @@ export function outfit(root: THREE.Object3D, mats: Record<string, THREE.MeshStan
     dress,
     update,
     dispose() {
+      returnGeo.dispose();
       for (const { piece } of pieces) {
         piece.geometry.dispose();
         piece.material.dispose();

@@ -254,6 +254,25 @@ function scatter(structures: Structure[], lines: ReturnType<typeof buildPaths>, 
         if (ok(nx, nz)) out.push({ x: nx, z: nz, s: 0.6 + r() * 0.6, r: r() * 6.3, kind: r() < 0.6 ? kind : 0 });
       }
   }
+  // Interpretive planting along the two verges. Keep the central
+  // approach and the openings in front of each monastery clear.
+  const verge=footprints(structures,2.3);
+  const shade=(x:number,z:number,kind:number,size:number)=>{
+    if(insideFootprint(verge,x,z)||pondAt(x,z)||out.some(p=>Math.hypot(x-p.x,z-p.z)<5))return;
+    out.push({x,z,kind,s:size,r:wrAngle(x,z),wetGrove:true});
+  };
+  function wrAngle(x:number,z:number){return Math.abs(2*x+3*z)%6.28;}
+  structures.forEach((house,i)=>{
+    if(!house.plan)return;
+    const front=house.plan.hallFront;
+    for (const side of [-1,1]) {
+      for (const [dx,dz,k] of [[5,10,1],[12,6.2,0],[22,7,1],[12,15,0],[22,16,0],[5,16,0]]){
+        const a=toWorld(house,front-dx,side*dz);
+        if(pathEdge(lines,a.x,a.y)<.45)continue;
+        shade(a.x,a.y,k,.76+.19*Math.cos(i+dx*dz));
+      }
+    }
+  });
   return out;
 }
 

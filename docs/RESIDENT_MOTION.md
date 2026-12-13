@@ -10,9 +10,32 @@ In two local browser runs at the same corridor, the median walker advanced on 4 
 
 The live walk has shorter slow steps, softer changes of direction, different attention for listeners and load carriers, and contact shading for nearby residents. Third-person travel is slower so the feet can keep up. The original first-person and flight travel speeds are preserved. The separate [offline cinematic](CINEMATIC.md) is unchanged.
 
-## The next major release
+## Follow the manuscript
 
-These are proposals for the reconstruction. They make no additional claims about life on the historical site. I would build the following scene first, then use it to decide which techniques deserve a campus-wide rollout.
+[Start the journey on the project Mac](http://127.0.0.1:5401/?visit=journey) or choose **Follow the monk** in the campus header. The 74-second shot goes from the tree-lined avenue to the teaching verandah. The original short opening and the separately rendered film are still available.
+
+| Action | Control |
+| --- | --- |
+| Pause or replay | Space or the playback button |
+| Seek | Drag the time track or focus it and use the arrow keys |
+| Choose a viewpoint | Walk freely or use WASD, then Rejoin monk |
+| Hide playback controls | H during playback. Press H again to restore |
+| Compare the leaf with both sides of the museum photograph | E or Examine leaf |
+| Resume the campus clock | Exit or Escape |
+| Start at a particular time | Append `&at=30&pause` to the journey URL |
+
+Visitors who prefer reduced motion start paused. Playback starts in the same reconstruction and morning as the scheduled class. The shot replaces the fellow pupil at that seat and pauses normal time controls until Exit. The resident clock advances with the shot. Returning from Study leaves the player paused. Body poses, weather, in-between motion and sound are illustrative. The reference for the exposed page is [The Met 2001.445c](https://www.metmuseum.org/art/collection/search/74903). It is a later comparison. The walk, decoration, binding, desk and event are staged. No historical claims or review states changed.
+
+### Production and checks
+
+- Run `npx tsx tools/audit-journey.ts` to load the generated campus through the offline tool, sample the camera subject’s path at 60 Hz, check both ends of the class schedule and verify that every external step is crossed. This checks the path, not how every skinned vertex deforms.
+- For the optional motion rebuild, obtain subject 07’s skeleton and takes 01 and 02 from the [CMU Graphics Lab](https://mocap.cs.cmu.edu/). Keep the original files local in `assets/dist/mocap/`. Run `blender -b --factory-startup --python-exit-code 1 -P tools/blender/capture_walk.py -- assets/dist/mocap`. The code needs only the resulting cycle curves at runtime. See [credits](../ATTRIBUTION.md).
+- For a separate video, capture the shot with controls hidden at 24 fps. Run `npx tsx tools/finish-journey.ts capture.mp4 output.mp4 0.26` with the actual lead-in in seconds. The encoder creates a 1080p H.264 version with a synthesized stereo score. Live audio uses the website's existing sound controls.
+- Inspect at 4 seconds for wrist contact, 31 for the water carriers, 39 for the stairs, 52 for the teacher, 60 for the seated transition, 65 for the binding and 72 for clearance above the leaf. Check these moments in continuous playback as well as after seeking. The browser uses procedural cloth and grip targets. Minor intersections remain possible. This edition does not certify a 3 cm planted-foot error or a frame-rate floor across physical devices.
+
+## Design goals and further work
+
+The original design goals below include stretch targets. The implementation above covers the manuscript route and shared improvements to movement, materials, sound and Study. Per-actor captured performances, full doorway and well reservations, baked arcade lighting and a physical-device test matrix remain open.
 
 ### 1. Follow one manuscript through a morning
 

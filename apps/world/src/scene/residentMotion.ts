@@ -45,9 +45,10 @@ export function glance(angle: number, distance: number, walking: boolean) {
 
 /** Three's PropertyMixer can skip writing an unchanged track. Always return
  * edited bones to their sampled values before evaluating the next frame. */
-export function poseLayer(root: Object3D) {
-  const bones = ["head", "neck_01", "foot_l", "foot_r", "thigh_l", "thigh_r", "calf_l", "calf_r", "ball_l", "ball_r", "spine_03"]
+export function poseLayer(root: Object3D, fingers=false) {
+  const bones = ["head", "neck_01", "foot_l", "foot_r", "thigh_l", "thigh_r", "calf_l", "calf_r", "ball_l", "ball_r", "spine_03", "upperarm_l","lowerarm_l","hand_l","upperarm_r","lowerarm_r","hand_r"]
     .map(name => root.getObjectByName(name));
+  if(fingers) root.traverse(b=>{if(/^(pinky|index|ring|middle|thumb)_/.test(b.name))bones.push(b);});
   const rest = bones.map(b => b?.quaternion.clone());
   const original = bones.map(() => new Quaternion());
   const angles = new Euler(0, 0, 0, "YXZ");
@@ -72,7 +73,7 @@ export function poseLayer(root: Object3D) {
           continue;
         }
         if (i > 1) {
-          if (rest[i]) bone.quaternion.copy(original[i]).slerp(rest[i]!, shorten);
+          if (i<10 && rest[i]) bone.quaternion.copy(original[i]).slerp(rest[i]!, shorten);
           continue;
         }
         const weight = i === 0 ? 0.65 : 0.35;

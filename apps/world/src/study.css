@@ -738,3 +738,11 @@
     padding-inline: 3px;
   }
 }
+
+.leaf-reading,.study-compare{border-top:1px solid var(--hair);margin-top:22px;padding-top:18px;text-align:left}
+.study-compare summary{cursor:pointer;color:var(--gold);min-height:36px;padding:6px 0}
+.leaf-reading h3{font:500 24px/1.1 var(--serif);margin:0}
+.leaf-detail{overflow:hidden;position:relative;display:flex;align-items:center;height:clamp(130px,18vw,252px);margin-block:12px;background:#190f0a}
+.leaf-detail img{position:relative;max-width:none;flex-shrink:0;height:auto;display:block}
+.leaf-reading .study-tools{flex-wrap:wrap}
+.leaf-reading p,.study-compare p{font:16px/1.4 var(--serif);color:var(--text-2);margin:12px 0}

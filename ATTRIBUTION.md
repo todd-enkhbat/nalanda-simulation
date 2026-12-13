@@ -101,3 +101,9 @@ Additional survey reference for the campus footprint observations: Archaeologica
 The [machine-readable image catalogue](apps/world/src/study/collection.json) lists the title, creator or museum credit, source page, image URL and licence link for every comparison. Each photograph carries its own terms. The optional local copies are resized, orientation-corrected WebP derivatives distributed under each image's listed licence. Photographs marked CC BY-SA retain that same licence. The credits accompany each enlarged image in Study. Wikimedia Commons and the Cleveland Museum of Art host the originals. The scan links lead to the museum’s 3D viewers.
 
 The detailed sculpture study uses the existing source models of [1935.146](https://www.clevelandart.org/art/1935.146) and [1966.30](https://www.clevelandart.org/art/1966.30), Cleveland Museum of Art, CC0. Textures on the modeled folios use the public-domain Met 2001.445c image credited above. The study photographs are visual comparisons and are excluded from the rendered film.
+
+### Walk cycles in the manuscript journey and the nearby crowd
+
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+The [CMU Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/) supplied subject 07, walking takes 01 and 02. The application uses reduced cycle curves for leg animation. It does not bundle the source recordings. These modern performances are animation references only. The photographed manuscript is credited above under Met accession 2001.445c.

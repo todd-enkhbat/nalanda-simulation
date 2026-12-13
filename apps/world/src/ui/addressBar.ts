@@ -1,3 +1,4 @@
+import {useJourney} from "../sim/journey";
 import {useArrival} from "../sim/arrival";
 import { useEffect } from "react";
 import { captureView } from "../scene/FieldVisit";
@@ -21,7 +22,7 @@ export function useViewInAddress() {
         if (!arrived || useVisit.getState().restore) return;
         ready = true;
       }
-      if (useArrival.getState().playing || usePalette.getState().open) return;
+      if (useArrival.getState().playing || useJourney.getState().active || usePalette.getState().open) return;
       const v = captureView();
       if (!v) return; // plan view and the manuscript room keep the last walking view
       if (claim && v.place && claim.startsWith(`claim:${v.place.replace(/^place:/, "")}.`)) v.claim = claim;

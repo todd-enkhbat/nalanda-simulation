@@ -1,3 +1,4 @@
+import {useJourney} from "../sim/journey";
 import { useStudy } from "../study/state";
 import { toLocal } from "../generate/placement";
 import { useArrival } from "../sim/arrival";
@@ -130,6 +131,7 @@ function Walker() {
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       const target = e.target;
+      if (useJourney.getState().active && !useJourney.getState().free) return;
       if (useStudy.getState().open || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || useVisit.getState().surveyReturn) return;
       if (!document.pointerLockElement && target instanceof Element &&
           (target.closest("input, textarea, select, [contenteditable=true], #field-workspace, [role=dialog], dialog") || document.querySelector("dialog[open], [role=dialog][aria-modal=true]") ||
@@ -169,6 +171,7 @@ function Walker() {
     const drag = { on: false, x: 0, y: 0, moved: 0, button: 0 };
     const euler = new THREE.Euler(0, 0, 0, "YXZ");
     const pdown = (e: PointerEvent) => {
+      if (useJourney.getState().active && !useJourney.getState().free) return;
       if (useStudy.getState().open || document.pointerLockElement || useStore.getState().mode === "plan" || useVisit.getState().surveyReturn) return;
       Object.assign(drag, { on: true, x: e.clientX, y: e.clientY, moved: 0, button: e.button });
       canvas.setPointerCapture(e.pointerId);
@@ -385,7 +388,7 @@ function Walker() {
       useEncounter.setState({ nearby, canSpeak, tracking, bearing, metres });
   });
   useFrame((_, dtRaw) => {
-    if(useArrival.getState().playing) return;
+    if(useArrival.getState().playing || (useJourney.getState().active && !useJourney.getState().free)) return;
     const dt = Math.min(dtRaw, 0.05);
     const third = useStore.getState().view === "third" && !flying;
     const visit = useVisit.getState();

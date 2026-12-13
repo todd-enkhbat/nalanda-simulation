@@ -1,3 +1,6 @@
+import {Journey} from "./scene/Journey";
+import {JourneyControls} from "./ui/JourneyControls";
+import {useJourney,beginJourney} from "./sim/journey";
 import { Adaptive } from "./perf/Adaptive";
 import { StudyBoundary } from "./study/StudyBoundary";
 import { useStudy,closeStudy,openStudy } from "./study/state";
@@ -55,6 +58,7 @@ const Palette = lazy(() => import("./ui/Palette"));
 const DPR = { low: 0.85, medium: 1.15, high: 1.6 };
 function App() {
   const study=useStudy(s=>s.open);
+  const journey=useJourney(s=>s.active);
   const opening=useArrival(s=>s.playing);
   const archive = useArchive(s => s.open);
   useEscapeCloses();
@@ -90,6 +94,7 @@ function App() {
         <Player />
         <FieldVisit />
         <CourtDrain />
+        {journey && <Journey/>}
         {opening && <Arrival/>}
         <EffectComposer multisampling={0}>
           {quality !== "low" ? <N8AO aoRadius={0.85} intensity={1.05} distanceFalloff={1} quality={quality === "high" ? "medium" : "performance"} halfRes={quality !== "high"} /> : <></>}
@@ -104,7 +109,8 @@ function App() {
         </EffectComposer>
       </Canvas>
       {opening && <OpeningControls/>}
-      <div hidden={opening} className="campus-ui">
+      {journey && !study && <JourneyControls/>}
+      <div inert={journey || opening} hidden={journey || opening} className="campus-ui">
       <Hud />
       <Card usedClaims={used} />
       <PersonCard />
@@ -131,6 +137,10 @@ function App() {
 if (firstArrival()) arrive();
 else if (!decodeView(location.hash)) {
   const destination = new URLSearchParams(location.search).get("visit");
+  if(destination==="journey"){
+    const q=new URLSearchParams(location.search);
+    beginJourney(Number(q.get("at")),q.has("pause"));
+  }
   if (destination === "temple" || !destination) visitTempleCourt();
   if (destination === "opening") {
     if(matchMedia("(prefers-reduced-motion: reduce)").matches)visitTempleCourt();

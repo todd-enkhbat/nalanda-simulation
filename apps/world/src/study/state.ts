@@ -1,3 +1,4 @@
+import {endJourney,useJourney} from "../sim/journey";
 import { create } from "zustand";
 import { captureView, recall } from "../scene/FieldVisit";
 import { useVisit, type Viewpoint } from "../sim/visit";
@@ -36,6 +37,7 @@ export function closeStudy() {
   useStudy.setState({ open: false });
 }
 export function visitCell(address: CellAddress) {
+  if(useJourney.getState().active)endJourney();
   const { building, level, index } = address;
   const house = cellHouses()[building],
     { kind, title } = cellDesign(house.id, level, index);
@@ -74,6 +76,7 @@ export function enterRoom(
   viewpoint = roomView(room),
   cell?: CellAddress & { title: string; object: Specimen },
 ) {
+  if(useJourney.getState().active)endJourney();
   const { view, mode, weather, playing, flying } = useStore.getState();
   const point = captureView();
   if (!point) return;

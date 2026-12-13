@@ -1,3 +1,5 @@
+import { useStore } from "../store";
+import {contactSound} from "../sim/audio";
 import { useStudy } from "../study/state";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
@@ -89,17 +91,23 @@ for (let i = 0; i < profile.count; i++) {
 jar.setAttribute("color", new THREE.BufferAttribute(pigment, 3));
 
 const reflection = new THREE.ShaderMaterial({
-  uniforms: { t: { value: 0 } },
+  uniforms: { t: { value: 0 }, day:{value:1} },
   vertexShader: `varying vec2 p;
     void main(){p=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader: `varying vec2 p;
-    uniform float t;
+    uniform float t,day;
     void main(){
       float r=length(p), ripple=sin(54.*r-7.*t)*.018+sin(p.y*42.+p.x*15.+t)*.023;
       float light=1.-smoothstep(.12,.45,length(p-vec2(-.12,.15))+ripple);
       vec3 water=mix(vec3(.018,.041,.033),vec3(.096,.145,.13),light);
       water*=.08+.92*(1.-smoothstep(.18,1.,r+ripple));
-      gl_FragColor=vec4(water,1.);
+      // Fragment position in the throat of the well. Break the reflected
+      // opening into bands, strongest on the sunward lip of a ripple.
+      float caustic=pow(max(0.,cos(74.*r-4.8*t+6.*ripple)),10.);
+      float vault=1.-smoothstep(.37,.42, length(p+vec2(.18,-.14))+ripple);
+      water+=vec3(.18,.25,.28)*vault*(.34+caustic*.82);
+      water+=vec3(.32,.21,.08)*caustic*(1.-smoothstep(.56,.92,r));
+      gl_FragColor=vec4(water*mix(.11,1.,day),1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`,
@@ -108,6 +116,8 @@ const reflection = new THREE.ShaderMaterial({
 /** The apparatus, its motion and water level are curatorial conjecture.
  * Only the opening and masonry persist after the inhabited phase. */
 export function Well({ plan, standing, station }: { plan: MonasteryPlan; station: boolean; standing: boolean }) {
+  const drips=useRef<THREE.InstancedMesh>(null);
+  const drop=useMemo(()=>new THREE.Matrix4(),[]);
   const cord = useRef<THREE.Group>(null),
     ring = useRef<THREE.Mesh>(null);
   const reduced = useMemo(() => matchMedia("(prefers-reduced-motion: reduce)"), []);
@@ -120,7 +130,10 @@ export function Well({ plan, standing, station }: { plan: MonasteryPlan; station
   useFrame(({ clock }, dt) => {
     const t = reduced.matches ? 0 : clock.elapsedTime;
     reflection.uniforms.t.value = t;
+    const h=useStore.getState().hour;
+    reflection.uniforms.day.value=THREE.MathUtils.smoothstep(h,5,8)*(1-THREE.MathUtils.smoothstep(h,16,19));
     const state = station ? useStudy.getState().water : "empty";
+    const last=elapsed.current;
     if (state === "drawing") {
       elapsed.current = reduced.matches ? 6 : elapsed.current + Math.min(0.1, dt);
       if (elapsed.current >= 6) useStudy.setState({ water: "drawn" });
@@ -137,9 +150,27 @@ export function Well({ plan, standing, station }: { plan: MonasteryPlan; station
       line.current.scale.y = 1 + lift / 1.86;
       bucket.current.position.y = -lift;
       fill.current.visible = from.current < 0 || u > 2.8;
+      if(u && !reduced.matches && ((last<2.14 && u>=2.14)||(last<3.37 && u>=3.37))){
+        const p=bucket.current.getWorldPosition(new THREE.Vector3());
+        contactSound("water",p,1.55);
+      }
       const damp = 1 - 0.91 * smooth(lift, 0.15, submerged);
       cord.current.rotation.x = damp * 0.027 * Math.sin(t * 1.77);
       cord.current.rotation.z = damp * 0.059 * Math.sin(t * 1.97);
+    }
+    if(drips.current){
+      const show=!reduced.matches && u>3.17 && u<5.98;
+      drips.current.visible=show;
+      if(show){
+        for(let i=0;i<8;i++){
+          const f=(u*.97+i*.387)%1;
+          const y=-lift-2.29-4.9*f*f;
+          const r=y>-waterDepth?.006:0;
+          drips.current.setMatrixAt(i,drop.makeScale(r,r*(2+f*6),r)
+            .setPosition(.078*Math.sin(i*2.4),y,.112+.077*Math.cos(i*2.4)));
+        }
+        drips.current.instanceMatrix.needsUpdate=true;
+      }
     }
     if (ring.current) {
       const splash = u > 2.02 && u < 5.32;
@@ -160,6 +191,10 @@ export function Well({ plan, standing, station }: { plan: MonasteryPlan; station
       </mesh>
       {standing && (
         <>
+          {station && <instancedMesh ref={drips} args={[undefined,undefined,8]} frustumCulled={false}>
+            <sphereGeometry args={[1,6,5]}/>
+            <meshStandardMaterial color="#9ebdba" roughness={.12} metalness={.27}/>
+          </instancedMesh>}
           <mesh geometry={coils} userData={feature} castShadow>
             <meshStandardMaterial color="#996539" roughness={0.94} />
           </mesh>

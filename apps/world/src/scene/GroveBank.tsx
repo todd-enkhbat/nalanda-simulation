@@ -2,7 +2,8 @@ import { useFrame } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as T from "three";
 import { useStore } from "../store";
-import { buildStructures } from "../generate/structures";
+import { toWorld } from "../generate/placement";
+import { buildStructures, stateAt, type Structure } from "../generate/structures";
 import { buildPaths } from "../sim/paths";
 import { meshHeight, waterStage } from "./terrain";
 import { useArrival } from "../sim/arrival";
@@ -105,6 +106,101 @@ function Plants({ points, geo }: { points: Spot[]; geo: T.BufferGeometry }) {
     m.computeBoundingSphere();
   }, [points, geo]);
   return <instancedMesh ref={ref} args={[geo, geo === stone ? clay : tint, points.length]} receiveShadow />;
+}
+
+// Reuse the same ground assets around the other approaches. Each gate
+// owns one batch and only submits it when the visitor is close enough.
+export function GateGardens() {
+  const year=useStore(s=>s.year), dating=useStore(s=>s.dating), mode=useStore(s=>s.mode);
+  const ranges=useMemo(()=>buildStructures().filter(s=>s.plan && stateAt(s,year,dating).state!=="absent"),[year,dating]);
+  if(mode!=="reconstruction")return null;
+  return <>{ranges.map(range=><GateGarden key={range.id} range={range}/>)}</>;
+}
+function GateGarden({range}:{range:Structure}){
+  const quality=useStore(s=>s.quality);
+  const group=useRef<T.Group>(null!);
+  const data=useMemo(()=>{
+    const r=seeded();
+    for(let i=0;i<Math.abs(Math.round(range.z));i++)r();
+    const plan=range.plan!;
+    const world=(x:number,z:number,height=0)=>{
+      const p=toWorld(range,plan.hallFront+x,z);
+      return new T.Vector3(p.x,meshHeight(p.x,p.y)+height,p.y);
+    };
+    const centre=world(-9,0);
+    const grass:Spot[]=[],herbs:Spot[]=[],gravel:Spot[]=[];
+    const n=quality==="low"?460:quality==="medium"?950:1600;
+    for(let i=0;i<n;i++){
+      const avenue=i%2===0, side=i%4<2?1:-1;
+      const along=avenue ? r()*39-19.5 : r()*13.2+2.35;
+      if(avenue && Math.abs(along)<3.2)continue;
+      const edge=2.04+.26*Math.sin(along*1.6)+r()**1.8*2.38;
+      const spot=(width:number,size:number)=>({
+        p:avenue?world(-17.7+width*side,along,-.024):world(-along,side*width,-.024),
+        angle:6.283*r(),size
+      });
+      grass.push(spot(edge,.5+r()*1.06));
+      if(i%8===1 || i%8===4)herbs.push(spot(edge+.85,.53+r()*.97));
+      if(i%3===0)gravel.push(spot(.75+r()*1.52,.034+r()*.067));
+    }
+    return {centre,grass,herbs,gravel,world};
+  },[range,quality]);
+  useFrame(({camera})=>{
+    if(!group.current)return;
+    group.current.visible=camera.position.distanceToSquared(data.centre)<(quality==="low"?29:45)**2;
+  });
+  return <group ref={group}>
+    <Plants points={data.grass} geo={grasses}/><Plants points={data.herbs} geo={broad}/><Plants points={data.gravel} geo={stone}/>
+    <GateLight range={range}/>
+  </group>;
+}
+
+function GateLight({range}:{range:Structure}){
+  const dust=useRef<T.Points>(null!);
+  const {air,sun}=useMemo(()=>{
+    const random=seeded(),plan=range.plan!;
+    const air=new T.BufferGeometry(),sun=new T.BufferGeometry();
+    const motes:number[]=[],uv:number[]=[],verts:number[]=[],ids:number[]=[];
+    for(let j=0;j<18;j++){
+      // Shafts through the road canopy, the gate and the open court.
+      const x=plan.hallFront+(j<7?-18+random()*3:j<13?-4-random()*8:9+random()*4);
+      const z=j<7?-15+j*5+random()*2:j<13?random()*7-3.5:random()*16-8;
+      const w=.23+.8*random();
+      const h=j<13?0:plan.L0;
+      for(const y of [0,1])for(const side of [-1,1]){
+        const d=w*side*(1-y*.38);
+        verts.push(x+y*3.5+d*.68,h+y*(j<13?6:3.7),z+y*1.6-d*.76);
+        uv.push(side,y);
+      }
+      const i=j*4;
+      ids.push(i,i+1,i+2,i+2,i+1,i+3);
+      for(let k=0;k<27;k++)motes.push(x+random()*4-1,h+.1+3*random(),z+random()*5-2.5);
+    }
+    air.setAttribute("position",new T.Float32BufferAttribute(motes,3));
+    sun.setAttribute("position",new T.Float32BufferAttribute(verts,3));
+    sun.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
+    sun.setIndex(ids);return {air,sun};
+  },[range]);
+  const uniforms=useMemo(()=>({intensity:{value:0}}),[]);
+  useFrame(({clock})=>{
+    if(!dust.current)return;
+    const {hour,weather}=useStore.getState(), ss=T.MathUtils.smoothstep;
+    const light=ss(hour,5.8,7.05)*(1-ss(hour,8.8,11))*(weather==="rain"?0:1);
+    uniforms.intensity.value=.13*light;
+    const t=clock.elapsedTime;
+    dust.current.position.set(.115*Math.sin(t*.32),.086*Math.sin(t*.83),.077*Math.cos(t*.44));
+    (dust.current.material as T.PointsMaterial).opacity=light*.72;
+  });
+  return <group position={[range.x,0,range.z]} rotation-y={range.rot*Math.PI/180}>
+    <points geometry={air}>
+      <pointsMaterial color={[2.51,1.77,.79]} size={.0065} blending={T.AdditiveBlending} transparent depthWrite={false}/>
+    </points>
+    <mesh geometry={sun}>
+      <shaderMaterial uniforms={uniforms} side={T.DoubleSide} transparent depthWrite={false} blending={T.AdditiveBlending}
+        vertexShader="varying vec2 at; varying float fade;void main(){at=uv;vec4 p=modelViewMatrix*vec4(position,1.);fade=smoothstep(1.,3.,-p.z)*(1.-smoothstep(11.,25.,-p.z));gl_Position=projectionMatrix*p;}"
+        fragmentShader="uniform float intensity; varying vec2 at; varying float fade;void main(){float a=exp(-4.4*at.x*at.x)*sin(3.14159*at.y);gl_FragColor=vec4(1.,.67,.35,intensity*a*fade);}"/>
+    </mesh>
+  </group>;
 }
 
 export function GroveBank() {

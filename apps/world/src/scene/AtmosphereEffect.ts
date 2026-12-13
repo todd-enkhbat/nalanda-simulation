@@ -1,3 +1,4 @@
+import {shot} from "../sim/journey";
 import * as THREE from "three";
 import { BlendFunction, Effect, EffectAttribute } from "postprocessing";
 
@@ -11,6 +12,7 @@ import { BlendFunction, Effect, EffectAttribute } from "postprocessing";
  * Atmosphere only; the strength of each term is driven by the weather model and the clock.
  */
 const frag = /* glsl */ `
+uniform float uFocus;
 uniform mat4 uProjInv;
 uniform mat4 uCamWorld;
 uniform vec3 uCamPos;
@@ -41,6 +43,22 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   vec3 rd = normalize(wp - uCamPos);
   float dist = sky ? 3000.0 : length(wp - uCamPos);
 
+  // Physical focus plane in view space. A small sunflower disc softens
+  // distant foliage while protecting detail at the point of attention.
+  if (uFocus>0.) {
+    float coc=min(1.,abs(1.-uFocus/max(.03,-vp.z)));
+    float radius=smoothstep(.08,1.,coc)*min(.007,.004/uFocus+.002);
+    if(radius>.0002){
+      vec2 jitter=vec2(1.,0.);
+      vec3 sum=col*1.5;
+      for(int i=1;i<=16;++i){
+        jitter=mat2(-.73737,.67549,-.67549,-.73737)*jitter;
+        vec2 tap=jitter*sqrt(float(i)/16.)*radius*vec2(resolution.y/resolution.x,1.);
+        sum+=texture2D(inputBuffer,clamp(uv+tap,0.,1.)).rgb;
+      }
+      col=sum/17.5;
+    }
+  }
   // ── height mist: integral of a*exp(-b*h) along the ray ──
   float b = uMistFall;
   float dy = rd.y * dist;
@@ -87,6 +105,12 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   col *= mix(vec3(1.0), uShadowTint, sh);
   col *= mix(vec3(1.0), uHighTint, hi);
 
+  if (uFocus>0.) {
+    float contrast=dot(col,vec3(.25,.64,.11));
+    col=mix(vec3(contrast),col,.94);
+    col*=mix(vec3(.86,.95,1.055),vec3(1.09,1.04,.96),smoothstep(.012,.52,contrast));
+    col+=vec3(.003,.004,.005);
+  }
   outputColor = vec4(col, inputColor.a);
 }
 `;
@@ -99,6 +123,7 @@ export class AtmosphereEffect extends Effect {
       blendFunction: BlendFunction.NORMAL,
       attributes: EffectAttribute.DEPTH,
       uniforms: new Map<string, THREE.Uniform>([
+        ["uFocus",new THREE.Uniform(0)],
         ["uProjInv", new THREE.Uniform(new THREE.Matrix4())],
         ["uCamWorld", new THREE.Uniform(new THREE.Matrix4())],
         ["uCamPos", new THREE.Uniform(new THREE.Vector3())],
@@ -120,6 +145,7 @@ export class AtmosphereEffect extends Effect {
   }
   u<T = any>(k: string) { return this.uniforms.get(k)!.value as T; }
   update(_r: THREE.WebGLRenderer, _i: THREE.WebGLRenderTarget, dt?: number) {
+    this.uniforms.get("uFocus")!.value=shot.focus;
     const c = this.camera;
     this.u<THREE.Matrix4>("uProjInv").copy(c.projectionMatrixInverse);
     this.u<THREE.Matrix4>("uCamWorld").copy(c.matrixWorld);

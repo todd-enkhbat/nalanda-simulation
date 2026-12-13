@@ -1,4 +1,5 @@
 import scan from "../../public/splats/ruins-today.json";
+import {beginJourney} from "../sim/journey";
 import { nextCell } from "../study/views";
 import { visitCell,useStudy,openStudy,returnFromRoom,enterRoom } from "../study/state";
 import { rooms,roomIds } from "../study/rooms";
@@ -169,7 +170,7 @@ export function Hud() {
   return <>
     <header className="field-mast"><h1><T en="Walk Nālandā"/></h1><button className="mast-date" aria-label={"Open historical timeline, "+year+" CE"} onClick={e=>open("research",e.currentTarget)}>{year} CE</button><span>{fmtHour(minute/60+0.00001)}</span>{!survey && <button className="study-launch" aria-label="Study rooms" aria-haspopup="dialog" onClick={()=>{setSettings(false);openStudy();}}>
       <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>
-      Study</button>}</header>
+      Study</button>}{!survey && <button className="study-launch journey-launch" onClick={()=>{setSettings(false);beginJourney();}}>Follow the monk</button>}</header>
     {mode === "evidence" && <div className="field-legend" role="note" aria-label="Certainty legend">{(Object.keys(CERT_COLOURS) as Certainty[]).map(key =>
       <span key={key} title={CERTAINTY_MEANING[key]}><CertaintyMark level={key}/><b>{key}</b><small>{CERTAINTY_MEANING[key]}</small></span>)}</div>}
     {!panel && !other && !survey && mode!=="plan" && <EveningWalk/>}

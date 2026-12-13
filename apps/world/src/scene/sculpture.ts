@@ -54,6 +54,20 @@ export function imageMaterial(pose: ImagePose, finish: ImageFinish) {
     };
     m.customProgramCacheKey = () => "image-stucco";
   }
+  // Read the museum scan in grazing light. Small concavities collect
+  // pigment while exposed ridges catch a slightly paler, smoother finish.
+  const prepare=m.onBeforeCompile, tag=m.customProgramCacheKey();
+  m.customProgramCacheKey=()=>tag+"-patina";
+  m.onBeforeCompile=(sh,renderer)=>{
+    prepare.call(m!,sh,renderer);
+    sh.fragmentShader=sh.fragmentShader.replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
+      vec3 edgeX=dFdx(normal),edgeY=dFdy(normal);
+      float groove=clamp(2.2*(dot(edgeX,edgeX)+dot(edgeY,edgeY)),0.,1.);
+      float skyBounce=smoothstep(-.65,.72,inverseTransformDirection(normal,viewMatrix).y);
+      diffuseColor.rgb*=mix(vec3(.64,.52,.43),vec3(1.13,1.07,.97),skyBounce)*(1.-.16*groove);
+      roughnessFactor=clamp(roughnessFactor-.105*skyBounce+.1*groove,.36,1.);
+    `);
+  };
   mats.set(key, m);
   return m;
 }

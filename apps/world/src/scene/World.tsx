@@ -1,5 +1,7 @@
 import {waterHouse} from "../study/views";
-import {GroveBank} from "./GroveBank";
+import {useJourney} from "../sim/journey";
+import {GateFinish} from "./GateFinish";
+import {GateGardens,GroveBank} from "./GroveBank";
 import { Well } from "./Well";
 import {useEvening} from "../sim/evening";
 import { Suspense, memo, useEffect, useMemo, useRef } from "react";
@@ -193,7 +195,7 @@ export function World() {
       <Atmosphere mats={mats} />
       <Landscape structures={structures} />
       <Paths structures={structures} />
-      <Safe name="grove bank"><GroveBank/></Safe>
+      <Safe name="grove bank"><GroveBank/><GateGardens/></Safe>
       <Safe name="groundcover"><Groundcover structures={structures} /></Safe>
       <Safe name="courtlife"><CourtLife structures={structures} /></Safe>
       <RuinsCapture />
@@ -215,6 +217,7 @@ export function World() {
       <Lamps />
       <Soundscape />
       <Interiors />
+      <GateFinish/>
       <Footprints />
       {structures.map((s) => (
         <StructureView key={s.id} s={s} mats={mats} />
@@ -288,7 +291,8 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
     nextShadow.current = clock.elapsedTime + (quality === "low" ? 1 / 12 : 1 / 30);
     L.shadow.needsUpdate = true;
     const shadow = L.shadow.camera;
-    const halfWidth = camera.position.y > 40 ? 240 : 48;
+    const filming=useJourney.getState().active && !useJourney.getState().free;
+    const halfWidth = camera.position.y > 40 ? 240 : filming ? 23 : quality==="high"?40:48;
     if (shadow.right !== halfWidth) {
       Object.assign(shadow, { left: -halfWidth, right: halfWidth, top: halfWidth, bottom: -halfWidth });
       shadow.updateProjectionMatrix();
@@ -340,7 +344,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
         color={sunTint}
         shadow-mapSize={quality === "high" ? [4096, 4096] : quality === "medium" ? [2048, 2048] : [1024, 1024]}
         shadow-bias={-0.000055}
-        shadow-normalBias={0.018}
+        shadow-normalBias={0.012}
         shadow-camera-left={quality === "high" ? -70 : -48}
         shadow-camera-right={quality === "high" ? 70 : 48}
         shadow-camera-top={quality === "high" ? 70 : 48}

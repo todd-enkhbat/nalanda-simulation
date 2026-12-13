@@ -1,3 +1,6 @@
+import {giveWay} from "../sim/traffic";
+import {masonryBetween,refreshWalls} from "./occlusion";
+import {useJourney,shot} from "../sim/journey";
 import { residentClock } from "./Clock";
 import { approach, glance, relativeAngle, turnBody } from "./residentMotion";
 import {waterStage} from "./terrain";
@@ -159,7 +162,7 @@ export function People() {
   const st = useMemo(() => ({
     headYaw: new Float32Array(n), pitch: new Float32Array(n), greetAt: new Float32Array(n).fill(-1e9), near: new Uint8Array(n), face: new Float32Array(n).fill(NaN),
     yieldX: new Float32Array(n), yieldZ: new Float32Array(n),
-    partner: new Int32Array(n).fill(-1), pass: new Uint8Array(n), lastPair: -1e9,
+    partner: new Int32Array(n).fill(-1), pass: new Int8Array(n), clear:new Uint8Array(n), blocking:new Float32Array(n), lastPair: -1e9,
     delay: new Float64Array(n), previousHour: NaN, engaged: -1, encounterStart: 0,
   }), [world]);
 
@@ -205,7 +208,7 @@ export function People() {
     updatePeople(state, dt);
     if (perfEnabled) timeSection("people", performance.now() - t0);
   });
-  const updatePeople = ({ clock, camera }: RootState, dt: number) => {
+  const updatePeople = ({ clock, camera, scene }: RootState, dt: number) => {
     if (firstFrame.current) {
       firstFrame.current = false;
       requestAnimationFrame(() => performance.mark("nalanda-first-walkable"));
@@ -223,11 +226,14 @@ export function People() {
     const selected = useStore.getState().person;
     const elapsed = (hour-st.previousHour)*3600;
     const state = useStore.getState();
+    const journey=useJourney.getState();
+    const directed=journey.active && !journey.free;
+    refreshWalls(scene,state.year+state.dating,t);
     const expected = state.playing ? step * state.speed * 60 : 0;
     const scrubbed = !Number.isFinite(elapsed) || elapsed < 0 || Math.abs(elapsed - expected) > 1;
     LIVE.reset = scrubbed;
     if (scrubbed) {
-      st.delay.fill(0); st.face.fill(NaN); st.near.fill(0); st.engaged = -1;
+      st.delay.fill(0); st.pass.fill(0); st.blocking.fill(0); st.clear.fill(0); st.face.fill(NaN); st.near.fill(0); st.engaged = -1;
       st.greetAt.fill(-1e9); st.lastPair = -1e9;
       st.headYaw.fill(0); st.pitch.fill(0); st.yieldX.fill(0); st.yieldZ.fill(0);
     }
@@ -237,12 +243,23 @@ export function People() {
       const s = T.samples[i], a = world.agents[i];
       const listening = i === selected && !scrubbed && t-st.encounterStart<16 && social.has(s.act)
         && s.pose!=="hidden" && Math.abs(s.pos.y+1.6-py)<1.9 && Math.hypot(s.pos.x-px,s.pos.z-pz)<4.5;
+      if(!scrubbed && !journey.active && !listening && elapsed>0 && elapsed<.3 && s.pose==="walk"){
+        // Smoothly borrow time from this leg. A blocked pair can only
+        // hold briefly, even against a stationary or much slower walker.
+        const queue=st.pass[i]===3;
+        st.blocking[i]=Math.max(0,st.blocking[i]+(queue?elapsed:-elapsed*2));
+        if(queue && st.blocking[i]<1.8 && st.delay[i]<9/3600){
+          const loss=THREE.MathUtils.smoothstep(st.blocking[i],0,.32)*(1-THREE.MathUtils.smoothstep(st.blocking[i],1.26,1.8));
+          st.delay[i]+=loss*elapsed/3600;
+        }
+      }
       if (listening) st.delay[i] += elapsed/3600;
       sample(a, hour-st.delay[i], s);
+      if (journey.active && a.role==="novice" && s.pose==="sit" && Math.hypot(s.pos.x-shot.pupil.x,s.pos.z-shot.pupil.z)<.15) s.pose="hidden";
       if (listening && s.pose==="walk") { s.pose="stand"; s.walkPhase=0; }
     }
     // Recipients face a companion or nearby conversation. Moving people look ahead for oncoming traffic.
-    if (t - st.lastPair > 0.5) {
+    if (t - st.lastPair > 0.28) {
       st.lastPair = t;
       // bucket everyone near the visitor into 3.5 m cells, so each person only looks at the nine cells around them
       const CELL = 3.5, cells = new Map<number, number[]>();
@@ -259,6 +276,9 @@ export function People() {
         const s=T.samples[i];
         if (s.pose==="hidden" || Math.abs(s.pos.x-px)+Math.abs(s.pos.z-pz)>65) continue;
         const move=s.pose==="walk";
+        st.clear[i]=0;
+        if(!directed && s.pos.distanceToSquared(ME.eye)<100)
+          st.clear[i]=masonryBetween(s.pos,ME.eye,s.pose==="sit"?.88:1.48)?0:1;
         if (!move && !social.has(s.act)) continue;
         let best = 3.5;
         const cx = Math.floor(s.pos.x / CELL), cz = Math.floor(s.pos.z / CELL);
@@ -271,12 +291,21 @@ export function People() {
           const dx=other.pos.x-s.pos.x, dz=other.pos.z-s.pos.z;
           if (Math.abs(dx)>3.5||Math.abs(dz)>3.5) continue;
           if (move) {
-            if (other.pose!=="walk" || Math.cos(other.heading-s.heading)>-0.35) continue;
+            if(world.agents[i].galleryHome)continue;
             const forward = dx*Math.sin(s.heading)+dz*Math.cos(s.heading), side=dx*Math.cos(s.heading)-dz*Math.sin(s.heading);
-            if (forward>0 && forward<2.3 && Math.abs(side)<0.65) {st.pass[i]=1;break;}
+            const act=giveWay(i,j,forward,side,Math.cos(other.heading-s.heading),other.pose==="walk");
+            if(!act)continue;
+            if(act!==3){
+              const step=act*.28;
+              const x=s.pos.x+Math.cos(s.heading)*step,z=s.pos.z-Math.sin(s.heading)*step;
+              if(Math.abs(heightAt(x,z)-s.pos.y)>.14 || masonryBetween(s.pos,v.set(x,s.pos.y+.8,z),.8)){
+                st.pass[i]=3;break;
+              }
+            }
+            st.pass[i]=act;break;
           } else if (other.pose!=="walk" && social.has(other.act)) {
             const d=Math.hypot(dx,dz);
-            if (d<best) {
+            if (d<best && (Math.hypot(s.pos.x-px,s.pos.z-pz)>10 || !masonryBetween(s.pos,v.copy(other.pos).addScaledVector(Y,.96),.96))) {
               if (world.agents[i].companion===j) {st.partner[i]=j;break;}
               st.partner[i]=j;best=d;
             }
@@ -305,10 +334,10 @@ export function People() {
       // the visitor
       const dx = px - s.pos.x, dz = pz - s.pos.z, dist = Math.hypot(dx, dz);
       const sameLevel = Math.abs(py - 1.6 - s.pos.y) < 2.5;
-      const sees = dist < LOOK && sameLevel && s.act !== "lastWatch" && s.act !== "firstWatch";
+      const sees = !!st.clear[i] && !directed && dist < LOOK && sameLevel && s.act !== "lastWatch" && s.act !== "firstWatch";
       // personal space: step aside
-      const space = !sit && sameLevel ? Math.max(0, SPACE - dist) / Math.max(0.01, dist) : 0;
-      const pass = walk ? st.pass[i]*0.26 : 0;
+      const space = st.clear[i] && !directed && !sit && sameLevel ? Math.max(0, SPACE - dist) / Math.max(0.01, dist) : 0;
+      const pass = walk && st.pass[i]!==3 ? st.pass[i]*0.28 : 0;
       st.yieldX[i] += (-dx*space + Math.cos(s.heading)*pass - st.yieldX[i]) * k;
       st.yieldZ[i] += (-dz*space - Math.sin(s.heading)*pass - st.yieldZ[i]) * k;
       if (Math.abs(st.yieldX[i]) + Math.abs(st.yieldZ[i]) > 0.003 && !sit && !a.galleryHome) {
