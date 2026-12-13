@@ -247,7 +247,7 @@ export function outfit(root: THREE.Object3D, mats: Record<string, THREE.MeshStan
     const turn = Math.atan2(-(l.z - r.z), l.x - r.x);
     const sit = 1 - smoothstep(hip.y, 0.32, 0.72);
     const seatedFit = action.getClip().name === "SitTalk" || action.getClip().name === "SitCross";
-    const weight = seatedFit ? smoothstep(strength, 0.35, 1) : 0;
+    const weight = seatedFit ? smoothstep(sit, 0.45, 1) : 0;
     for (const { mesh, source } of bodies)
       if (mesh.visible) mesh.geometry = weight > 0.85 ? seatedBody(mesh, source) : source;
     let start = 0;
@@ -348,8 +348,12 @@ export function outfit(root: THREE.Object3D, mats: Record<string, THREE.MeshStan
           if (top && formal && a > 0.025) {
             const along = clamp((elbow.y - y) / 0.26, 0, 1);
             const f = smoothstep(a, 0.025, 0.222) * smoothstep(v, 0.25, 0.8) * strength;
-            x += f * (lerp(elbow.x, wrist.x, along) - 0.179);
-            z += f * (lerp(elbow.z, wrist.z, along) - 0.029);
+            // The panel already clears the upper arm. Follow only the
+            // additional reach and let the fabric return below the wrist.
+            const reach = lerp(elbow.x, wrist.x, along);
+            const slack = smoothstep(y, wrist.y - 0.32, wrist.y - 0.055);
+            x += f * clamp(reach - 0.232, -0.034, 0.09) * slack;
+            z += f * (lerp(elbow.z, wrist.z, along) - 0.029) * (0.28 + 0.72 * slack);
             y -= f * clamp((v - 0.75) * 4, 0, 1) * 0.082;
           }
           // Protect the rising heel as the shin turns almost horizontal.

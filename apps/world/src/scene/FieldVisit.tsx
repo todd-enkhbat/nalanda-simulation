@@ -15,7 +15,7 @@ import {
   type Stop,
   type Viewpoint,
 } from "../sim/visit";
-import { useStore } from "../store";
+import { useStore, WALKING_CLOCK } from "../store";
 
 export const hours: Record<Stop, number> = {
   cell: 5.75,
@@ -126,7 +126,11 @@ export function FieldVisit() {
   useEffect(() => {
     cameraRef = camera;
     const shared = decodeView(location.hash);
-    if (shared) recall(shared);
+    if (shared) {
+      recall(shared);
+      if (new URLSearchParams(location.search).get("live") === "1")
+        useStore.setState({ playing: true, speed: WALKING_CLOCK });
+    }
     const onHash = () => {
       const v = decodeView(location.hash);
       if (v) recall(v);

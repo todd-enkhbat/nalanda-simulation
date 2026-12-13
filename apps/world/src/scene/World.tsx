@@ -326,7 +326,7 @@ function Atmosphere({ mats }: { mats: ReturnType<typeof useMaterials> }) {
     <>
       <Sky ref={skyRef as any} distance={40000} sunPosition={sunPos} turbidity={turbidity} rayleigh={1.7 - (1 - day) * 1.2} mieCoefficient={0.004 + 0.006 * w.haze} mieDirectionalG={0.86} />
       <Distant />
-      <hemisphereLight args={["#c8d8e8", "#a87955", 0.14 + 0.62 * day + 0.38 * day * (1 - sunDim)]} />
+      <hemisphereLight args={["#d3e1ee", "#c69a78", 0.14 + 0.98 * day + 0.38 * day * (1 - sunDim)]} />
       <ambientLight intensity={0.06 + 0.12 * (1 - day)} color="#8090c0" />
       {/* moonlight when the sun is down */}
       <directionalLight position={[centre[0] - 300, 400, centre[2] + 200]} intensity={0.20 * (1 - day) * (1 - w.cloud * 0.7)} color="#9fb3e0" />

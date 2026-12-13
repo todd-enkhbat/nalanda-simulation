@@ -1,3 +1,5 @@
+import { residentClock } from "./Clock";
+import { approach, glance, relativeAngle, turnBody } from "./residentMotion";
 import {waterStage} from "./terrain";
 import { farResidents } from "./farResidents";
 import { useEffect, useMemo, useRef } from "react";
@@ -106,7 +108,7 @@ const POT = new THREE.LatheGeometry([[0, 0], [0.1, 0.01], [0.15, 0.1], [0.13, 0.
  * the nearest people are drawn as animated characters and hidden here.
  */
 export const LIVE = {
-  n: 0, x: new Float32Array(0), y: new Float32Array(0), z: new Float32Array(0), heading: new Float32Array(0), headYaw: new Float32Array(0),
+  n: 0, x: new Float32Array(0), y: new Float32Array(0), z: new Float32Array(0), heading: new Float32Array(0), headYaw: new Float32Array(0), pitch: new Float32Array(0), reset: false,
   pose: [] as string[], act: [] as string[], greeting: new Uint8Array(0), talking: new Uint8Array(0), detailed: new Set<number>(),
 };
 
@@ -133,7 +135,6 @@ const social = new Set<ActivityId>(["debate","attendTeacher","rest","pilgrimage"
 export function People() {
   const dating = useStore((s) => s.dating);
   const year = useStore((s) => s.year);
-  const hourRef = useRef(useStore.getState().hour);
   const mode = useStore((s) => s.mode);
   const structures = useMemo(() => buildStructures(), []);
   const bathingRoute = useBathingRoute(structures, year, dating);
@@ -156,7 +157,7 @@ export function People() {
   }), []);
   // per-agent behaviour state
   const st = useMemo(() => ({
-    headYaw: new Float32Array(n), greetAt: new Float32Array(n).fill(-1e9), near: new Uint8Array(n), face: new Float32Array(n).fill(NaN),
+    headYaw: new Float32Array(n), pitch: new Float32Array(n), greetAt: new Float32Array(n).fill(-1e9), near: new Uint8Array(n), face: new Float32Array(n).fill(NaN),
     yieldX: new Float32Array(n), yieldZ: new Float32Array(n),
     partner: new Int32Array(n).fill(-1), pass: new Uint8Array(n), lastPair: -1e9,
     delay: new Float64Array(n), previousHour: NaN, engaged: -1, encounterStart: 0,
@@ -189,7 +190,6 @@ export function People() {
     return () => { if (residentWorld === world) residentWorld = null; };
   }, [world]); // eslint-disable-line
 
-  useEffect(() => useStore.subscribe((s) => (hourRef.current = s.hour)), []);
 
   const T = useMemo(() => ({
     s: { pos: new THREE.Vector3(), heading: 0, pose: "hidden", act: "sleep", walkPhase: 0 } as Sample,
@@ -198,7 +198,6 @@ export function People() {
     samples: [] as Sample[],
   }), []);
   const ZERO = useMemo(() => new THREE.Matrix4().makeScale(0, 0, 0), []);
-  const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
   const firstFrame = useRef(true);
   useFrame((state, dt) => {
@@ -211,19 +210,27 @@ export function People() {
       firstFrame.current = false;
       requestAnimationFrame(() => performance.mark("nalanda-first-walkable"));
     }
-    const hour = hourRef.current;
+    const hour = residentClock.hour;
     const t = clock.elapsedTime;
     const { s, m, q, qb, qx, e, v, o, sc, base, X, Y } = T;
     const px = ME.eye.x, pz = ME.eye.z, py = ME.eye.y;
-    const k = Math.min(1, dt * 4);
+    const step = Math.min(dt, 0.1);
+    const k = 1 - Math.exp(-step * 4);
     // positions of everyone this frame (for pairing people who stand together)
     if (T.samples.length !== n) {
       T.samples = Array.from({ length: n }, () => ({ pos: new THREE.Vector3(), heading: 0, pose: "hidden", act: "sleep", walkPhase: 0 }));
     }
     const selected = useStore.getState().person;
     const elapsed = (hour-st.previousHour)*3600;
-    const scrubbed = !Number.isFinite(elapsed) || elapsed<0 || elapsed>Math.max(2,dt*3);
-    if (scrubbed) { st.delay.fill(0); st.face.fill(NaN); st.near.fill(0); st.engaged=-1; }
+    const state = useStore.getState();
+    const expected = state.playing ? step * state.speed * 60 : 0;
+    const scrubbed = !Number.isFinite(elapsed) || elapsed < 0 || Math.abs(elapsed - expected) > 1;
+    LIVE.reset = scrubbed;
+    if (scrubbed) {
+      st.delay.fill(0); st.face.fill(NaN); st.near.fill(0); st.engaged = -1;
+      st.greetAt.fill(-1e9); st.lastPair = -1e9;
+      st.headYaw.fill(0); st.pitch.fill(0); st.yieldX.fill(0); st.yieldZ.fill(0);
+    }
     st.previousHour = hour;
     if (st.engaged !== (selected??-1)) { st.engaged=selected??-1; st.encounterStart=t; }
     for (let i = 0; i < n; i++) {
@@ -277,7 +284,7 @@ export function People() {
         }
       }
     }
-    if (LIVE.n !== n) Object.assign(LIVE, { n, x: new Float32Array(n), y: new Float32Array(n), z: new Float32Array(n), heading: new Float32Array(n), headYaw: new Float32Array(n), pose: new Array(n), act: new Array(n), greeting: new Uint8Array(n), talking: new Uint8Array(n) });
+    if (LIVE.n !== n) Object.assign(LIVE, { n, x: new Float32Array(n), y: new Float32Array(n), z: new Float32Array(n), heading: new Float32Array(n), headYaw: new Float32Array(n), pitch: new Float32Array(n), pose: new Array(n), act: new Array(n), greeting: new Uint8Array(n), talking: new Uint8Array(n) });
     let farCount=0;
     for (let i = 0; i < n; i++) {
       const a = world.agents[i];
@@ -287,7 +294,7 @@ export function People() {
       LIVE.pose[i] = s.pose; LIVE.act[i] = s.act;
       if (s.pose === "hidden") {
         for (const kk of K) refs[kk].current.setMatrixAt(i, ZERO);
-        st.near[i] = 0;
+        st.near[i] = 0; st.face[i] = NaN; st.headYaw[i] = st.pitch[i] = 0;
         continue;
       }
       const h = a.height;
@@ -309,26 +316,47 @@ export function People() {
         s.pos.z += st.yieldZ[i];
         s.pos.y = heightAt(s.pos.x, s.pos.z);
       }
-      // greeting: once per approach, añjali and a slight bow for ~2.5 s
-      if (sees && dist < GREET && !st.near[i]) { st.near[i] = 1; if (t - st.greetAt[i] > 30) st.greetAt[i] = t; }
+      // Only someone at liberty to stop, facing our approach, greets us.
+      // Keep a seated person's pelvis planted even in a conversation.
+      const bearing = Math.atan2(dx, dz);
+      const facing = Number.isFinite(st.face[i]) ? st.face[i] : s.heading;
+      const inFront = Math.abs(relativeAngle(bearing - facing)) < 1.22;
+      const available = !sit && !walk && social.has(s.act);
+      if (available && sees && inFront && dist < GREET && !st.near[i]) {
+        st.near[i] = 1;
+        if (t - st.greetAt[i] > 30) st.greetAt[i] = t + (i * 0.371 % 0.42);
+      }
       if (dist > GREET + 2) st.near[i] = 0;
-      const greeting = t - st.greetAt[i] < 2.6 && !sit && !walk;
-      // body heading: standing people face their partner (or the visitor while greeting)
-      let heading = s.heading;
+      const since = t - st.greetAt[i];
+      const greeting = available && sees && since >= 0 && since < 2.6;
       const pj = st.partner[i];
-      const engaged = selected===i && sees && t-st.encounterStart<16 && social.has(s.act) && !walk;
-      if (greeting || engaged) heading = Math.atan2(dx, dz);
-      else if (s.pose === "stand" && pj >= 0) heading = Math.atan2(T.samples[pj].pos.x - s.pos.x, T.samples[pj].pos.z - s.pos.z);
-      if (isNaN(st.face[i])) st.face[i] = heading;
-      else st.face[i] += wrap(heading - st.face[i]) * (walk ? Math.min(1, dt * 10) : k);
-      heading = st.face[i];
-      // head turns toward the visitor (limited), otherwise small idle glances; nods when talking
-      const want = sees ? THREE.MathUtils.clamp(wrap(Math.atan2(dx, dz) - heading), -1.2, 1.2) : 0.25 * Math.sin(t * 0.3 + i * 2.1) * (walk ? 0.3 : 1);
-      st.headYaw[i] += (want - st.headYaw[i]) * k;
-      const beat = pj>=0 ? conversationBeat(i,pj,t) : null;
+      const engaged = selected === i && sees && t-st.encounterStart < 16 && social.has(s.act) && !walk;
+      const partner = pj >= 0 ? T.samples[pj] : undefined;
+      const partnerAngle = partner ? Math.atan2(partner.pos.x - s.pos.x, partner.pos.z - s.pos.z) : s.heading;
+      let target = s.heading;
+      if (available && (greeting || engaged) && dist > 0.61 && (engaged || inFront)) target = bearing;
+      else if (available && partner) target = partnerAngle;
+      const heading = st.face[i] = turnBody(st.face[i], target, step, walk);
+      const beat = partner ? conversationBeat(i,pj,t) : null;
       const talking = !walk && (engaged ? (t-st.encounterStart)%7>2 : beat ? beat.speaks : a.role==="upadhyaya" && sit);
-      const nod = talking ? 0.08*Math.sin(t*2.3+i) : (beat?.nod??0)*0.16;
 
+      // Break eye contact between brief looks. Keep the jar level and
+      // attention on the task while copying, carrying or meditating.
+      const load = walk && (s.act === "carryWater" || s.act === "porter");
+      const attentive = greeting || engaged;
+      const phase = (t + i * 2.137) % (walk ? 4.7 : 6.9);
+      const interest = attentive ? 1 : THREE.MathUtils.smoothstep(phase, 0, 0.4)
+        * (1 - THREE.MathUtils.smoothstep(phase, walk ? 1 : 1.9, walk ? 1.45 : 2.55));
+      const watch = sees && (walk || social.has(s.act)) && !load ? interest : 0;
+      const idle = 0.065 * Math.sin(t * 0.73 + i * 2.1);
+      const rest = partner && !walk ? glance(relativeAngle(partnerAngle - heading), 2, false) * 0.6 : idle;
+      const look = glance(relativeAngle(bearing - heading), dist, walk);
+      const want = load ? 0 : THREE.MathUtils.lerp(rest, look, watch);
+      const nod = talking ? 0.032*Math.sin(t*2.3+i) : (beat?.nod??0)*0.109;
+      const tilt = (sit ? -0.17 : 0.018) * watch * (inFront ? 1 : 0);
+      st.headYaw[i] = approach(st.headYaw[i], want, step, 7.6, 2.3);
+      st.pitch[i] = approach(st.pitch[i], load ? 0 : nod + tilt, step, 9, 1.05);
+      LIVE.pitch[i] = st.pitch[i];
       LIVE.x[i] = s.pos.x; LIVE.y[i] = s.pos.y; LIVE.z[i] = s.pos.z; LIVE.heading[i] = heading; LIVE.headYaw[i] = st.headYaw[i];
       LIVE.greeting[i] = greeting ? 1 : 0; LIVE.talking[i] = talking ? 1 : 0;
       // a palm-leaf book open on the lap while studying (rest hours) or attending a lecture
@@ -337,7 +365,7 @@ export function People() {
         refs.book.current.setMatrixAt(i, m.compose(v.set(s.pos.x + fx * 0.3 * h, s.pos.y + 0.36 * h, s.pos.z + fz * 0.3 * h), q.setFromAxisAngle(Y, heading), sc.set(1, 1, 1)));
       } else refs.book.current.setMatrixAt(i, ZERO);
       if (LIVE.detailed.has(i)) {
-        for (const kk of K) if (kk !== "chair" && kk !== "book") refs[kk].current.setMatrixAt(i, ZERO);
+        for (const kk of K) if (kk !== "chair") refs[kk].current.setMatrixAt(i, ZERO);
         refs.chair.current.setMatrixAt(i, s.act === "meal" && sit ? m.compose(v.set(s.pos.x, s.pos.y, s.pos.z), q.setFromAxisAngle(Y, heading), sc.set(1, 1, 1)) : ZERO);
         continue;
       }
@@ -371,7 +399,7 @@ export function People() {
       // head
       const headY = (sit ? 0.98 : 1.56) * h;
       o.set(0, headY, 0).applyQuaternion(qb).add(base);
-      e.set(nod + bow * 0.5, heading + st.headYaw[i], 0, "YXZ");
+      e.set(st.pitch[i] + bow * 0.5, heading + st.headYaw[i], 0, "YXZ");
       refs.head.current.setMatrixAt(i, m.compose(o, qx.setFromEuler(e), sc.set(h, h, h)));
       // eyes closed (hidden) in meditation and chanting; blinking now and then
       const closed = s.act === "lastWatch" || s.act === "firstWatch" || (s.act === "chanting" && sit) || (t * 0.37 + i * 0.61) % 4 < 0.06;
@@ -414,10 +442,13 @@ export function People() {
     for(const part of K) {
       const mesh=refs[part].current, matrices=mesh.instanceMatrix.array;
       const palette=palettes.current[part], colours=mesh.instanceColor;
+      // Matrix compaction must preserve the original person for picking.
+      const ids: Uint32Array = mesh.userData.residentIds ??= new Uint32Array(n);
       let count=0;
       for(let i=0;i<n;i++) {
         const start=i*16;
         if(!matrices[start] && !matrices[start+1] && !matrices[start+2]) continue;
+        ids[count] = i;
         if(count!==i) matrices.copyWithin(count*16,start,start+16);
         if(palette && colours) colours.setXYZ(count,palette[i*3],palette[i*3+1],palette[i*3+2]);
         count++;

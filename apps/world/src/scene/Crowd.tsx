@@ -1,3 +1,5 @@
+import { floorContacts } from "./floorContacts";
+import { blendClips, poseLayer, stride } from "./residentMotion";
 import { outfit } from "./drape";
 import { clothStrip } from "./garments";
 import { Suspense, useEffect, useMemo, useRef } from "react";
@@ -102,7 +104,7 @@ function clipFor(pose: string, act: string, a: { lay?: boolean; role?: string; a
 
 export interface Slot {
   root: THREE.Object3D; mixer: THREE.AnimationMixer; actions: Map<string, THREE.AnimationAction>; current: string;
-  agent: number; head: THREE.Bone | null; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
+  agent: number; blend: ReturnType<typeof blendClips>; layer: ReturnType<typeof poseLayer>; pace: number; mats: Record<string, THREE.MeshStandardMaterial>; sash: THREE.Object3D[];
   props: Record<string, THREE.Object3D>; bodies: THREE.Object3D[][]; hair: (THREE.Object3D | null)[]; skin: THREE.MeshStandardMaterial[];
   last: THREE.Vector3; drape: ReturnType<typeof clothStrip>; sway: { uSway: { value: number }; uPhase: { value: number }; uFold: {value:THREE.Vector3} };
   outfit: ReturnType<typeof outfit>;
@@ -118,7 +120,7 @@ export function wear(s: Slot, b: number, skin: THREE.Color, lay: boolean, upper:
   s.bodies.forEach((list, k) => { for (const o of list) o.visible = k === b; });
   const m = s.skin[b];
   if (m) {
-    const mean = texMean(m.map), k = 1.15;
+    const mean = texMean(m.map), k = 1.24;
     const tint = new THREE.Color(Math.min(4, (skin.r * k) / mean.r), Math.min(4, (skin.g * k) / mean.g), Math.min(4, (skin.b * k) / mean.b));
     if (b === 5) tint.lerp(new THREE.Color(1, 1, 1), 0.65); // East Asian pilgrims keep a lighter skin
     m.color.copy(tint);
@@ -137,7 +139,6 @@ export function makeSlot(gltf: GLTF, close=false): Slot {
   const mats: Record<string, THREE.MeshStandardMaterial> = {};
   const sway = { uSway: { value: 0 }, uPhase: { value: 0 }, uFold:{value:new THREE.Vector3()} };
   const sash: THREE.Object3D[] = [];
-  let head: THREE.Bone | null = null;
   const props: Record<string, THREE.Object3D> = {};
   const bodies: THREE.Object3D[][] = Array.from({ length: VARIANTS }, () => []);
   const hair: (THREE.Object3D | null)[] = Array(VARIANTS).fill(null);
@@ -146,7 +147,6 @@ export function makeSlot(gltf: GLTF, close=false): Slot {
     if (ALL_PROPS.includes(o.name)) { props[o.name] = o; o.visible = false; }
     const v = /_V(\d)$/.exec(o.name);
     if (v && (o as THREE.Mesh).isMesh) { bodies[+v[1]].push(o); o.visible = false; if (o.name.startsWith("Hair")) hair[+v[1]] = o; }
-    if ((o as THREE.Bone).isBone && o.name === "head") head = o as THREE.Bone;
     const m = o as THREE.SkinnedMesh;
     if (!m.isMesh) return;
     // eyes, brows and the lamp flame sit inside the head or glow: they add nothing to a shadow but a draw call each
@@ -159,7 +159,7 @@ export function makeSlot(gltf: GLTF, close=false): Slot {
       if (name === "Robe" || name === "Sash") { c.roughness = 0.95; c.side = THREE.DoubleSide; }
       // eyebrows and hair are alpha-textured cards: cut them out rather than sort them
       if (name.startsWith("Brow") || name.startsWith("HairTex")) { c.transparent = false; c.alphaTest = 0.45; c.depthWrite = true; c.side = THREE.DoubleSide; }
-      if (name.startsWith("Skin")) { c.roughness=0.86; c.envMapIntensity=0.45; c.userData.base=c.color.clone();
+      if (name.startsWith("Skin")) { c.roughness=0.86; c.envMapIntensity=0.78; c.userData.base=c.color.clone();
         // Tame the near-white highlights on palms and soles in the body atlas.
         c.onBeforeCompile=sh=>{
           sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying float vExtremity;")
@@ -226,12 +226,40 @@ export function makeSlot(gltf: GLTF, close=false): Slot {
     const ankle=root.getObjectByName("foot_"+side), ball=root.getObjectByName("ball_"+side);
     if (ankle instanceof THREE.Bone && ball instanceof THREE.Bone) feet.push([ankle,ball]);
   }
-  return { root, mixer, actions, outfit:robes, current:"", agent:-1, head, mats, sash, drape:clothStrip(), last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet, pending:0, tick:0, meshes };
+  return { root, mixer, actions, outfit:robes, current:"", agent:-1, blend:blendClips(), layer:poseLayer(root), pace:0, mats, sash, drape:clothStrip(), last:new THREE.Vector3(), sway, props, bodies, hair, skin, feet, pending:0, tick:0, meshes };
+}
+
+/** Preserve stride phase between carries. A talk/listen transition should
+ * never restart the whole seated pose, or repeat half a greeting. */
+export function transition(s: Slot, clip: string, index: number) {
+  const next = s.actions.get(clip)!;
+  if (clip === s.current) return next;
+  const prev = s.actions.get(s.current);
+  const seated = (key: string) => key.startsWith("Sit") || key === "Write";
+  const sameWalk = clip.startsWith("Walk") && s.current.startsWith("Walk");
+  const duration = !prev ? 0 : seated(clip) !== seated(s.current) ? 0.84 : sameWalk ? 0.19 : 0.34;
+  s.blend.start(next, duration);
+  if (prev && sameWalk) next.time = prev.time / prev.getClip().duration * next.getClip().duration;
+  if (!prev && clip !== "Anjali") next.time = (index * 0.737) % next.getClip().duration;
+  s.current = clip;
+  return next;
+}
+
+export function groundFeet(s: Slot, point: THREE.Vector3, weight: number) {
+  let lowest = Infinity;
+  for (const [foot, ball] of s.feet) {
+    lowest = Math.min(lowest, foot.getWorldPosition(point).y - 0.073 * s.root.scale.y,
+      ball.getWorldPosition(point).y);
+  }
+  const lift = THREE.MathUtils.clamp(s.root.position.y - lowest, -0.045, 0.045);
+  s.root.position.y += lift * weight;
 }
 
 export function disposeSlot(slot: Slot, detach=true) {
   slot.outfit.dispose();
+  slot.layer.restore();
   slot.mixer.stopAllAction();
+  slot.current = "";
   // Strict Mode reinstalls effects on the same memoized actor. Keep its action bindings.
   if(detach) slot.mixer.uncacheRoot(slot.root);
   Object.values(slot.mats).forEach((mat) => mat.dispose());
@@ -300,6 +328,8 @@ function DetailedCrowd() {
   const mode = useStore((s) => s.mode);
   const slots = useMemo<Slot[]>(() => [], [gltf]);
   const group = useRef<THREE.Group>(null!);
+  const contacts = useMemo(() => floorContacts(BUDGET.high.bodies), []);
+  useEffect(() => () => contacts.dispose(), [contacts]);
   const lastAssign = useRef(0);
   const previousWorld = useRef<unknown>(null);
   const obstacles = useRef<THREE.Mesh[]>([]);
@@ -307,8 +337,6 @@ function DetailedCrowd() {
   useEffect(() => () => stopBlockers.current(), []);
   const visibility = useMemo(() => ({eye:new THREE.Vector3(), ndc:new THREE.Vector3(), direction:new THREE.Vector3(), ray:new THREE.Raycaster()}),[]);
   const gait = useMemo(()=>({v:Array.from({length:4},()=>new THREE.Vector3()),q:Array.from({length:3},()=>new THREE.Quaternion())}),[]);
-  const yaw = useMemo(() => new THREE.Quaternion(), []);
-  const Y = useMemo(() => new THREE.Vector3(0, 1, 0), []);
   useEffect(() => {
     return () => {
       slots.splice(0).forEach(s=>disposeSlot(s));
@@ -342,6 +370,7 @@ function DetailedCrowd() {
       obstacles.current=[];
       stopBlockers.current = sightBlockers(scene, obstacles.current);
     }
+    contacts.mesh.count = 0;
     const n = LIVE.n;
     if (!n || mode === "plan") { for (const s of slots) s.root.visible = false; LIVE.detailed.clear(); return; }
     const t = clock.elapsedTime;
@@ -388,7 +417,9 @@ function DetailedCrowd() {
       for (const i of want) {
         const s = free.pop();
         if (!s) break;
+        s.layer.restore();
         s.mixer.stopAllAction();
+        s.pace = 0;
         s.drape.reset(); s.agent = i; s.current = ""; s.pending = 0; colour(s, i);
         s.last.set(LIVE.x[i], LIVE.y[i], LIVE.z[i]);
       }
@@ -401,11 +432,23 @@ function DetailedCrowd() {
       if (i < 0) continue;
       const pose = LIVE.pose[i], act = LIVE.act[i];
       if (pose === "hidden") { s.root.visible = false; continue; }
+      const fresh = LIVE.reset || !s.root.visible;
+      if (fresh) {
+        s.layer.restore();
+        s.mixer.stopAllAction();
+        s.drape.reset();
+        s.current = ""; s.pending = 0; s.pace = 0;
+        s.last.set(LIVE.x[i], LIVE.y[i], LIVE.z[i]);
+      }
       s.root.visible = true;
       s.root.position.set(LIVE.x[i], LIVE.y[i], LIVE.z[i]);
       s.root.rotation.set(0, LIVE.heading[i], 0);
       // real ground speed this frame (the clock may run fast) sets the walk cadence
-      const v = s.last.distanceTo(s.root.position) / Math.max(dt, 1e-3);
+      const v = Math.hypot(s.last.x - LIVE.x[i], s.last.z - LIVE.z[i]) / Math.max(dt, 1e-3);
+      const walking = pose === "walk";
+      const speed = Math.min(2, v / s.root.scale.x);
+      if (!walking) s.pace = 0;
+      else if (speed >= 0.005) s.pace = s.pace ? THREE.MathUtils.lerp(s.pace, speed, 1 - Math.exp(-dt * 12)) : speed;
       s.last.copy(s.root.position);
       const ag = agents?.[i];
       const washing = act === "bathing" && pose === "stand" && Math.sin(t * 0.22 + i) > -0.25;
@@ -414,40 +457,39 @@ function DetailedCrowd() {
       // props for this action; a book on the lap while studying or listening
       const show = PROPS[clip] ?? [];
       for (const k of ALL_PROPS) { const o = s.props[k]; if (o) o.visible = show.includes(k) || (k === "LapBook" && clip === "SitCross" && !ag?.lay && STUDY.has(act) && ag?.role !== "upadhyaya"); }
-      if (clip !== s.current) {
-        const next = s.actions.get(clip)!;
-        const prev = s.current ? s.actions.get(s.current) : undefined;
-        next.reset().setEffectiveWeight(1).play();
-        const slow = clip.startsWith("Sit") || s.current.startsWith("Sit");
-        if (prev) prev.crossFadeTo(next, s.current === "" ? 0 : slow ? 0.7 : 0.35, false);
-        // desynchronise people doing the same thing
-        if (!prev) next.time = (i * 0.737) % next.getClip().duration;
-        s.current = clip;
-      }
-      const cur = s.actions.get(s.current)!;
-      // walkers step at their ground speed; everyone else idles, breathes and works at their own tempo (±12%), so a
-      // group sitting or standing together never sways in step
-      cur.timeScale = pose === "walk" && s.current !== "Sweep" ? THREE.MathUtils.clamp(v / 1.25, 0, 3) : 0.88 + ((i * 0.618034) % 1) * 0.24;
+      const changed = clip !== s.current;
+      if (changed) s.layer.restore();
+      const cur = transition(s, clip, i);
+      const gaitSpeed = stride(s.pace);
+      cur.timeScale = walking && clip !== "Sweep" ? (speed >= 0.005 ? gaitSpeed.rate : 0) : 0.88 + ((i * 0.618034) % 1) * 0.24;
       // beyond ~20 m the pose is a few pixels tall: pose the skeleton every other frame (time still advances fully)
       s.pending += dt;
       const far = Math.hypot(LIVE.x[i] - camera.position.x, LIVE.z[i] - camera.position.z) > 20;
-      const posed = !far || (++s.tick & 1) === 0;
+      const posed = fresh || changed || !far || (++s.tick & 1) === 0;
       if (posed) {
+        s.layer.restore();
+        s.blend.advance(s.pending);
         s.mixer.update(s.pending);
+        const weight = walking && clip !== "Sweep" ? cur.getEffectiveWeight() : 0;
+        const ordinary = clip === "Walk_Formal_Loop" || clip === "Walk_Loop";
+        const upright = ordinary ? (0.18 - 0.07 * (ag?.age ?? 0)) * weight : 0;
+        s.layer.apply(LIVE.headYaw[i], LIVE.pitch[i], weight * gaitSpeed.shorten, upright);
+        if (weight && s.feet.length === 2) {
+          relaxSwingFeet(s.feet,gait.v,gait.q);
+          groundFeet(s, gait.v[0], weight);
+        }
         s.outfit.update(s.pending,cur);
         s.pending = 0;
-        if (pose==="walk") relaxSwingFeet(s.feet,gait.v,gait.q);
-        // gaze: turn the head toward the visitor on top of the animation
-        if (s.head) s.head.quaternion.multiply(yaw.setFromAxisAngle(Y, LIVE.headYaw[i] * 0.8));
       }
+      if (!far && act !== "bathing") contacts.shade(s.root, s.feet, LIVE.y[i], pose === "sit");
       if(!ag?.lay) continue; // the layered panels already carry the stride
       // hem swing follows the gait; a faint stir in the breeze otherwise
-      const walking = pose === "walk" && s.current !== "Sweep";
       s.sway.uSway.value += ((walking ? 1 : 0.12) - s.sway.uSway.value) * Math.min(1, dt * 3);
       s.sway.uPhase.value = walking ? (cur.time / cur.getClip().duration) * Math.PI * 2 : t * 0.8 + i;
       const folds=s.drape.advance(dt,LIVE.heading[i],walking?Math.sin(s.sway.uPhase.value*2):0);
       s.sway.uFold.value.set(folds[1],folds[2],folds[3]);
     }
+    contacts.mesh.instanceMatrix.needsUpdate = true;
   };
-  return <group ref={group} />;
+  return <group ref={group}><primitive object={contacts.mesh} /></group>;
 }

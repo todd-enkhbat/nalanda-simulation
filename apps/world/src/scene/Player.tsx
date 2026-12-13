@@ -80,6 +80,7 @@ function Walker() {
   const setFlying = useStore((s) => s.setFlying);
   const ray = useRef(Object.assign(new THREE.Raycaster(), { firstHitOnly: true }));
   const vy = useRef(0);
+  const walkingSpeed = useRef(0);
   const grounded = useRef(false);
   const solids = useRef<THREE.Mesh[]>([]);
   const colliderPhase = useRef("");
@@ -266,7 +267,7 @@ function Walker() {
       if (ph && (!hit || ph.distance < hit.distance)) {
         r.firstHitOnly = true;
         if (document.pointerLockElement) document.exitPointerLock();
-        useStore.setState({ person: ph.object.userData.agent ?? ph.instanceId!, selected: null, artifact: null, folio: null, map: false, guide: false, journal: false });
+        useStore.setState({ person: ph.object.userData.agent ?? ph.object.userData.residentIds?.[ph.instanceId!] ?? ph.instanceId!, selected: null, artifact: null, folio: null, map: false, guide: false, journal: false });
         useVisit.setState({ panel: null });
         return;
       }
@@ -415,7 +416,13 @@ function Walker() {
       colliderPhase.current = phase;
     }
     const { fwd, right, move } = tmp.current;
-    const speed = (k.ShiftLeft || k.ShiftRight ? (flying ? 30 : 9) : flying ? 8 : 4.2) * dt;
+    // In third person the distance must match the visible planted stride.
+    // Keep free navigation and flight at their existing traversal speeds.
+    const fast = k.ShiftLeft || k.ShiftRight;
+    const goal = fast ? 2.4 : 1.38;
+    walkingSpeed.current = third && walking
+      ? THREE.MathUtils.damp(walkingSpeed.current, goal, 15, dt) : 0;
+    const speed = (third ? walkingSpeed.current : fast ? (flying ? 30 : 9) : flying ? 8 : 4.2) * dt;
     camera.getWorldDirection(fwd);
     fwd.y = 0;
     fwd.normalize();
