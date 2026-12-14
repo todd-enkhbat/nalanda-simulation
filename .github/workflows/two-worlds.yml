@@ -1,0 +1,27 @@
+name: Publish two worlds preview
+on:
+  push:
+    branches: [codex/pages-283a3747e3c8546c]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Verify the static web edition
+        run: |
+          curl -fsSL --retry 4 https://github.com/todd-enkhbat/nalanda-simulation/releases/download/web-283a3747e3c8546c/web.tar -o artifact.tar
+          echo '0687fe68297766360f40532a2b810fdd55a5bd16cf6809bddd52d91f6940e31a  artifact.tar' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: artifact.tar
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
